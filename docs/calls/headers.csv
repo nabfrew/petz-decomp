@@ -1,0 +1,627 @@
+header,hub,home_obj,objects_needing,offsets_seen,settled_in_wave,bases,objects
+ActionInfo,,,1,1,,,56
+ActivitiesType,,,1,10,,,139
+AddClothingInfo,,1,1,23,38,ClothingInfo ClothingSpec,1
+AdjMatch,yes,136,13,13,8,ManyMatch Match XDLink XSmartObject,75 83 86 91-92 94 99 104 115 124 136 157 182
+AdoptFonts,,73,2,4,24,,71 73
+AffinityDescriptor,yes,97,6,2,28,,93 97 99 101 103 106
+AlignToyPoints,,155,1,10,13,,155
+AllCommentInfo,,73,1,3,24,,73
+Allele,yes,130,11,10,30,,83 89 91-92 97 99 101 115 124 130 134
+AlpoInfo,,131,1,8,9,,131
+AlpoSprite,yes,117,110,156,10,BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,54 71-76 78-86 88-94 96-104 106-108 110-118 120-124 126 129-132 134 136-140 143-153 155 157 159-195
+AncestryInfo,yes,156,7,14,4,,73-74 115 132 139 142 156
+Area,yes,118,12,26,26,Host XDLink XSmartObject,71-73 118-121 131 138 146 171 191
+AreaLocationData,,,1,6,,,118
+Area_Crib,,,1,2,,Area Host XDLink XSmartObject,138
+Area_Fullscreen,,119,2,9,11,Area Area_Transitory Host XDLink XSmartObject,119 138
+Area_Playpen,,120,2,17,11,Area Host XDLink XSmartObject,120 138
+Area_ScreenSaver,,121,3,23,11,Area Area_Transitory Host XDLink XSmartObject,71 121 138
+Area_Transitory,,119,4,9,11,Area Host XDLink XSmartObject,71 119 121 138
+AssociationKey,,97,1,4,28,,97
+AssociationMatrix,,97,4,18,28,XDLink XSmartObject,97 115 132 142
+AxisRotate,,50,1,5,7,,50
+BallAdd,,,1,1,,,1
+BallAddRef,,,1,1,,,49
+BallAddRef_ballSize,,,1,0,,BallAddRef,49
+BallAddRef_fuzz,,,1,0,,BallAddRef,49
+BallAddRef_outlineColor,,,1,0,,BallAddRef,49
+BallAttachInfo,,,2,6,,,1 49
+BallFrame,,,4,4,,,36 56-57 59
+BallFrameEx,,36,3,8,26,,36 38 41
+BallMods,,,1,2,,,35
+BallMove,,,2,4,,,49 59
+BallProject,,,1,2,,,59
+BallState,yes,36,9,51,26,,36 49-50 56-57 59 115 139 155
+BalloonInterface,,,1,0,,,162
+BalloonMachineInterface,,,1,1,,,162
+Banner,yes,,15,5,,,85-86 89 94 99 101 104 112 118 123 126 147 152 155 166
+BannerAble,yes,122,110,2,11,,54 71-76 78-86 88-94 96-104 106-108 110-118 120-124 126 129-132 134 136-140 143-153 155 157 159-195
+BannerSprite,yes,123,13,35,10,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,85-86 89 94 99 101 104 112 118 122-123 126 138
+BaskMatch,,,1,4,,Match XDLink XSmartObject,124
+BehaviorChromosome,,130,1,3,30,Chromosome,130
+BehaviorDescriptor,,97,3,3,28,,97 130 142
+BehaviorToken,yes,88,23,12,18,InteractionToken,75 78 82 85-86 88-92 97-102 104 111-112 115 139-140 157
+BiorhythmInfo,,156,1,2,4,,156
+CDataFile,yes,52,20,3,6,,52 54 67 71 73 115 117-118 120 131 138 143 145-147 152 168 171 182-183
+CDlgGlobals,yes,54,18,45,11,,7 54 70-71 73-74 86 101 118-119 121 132 144-146 172 177 186
+CDxSound,yes,2,100,42,3,,1-2 36 54 56-57 61-62 64 71 73 75-76 78-79 81-86 88-92 94 96-97 99 101 103-104 106 108 111-113 115-118 120-121 123-124 126 131 136-140 144-153 155 159-162 164-195
+CDxSoundFX,,,1,4,,,2
+CFloatCarpet,,,1,0,,,171
+CMouseTrap,yes,95,7,8,14,,54 71 76 86 95 113 140
+CSSvGlobals,yes,54,18,10,11,,7 54 61 69-71 73 121 131-132 139 142 144 159 168 171 182-183
+CShlGlobals,yes,54,94,136,11,,1 6-7 34 36 39 42 44 52 54-57 61 64 66-67 69-76 78-79 81-82 85-86 89-94 98-99 101 104 106-108 110-113 115-121 123-124 126-129 131-132 137-148 150 152 154-155 157 159 161 168 170-171 174 177 182-183 186-187 191-193
+CWave,,4,2,10,1,,2 4
+CXRGBColor,,66,2,3,5,,44 66
+CXTRect,,,1,4,,,71
+CachedEntry,,,3,2,,,1 3 49
+CalcPixelOffset,,,1,0,,,43
+CatSprite,,139,1,3,24,AlpoSprite BannerAble CharacterSprite Host PetSprite ScriptSprite StateMachine XDLink XDownload XSmartObject XSound XSprite,139
+CharacterDebugManager,,80,2,2,14,,80 139
+CharacterSprite,yes,124,52,65,12,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,73 75-76 78-86 88-94 96 98-104 106-108 110-116 118 124 129-130 132 134 137 139-140 143-144 146 155 157 159
+CharacterVoiceFocus,,124,2,5,12,,124 159
+Chromosome,,130,3,4,30,,97 130 134
+ChrzMatch,,,2,4,,Match XDLink XSmartObject,124 182
+CircleRenderBlock,,,3,16,,,36 43 49
+Clot,,169,1,5,39,,169
+ClotMatch,,,1,4,,Match XDLink XSmartObject,147
+Clothing,yes,1,7,7,38,,1 36 49 51 134 139 169
+ClothingAdjustment,,1,2,7,38,,1 49
+ClothingInfo,,1,2,28,38,ClothingSpec,1 169
+ClothingSpec,yes,49,5,3,36,,1 49 134 139 169
+CommentInfo,yes,125,5,4,11,TextInfo,73 125 132 139 142
+CursorSprite,yes,126,23,23,10,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,73 76 85-86 89 92-94 99 101 104 110-111 113 124 126 137-138 140 150 155 159 182
+CustomDictionary,,127,4,7,16,,71 73 127 157
+DLLName,,,2,1,,,147 152
+DataValue,yes,130,9,10,30,Allele,83 89 91-92 97 99 101 124 130
+DebugInfo,yes,,30,0,,,1 39 42 44 48 56-57 63 123 127 144 150-151 160-162 164-165 167 170-172 174 179 182 184 186-187 189 193
+DebugStackInfo,yes,,24,0,,,39 44 56-57 63 150-151 160-162 164-165 167 170-172 174 179 182 184 186-187 189 193
+DiaryInfo,,125,2,10,11,TextInfo,73 125
+DictionaryConceptToken,,127,2,5,16,,127 157
+DictionaryWordToken,,127,1,4,16,,127
+DirSpyTask,yes,74,7,8,12,,71 73-74 115 132 142 144
+DogSprite,,139,1,3,24,AlpoSprite BannerAble CharacterSprite Host PetSprite ScriptSprite StateMachine XDLink XDownload XSmartObject XSound XSprite,139
+DoorMatch,,,2,4,,Match XDLink XSmartObject,86 101
+DownloadArea,,118,2,41,26,Area BannerAble Host XDLink XDownload XSmartObject XSound,118 146
+DownloadInfo,yes,128,12,8,10,,42 54 73-74 115 118 128 132 134-135 141-142
+DramaManager,,129,3,3,17,,129 139 157
+DramaVariableToken,,129,1,8,17,,129
+DualArray,,,1,3,,,56
+DualArray2D,,,1,5,,,56
+DxSHandle,,2,3,4,3,,2 61 195
+EmotionManager,yes,84,10,6,22,,84-86 89-90 98 103 112 115 139
+EmotionToken,yes,84,5,10,22,InteractionToken,84-86 98 112
+Euler,,50,1,7,7,,50
+EventList,,85,2,4,21,,85 139
+EventToken,,85,3,8,21,InteractionToken,85 91 139
+Exceptf,,,3,1,,,2 4 61
+EyelidInfo,,49,1,2,36,,49
+Filmstrip,yes,44,49,26,7,XAbstractDraw XDownload,40 42 44 64 68 117-118 123 144-152 155 160-162 164-172 174-180 182-189 191-193 195
+FindFiles,yes,54,8,6,11,,54 72-74 128 132 138 142
+FlatClothingInfo,,1,1,31,38,ClothingInfo ClothingSpec,1
+Fudger,yes,45,26,44,6,,45 56-57 75-76 78-79 82 86 91-92 94 96 101 107 110 113 115-116 118 124 137 139 155 159 173
+FurColor,,51,1,2,7,,51
+GUIDMatch,,136,1,1,8,,136
+Genome,yes,130,5,6,30,,115 130 132 139 142
+GlobalMouseStateMachine,,137,2,3,18,StateMachine,94 137
+GlobalPetStateMachine,,139,1,6,24,StateMachine,139
+Goal,yes,88,8,17,18,XDownloadBase,85 87-90 92 99-100
+GoalActNeglected,,99,2,1,23,Goal XDownloadBase,87 99
+GoalAdoptionKitFaceoff,,99,2,2,23,Goal XDownloadBase,87 99
+GoalAdultAndChildTogether,,99,2,7,23,Goal XDownloadBase,87 99
+GoalAffectionToCursor,,99,2,4,23,Goal XDownloadBase,87 99
+GoalBattEyes,,99,2,7,23,Goal XDownloadBase,87 99
+GoalBeOnLedge,,99,2,6,23,Goal XDownloadBase,87 99
+GoalBondWithBuddy,,99,2,7,23,Goal XDownloadBase,87 99
+GoalBringSpriteToSprite,,99,2,2,23,Goal XDownloadBase,87 99
+GoalBringToyInShame,,99,2,2,23,Goal XDownloadBase,87 99
+GoalBurySprite,,99,2,4,23,Goal XDownloadBase,87 99
+GoalCarryPet,,99,2,4,23,Goal XDownloadBase,87 99
+GoalCatFight,,99,2,7,23,Goal XDownloadBase,87 99
+GoalCatNap,,99,2,4,23,Goal XDownloadBase,87 99
+GoalChaseFlirt,,99,2,6,23,Goal XDownloadBase,87 99
+GoalChaseSprite,,99,2,5,23,Goal XDownloadBase,87 99
+GoalChewOnSprite,,99,2,4,23,Goal XDownloadBase,87 99
+GoalCircleTogether,,99,2,6,23,Goal XDownloadBase,87 99
+GoalClimbWall,,99,2,5,23,Goal XDownloadBase,87 99
+GoalClothed,,99,2,2,23,Goal XDownloadBase,87 99
+GoalComfortPet,,99,2,6,23,Goal XDownloadBase,87 99
+GoalDealWithEnemy,,99,2,7,23,Goal XDownloadBase,87 99
+GoalDefendMe,,99,2,2,23,Goal XDownloadBase,87 99
+GoalDefendToy,,99,2,5,23,Goal XDownloadBase,87 99
+GoalDescriptor,,97,3,4,28,BehaviorDescriptor,97 130 142
+GoalDigUpSprite,,99,2,4,23,Goal XDownloadBase,87 99
+GoalEat,,99,2,4,23,Goal XDownloadBase,87 99
+GoalEmotional,,99,2,2,23,Goal XDownloadBase,87 99
+GoalEnterPetDoor,,99,2,2,23,Goal XDownloadBase,87 99
+GoalExploreOceanWaves,,99,2,1,23,Goal XDownloadBase,87 99
+GoalFierceInfant,,99,2,4,23,Goal XDownloadBase,87 99
+GoalFollowSprite,,99,2,7,23,Goal XDownloadBase,87 99
+GoalGiveGiftSolo,,99,2,3,23,Goal XDownloadBase,87 99
+GoalGivingGiftsTogether,,99,2,6,23,Goal XDownloadBase,87 99
+GoalGoToOpenFullscreenArea,,99,2,1,23,Goal XDownloadBase,87 99
+GoalGoToSprite,,99,2,0,23,Goal XDownloadBase,87 99
+GoalGravityGame,,99,2,3,23,Goal XDownloadBase,87 99
+GoalGreetNewSpecies,,99,2,3,23,Goal XDownloadBase,87 99
+GoalGreetPet,,99,2,7,23,Goal XDownloadBase,87 99
+GoalGreetUser,,99,2,1,23,Goal XDownloadBase,87 99
+GoalGroom,,99,2,3,23,Goal XDownloadBase,87 99
+GoalGroomCapturedSprite,,99,2,3,23,Goal XDownloadBase,87 99
+GoalGroomOther,,99,2,6,23,Goal XDownloadBase,87 99
+GoalHairball,,99,2,4,23,Goal XDownloadBase,87 99
+GoalHistoryToken,,88,1,3,18,,88
+GoalHoardSprites,,99,2,3,23,Goal XDownloadBase,87 99
+GoalHostPassThrough,,99,2,0,23,Goal XDownloadBase,87 99
+GoalIdle,,99,2,4,23,Goal XDownloadBase,87 99
+GoalIdleWithPet,,99,2,6,23,Goal XDownloadBase,87 99
+GoalInBasket,,99,2,3,23,Goal XDownloadBase,87 99
+GoalInsanity,,99,2,0,23,Goal XDownloadBase,87 99
+GoalInvestigateSprite,,99,2,1,23,Goal XDownloadBase,87 99
+GoalJumpThroughHoop,,99,2,3,23,Goal XDownloadBase,87 99
+GoalKey,,97,1,5,28,AssociationKey,97
+GoalLickNoses,,99,2,6,23,Goal XDownloadBase,87 99
+GoalLonely,,99,2,0,23,Goal XDownloadBase,87 99
+GoalLookAroundAtToys,,99,2,1,23,Goal XDownloadBase,87 99
+GoalLookAtLover,,99,2,4,23,Goal XDownloadBase,87 99
+GoalLoveEyes,,99,2,6,23,Goal XDownloadBase,87 99
+GoalLureMouse,,99,2,4,23,Goal XDownloadBase,87 99
+GoalManager,yes,88,32,23,18,,75-76 78-79 81-83 85-86 88-93 96 98-101 104 107 110-113 115-116 118 139-140 157
+GoalMarkTerritory,,99,2,3,23,Goal XDownloadBase,87 99
+GoalMate,,99,2,8,23,Goal XDownloadBase,87 99
+GoalMetascript,,99,2,0,23,Goal XDownloadBase,87 99
+GoalMothering,,99,2,4,23,Goal XDownloadBase,87 99
+GoalMotheringGroom,,99,2,4,23,Goal XDownloadBase,87 99
+GoalMountSprite,,99,2,1,23,Goal XDownloadBase,87 99
+GoalNaughty,,99,2,3,23,Goal XDownloadBase,87 99
+GoalNesting,,99,2,3,23,Goal XDownloadBase,87 99
+GoalNewbornWriggle,,99,2,4,23,Goal XDownloadBase,87 99
+GoalNipAtPet,,99,2,6,23,Goal XDownloadBase,87 99
+GoalNudged,,99,2,1,23,Goal XDownloadBase,87 99
+GoalNurse,,99,2,6,23,Goal XDownloadBase,87 99
+GoalPainted,,99,2,1,23,Goal XDownloadBase,87 99
+GoalPause,,99,2,1,23,Goal XDownloadBase,87 99
+GoalPlayFetch,,99,2,4,23,Goal XDownloadBase,87 99
+GoalPlayWithSprite,,99,2,3,23,Goal XDownloadBase,87 99
+GoalPostMating,,99,2,3,23,Goal XDownloadBase,87 99
+GoalPropUsed,,99,2,3,23,Goal XDownloadBase,87 99
+GoalPushWithNose,,99,2,3,23,Goal XDownloadBase,87 99
+GoalPutToBed,,99,2,4,23,Goal XDownloadBase,87 99
+GoalReactToSound,,99,2,0,23,Goal XDownloadBase,87 99
+GoalReactToYesNo,,99,2,0,23,Goal XDownloadBase,87 99
+GoalRequestToken,,88,1,15,18,BehaviorToken InteractionToken,88
+GoalRideOnSprite,,99,2,3,23,Goal XDownloadBase,87 99
+GoalRollOnGround,,99,2,3,23,Goal XDownloadBase,87 99
+GoalRunAround,,99,2,4,23,Goal XDownloadBase,87 99
+GoalRunAwayFlirt,,99,2,6,23,Goal XDownloadBase,87 99
+GoalRunAwayFromSprite,,99,2,3,23,Goal XDownloadBase,87 99
+GoalSSBringProp,,99,2,2,23,Goal XDownloadBase,87 99
+GoalSSIdle,,99,2,3,23,Goal XDownloadBase,87 99
+GoalScarePet,,99,2,5,23,Goal XDownloadBase,87 99
+GoalSharpenClawsOnSprite,,99,2,3,23,Goal XDownloadBase,87 99
+GoalShowOff,,99,2,6,23,Goal XDownloadBase,87 99
+GoalSinkDrink,,99,2,4,23,Goal XDownloadBase,87 99
+GoalSleep,,99,2,5,23,Goal XDownloadBase,87 99
+GoalSleepTogether,,99,2,4,23,Goal XDownloadBase,87 99
+GoalSleepWalk,,99,2,1,23,Goal XDownloadBase,87 99
+GoalSniffPet,,99,2,6,23,Goal XDownloadBase,87 99
+GoalSniffSprite,,99,2,3,23,Goal XDownloadBase,87 99
+GoalSnubSprite,,99,2,3,23,Goal XDownloadBase,87 99
+GoalSpraySprite,,99,2,4,23,Goal XDownloadBase,87 99
+GoalSprayed,,99,2,1,23,Goal XDownloadBase,87 99
+GoalStalkAttackSprite,,99,2,3,23,Goal XDownloadBase,87 99
+GoalStealToy,,99,2,4,23,Goal XDownloadBase,87 99
+GoalSuckleSprite,,99,2,3,23,Goal XDownloadBase,87 99
+GoalSunYourself,,99,2,3,23,Goal XDownloadBase,87 99
+GoalSwitchSprite,,99,2,3,23,Goal XDownloadBase,87 99
+GoalToken,yes,88,22,38,18,BehaviorToken InteractionToken,75 78 82 85-86 88-92 97-101 104 111-112 115 139-140 157
+GoalTossSpriteWithPet,,99,2,5,23,Goal XDownloadBase,87 99
+GoalTrainTricks,,99,2,0,23,Goal XDownloadBase,87 99
+GoalTugOnSprite,,99,2,4,23,Goal XDownloadBase,87 99
+GoalVoiceBringSprite,,99,2,1,23,Goal XDownloadBase,87 99
+GoalWatchClouds,,99,2,3,23,Goal XDownloadBase,87 99
+GoalWatchObject,,99,2,2,23,Goal XDownloadBase,87 99
+GoalWrestlePet,,99,2,6,23,Goal XDownloadBase,87 99
+HeadTrackParams,,,1,3,,,36
+HistoryType,,,1,5,,,142
+Host,yes,131,111,19,9,XDLink XSmartObject,54 71-76 78-86 88-94 96-104 106-108 110-124 126 129-132 134 136-140 143-153 155 157 159-195
+InteractionToken,yes,88,24,23,18,,75 78 82 84-86 88-92 97-102 104 111-112 115 139-140 157
+Ledge,yes,133,9,13,11,XDLink XSmartObject,75 91 101 115 117 133 146 159 191
+LineRenderBlock,,,1,15,,,43
+Linez,yes,49,17,146,36,XSpeciesInfo,1 35-36 38 41 49 51 56-57 59 107 115 130 134 137 140 155
+LinezCache,yes,3,6,15,1,,1 3 46 49 59-60
+LinezDict,yes,3,5,6,1,,1 3 46 49 60
+LinezInfo,,,2,9,,,1 49
+LinezLookup,,,1,1,,,49
+LiveMatch,,136,2,5,8,Match XDLink XSmartObject,136 159
+LnzInfo,yes,134,5,24,31,,115 130 134 139 142
+LoadInfo,yes,135,27,16,17,,42 73-74 117-118 123 126 128 132 135 137 139 141-142 144-153 173 177 180
+LoadInfo_V2,,135,1,11,17,,135
+LocomoteType,,,1,4,,,139
+LooksChromosome,,130,1,3,30,Chromosome,130
+ManyMatch,yes,136,13,7,8,Match XDLink XSmartObject,75 83 86 91-92 94 99 104 115 124 136 157 182
+Match,yes,136,49,4,8,XDLink XSmartObject,54 71 73 75 83 86 91-92 94 99 101 104 108 115 117-118 121 124 126 131-132 136 138 142 144-148 152 155 157 159 161 165 168-171 177 180 182-183 186-187 189 191-192 195
+MaxiMatch,,136,1,5,8,ManyMatch Match XDLink XSmartObject,136
+MiceMatch,yes,,5,4,,Match XDLink XSmartObject,73 108 115 118 138
+MouseSprite,,137,4,63,18,AlpoSprite BannerAble CharacterSprite Host ScriptSprite StateMachine XDLink XDownload XSmartObject XSound XSprite,90 94 137 159
+Oberon,yes,138,41,21,17,,71-74 78-79 82 86 94 101 111 115 117-118 121 123-124 126 131 137-139 144-153 155 159 161 169 173 177 180 186 189
+One2OneDescriptor,,97,1,9,28,,97
+PaintBallInfo,,49,4,35,36,,1 36 49 59
+PaintBallSpec,,,2,2,,,46 59
+Personality,yes,97,16,5,28,,83 85 88-89 91-93 97 99 101 103 106 112 115 124 139
+PetModule,,159,2,1,34,,71 159
+PetSavedColorInfo,,36,3,5,26,,36 132 142
+PetSprite,yes,139,45,374,24,AlpoSprite BannerAble CharacterSprite Host ScriptSprite StateMachine XDLink XDownload XSmartObject XSound XSprite,73 75-76 78-79 81-86 89-93 96 98-104 106-108 110-116 118 129-130 132 134 139-140 144 146 155 157
+PetzApp,yes,71,11,32,31,,70-71 73 115 121 138-139 144 146 182-183
+PetzExtraDownloadInfo,,141,1,5,8,,141
+PetzFindFiles,,132,1,2,30,FindFiles,132
+PetzFindStruct,,,1,1,,,128
+PetzIcons,yes,141,6,3,8,,54 71 73 141 144 146
+PetzInfo,yes,142,17,65,33,PetzInfoPOD PetzInfoPODandThumb XDLink XSmartObject,54 71 73-74 78 82 92 99 101 115 132 139 142 144 146 156 159
+PetzInfoPOD,yes,142,17,27,33,,54 71 73-74 78 82 92 99 101 115 132 139 142 144 146 156 159
+PetzInfoPODandThumb,yes,142,17,3,33,PetzInfoPOD,54 71 73-74 78 82 92 99 101 115 132 139 142 144 146 156 159
+PetzInternals,,139,1,58,24,,139
+PetzMatch,yes,,19,7,,Match XDLink XSmartObject,54 71 73 86 94 108 117-118 124 126 132 138 142 144 146 155 159 165 169
+PetzText,,141,4,0,8,,54 71 73 141
+Plan,,88,4,6,18,XDownloadBase,87-88 101 104
+PlanActNeglected,,101,2,1,32,Plan XDownloadBase,87 101
+PlanAdoptionKitFaceoff,,101,2,1,32,Plan XDownloadBase,87 101
+PlanAffectionToCursor,,101,2,1,32,Plan XDownloadBase,87 101
+PlanAmbushPet,,101,2,1,32,Plan XDownloadBase,87 101
+PlanBattEyes,,101,2,1,32,Plan XDownloadBase,87 101
+PlanBeOnLedge,,101,2,1,32,Plan XDownloadBase,87 101
+PlanBounceOffShelf,,101,2,1,32,Plan XDownloadBase,87 101
+PlanBringSpriteToSprite,,101,2,1,32,Plan XDownloadBase,87 101
+PlanBringToyInShame,,101,2,1,32,Plan XDownloadBase,87 101
+PlanCaptureSprite,,101,2,1,32,Plan XDownloadBase,87 101
+PlanCarryPet,,101,2,1,32,Plan XDownloadBase,87 101
+PlanCatFight,,101,2,1,32,Plan XDownloadBase,87 101
+PlanCatMoment,,101,2,1,32,Plan XDownloadBase,87 101
+PlanCatNap,,101,2,1,32,Plan XDownloadBase,87 101
+PlanChaseFlirt,,101,2,1,32,Plan XDownloadBase,87 101
+PlanChaseSprite,,101,2,1,32,Plan XDownloadBase,87 101
+PlanChewOnSprite,,101,2,1,32,Plan XDownloadBase,87 101
+PlanCircleTogether,,101,2,1,32,Plan XDownloadBase,87 101
+PlanClimbWall,,101,2,1,32,Plan XDownloadBase,87 101
+PlanComfortPet,,101,2,1,32,Plan XDownloadBase,87 101
+PlanDefendMe,,101,2,1,32,Plan XDownloadBase,87 101
+PlanDefendToy,,101,2,1,32,Plan XDownloadBase,87 101
+PlanDig,,101,2,1,32,Plan XDownloadBase,87 101
+PlanDropZone,,101,2,1,32,Plan XDownloadBase,87 101
+PlanEatCapturedSprite,,101,2,1,32,Plan XDownloadBase,87 101
+PlanEatDrinkFromBowl,,101,2,1,32,Plan XDownloadBase,87 101
+PlanEmotional,,101,2,1,32,Plan XDownloadBase,87 101
+PlanEnterPetDoor,,101,2,1,32,Plan XDownloadBase,87 101
+PlanExploreOceanWaves,,101,2,1,32,Plan XDownloadBase,87 101
+PlanFierceInfant,,101,2,1,32,Plan XDownloadBase,87 101
+PlanFollowSprite,,101,2,1,32,Plan XDownloadBase,87 101
+PlanGetFaceToFace,,101,2,0,32,Plan XDownloadBase,87 101
+PlanGivingGifts,,101,2,0,32,Plan XDownloadBase,87 101
+PlanGoToOpenArea,,101,2,0,32,Plan XDownloadBase,87 101
+PlanGoToOpenFullscreenArea,,101,2,0,32,Plan XDownloadBase,87 101
+PlanGoToSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanGroomCapturedSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanGuardSprites,,101,2,0,32,Plan XDownloadBase,87 101
+PlanHairball,,101,2,0,32,Plan XDownloadBase,87 101
+PlanHideBehindSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanHoardSprites,,101,2,0,32,Plan XDownloadBase,87 101
+PlanInBasket,,101,2,0,32,Plan XDownloadBase,87 101
+PlanInsanity,,101,2,0,32,Plan XDownloadBase,87 101
+PlanInvestigateSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanJumpThroughHoop,,101,2,0,32,Plan XDownloadBase,87 101
+PlanJumpToCeiling,,101,2,0,32,Plan XDownloadBase,87 101
+PlanLeanOnLedge,,101,2,0,32,Plan XDownloadBase,87 101
+PlanLonely,,101,2,0,32,Plan XDownloadBase,87 101
+PlanLookAroundAtToys,,101,2,0,32,Plan XDownloadBase,87 101
+PlanLookAtLover,,101,2,0,32,Plan XDownloadBase,87 101
+PlanLureMouse,,101,2,0,32,Plan XDownloadBase,87 101
+PlanMaltoscript,,101,2,0,32,Plan XDownloadBase,87 101
+PlanMarkTerritory,,101,2,0,32,Plan XDownloadBase,87 101
+PlanMate,,101,2,0,32,Plan XDownloadBase,87 101
+PlanMetascript,,101,2,0,32,Plan XDownloadBase,87 101
+PlanMothering,,101,2,0,32,Plan XDownloadBase,87 101
+PlanMountSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanNaughtyHideAllToys,,104,2,0,20,Plan XDownloadBase,87 104
+PlanNaughtyMakeAMess,,104,2,0,20,Plan XDownloadBase,87 104
+PlanNaughtyMetascript,,104,2,0,20,Plan XDownloadBase,87 104
+PlanNewbornCrawl,,101,2,0,32,Plan XDownloadBase,87 101
+PlanNipAtPet,,101,2,0,32,Plan XDownloadBase,87 101
+PlanNudged,,101,2,0,32,Plan XDownloadBase,87 101
+PlanNurse,,101,2,0,32,Plan XDownloadBase,87 101
+PlanPainted,,101,2,0,32,Plan XDownloadBase,87 101
+PlanPickUpSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanPlayFetch,,101,2,0,32,Plan XDownloadBase,87 101
+PlanPlayWithCapturedSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanPostMating,,101,2,0,32,Plan XDownloadBase,87 101
+PlanPotatoBug,,101,2,0,32,Plan XDownloadBase,87 101
+PlanPushWithNose,,101,2,0,32,Plan XDownloadBase,87 101
+PlanPutToBed,,101,2,0,32,Plan XDownloadBase,87 101
+PlanReactToSound,,101,2,0,32,Plan XDownloadBase,87 101
+PlanRideOnSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanRollOnGround,,101,2,0,32,Plan XDownloadBase,87 101
+PlanRunAround,,101,2,0,32,Plan XDownloadBase,87 101
+PlanRunAwayFlirt,,101,2,0,32,Plan XDownloadBase,87 101
+PlanRunAwayFromSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSSBringProp,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSSIdle,,101,2,0,32,Plan XDownloadBase,87 101
+PlanScarePet,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSharpenClawsOnSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSinkDrink,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSleepOnSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSleepTogether,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSleepWalk,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSnagHangFromSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSniffPet,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSniffSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSnubSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSnubSpriteFinicky,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSpraySprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSprayed,,101,2,0,32,Plan XDownloadBase,87 101
+PlanStalkAttackSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanStealToy,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSuckleSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSunYourself,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSwatSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanSwitchSprite,,101,2,2,32,Plan XDownloadBase,87 101
+PlanToken,yes,88,20,61,18,BehaviorToken InteractionToken,78 85-86 88-92 97-102 104 112 115 139-140 157
+PlanTossSpriteWithPet,,101,2,0,32,Plan XDownloadBase,87 101
+PlanTrickBounceOnSprite,,104,2,0,20,Plan XDownloadBase,87 104
+PlanTrickFetchSprite,,104,2,0,20,Plan XDownloadBase,87 104
+PlanTrickPerformLeftOrRight,,104,2,0,20,Plan XDownloadBase,87 104
+PlanTrickPerformMetascript,,104,2,0,20,Plan XDownloadBase,87 104
+PlanTrickPreWait,,104,2,0,20,Plan XDownloadBase,87 104
+PlanTrickSlideOnWall,,104,2,0,20,Plan XDownloadBase,87 104
+PlanTrickToyBalance,,104,2,0,20,Plan XDownloadBase,87 104
+PlanTugOnSprite,,101,2,0,32,Plan XDownloadBase,87 101
+PlanVariablesType,yes,,10,9,,,85-86 88-90 98 101 112 115 157
+PlanWantAttention,,101,2,0,32,Plan XDownloadBase,87 101
+PlanWatchClouds,,101,2,0,32,Plan XDownloadBase,87 101
+PlanWrestlePet,,101,2,0,32,Plan XDownloadBase,87 101
+RampInfo,,,1,4,,,132
+RecentFlagsType,,,1,2,,,139
+RelationshipType,,,1,4,,,106
+RenderBlock,,,2,7,,,36 49
+RotateParams,,,1,4,,,36
+SBehaviorRegistry,yes,87,6,0,39,,80 87 100 102 139 159
+ScriptSprite,yes,56,113,323,9,XDLink XDownload XSmartObject XSound XSprite,1 54 56-57 71-76 78-86 88-94 96-104 106-108 110-118 120-124 126 129-132 134 136-140 143-153 155 157 159-195
+ShellRequest,,,1,4,,,71
+SliderWindow,,143,3,4,17,,137 139 143
+SocialAwareness,,108,2,16,12,,108 139
+SpriteChromosome,,130,1,4,30,Chromosome,130
+SpriteDescriptor,,97,3,4,28,BehaviorDescriptor,97 130 142
+SpriteDrinkable,,,1,0,,,179
+SpriteIdentifier,,97,1,5,28,,97
+SpriteKey,,97,1,9,28,AssociationKey,97
+Sprite_Adpt,yes,144,5,26,13,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,71 74 138 144 159
+Sprite_Ball,,160,1,15,34,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,160
+Sprite_Balloon,,162,1,18,34,AlpoSprite BalloonInterface BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,162
+Sprite_Bask,,161,1,22,34,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,161
+Sprite_Bone,,163,1,9,34,AlpoSprite BannerAble Host ScriptSprite ToySprite ToySprite3D XDLink XDownload XSmartObject XSound XSprite,163
+Sprite_Bowl,,164,1,21,34,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,164
+Sprite_Brus,,165,1,11,34,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,165
+Sprite_Bttl,,166,1,17,34,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,166
+Sprite_CClo,,147,3,57,9,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,71 74 147
+Sprite_Cabn,,145,1,46,10,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,145
+Sprite_Case,,146,3,52,27,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,138 146 159
+Sprite_Chew,,167,1,11,34,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,167
+Sprite_Cloc,,168,1,22,34,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,168
+Sprite_Clot_Flat,,169,1,16,39,AlpoSprite BannerAble Clot Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,169
+Sprite_Clot_More,,169,1,15,39,AlpoSprite BannerAble Clot Host ScriptSprite ToySprite ToySprite3D XDLink XDownload XSmartObject XSound XSprite,169
+Sprite_Crab,,170,1,17,39,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,170
+Sprite_Crpt,,171,1,21,39,AlpoSprite BannerAble CFloatCarpet Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,171
+Sprite_Crum,,175,1,9,34,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,175
+Sprite_Danc,,172,1,38,33,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,172
+Sprite_Dirt,yes,173,5,12,39,AlpoSprite BannerAble Host ScriptSprite ToySprite ToySprite3D XDLink XDownload XSmartObject XSound XSprite,86 92 118 139 173
+Sprite_Door,yes,148,6,27,18,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,86 101 124 144 146 148
+Sprite_FBug,,174,1,32,33,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,174
+Sprite_Food,,175,1,9,34,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,175
+Sprite_Foot,,149,2,10,11,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,118 149
+Sprite_Fthr,,176,1,13,39,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,176
+Sprite_Hart,,150,3,33,13,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,93 138 150
+Sprite_Hole,,177,4,16,39,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,86 92 118 177
+Sprite_Hoop,,178,1,14,33,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,178
+Sprite_HotC,,179,1,12,33,AlpoSprite BannerAble Host ScriptSprite SpriteDrinkable ToySprite XDLink XDownload XSmartObject XSound XSprite,179
+Sprite_Lair,,180,1,16,33,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,180
+Sprite_Milk,,181,1,14,33,AlpoSprite BannerAble Host ScriptSprite ToySprite ToySprite3D XDLink XDownload XSmartObject XSound XSprite,181
+Sprite_Mist,,189,1,14,33,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,189
+Sprite_PBru,,182,1,17,13,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,182
+Sprite_PCan,,182,3,24,13,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,71-72 182
+Sprite_PLid,,186,1,10,12,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,186
+Sprite_PPom,,172,1,10,33,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,172
+Sprite_Pict,,183,2,24,13,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,71 183
+Sprite_Pill,,184,1,11,33,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,184
+Sprite_Post,,185,1,9,34,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,185
+Sprite_Pres,,186,1,25,12,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,186
+Sprite_Prop,,151,1,31,8,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,151
+Sprite_SBox,,187,1,16,12,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,187
+Sprite_Seed,,187,1,27,12,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,187
+Sprite_Shel,,188,1,9,34,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,188
+Sprite_Spra,,189,2,15,33,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,172 189
+Sprite_Stic,,190,1,12,13,AlpoSprite BannerAble Host ScriptSprite ToySprite ToySprite3D XDLink XDownload XSmartObject XSound XSprite,190
+Sprite_Stol,,191,1,16,13,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,191
+Sprite_TBox,,192,1,16,13,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,192
+Sprite_TClo,,152,3,57,10,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,71 74 152
+Sprite_Toss,,193,1,21,12,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,193
+Sprite_Trea,,192,1,8,13,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,192
+Sprite_Tugs,,194,1,24,12,AlpoSprite BannerAble Host ScriptSprite ToySprite ToySprite3D XDLink XDownload XSmartObject XSound XSprite,194
+Sprite_Util,yes,153,16,4,10,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,76 81 86 90-92 94 98-99 101 104 115 137-139 153
+Sprite_WCan,,195,1,13,12,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,195
+StObjectHolder,,,1,1,,,73
+StSaveCurrentDirectory,,,1,1,,,54
+StSaveValue,,,1,2,,,49
+StSetRandSeed,,,1,0,,,59
+StTakeOffClothes,,,1,2,,,36
+Stack,yes,63,24,13,5,DebugInfo DebugStackInfo,39 44 56-57 63 150-151 160-162 164-165 167 170-172 174 179 182 184 186-187 189 193
+State,yes,92,18,5,33,XDownloadBase,76 78-79 81-83 86-87 91-93 96 107 110-111 113 116 140
+StateAfterPetting,,140,2,1,14,State XDownloadBase,87 140
+StateBeOnLedge,,91,2,1,22,State XDownloadBase,87 91
+StateBlendDock,,82,2,2,22,State XDownloadBase,82 87
+StateBounceContactDock,,82,2,2,22,State XDownloadBase,82 87
+StateBounceDock,,82,2,2,22,State XDownloadBase,82 87
+StateBounceToRotation,,82,2,2,22,State XDownloadBase,82 87
+StateCarryPetDock,,82,2,2,22,State XDownloadBase,82 87
+StateCatFightEnd,,79,2,1,14,State XDownloadBase,79 87
+StateCatFightee,,79,2,1,14,State XDownloadBase,79 87
+StateCatFighter,,79,2,1,14,State XDownloadBase,79 87
+StateCatJumpToCeiling,,107,2,1,15,State XDownloadBase,87 107
+StateCatMoment,,86,2,1,36,State XDownloadBase,86-87
+StateCatStalking,,76,2,1,15,State XDownloadBase,76 87
+StateConceive,,93,2,1,16,State XDownloadBase,87 93
+StateContactee,,81,2,1,14,State XDownloadBase,81 87
+StateCrawlAlongCeiling,,91,2,1,22,State XDownloadBase,87 91
+StateCrawlUpEdge,,91,2,1,22,State XDownloadBase,87 91
+StateDropSprite,,82,2,1,22,State XDownloadBase,82 87
+StateDropped,,86,2,2,36,State XDownloadBase,86-87
+StateDroppedInBasket,,78,2,2,15,State XDownloadBase,78 87
+StateDroppedOntoLedge,,91,2,1,22,State XDownloadBase,87 91
+StateEatCapturedSprite,,83,2,1,14,State XDownloadBase,83 87
+StateEatDrinkFromBowl,,83,2,1,14,State XDownloadBase,83 87
+StateEatFromHand,,83,2,1,14,State XDownloadBase,83 87
+StateEndPeekFromBasket,,78,2,1,15,State XDownloadBase,78 87
+StateEnterPetDoor,,86,2,2,36,State XDownloadBase,86-87
+StateExitPetDoor,,86,2,2,36,State XDownloadBase,86-87
+StateFailSafeState,,86,2,1,36,State XDownloadBase,86-87
+StateGimmeSpace,,86,2,2,36,State XDownloadBase,86-87
+StateHeld,,86,2,2,36,State XDownloadBase,86-87
+StateJumpIntoBasket,,78,2,1,15,State XDownloadBase,78 87
+StateJumpOnAndRideSprite,,82,2,1,22,State XDownloadBase,82 87
+StateJumpOutOfBasket,,78,2,1,15,State XDownloadBase,78 87
+StateJumpToEdge,,91,2,1,22,State XDownloadBase,87 91
+StateJumpToLedge,,91,2,1,22,State XDownloadBase,87 91
+StateLeanOnLedge,,82,2,1,22,State XDownloadBase,82 87
+StateLocomote,,92,2,5,33,State XDownloadBase,87 92
+StateLookAroundAtToys,,86,2,1,36,State XDownloadBase,86-87
+StateMachine,yes,65,49,9,5,,65 73 75-76 78-79 81-86 89-94 96 98-104 106-108 110-116 118 129-130 132 134 137 139-140 144 146 155 157 159
+StateMaltoscript,,86,2,2,36,State XDownloadBase,86-87
+StateMayEndPetting,,140,2,1,14,State XDownloadBase,87 140
+StateMayEndSwatting,,111,2,1,14,State XDownloadBase,87 111
+StateMetascript,,86,2,2,36,State XDownloadBase,86-87
+StateMounter,,81,2,1,14,State XDownloadBase,81 87
+StateNewbornCrawl,,92,2,5,33,State XDownloadBase,87 92
+StateNipToWrestle,,96,2,1,21,State XDownloadBase,87 96
+StateNippee,,96,2,1,21,State XDownloadBase,87 96
+StateNipper,,96,2,1,21,State XDownloadBase,87 96
+StatePainted,,107,2,1,15,State XDownloadBase,87 107
+StatePeekFromBasket,,78,2,1,15,State XDownloadBase,78 87
+StatePerformLocomote,,92,2,5,33,State XDownloadBase,87 92
+StatePetting,,140,2,1,14,State XDownloadBase,87 140
+StatePickUpSprite,,82,2,1,22,State XDownloadBase,82 87
+StatePotatoBug,,107,2,1,15,State XDownloadBase,87 107
+StatePouncing,,76,2,1,15,State XDownloadBase,76 87
+StatePreExitPetDoor,,86,2,2,36,State XDownloadBase,86-87
+StatePreStalking,,76,2,1,15,State XDownloadBase,76 87
+StatePrepareForJump,,91,2,1,22,State XDownloadBase,87 91
+StateRegrabSprite,,82,2,1,22,State XDownloadBase,82 87
+StateSkidorJumpDock,,82,2,2,22,State XDownloadBase,82 87
+StateSleepWalk,,92,2,5,33,State XDownloadBase,87 92
+StateSnagHanging,,76,2,1,15,State XDownloadBase,76 87
+StateSnagPouncing,,76,2,1,15,State XDownloadBase,76 87
+StateSniffer,,81,2,1,14,State XDownloadBase,81 87
+StateSpinOnAFoot,,92,2,5,33,State XDownloadBase,87 92
+StateSprayed,,107,2,1,15,State XDownloadBase,87 107
+StateStealToyAttempt,,113,2,1,13,State XDownloadBase,87 113
+StateSucklingOnBack,,110,2,1,12,State XDownloadBase,87 110
+StateSucklingStand,,110,2,1,12,State XDownloadBase,87 110
+StateSwatting,,111,2,1,14,State XDownloadBase,87 111
+StateThrowSprite,,82,2,1,22,State XDownloadBase,82 87
+StateTossee,,81,2,1,14,State XDownloadBase,81 87
+StateTosseeCatch,,81,2,1,14,State XDownloadBase,81 87
+StateTosser,,81,2,1,14,State XDownloadBase,81 87
+StateTripAndSkid,,92,2,5,33,State XDownloadBase,87 92
+StateTugEnd,,113,2,1,13,State XDownloadBase,87 113
+StateTuggee,,113,2,1,13,State XDownloadBase,87 113
+StateTugger,,113,2,1,13,State XDownloadBase,87 113
+StateTuggingToSnagging,,113,2,1,13,State XDownloadBase,87 113
+StateUpsetPetting,,140,2,1,14,State XDownloadBase,87 140
+StateUserTugToyTugging,,113,2,1,13,State XDownloadBase,87 113
+StateWaitBehindPetDoor,,86,2,2,36,State XDownloadBase,86-87
+StateWaitBelowHorizon,,92,2,5,33,State XDownloadBase,87 92
+StateWrestleSwitch,,116,2,1,12,State XDownloadBase,87 116
+StateWrestlee,,116,2,1,12,State XDownloadBase,87 116
+StateWrestler,,116,2,1,12,State XDownloadBase,87 116
+StochasticsManager,,109,2,4,12,,109 139
+SurfaceMap,,154,2,7,8,,118 154
+TReverseIndex,,,1,1,,,49
+TaggedCommentInfo,,73,1,2,24,CommentInfo TextInfo,73
+TextInfo,yes,125,6,3,11,,73 125 132 139 142 144
+TextureInfo,,,2,5,,,49 59
+TextureLookup,,,4,1,,,1 36 49 59
+Thunk_WMTimerClient,,159,1,0,34,WMTimerClient,159
+Thunk_XPolyRegionQuerry,,159,1,1,34,XPolyRegionQuerry,159
+ToySprite,yes,155,47,17,13,AlpoSprite BannerAble Host ScriptSprite XDLink XDownload XSmartObject XSound XSprite,71-72 86 92 101 118 124 131 139 147 152 155 160-179 181-195
+ToySprite3D,yes,155,11,46,13,AlpoSprite BannerAble Host ScriptSprite ToySprite XDLink XDownload XSmartObject XSound XSprite,86 92 118 139 155 163 169 173 181 190 194
+ToyzMatch,,,4,4,,Match XDLink XSmartObject,131 145-146 152
+TransitionArea,,118,1,10,26,Area BannerAble DownloadArea Host XDLink XDownload XSmartObject XSound,118
+TravelDiary,,73,1,4,24,,73
+TrickMemoryType,,,2,4,,,112 157
+UserAreaFindFiles,yes,128,5,3,10,FindFiles,72-74 128 138
+Vertex4List,,43,1,8,2,,43
+VeterinaryHistory,yes,156,10,6,4,,83 85 89-90 101 112 115 132 142 156
+VeterinaryInfo,,156,1,8,4,,156
+VoicePhraseHistory,,157,4,3,17,,85 101 139 157
+VoicePhraseToken,,157,3,4,17,,85 101 157
+VoiceRec,yes,69,11,12,3,,69 71 73-74 85 115 124 127 142 144 159
+VoiceRecWordToken,,158,3,3,17,,73 127 158
+WMTimerClient,,,1,0,,,159
+WarnErr,yes,70,15,0,4,,7 44 61 69-71 73 86 118 121 132 142 144 146 183
+WatchWindow,,143,4,5,17,,84 88 139 143
+WhiskerInfo,,,1,1,,,49
+WhiskerRenderBlock,,,1,6,,,43
+WinMenu,yes,72,5,32,15,,71-74 138
+XAbstractDraw,yes,34,66,1,7,,1 6 34 36 40 42-44 49 51 54 64 66 68 71-73 117-119 121 123 132 144-152 154-155 159-162 164-172 174-180 182-189 191-193 195
+XBallGroup,,36,1,5,26,XDLink XMemory,36
+XBallGroupMaster,,36,1,7,26,,36
+XBallz,yes,36,26,45,26,XBallzData XBallzDataBase XDLink XRefCountSmartObject XSmartObject,1 35-36 49-50 56-57 59 73 76 86 89 94 107 110 113 115 132 137 139-140 155 181-182 190 194
+XBallzData,yes,36,28,19,26,XDLink,1 35-36 38 41 49-50 56-57 59 73 76 86 89 94 107 110 113 115 132 137 139-140 155 181-182 190 194
+XBallzDataBase,yes,36,28,14,26,XBallzData XDLink XRefCountSmartObject XSmartObject,1 35-36 38 41 49-50 56-57 59 73 76 86 89 94 107 110 113 115 132 137 139-140 155 181-182 190 194
+XBallzQuick,,36,2,21,26,XBallzData XBallzDataBase XDLink XRefCountSmartObject XSmartObject,36 59
+XBrain,,37,4,14,7,,37 94 137 142
+XCursor,yes,39,17,13,7,,39 71 83 86 94 111 113 117 121 126 132 137 140 147-148 152 159
+XDLink,yes,,132,3,,,1 35-36 38 41-42 46 48-51 54 56-57 59 62 64 68 71-76 78-86 88-94 96-104 106-108 110-124 126-127 129-134 136-140 142-153 155-157 159-195
+XDib,yes,40,5,2,7,,40 73 139 142 146
+XDownload,yes,42,123,2,6,,1 36 40 42 44 54 56-57 61-62 64 68 71-76 78-86 88-94 96-104 106-108 110-118 120-124 126 128-132 134 136-140 142-153 155 157 159-195
+XDownloadBase,yes,,26,5,,,76 78-79 81-83 85-93 96 99-101 104 107 110-111 113 116 140
+XDrawPort,yes,43,25,20,2,XAbstractDraw,6 36 43-44 49 51 54 64 66 71-73 118-119 121 123 132 144 146 150 154 159 168 172 183
+XFurInfo,,46,3,38,2,,46 49 59
+XGUID,yes,47,9,4,1,,47 74 97 115 118 132 135 142 144
+XIntRotation,,50,2,9,7,,36 50
+XLibraryList,yes,48,26,7,6,,1 7 36 42 44 48-49 68 71 118 123 127 132 134 138 144-145 147 151-152 155 159 162 170 174 180
+XLibraryListLarge,,48,2,7,6,XLibraryList,48 134
+XLibraryListSmall,yes,48,6,6,6,DebugInfo XDLink XLibraryList,1 42 48 123 127 144
+XMemory,yes,7,23,8,6,,3 7 34-36 38 40-44 49 56 61 65 67-68 118 122-123 127 144 154
+XPhenotype,yes,51,5,18,7,XDLink XRefCountSmartObject XSmartObject,46 51 59 130 134
+XPointRot3_16,,,3,6,,,36 38 50
+XPolyRegionQuerry,,55,2,1,5,,55 159
+XRGBColor_tag,,,3,3,,,6 43 66
+XRefCountSmartObject,yes,,33,10,,XDLink XSmartObject,1 35-36 38 41 46 49-51 56-57 59 68 73 76 86 89 94 107 110 113 115 130 132 134 137 139-140 155 181-182 190 194
+XRegion,yes,55,7,13,5,,55-56 62 64 71 117-118
+XRotation,,50,1,9,7,,50
+XSecure,,58,3,0,6,,54 58 73
+XSex,,59,1,80,31,Linez XSpeciesInfo,59
+XSkeleton,,60,2,10,5,,59-60
+XSmartObject,yes,,129,7,,XDLink,1 35-36 38 41 46 49-51 54 56-57 59 62 64 68 71-76 78-86 88-94 96-104 106-108 110-124 126 129-134 136-140 142-153 155-157 159-195
+XSound,yes,61,117,12,5,CDxSound XDownload,1 36 54 56-57 61-62 64 71-76 78-86 88-94 96-104 106-108 110-118 120-124 126 129-132 134 136-140 143-153 155 157 159-195
+XSoundFX,,,1,4,,,61
+XSpeciesInfo,yes,60,18,28,5,,1 35-36 38 41 49 51 56-57 59-60 107 115 130 134 137 140 155
+XSprite,yes,62,116,42,5,XDLink XDownload XSmartObject XSound,1 36 54 56-57 62 64 71-76 78-86 88-94 96-104 106-108 110-118 120-124 126 129-132 134 136-140 143-153 155 157 159-195
+XStage,yes,64,8,38,6,,64 71 73 118-119 121 138 159
+XSystem,yes,7,8,0,6,,7 52 71 73 132 134 142 150
+XTColorRamps,yes,,5,0,,,36 46 49 51 59
+XTLibraryListPtr,,,1,1,,,134
+XTPoint,yes,,30,2,,,1 6 36 39 43 49 56 66 75 92 94 101 115 117-118 124 131 144-147 150 152 154-155 162 171 173 183 187
+XTRect,yes,,65,4,,,1 6 34 36 40 43-44 49 54-57 62 64 71 73 76 79 86 89 91-92 94 99 101 107 111 117-118 123-124 126 131 133 137-139 144-148 150 152 155 161-162 164-165 168 170-172 174 177 182-184 186-187 189 191-193 195
+XTRefCountSmartPtr,yes,,6,15,,XDLink XTSmartPtr,36 49 56 59 68 134
+XTSize,,,1,2,,,44
+XTSmartPtr,yes,,54,80,,XDLink,36 49 56 59 68 71 73-75 78 82 84-86 88-92 94 96-101 104 106-108 110 112-113 115-118 121 124 131-132 134 136-140 142 144 146 151-152 157 159
+XTVector3,,,4,12,,,36 49-50 59
+XTexture,,68,4,34,5,XAbstractDraw XDLink XRefCountSmartObject XSmartObject XTextureSpec,1 36 49 68
+XTextureSpec,,68,4,8,5,,1 36 49 68
+XTimestamp,yes,66,5,1,5,,66 88 97 125 156
+chksum_streambuf,,142,1,5,33,streambuf,142
+jpeglib,yes,,26,136,,,8-32 44
+mystring,yes,67,12,1,5,,7 44 67 72 74 115 118 128 134 138 141 159
+pfarray,yes,,7,1,,,36 43 49 59 132 134 141
+pfvector,yes,,94,275,,,1 3 36 38 42-44 46 48-49 51 54-56 59-60 62 64 68-69 71-75 79-80 83-92 94 97 99 101 104 106 108-109 115 117-118 121 123-124 126-132 134 136-139 141-148 151-152 155-157 159 161 165 168-172 177 180 182-183 186-187 189 191-192 195
+pfvector_base,yes,,67,0,,,1 3 36 42-43 46 48-49 51 54-56 59-60 62 64 68-69 71-75 83-88 90-92 94 97 99 101 104 108-109 115 117-118 124 127-132 134 136-139 141-142 144-147 151-152 156-157 159 171 182
+pfvector_safe,yes,,5,10,,,71 118 138 142 151
+pfvector_unsafe,yes,,15,30,,,1 44 49 56 62 64 97 117-118 131 134 138-139 142 156
+streambuf,,,1,0,,,142

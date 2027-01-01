@@ -1,0 +1,6 @@
+function,obj,hangs_on,reason
+?PlayCachedSound@CDxSound@@QAE?BVDxSHandle@@PBDABVCDxSoundFX@@PBX@Z,2,names,the order of two loads hangs on the number of names the file has seen; allowed by the maintainer on 2026-12-31 (CONTRIBUTING.md)
+?start_pass_main@@YAXPAUjpeg_decompress_struct@@W4J_BUF_MODE@@@Z,17,names,as PlayCachedSound
+?start_pass_1_quant@@YAXPAUjpeg_decompress_struct@@E@Z,31,names,as PlayCachedSound
+?StreamOut@XFurInfo@@QBEXAAVostream@@@Z,46,names,as PlayCachedSound
+??0BehaviorChromosome@@QAE@XZ,130,inline functions,the order of two instructions of Allele() hangs on how many inline functions with a body the headers have; allowed by the maintainer on 2027-01-01 (CONTRIBUTING.md)

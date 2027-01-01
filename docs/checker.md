@@ -1,0 +1,121 @@
+# The function checker: how to use it
+
+For everybody who writes source in `src/`. What the compiler does and how the authors wrote: `docs/compiler_habits.md`.
+
+## In short
+```
+python tools/disasm.py MakeGUID                       the original function with names
+python tools/disasm.py --obj 47 --list                all functions of an object, in order
+python tools/check.py src/Engine/XGUID.cpp            compile, compare every function
+python tools/check.py src/Engine/XGUID.cpp --all      also the matched and the missing ones by name
+python tools/check.py src/Engine/XGUID.cpp --diff MakeGUID      both versions side by side
+python tools/progress.py                              the numbers of the whole project
+python tools/run_tests.py                             the full check (see below), about a minute, more if the computer is busy
+```
+A check takes 1 to 2 seconds, under a second if nothing changed. All tools work from any worktree; they find the compiler and the game in the main checkout.
+
+**In Git Bash**, first `export MSYS_NO_PATHCONV=1`, in every call. Otherwise it turns `/O2` into a folder name and the flag is silently lost. Look at the `flags:` line.
+
+## The compiler
+- `toolchain/vc6-8447` is Visual C++ 6.0 with Service Pack 3, the game's compiler. Every tool prints which build it used in its first line. Only this build counts.
+- `toolchain/vc6-8168` is the first release, only to compare: `--build 8168`. Its output says that it does not count.
+- Made with `python tools/toolchain.py make --sp3 FOLDER` (without `--sp3`: 8168). Nothing is installed. `PETZ_TOOLCHAIN` names another folder. `python tools/check_toolchain.py FOLDER` says if a folder is right.
+
+## The same in every folder
+In a file with classes of several bases, the compiler puts thunks (`??_E...@@WD...`) in an order that hangs on the length of every path it sees or works out, and on the size of its environment. First measured on 155, 175 and 192 with equal sources, one thing changed at a time; each of these gave other orders:
+- the paths given for `/I`, `/Fd`, `/Fp`, `/Fo` and the file;
+- with relative paths: the folder it works in, and the folder the headers lie in, because it works out their full paths;
+- the folder of its own headers, and the variable `INCLUDE`;
+- further variables in the environment, and the path of `cl.exe`.
+
+Only lengths were seen to count, not letters. So `compile.py` keeps them all fixed: it works in a folder of `build/` whose path always has 175 letters (`WORK`), holding copies of just the files that the source may include; compiler and headers are copied once to a path of 150 letters (`TOOLS`, `build/vc-...`, 30 MB for each worktree); the environment is made new. With that all 163 files gave the same objects in checkouts of three depths, except for the name of the work folder in the debug section.
+
+**`WORK` is picked by trial.** Of the 163 files of that day seven are like this: 155, 169, 172, 175, 187, 189, 192. Over the lengths 146 to 215 each of them has the original's order at about half of them and another at the rest, with no pattern seen; only 146 and 175 give it for all seven at once. What follows:
+- "Functions in another order" for such a file says nothing against its source, and "in order" says only that the original's order is one of those that this source gives.
+- A change of a header or of the source can turn a file round again, and with more such files no one number may fit all. Then the number of complete objects goes up or down by itself. `WORK` may be picked anew, after a look at all files; no function gained or lost its match at any length.
+- Any further declaration in a header is enough, see "The order of the thunks" in `docs/compiler_habits.md`. Fixed paths make two checkouts alike, they do not hold the order over the next change.
+- **A line of its own.** An object in which nothing but these thunks is out of order is shown by `progress.py` as "complete but for the order of thunks" and never added to the complete ones. It stands there only if every function, all data and every other order agree and the same source, compiled by `tools/thunk_order.py` in a folder with a path of another length (160 to 215), gives an object that is complete in everything. The result of that trial is kept in `build/kept/` under the hash of source, headers, flags, compiler, tools and exe. `--against` says "moved, not lost" between the two lines; an object that stands in neither any more is a loss.
+- In the end the order has to be right for the linked program to be the same. A length for each file is one way to get it; that is to be decided in phase 6.
+
+A checkout path longer than about 110 letters leaves no room, and the tools say so.
+
+## Tools for writing
+```
+python tools/classes.py CLASS --vtables               class from the exe: bases, slots, members
+python tools/frames.py OUT.h CLASS..                  header with the frames of whole families
+python tools/vary.py FILE NAME.. --with TEXT --top 10 try every mixture of the ways written in TEXT
+python tools/inliner.py cost HEADER PARAMS CALL PART   what a small function costs the inliner
+python tools/effort.py start NAME | stop | list       time record (build/effort.log)
+python tools/header_measure.py [--add H] [--drop H] [--scan 64]   traces of the common header (docs/common_header.md); --statics: static members seen, per object
+```
+In TEXT: `@@ path`, the text as it stands, then each other way after a line `====`. About 4 to 10 variants a second. It changes nothing in the source. It helps for the last few lines, seldom before the statements are right.
+
+## Adding a file
+1. `docs/map/objects.csv` gives the object's number, folder (`run`) and file name: object 47 is `src/Engine/XGUID.cpp`. If the name is not known: `src/Unknown/ObjNNN.cpp` and a row with the number in `config/files.csv`.
+2. Begin with `#include "PetzCommon.h"`, then the class's own header. That alone gives the eight initialisers `_$E18` to `_$E39`. A header that others need goes into `include/`.
+3. Functions stand in the order of the original (`--obj N --list`).
+4. Flags for all files are in the row `*` of `config/files.csv`; a row for one file adds (`/Op`), takes away (`-/YX`) or starts anew (`=`). Give the evidence in `reason`. `--try "/Op"` tries a flag without writing it down.
+
+## The states
+- **matched**: everything below agrees.
+- **differs**: with the reasons. `--diff` shows where: `~` differs, `<` only ours, `>` only the original, `.` the same but moved.
+- **not in the original**: no such name in this object. Often a wrong parameter type or `const`, which are part of the name, or an inline function that the original did not keep.
+- **missing**: the object has it, the file does not yet.
+
+Notes are hints and never decide: `11 source lines, original 10` says that the authors used another number of lines that make code.
+
+Exit code: 0 all of the object's functions are there and matched; 3 all that is there is matched, some are missing; 1 something differs, does not belong, or stands in the wrong order; 2 not compiled, refused, no such file.
+
+## What "matched" proves
+- The same bytes as in the original's object file, the filling up to 16 included.
+- Relocations at the same places, of the same kind, to the same name, with the same addend.
+- With a recorded checksum (6,040 functions): the same checksum, number of relocations, and ordinary or inline.
+- Without one (compiler-made functions, initialisers): bytes and relocations, and that ours is compiler-made, too.
+- Static or not; the exception part and its tables, to the end.
+
+**Complete object** also means: every function there, all data with content and place, the order, the object's own symbols.
+
+Two faults were put right in part 1b, each with a test in `tools/test_check.py`:
+- A jump with adjusted `this` (`??_E..@@W..`) has no recorded length; the linker's filling (0xcc) behind it was counted as part of it.
+- The order of static symbols was compared with copies of inline functions that the linker had thrown away with their symbols.
+
+Closed in part 2e, with tests:
+- A variable that the exe leaves to two or more objects was not reported when it was missing. `config/data_owners.csv` now says whose it is, for the checker as for the splitter; one that is not in that table is named as "owner not decided" for every object it may belong to, and none of these counts as complete. Of 71 complete objects one was wrong: 122 lacked `BannerAble::s_BEvent` (added since). The reasons that begin with "likely" are not shown by a source; objects 37, 65, 67, 70, 154 (and 58, 66 for the script tables of 56) count as complete on them.
+- A function with two lines in `config/parked.csv` stops `progress.py`, and so the full check.
+
+## What it cannot prove
+- A copy that the linker threw away. It is compared with the first object's copy and may rightly differ (`Clone` in object 99). Decided by the maintainer (part 1d): if the first object's copy is there and matched, a later copy that differs blocks nothing. `progress.py` shows the number of such copies in every output, and their names with `--later`: each may still point to a mistake in a header. A later copy that differs never counts itself, and a first copy that differs still blocks the later ones.
+- That the source is the authors' source. Names of locals, fields and macros, comments, and forms that compile alike stay unknown.
+- A name that nothing in the exe holds. Such names are marked as guessed.
+- A name the compiler numbers (`$T123`, `$L45`) is compared by what it points to.
+- `_$E43` against `_$E76` counts as another function, though the bytes may be equal: the number depends on what the headers declare, so it is a trace to follow, not an error of the checker.
+- Inline functions that several objects have: the linker kept only the first object's. A copy in a later object is reported as `wrong object`, unless it is one the original has there.
+- Nothing yet about linking: addresses, resources, imports.
+
+## Not allowed
+`__asm`, `_asm`, `__emit`, `_emit`, `__declspec(naked)`, code sections by hand and data between the code. The tools refuse the file, also when the word is in a header, glued together or in a flag. If the original truly had assembler, bring the evidence to the maintainer first.
+
+## Parked functions
+`config/parked.csv`: file, name, state, what was tried. `works` = does the same, does not match; to be said only after the places on the stack were compared line by line with `python tools/slots.py FILE [NAME]` (equal flow is not enough: the same text `[esp + 0x10]` is another place after a `push`, `pop` or call; see `docs/compiler_habits.md`), and after `python tools/jumps.py FILE NAME`, which compares what the conditional jumps ask, with constants, fields, calls and constant arguments. What it finds is read until each line is explained, in both listings where the output does not say enough; then `--read` writes `jumps read` and a short hash of the findings into the row. The full check fails for a `works` row that is not `same` in jumps.py and has no such mark, or whose findings have changed since. What cannot be explained is `open`. `same` is no proof: a wrong constant that also stands elsewhere in the function, and arguments held in registers, are not seen. `open` = not finished. They are never counted; `progress.py` says when one is matched after all. Try for a limited time, write down what you tried, go on.
+
+## Progress
+`progress.py` compiles everything that changed, 4 at a time, and compares anew. No list by hand goes in. A function counts once, and not if another file has a copy that differs (one exception: a copy the linker threw away, see above). Before a merge: `--save FILE` on the old state and `--against FILE` on the new one; exit code 1 and `LOST` if a matched function is gone. Changing a common header can do that.
+
+An object from `build/` is only used if source, headers, flags, compiler and the object itself are unchanged.
+
+## The full check
+`python tools/run_tests.py` is all of it: every test, the tables of `make_map.py`, `make_calls.py` and `make_classes.py` made again and compared, `progress.py --fresh`, whose numbers it prints, `jumps.py --check` (see above), and a trial link of all sources (`docs/linking.md`). Running those by themselves as well adds nothing. `--list` names every test.
+
+How many parts run at once is measured before each start (`tools/room.py`, `Room` in `run_tests.py`): 2 processors and 3 GB of memory stay free, at most 12 processes, at least 4 however busy the computer is, 1 if memory is short. So several checks at once share the computer by themselves, and `-j` is not needed. The trial link and `jumps.py --check` wait for `progress.py --fresh` and take the objects made there in the same run. With others at work the processors are the limit, not the order: then little is gained.
+
+- A new test class in `tools/test_*.py` is found by itself. The number of tests that ran must be the number in the source, and a skipped test counts as failed.
+- Three things are kept between runs. One is `build/original.pickle`, whose key covers the exe, the tools that make it, Python and capstone; `make_map.py` and `test_map.py` do not use it.
+- The second is `build/kept/` (`tools/kept.py`): the evidence on the classes, the analysis of the calls, the functions and names of the modules, and the stand-ins. The files each was made from are not listed by hand but noted as they are opened, with hashes; a change in one of them, in any `tools/*.py` but the tests, in the exe or in Python makes it anew. The tables themselves are made and compared in every run. After a change in `tools/` a run costs about 50 processor seconds more. To be sure of a doubt: delete `build/kept/`.
+- The third is `build/shared/` of the **main checkout** (`tools/store.py`), which all worktrees share: compiled objects, trials included, and the comparisons of `jumps.py`. Both are found under the hash of the source, its headers, flags and compiler, a comparison else under its two listings; to both come all of `tools/` but the tests, the exe, Python and capstone. So after a merge, or while others check the same, nothing is compiled or compared twice. Each file begins with its own hash and is put in its place whole; what was not used for 3 days goes.
+- **What shows that the shared objects are right is `progress.py --fresh`**: it compiles every source anew in every run, never looks there first, and fails if the object under the same key is not the same. `fresh=True` in a tool means just that. The tests of the cache, of the compiler in any folder and of compilers side by side (`SHARED = False`) do not share either. The other tests compile their changed copies only if nobody has yet; what they test is the checker.
+- The two parts in need of the same large result (`TOGETHER` in the file) share one process. Two of them at once would also write the same `build/classes/skeleton.cpp`.
+- `flow.py` and `evidence.py` go over all functions three times. A function whose questions about types of fields get the same answers as the time before is not followed again.
+
+## Easy parts for later
+- Objects 53, 77, 105 and 197 to 220 have nothing but the initialisers of the common header, as 196, which is complete.
+- Objects 8 to 33 are the JPEG library 6b of the Independent JPEG Group, free source, compiled as C++. It is not on this computer.

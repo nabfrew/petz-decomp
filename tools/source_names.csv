@@ -1,0 +1,194 @@
+obj,run,file,certainty,reason
+1,Engine,Clothing.cpp,likely,classes Clothing*; first of the folder
+5,Engine,WDib.cpp,likely,"OpenDIB, WriteDIB, DibInfo; between Wave.cpp and WDraw.cpp, twin of Xdib.cpp"
+8,Engine,x_jcomapi.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+9,Engine,x_jdapimin.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+10,Engine,x_jdapistd.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+11,Engine,x_jdatasrc.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+12,Engine,x_jdcoefct.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+13,Engine,x_jdcolor.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+14,Engine,x_jddctmgr.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+15,Engine,x_jdhuff.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+16,Engine,x_jdinput.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+17,Engine,x_jdmainct.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+18,Engine,x_jdmarker.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+19,Engine,x_jdmaster.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+20,Engine,x_jdmerge.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+21,Engine,x_jdphuff.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+22,Engine,x_jdpostct.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+23,Engine,x_jdsample.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+25,Engine,x_jidctflt.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+26,Engine,x_jidctfst.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+27,Engine,x_jidctint.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+28,Engine,x_jidctred.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+29,Engine,x_jmemmgr.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+30,Engine,x_jmemnobs.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+31,Engine,x_jquant1.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+32,Engine,x_jquant2.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+33,Engine,x_jutils.cpp,likely,functions of the IJG JPEG library file j*; the 26 objects are in IJG file-name order; x_jerror.cpp is proven
+34,Engine,XAbstractDraw.cpp,likely,main class of the object; fits the alphabetical place
+35,Engine,,guess,"XBallzData::ModifyRawBallzData, FirstTimeBallMods; name between XAbstractDraw and XBallz"
+37,Engine,XBrain.cpp,likely,main class of the object; fits the alphabetical place
+38,Engine,,guess,"XBallzData::Catz* functions; name between XBrain and XCursor, so probably XCatz*"
+39,Engine,XCursor.cpp,likely,main class of the object; fits the alphabetical place
+41,Engine,,guess,"XBallzData::Dogz* functions; name between Xdib and xdownload, so probably XDogz*"
+43,Engine,XDrawPort.cpp,likely,main class of the object; fits the alphabetical place
+45,Engine,XFudger.cpp,guess,class Fudger; between Xflmstrp and XFurInfo
+46,Engine,XFurInfo.cpp,likely,main class of the object; fits the alphabetical place; the file name occurs in an assertion log left in Bunny.cat
+47,Engine,XGUID.cpp,likely,main class of the object; fits the alphabetical place
+48,Engine,XLibraryList.cpp,likely,main class of the object; fits the alphabetical place
+49,Engine,XLinez.cpp,likely,class Linez; the file name occurs in an assertion log left in Bunny.cat
+50,Engine,,guess,"XRotation, AxisRotate, Euler, XIntRotation; name between XLinez and XPhenotype"
+51,Engine,XPhenotype.cpp,likely,main class of the object; fits the alphabetical place
+52,Engine,,guess,class CDataFile; name between XPhenotype and XPlatGlobals
+53,Engine,,guess,no code but the header constants; name between XPhenotype and XPlatGlobals
+55,Engine,XPolyRegion.cpp,likely,"XPolyRegionQuerry, XRegion; fits the alphabetical place"
+57,Engine,,guess,"a second file of ScriptSprite (swing, script lights); name between XScrSprt and XSecure"
+58,Engine,XSecure.cpp,likely,main class of the object; fits the alphabetical place
+60,Engine,XSkeleton.cpp,likely,XSkeleton and XSpeciesInfo; only XSkeleton fits before XSound; the file name occurs in an assertion log left in Bunny.cat
+62,Engine,XSprite.cpp,likely,main class of the object; fits the alphabetical place
+63,Engine,XStack.cpp,guess,class Stack; between XSprite and XStage
+64,Engine,XStage.cpp,likely,main class of the object; fits the alphabetical place
+65,Engine,XStateMachine.cpp,guess,class StateMachine; between XStage and XStruct
+67,Engine,,guess,mystring and part of XMemory; name between XStruct and Xtexture
+69,Shell,VoiceRec.cpp,likely,main class of the object; fits the alphabetical place
+70,Shell,WarnErr.cpp,likely,main class of the object; fits the alphabetical place
+74,Shell,DirSpyTask.cpp,guess,class DirSpyTask; starts a new alphabetical run or stands alone
+75,Behavior,,guess,PetSprite: contact with sprites and ledges; file name unknown
+76,Behavior,,guess,states of stalking and pouncing; file name unknown
+77,Behavior,,guess,no code but the header constants; file name unknown
+78,Behavior,,guess,states of the basket; file name unknown
+79,Behavior,,guess,states of cat fights; file name unknown
+80,Behavior,,guess,class CharacterDebugManager; file name unknown
+81,Behavior,,guess,"states of contact (mount, sniff, toss); file name unknown"
+82,Behavior,,guess,states of docking; file name unknown
+83,Behavior,,guess,states of eating; file name unknown
+84,Behavior,,guess,"EmotionManager, EmotionToken; file name unknown"
+85,Behavior,,guess,events and the pet's reactions; EventToken; file name unknown
+86,Behavior,,guess,general states and scripts; file name unknown
+87,Behavior,,guess,"SBehaviorRegistry; includes the headers of nearly all goals, plans and states; file name unknown"
+88,Behavior,,guess,GoalManager and the token classes; file name unknown
+89,Behavior,,guess,"PetSprite: layering, blinking; file name unknown"
+90,Behavior,,guess,PetSprite: choosing goals; file name unknown
+91,Behavior,,guess,states of jumping and edges; file name unknown
+92,Behavior,,guess,State and locomotion; file name unknown
+93,Behavior,,guess,states of mating; file name unknown
+94,Behavior,,guess,the mouse: MouseSprite; file name unknown
+95,Behavior,,guess,class CMouseTrap; file name unknown
+96,Behavior,,guess,states of nipping; file name unknown
+97,Behavior,,guess,"Personality, AssociationMatrix; file name unknown"
+98,Behavior,,guess,PetSprite: emotions; file name unknown
+99,Behavior,,guess,all goals; file name unknown
+100,Behavior,,guess,PetSprite::DispatchGoals and goal names; file name unknown
+101,Behavior,,guess,all plans; file name unknown
+102,Behavior,,guess,PetSprite::DispatchPlans and plan names; file name unknown
+103,Behavior,,guess,PetSprite: sounds; file name unknown
+104,Behavior,,guess,plans of tricks; file name unknown
+105,Behavior,,guess,no code but the header constants; file name unknown
+106,Behavior,,guess,PetSprite: relations; file name unknown
+107,Behavior,,guess,"states of spraying, paint, jumping to the ceiling; file name unknown"
+108,Behavior,,guess,SocialAwareness; file name unknown
+109,Behavior,,guess,class StochasticsManager; file name unknown
+110,Behavior,,guess,states of suckling; file name unknown
+111,Behavior,,guess,states of swatting; file name unknown
+112,Behavior,,guess,PetSprite: trick memory; file name unknown
+113,Behavior,,guess,states of tugging; file name unknown
+114,Behavior,,guess,PetSprite: UActions; file name unknown
+116,Behavior,,guess,states of wrestling; file name unknown
+117,Petz,AlpoSprite.cpp,likely,main class of the object; fits the alphabetical place
+118,Petz,Area.cpp,likely,main class of the object; fits the alphabetical place
+120,Petz,Area_Playpen.cpp,likely,main class of the object; fits the alphabetical place
+121,Petz,Area_ScreenSaver.cpp,likely,main class of the object; fits the alphabetical place
+122,Petz,BannerAble.cpp,likely,main class of the object; fits the alphabetical place
+123,Petz,BannerSprite.cpp,likely,main class of the object; fits the alphabetical place
+124,Petz,CharacterSprite.cpp,likely,main class of the object; fits the alphabetical place
+126,Petz,CursorSprite.cpp,likely,main class of the object; fits the alphabetical place
+129,Petz,DramaManager.cpp,likely,main class of the object; fits the alphabetical place
+130,Petz,Genome.cpp,likely,main class of the object; fits the alphabetical place
+131,Petz,Host.cpp,likely,main class of the object; fits the alphabetical place
+133,Petz,Ledge.cpp,likely,main class of the object; fits the alphabetical place
+135,Petz,LoadInfo.cpp,likely,main class of the object; fits the alphabetical place
+136,Petz,Match.cpp,likely,main class of the object; fits the alphabetical place
+137,Petz,MouseSprite.cpp,likely,main class of the object; fits the alphabetical place
+139,Petz,PetSprite.cpp,likely,main class of the object; fits the alphabetical place
+142,Petz,PetzInfo.cpp,likely,main class of the object; fits the alphabetical place
+154,Petz,SurfaceMap.cpp,likely,main class of the object; fits the alphabetical place
+155,Petz,ToySprite.cpp,likely,main class of the object; fits the alphabetical place
+156,Petz,VeterinaryInfo.cpp,likely,main class of the object; fits the alphabetical place
+158,Petz,VoiceRecWordToken.cpp,likely,main class of the object; fits the alphabetical place
+125,Petz,CommentInfo.cpp,guess,"TextInfo, CommentInfo, DiaryInfo; only a name in C fits between CharacterSprite and CursorSprite"
+127,Petz,CustomDictionary.cpp,guess,"CustomDictionary, Dictionary*Token; between CursorSprite and DownloadInfo"
+140,Petz,,guess,states of petting; name between PetSprite and PetzIconsAndText
+143,Petz,SliderWindow.cpp,guess,SliderWindow and WatchWindow; between PetzInfo and Sprite_Adpt
+144,Petz,Sprite_Adpt.cpp,likely,main class of the object; fits the alphabetical place
+145,Petz,Sprite_Cabn.cpp,likely,main class of the object; fits the alphabetical place
+146,Petz,Sprite_Case.cpp,likely,main class of the object; fits the alphabetical place
+147,Petz,Sprite_CClo.cpp,likely,main class of the object; fits the alphabetical place
+148,Petz,Sprite_Door.cpp,likely,main class of the object; fits the alphabetical place
+149,Petz,Sprite_Foot.cpp,likely,main class of the object; fits the alphabetical place
+150,Petz,Sprite_Hart.cpp,likely,main class of the object; fits the alphabetical place
+151,Petz,Sprite_Prop.cpp,likely,main class of the object; fits the alphabetical place
+152,Petz,Sprite_TClo.cpp,likely,main class of the object; fits the alphabetical place
+153,Petz,Sprite_Util.cpp,likely,main class of the object; fits the alphabetical place
+157,Petz,VoicePhrase.cpp,guess,"VoicePhraseToken, VoicePhraseHistory; between VeterinaryInfo and VoiceRecWordToken"
+160,Toyz,Sprite_Ball.cpp,likely,class Sprite_Ball; fits the alphabetical place
+161,Toyz,Sprite_Bask.cpp,likely,class Sprite_Bask; fits the alphabetical place
+162,Toyz,Sprite_Balloon.cpp,guess,"class Sprite_Balloon; does not fit between Bask and Bone, so the file is probably called otherwise"
+163,Toyz,Sprite_Bone.cpp,likely,class Sprite_Bone; fits the alphabetical place
+164,Toyz,Sprite_Bowl.cpp,likely,class Sprite_Bowl; fits the alphabetical place
+165,Toyz,Sprite_Brus.cpp,likely,class Sprite_Brus; fits the alphabetical place
+166,Toyz,Sprite_Bttl.cpp,likely,class Sprite_Bttl; fits the alphabetical place
+167,Toyz,Sprite_Chew.cpp,likely,class Sprite_Chew; fits the alphabetical place
+168,Toyz,Sprite_Cloc.cpp,likely,class Sprite_Cloc; fits the alphabetical place
+169,Toyz,Sprite_Clot.cpp,likely,class Sprite_Clot among others; fits the alphabetical place
+170,Toyz,Sprite_Crab.cpp,likely,class Sprite_Crab; fits the alphabetical place
+171,Toyz,Sprite_Crpt.cpp,likely,class Sprite_Crpt among others; fits the alphabetical place
+172,Toyz,Sprite_Danc.cpp,likely,class Sprite_Danc among others; fits the alphabetical place
+173,Toyz,Sprite_Dirt.cpp,likely,class Sprite_Dirt; fits the alphabetical place
+174,Toyz,Sprite_FBug.cpp,likely,class Sprite_FBug; fits the alphabetical place
+175,Toyz,Sprite_Food.cpp,likely,class Sprite_Food among others; fits the alphabetical place
+176,Toyz,Sprite_Fthr.cpp,likely,class Sprite_Fthr; fits the alphabetical place
+177,Toyz,Sprite_Hole.cpp,likely,class Sprite_Hole; fits the alphabetical place
+178,Toyz,Sprite_Hoop.cpp,likely,class Sprite_Hoop; fits the alphabetical place
+179,Toyz,Sprite_HotC.cpp,likely,class Sprite_HotC; fits the alphabetical place
+180,Toyz,Sprite_Lair.cpp,likely,class Sprite_Lair; fits the alphabetical place
+181,Toyz,Sprite_Milk.cpp,likely,class Sprite_Milk; fits the alphabetical place
+182,Toyz,Sprite_PCan.cpp,likely,class Sprite_PCan among others; fits the alphabetical place
+183,Toyz,Sprite_Pict.cpp,likely,class Sprite_Pict; fits the alphabetical place
+184,Toyz,Sprite_Pill.cpp,likely,class Sprite_Pill; fits the alphabetical place
+185,Toyz,Sprite_Post.cpp,likely,class Sprite_Post; fits the alphabetical place
+186,Toyz,Sprite_Pres.cpp,likely,class Sprite_Pres; fits the alphabetical place
+187,Toyz,Sprite_SBox.cpp,likely,class Sprite_SBox among others; fits the alphabetical place
+188,Toyz,Sprite_Shel.cpp,likely,class Sprite_Shel; fits the alphabetical place
+189,Toyz,Sprite_Spra.cpp,likely,class Sprite_Spra among others; fits the alphabetical place
+190,Toyz,Sprite_Stic.cpp,likely,class Sprite_Stic; fits the alphabetical place
+191,Toyz,Sprite_Stol.cpp,likely,class Sprite_Stol; fits the alphabetical place
+192,Toyz,Sprite_TBox.cpp,likely,class Sprite_TBox among others; fits the alphabetical place
+193,Toyz,Sprite_Toss.cpp,likely,class Sprite_Toss; fits the alphabetical place
+194,Toyz,Sprite_Tugs.cpp,likely,class Sprite_Tugs; fits the alphabetical place
+195,Toyz,Sprite_WCan.cpp,likely,class Sprite_WCan; fits the alphabetical place
+196,Toyz?,,guess,no code but the header constants; follows the toys
+197,Toyz?,,guess,no code but the header constants; follows the toys
+198,Toyz?,,guess,no code but the header constants; follows the toys
+199,Toyz?,,guess,no code but the header constants; follows the toys
+200,Toyz?,,guess,no code but the header constants; follows the toys
+201,Toyz?,,guess,no code but the header constants; follows the toys
+202,Toyz?,,guess,no code but the header constants; follows the toys
+203,Toyz?,,guess,no code but the header constants; follows the toys
+204,Toyz?,,guess,no code but the header constants; follows the toys
+205,Toyz?,,guess,no code but the header constants; follows the toys
+206,Toyz?,,guess,no code but the header constants; follows the toys
+207,Toyz?,,guess,no code but the header constants; follows the toys
+208,Toyz?,,guess,no code but the header constants; follows the toys
+209,Toyz?,,guess,no code but the header constants; follows the toys
+210,Toyz?,,guess,no code but the header constants; follows the toys
+211,Toyz?,,guess,no code but the header constants; follows the toys
+212,Toyz?,,guess,no code but the header constants; follows the toys
+213,Toyz?,,guess,no code but the header constants; follows the toys
+214,Toyz?,,guess,no code but the header constants; follows the toys
+215,Toyz?,,guess,no code but the header constants; follows the toys
+216,Toyz?,,guess,no code but the header constants; follows the toys
+217,Toyz?,,guess,no code but the header constants; follows the toys
+218,Toyz?,,guess,no code but the header constants; follows the toys
+219,Toyz?,,guess,no code but the header constants; follows the toys
+220,Toyz?,,guess,no code but the header constants; follows the toys

@@ -1,0 +1,3 @@
+name,size,reason
+XBallzDataBase,2440,"its own functions use 0x188 of this, where a pfarray<int, 512> stands (InitBallSize); see docs/classes.md"
+XBallzQuick,2440,"no field of its own; in XSex it stands 0x988 before the next member; see docs/classes.md"

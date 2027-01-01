@@ -1,0 +1,1429 @@
+level,family,kind,functions,bytes,saves,objects_n,objects,first
+equal,0x00401C90,very short,2,12,6,1,1,FlatClothingInfo::GetTag
+equal,0x004032A0,other,2,58,29,2,1 36,XDLink::Detach
+equal,0x004063E0,very short,85,85,84,47,1-2 4 11 13 30-32 36 43-44 49 54-56 59 61 68 71 73 75 78 86 90 93 97 104 106 109 112 117-118 121 124 127 130 137-139 141 144 146 151 155-156 159 172,dprintf
+equal,0x004064D0,template,21,735,700,19,1 36 49 56 59 68 71 73 75 78 86 117 121 137 139 144 146 151 159,XDLink::~XDLink
+equal,0x00406500,destructor,9,63,56,8,1 37 43 49 73 85 88 130,XLibraryList::~XLibraryList
+equal,0x00406590,template,13,559,516,10,1 44 46 56 64 75 86 131 138 156,"pfvector<int,const char *>::pfvector<int,const char *>"
+equal,0x004065C0,template,41,1066,1040,24,1 36 43-44 46 48 54 56 59-60 64 69 73-75 86 115 118 131 136 142 145 147 156,"pfvector<int,const char *>::~pfvector<int,const char *>"
+equal,0x00406D60,destructor,3,69,46,3,1 49 134,TextureLookup::Clear
+equal,0x00406EE0,template,2,92,46,2,1 139,"pfvector<LinezInfo,const char *>::pfvector<LinezInfo,const char *>"
+equal,0x00406FE0,template,2,182,91,2,1 156,"pfvector<AddClothingInfo::ExtraInfo,const char *>::ExtraInfo,const char *>"
+equal,0x00407060,template,2,104,52,2,1 46,"pfvector<BallAdd,const char *>::pfvector<BallAdd,const char *>"
+equal,0x00407490,template,8,80,70,6,1 49 56 64 94 147,"pfvector<ClothingInfo *,const char *>::SetNull"
+equal,0x00407540,template,2,86,43,2,1 56,"pfvector<XMemory,const char *>::pfvector<XMemory,const char *>"
+equal,0x00407570,template,2,118,59,2,1 97,"pfvector<XMemory,const char *>::~pfvector<XMemory,const char *>"
+equal,0x00407C80,template,2,58,29,2,1 43,pfvector_base<bool>::_construct
+equal,0x00407CA0,template,62,186,183,34,1 36 43 46 49 54-55 59-60 65 68-69 71 73-75 83 85 87-88 97 99 101 109 117-118 127 130 136-137 139 142 147 155,pfvector_base<bool>::_destruct
+equal,0x00407CB0,template,35,1050,1020,20,1 43 46 48 54-56 59 64 69 73 75 86-87 94 109 128 142 145 156,pfvector_base<int>::_deallocate
+equal,0x00407CD0,template,4,724,543,4,1 56 69 136,"pfvector<int,const char *>::SetN"
+equal,0x00407EA0,template,5,245,196,5,1 115 118 142 147,pfvector_base<TextureLookup>::_destruct
+equal,0x00408470,template,2,70,35,2,1 49,pfvector_base<LinezInfo>::_construct
+equal,0x00408ED0,template,2,340,170,2,1 156,"pfvector<AddClothingInfo::ExtraInfo,const char *>::AppendAllocate"
+equal,0x00408FD0,template,13,520,480,10,1 56 69 73 75 86-87 97 136 156,pfvector_base<AddClothingInfo::ExtraInfo>::_copy
+equal,0x00409780,template,8,1272,1113,7,1 46 64 75 115 130 142,"pfvector<ClothingInfo *,const char *>::AppendAllocate"
+equal,0x00409860,template,2,120,60,2,1 139,pfvector_base<XMemory>::_deallocate
+equal,0x00409A40,template,20,340,323,16,1 3 46 48 56 60 68-69 73 86 104 130 136 142 147 156,pfvector_base<int>::_construct
+equal,0x00409A60,template,43,2365,2310,27,1 3 36 43 51 54-56 59 69 72-74 85-88 97 115 118 127 130 134 138 142 147 156,"pfvector<TextureLookup,const char *>::GrowSize"
+equal,0x00409D40,template,2,286,143,2,1 97,"pfvector<AddClothingInfo::ExtraInfo,const char *>::Allocate"
+equal,0x0040A460,template,2,78,39,2,1 97,pfvector_base<XMemory>::_destruct
+equal,0x0040A630,template,2,178,89,2,1 97,"pfvector<AddClothingInfo::ExtraInfo,const char *>::SetSize"
+equal,0x0040A7B0,other,7,175,150,5,1 36 44 123 134,SafeDelete
+equal,0x0040E840,very short,6,30,25,6,2 43 59 121 139 155,CDxSound::CSoundInfo::~CSoundInfo
+equal,0x0040FD20,template,12,1680,1540,10,3 46 48 60 73 104 118 130 156 159,"pfvector<int,const char *>::Allocate"
+equal,0x0040FDB0,template,3,393,262,3,3 46 129,"pfvector<const char *,const char *>::Copy"
+equal,0x00410250,template,22,1892,1806,14,3 44 48 51 55 69 73 86-87 91 130 142 147 156,"pfvector<int,const char *>::SetSize"
+equal,0x00410B20,destructor,2,168,84,1,4,CWave::~CWave
+equal,0x00412290,other,2,198,99,1,5,lread
+equal,0x00417C10,very short,4,48,36,2,9 61,jpeg_destroy_decompress
+equal,0x004186E0,very short,2,24,12,2,11 44,init_source
+equal,0x00418E40,very short,21,63,60,13,12 30 42 61 104 117-118 137 139 142 155 190 194,dummy_consume_data
+equal,0x004234F0,very short,2,30,15,1,30,jpeg_get_small
+equal,0x00423500,very short,2,26,13,1,30,jpeg_free_small
+equal,0x00426D90,destructor,2,356,178,1,36,XBallGroupMaster::~XBallGroupMaster
+equal,0x004291E0,destructor,2,222,111,1,36,XSmartObject::~XSmartObject
+equal,0x0042EF30,very short,27,81,78,15,36 80 117-118 120 124 137 139 155 161 169 186-187 189 192,XBallzData::_AmIChild
+equal,0x0042EF40,very short,36,108,105,9,36 56 117-118 121 137-139 155,XBallzDataBase::_AmIChild
+equal,0x004303E0,template,2,6,3,2,36 50,"XTVector3<long,long>::XTVector3<long,long>"
+equal,0x00430430,template,4,144,108,3,36 49 132,"pfarray<int,512>::Copy"
+equal,0x00430460,template,2,230,115,2,36 56,XTRefCountSmartPtr<XBallzDataBase *>::operator=
+equal,0x00430510,template,20,940,893,18,36 49 56 59 68 71 73 75 78 86 117 121 137 139 144 146 151 159,XTSmartPtr<XSprite *>::Detach
+equal,0x00430540,template,10,750,675,9,36 56 75 86 137-139 151 159,XTSmartPtr<XSprite *>::operator=
+equal,0x00430590,template,11,242,220,8,36 59 88 124 132 139 144 146,XTSmartPtr<XSprite *>::XTSmartPtr<XSprite *>
+equal,0x004305B0,template,7,301,258,6,36 62 64 138-139 142,"pfvector<XTSmartPtr<XSprite *>,const char *>::pfvector<XTSmartPtr<XSprite *>,const char *>"
+equal,0x004305E0,template,5,300,240,5,36 79 86 101 124,"pfvector<XTSmartPtr<XSprite *>,const char *>::~pfvector<XTSmartPtr<XSprite *>,const char *>"
+equal,0x00430910,template,8,320,280,8,36 73 86 101 108 124 138 151,pfvector_base<XTSmartPtr<XSprite *>>::_destruct
+equal,0x00430940,template,6,366,305,6,36 73 108 124 151 159,pfvector_base<XTSmartPtr<XSprite *>>::_deallocate
+equal,0x00430A80,template,5,1330,1064,4,36 101 124 151,"pfvector<XTSmartPtr<XSprite *>,const char *>::Allocate"
+equal,0x00430B90,template,10,770,693,9,36 68 73 75 118 124 138 151 159,pfvector_base<XTSmartPtr<XSprite *>>::_construct
+equal,0x00430C20,template,2,420,210,2,36 115,"pfvector<XTSmartPtr<XSprite *>,const char *>::SetSize"
+equal,0x00430F10,very short,6,24,20,6,37 67-68 75 88 136,XBrain::GetCenterVal
+equal,0x00430F20,very short,2,8,4,2,37 43,XBrain::GetType
+equal,0x00430F80,very short,5,20,16,5,37 65 130 137 139,XBrain::GetVal
+equal,0x00431130,very short,2,20,10,2,37 45,XBrain::SetCenteringRate
+equal,0x00431310,very short,2,38,19,1,37,XBrain::StreamOut
+equal,0x00431440,other,2,522,261,2,38 41,XBallzData::CatzModifyRawBallzData
+equal,0x00434FA0,destructor,2,90,45,1,40,XDib::~XDib
+equal,0x00434FD0,very short,2,6,3,2,40 49,XDib::GetBitmap
+equal,0x00439010,destructor,89,2759,2728,10,42 76 78-79 81-83 86-88,XDownload::~XDownload
+equal,0x00439A50,very short,2,26,13,1,42,PetzDelete
+equal,0x0043E900,very short,2,34,17,1,43,XDrawPort::SetOrigin
+equal,0x0043EAA0,template,2,72,36,2,43 145,pfvector_base<Vertex4List::VertexInfo>::_construct
+equal,0x0043EB20,template,2,186,93,2,43 46,"pfvector<unsigned char,const char *>::SetSize"
+equal,0x0043EB80,template,2,72,36,2,43 46,pfvector_base<char>::_copy
+equal,0x00443D20,template,3,171,114,3,44 97 156,pfvector_unsafe<Filmstrip::Data *>::Remove
+equal,0x00446550,template,2,180,90,1,46,"pfvector<int,const char *>::pfvector<int,const char *>"
+equal,0x004465B0,template,2,92,46,2,46 59,"pfvector<XFurInfo::PBInfo,const char *>::PBInfo,const char *>"
+equal,0x00446E50,template,3,210,140,2,46 59,pfvector_base<XFurInfo::AreaInfo>::_construct
+equal,0x00446EB0,template,2,352,176,2,46 59,"pfvector<XFurInfo::BallFurInfo,const char *>::AppendAllocate"
+equal,0x00447760,template,2,450,225,2,46 59,"pfvector<XFurInfo::PBInfo,const char *>::SetN"
+equal,0x00448410,"goal, plan or state",2,186,93,2,48 87,XLibraryListLarge::Clone
+equal,0x0044F7F0,template,2,336,168,2,49 56,XTRefCountSmartPtr<XBallzDataBase *>::~XTRefCountSmartPtr<XBallzDataBase *>
+equal,0x0044F910,template,2,92,46,2,49 130,"pfvector<CachedEntry,const char *>::pfvector<CachedEntry,const char *>"
+equal,0x0044FA00,template,3,105,70,2,49 59,pfvector_base<WhiskerInfo>::_construct
+equal,0x004530E0,constructor,6,216,180,4,54 97 109 130,FindFiles::FindFiles
+equal,0x00453110,destructor,6,204,170,4,54 97 109 117,FindFiles::~FindFiles
+equal,0x00453140,very short,2,10,5,2,54 137,FindFiles::FoundFileProgress
+equal,0x00453150,very short,3,15,10,3,54 73 75,FindFiles::FoundAFile
+equal,0x00454E80,other,9,423,376,7,54 73 75 86 124 131 147,PetzMatch::Clone
+equal,0x00456210,template,9,1557,1384,5,55 75 87 91 130,"pfvector<long,const char *>::Append"
+equal,0x00457170,very short,2,26,13,2,56 85,ScriptSprite::RestoreFromClone
+equal,0x00457580,very short,2,22,11,1,56,ScriptSprite::GetOtherPetPtr_NoNull
+equal,0x0045D180,other,2,112,56,2,56 62,XSprite::GetDrawPoint
+equal,0x0045D500,very short,22,110,105,9,56 62 118 126 137 155 159 173 194,ScriptSprite::MapFromUBall
+equal,0x00465B10,template,2,318,159,2,59 68,XTRefCountSmartPtr<XPhenotype::AncestorList *>::~AncestorList *>
+equal,0x00465D60,template,2,86,43,1,59,"pfvector<XSex::ParentLine,const char *>::ParentLine,const char *>"
+equal,0x00467C00,other,6,120,100,1,61,XSound::XSoundPlay
+equal,0x00467D50,other,2,26,13,1,61,XSound::XSoundStopAll
+equal,0x00467D70,very short,5,25,20,2,61 159,XSound::XSoundQueue
+equal,0x00468950,very short,20,60,57,11,62 69 71 97 117-118 131 137-138 166 172,XSprite::RestoreFromClone
+equal,0x0046C390,very short,2,40,20,1,66,CXRGBColor::operator=
+equal,0x0046CB20,other,2,336,168,1,67,mystring::LoadWOAssert
+equal,0x0046E0B0,template,2,118,59,2,68 75,XTSmartPtr<XTexture::XTiled *>::operator=
+equal,0x0046E8A0,other,4,108,81,1,69,VoiceRec::MicOnCB
+equal,0x0047C690,constructor,3,72,48,3,73 86 94,Match::Match
+equal,0x00481B00,destructor,221,2431,2420,2,73 87,TaggedCommentInfo::~TaggedCommentInfo
+equal,0x0048B060,other,4,1436,1077,2,73 86,RealGetAlpoList
+equal,0x004913C0,template,2,592,296,2,75 151,"pfvector<XTSmartPtr<AlpoSprite *>,const char *>::AppendAllocate"
+equal,0x004916A0,"goal, plan or state",78,6630,6545,16,76 78-79 81-83 86 91 93 96 107 110-111 113 116 140,StatePreStalking::Clone
+equal,0x00491780,constructor,297,7425,7400,20,76 78-79 81-83 85-86 91 93 96 99 101 104 107 110-111 113 116 140,StatePreStalking::StatePreStalking
+equal,0x00493AA0,destructor,5,415,332,4,78 84-85 88,BehaviorToken::~BehaviorToken
+equal,0x004A8110,other,2,64,32,2,86 94,GetAlpoList
+equal,0x004A8A90,other,2,66,33,1,87,SBehaviorRegistry::DispatchGoal
+equal,0x004A8C00,other,3,201,134,1,87,SBehaviorRegistry::ReplaceGoal
+equal,0x004AAA60,"goal, plan or state",110,10230,10137,2,87-88,GoalActNeglected::Clone
+equal,0x004B0570,"goal, plan or state",110,10230,10137,1,87,PlanActNeglected::Clone
+equal,0x004B5B40,"goal, plan or state",7,651,558,1,87,StateLocomote::Clone
+equal,0x004B83D0,very short,2,30,15,1,88,GoalRequestToken::Initialize
+equal,0x004B8690,very short,34,170,165,2,88 99,Goal::Filter
+equal,0x004BA4A0,template,2,118,59,2,88 127,"pfvector<GoalRequestToken,const char *>::~pfvector<GoalRequestToken,const char *>"
+equal,0x004BA7A0,template,2,78,39,2,88 127,pfvector_base<GoalRequestToken>::_destruct
+equal,0x004C2110,constructor,8,528,462,1,92,State::State
+equal,0x004CD110,other,2,82,41,1,97,Personality::GetAttitudeTowardsSprite
+equal,0x004CD8E0,other,2,56,28,1,97,Personality::CalcAttitudeTowardsSprite
+equal,0x004CF740,constructor,3,660,440,1,97,BehaviorDescriptor::BehaviorDescriptor
+equal,0x004CF950,constructor,3,663,442,1,97,BehaviorDescriptor::BehaviorDescriptor
+equal,0x004CFA30,destructor,3,204,136,1,97,BehaviorDescriptor::~BehaviorDescriptor
+equal,0x004D0850,constructor,2,94,47,1,97,SpriteIdentifier::SpriteIdentifier
+equal,0x004D0920,constructor,2,38,19,1,97,AffinityDescriptor::AffinityDescriptor
+equal,0x004D09E0,constructor,2,138,69,1,97,One2OneDescriptor::One2OneDescriptor
+equal,0x004D1600,other,2,76,38,1,97,SpriteIdentifier::StreamOut
+equal,0x004D1B50,other,2,76,38,1,97,AffinityDescriptor::StreamOut
+equal,0x004D1BB0,other,2,160,80,1,97,One2OneDescriptor::StreamOut
+equal,0x004D27D0,template,2,78,39,2,97 130,pfvector_base<GoalKey>::_destruct
+equal,0x004D2ED0,other,3,96,64,3,98 100 102,PetSprite::GetEmotionStringName
+equal,0x004D30C0,other,2,152,76,1,98,PetSprite::EmotionHappy
+equal,0x004D4160,"goal, plan or state",2,530,265,1,99,GoalAdultAndChildTogether::Filter
+equal,0x004D4B10,"goal, plan or state",2,544,272,1,99,GoalBattEyes::Filter
+equal,0x004D77B0,"goal, plan or state",4,1072,804,1,99,GoalChaseFlirt::Filter
+equal,0x004D92C0,"goal, plan or state",2,514,257,1,99,GoalDealWithEnemy::Filter
+equal,0x004DDA00,"goal, plan or state",2,536,268,1,99,GoalGroomOther::Filter
+equal,0x004DFDA0,"goal, plan or state",2,536,268,1,99,GoalLickNoses::Filter
+equal,0x004E11C0,"goal, plan or state",2,1234,617,1,99,GoalMothering::Filter
+equal,0x004EFD00,very short,3,21,14,3,100 102 139,PetSprite::MapGoal
+equal,0x00514860,other,2,970,485,2,108 124,RealGetAlpoList
+equal,0x0051A6B0,other,2,84,42,1,114,PetSprite::MapFromUNeutral
+equal,0x0051C930,other,2,112,56,1,115,PetSprite::AmIAnAdultToYou
+equal,0x00520880,very short,3,15,10,3,117-118 139,AlpoSprite::PatchDownloadedScripts
+equal,0x00520BD0,very short,2,48,24,1,117,AlpoSprite::GetInBasketPoint
+equal,0x00520D00,very short,5,15,12,5,117-118 126 137 139,AlpoSprite::GetFreeBallToAttachTo
+equal,0x00520D30,very short,5,15,12,3,117 124 139,AlpoSprite::MoveAwayFrameTo
+equal,0x00521F90,other,2,212,106,1,117,AlpoSprite::AddAlpoExtraCode
+equal,0x00527090,very short,3,18,12,3,118 161 186,Area::GetShlMode
+equal,0x0052AD40,other,2,194,97,2,119-120,Area_Transitory::GetMaxWindowSize
+equal,0x0052B910,very short,3,45,30,3,120-121 138,Area_Playpen::DoPhysics
+equal,0x0052BB30,very short,2,18,9,2,121 124,Area_ScreenSaver::UsesBackground
+equal,0x0052BC80,other,2,112,56,2,121 138,Area_ScreenSaver::RealInitArea
+equal,0x00532A90,destructor,2,82,41,1,125,TextInfo::~TextInfo
+equal,0x00535E30,template,2,118,59,2,127 130,"pfvector<DictionaryConceptToken,const char *>::~pfvector<DictionaryConceptToken,const char *>"
+equal,0x005365D0,template,2,78,39,2,127 139,pfvector_base<DictionaryWordToken>::_destruct
+equal,0x00536600,template,2,120,60,2,127 139,pfvector_base<DictionaryWordToken>::_deallocate
+equal,0x005387A0,other,3,900,600,1,130,BehaviorChromosome::Clone
+equal,0x00539820,constructor,4,952,714,1,130,Chromosome::Chromosome
+equal,0x00539910,destructor,4,272,204,1,130,Chromosome::~Chromosome
+equal,0x0053A080,other,2,142,71,1,130,Allele::StreamOut
+equal,0x00546CE0,template,2,226,113,2,136 151,pfvector_base<XTSmartPtr<AlpoSprite *>>::_copy
+equal,0x00546FE0,very short,2,26,13,2,137 139,GlobalMouseStateMachine::NewState
+equal,0x00548350,other,2,56,28,2,137 155,MouseSprite::Draw
+equal,0x00549960,very short,2,12,6,2,138 186,Area_Fullscreen::GetShlMode
+equal,0x0054C200,constructor,2,56,28,2,139 141,DramaManager::DramaManager
+equal,0x0054C330,very short,6,66,55,1,139,PetSprite::GetIsNewborn
+equal,0x0054F7F0,constructor,2,358,179,1,139,CatSprite::CatSprite
+equal,0x00556D00,other,2,56,28,1,142,PetzInfo::GetIsReallyAdult
+equal,0x0055A530,very short,2,52,26,2,144 146,Sprite_Adpt::GetIconIndex
+equal,0x0055AB20,very short,2,10,5,2,145 151,Sprite_Cabn::GetClassID
+equal,0x0055B1F0,toy or prop,4,120,90,4,145 147 152 180,Sprite_Cabn::RunUpdate
+equal,0x0055BC90,toy or prop,2,158,79,2,145-146,Sprite_Cabn::AddAlpoExtraCode
+equal,0x0055F790,constructor,2,1392,696,2,147 152,Sprite_CClo::Sprite_CClo
+equal,0x0055FA90,destructor,2,772,386,2,147 152,Sprite_CClo::~Sprite_CClo
+equal,0x0055FC20,toy or prop,2,942,471,2,147 152,Sprite_CClo::InitCClo
+equal,0x0055FE00,toy or prop,2,536,268,2,147 152,Sprite_CClo::RunAlways
+equal,0x0055FF10,toy or prop,2,2968,1484,2,147 152,Sprite_CClo::RunClicks
+equal,0x00560500,toy or prop,2,1174,587,2,147 152,Sprite_CClo::FixRects
+equal,0x00560750,toy or prop,2,482,241,2,147 152,Sprite_CClo::GetDropTest
+equal,0x00560F00,toy or prop,2,166,83,2,147 152,Sprite_CClo::KillClotData
+equal,0x00562210,very short,3,54,36,2,148 169,Sprite_Door::MoveAlpoInside
+equal,0x005628E0,constructor,2,402,201,2,149 180,Sprite_Foot::Sprite_Foot
+equal,0x00567DE0,other,2,56,28,2,155 179,ToySprite::RunUpdate
+equal,0x00568420,toy or prop,4,100,75,4,155 163 190 194,ToySprite3D::GetRestingZ
+equal,0x0056A590,other,2,76,38,1,156,BiorhythmInfo::StreamOut
+equal,0x0056DF50,very short,3,36,24,1,159,Thunk_XPolyRegionQuerry::Thunk_Virtual
+equal,0x0056E370,very short,2,12,6,1,159,Thunk_XPolyRegionQuerry::GetRandomContainedRect
+equal,0x0056F3A0,very short,2,12,6,1,159,XPolyRegionQuerry::GetRandomContainedRect
+equal,0x005700E0,very short,2,36,18,2,161 186,Sprite_Bask::InitToyHostStuff
+equal,0x00570260,toy or prop,2,550,275,2,161 177,Sprite_Bask::PutStuffInShelf
+equal,0x005703E0,toy or prop,4,548,411,4,161 184-186,Sprite_Bask::RemInHostExtraCode
+equal,0x00570D30,toy or prop,3,1005,670,3,162 170 174,Sprite_Balloon::InitToyResources
+equal,0x005713B0,toy or prop,2,182,91,1,163,Sprite_Bone::GetRestingX
+equal,0x00571760,very short,2,14,7,2,164 182,Sprite_Bowl::GetEatenSize
+equal,0x00571CE0,toy or prop,2,172,86,2,164 187,Sprite_Bowl::GetEatOffset
+equal,0x00572000,constructor,2,392,196,2,165 175,Sprite_Brus::Sprite_Brus
+equal,0x005727F0,constructor,2,412,206,2,167 188,Sprite_Chew::Sprite_Chew
+equal,0x005731A0,toy or prop,2,138,69,2,168 183,Sprite_Cloc::RemInHostExtraCode
+equal,0x00573D60,toy or prop,2,260,130,1,169,Sprite_Clot_Flat::RunClicksDropped
+equal,0x00576190,very short,2,26,13,1,172,Sprite_PPom::InitToyExtraCode
+equal,0x00576DF0,toy or prop,2,74,37,2,172 189,Sprite_Danc::SetShouldIBeDeleted
+equal,0x00577540,destructor,2,372,186,2,174 176,Sprite_FBug::~Sprite_FBug
+equal,0x0057A690,toy or prop,2,56,28,2,181 194,Sprite_Milk::RunUpdate
+equal,0x0057B300,very short,2,14,7,2,182 187,Sprite_PCan::GetColor
+equal,0x0057EE70,very short,2,14,7,1,187,Sprite_Seed::GetLive
+equal,0x0057F760,constructor,2,464,232,2,187 192,Sprite_SBox::Sprite_SBox
+equal,0x0057F920,toy or prop,2,64,32,2,187 192,Sprite_SBox::InitToyHostStuff
+equal,0x0057FAB0,toy or prop,2,96,48,2,187 192,Sprite_SBox::RemAlpoExtraCode
+equal,0x0057FCA0,toy or prop,2,106,53,2,187 192,Sprite_SBox::GetNewSeed
+equal,0x00580E30,toy or prop,2,222,111,1,190,Sprite_Stic::GetRestingX
+masked,0x00401C70,deleting destructor,417,12510,12480,58,1 36 43-44 48-49 54 56 59 61 64 68 71 73 75-76 78-79 81-88 91-93 96-97 107 109-111 113 116-117 121 124-125 127 129-131 133 136-140 142 144 146-147 151 159 169,ClothingInfo::scalar deleting dtor
+masked,0x00401C90,very short,2,12,6,1,1,FlatClothingInfo::GetTag
+masked,0x004032A0,other,2,58,29,2,1 36,XDLink::Detach
+masked,0x00403D10,destructor,2,12,6,2,1 142,myistrstream::~myistrstream
+masked,0x004063E0,very short,85,85,84,47,1-2 4 11 13 30-32 36 43-44 49 54-56 59 61 68 71 73 75 78 86 90 93 97 104 106 109 112 117-118 121 124 127 130 137-139 141 144 146 151 155-156 159 172,dprintf
+masked,0x004064D0,template,21,735,700,19,1 36 49 56 59 68 71 73 75 78 86 117 121 137 139 144 146 151 159,XDLink::~XDLink
+masked,0x00406500,destructor,9,63,56,8,1 37 43 49 73 85 88 130,XLibraryList::~XLibraryList
+masked,0x00406510,deleting destructor,9,288,256,9,1 37 43 49 73 85 88 130 139,XLibraryList::scalar deleting dtor
+masked,0x00406590,template,13,559,516,10,1 44 46 56 64 75 86 131 138 156,"pfvector<int,const char *>::pfvector<int,const char *>"
+masked,0x004065C0,template,53,1378,1352,28,1 36 43-44 46 48 54 56 59-60 64 69 71 73-75 86 97 115 118 128 131 136 138 142 145 147 156,"pfvector<int,const char *>::~pfvector<int,const char *>"
+masked,0x00406D60,destructor,3,69,46,3,1 49 134,TextureLookup::Clear
+masked,0x00406EE0,template,2,92,46,2,1 139,"pfvector<LinezInfo,const char *>::pfvector<LinezInfo,const char *>"
+masked,0x00406FE0,template,2,182,91,2,1 156,"pfvector<AddClothingInfo::ExtraInfo,const char *>::ExtraInfo,const char *>"
+masked,0x00407060,template,2,104,52,2,1 46,"pfvector<BallAdd,const char *>::pfvector<BallAdd,const char *>"
+masked,0x00407490,template,8,80,70,6,1 49 56 64 94 147,"pfvector<ClothingInfo *,const char *>::SetNull"
+masked,0x00407520,destructor,2,56,28,2,1 134,CachedEntry::~CachedEntry
+masked,0x00407540,template,2,86,43,2,1 56,"pfvector<XMemory,const char *>::pfvector<XMemory,const char *>"
+masked,0x00407570,template,3,177,118,3,1 97 139,"pfvector<XMemory,const char *>::~pfvector<XMemory,const char *>"
+masked,0x00407C80,template,2,58,29,2,1 43,pfvector_base<bool>::_construct
+masked,0x00407CA0,template,62,186,183,34,1 36 43 46 49 54-55 59-60 65 68-69 71 73-75 83 85 87-88 97 99 101 109 117-118 127 130 136-137 139 142 147 155,pfvector_base<bool>::_destruct
+masked,0x00407CB0,template,35,1050,1020,20,1 43 46 48 54-56 59 64 69 73 75 86-87 94 109 128 142 145 156,pfvector_base<int>::_deallocate
+masked,0x00407CD0,template,4,724,543,4,1 56 69 136,"pfvector<int,const char *>::SetN"
+masked,0x00407EA0,template,5,245,196,5,1 115 118 142 147,pfvector_base<TextureLookup>::_destruct
+masked,0x00408470,template,2,70,35,2,1 49,pfvector_base<LinezInfo>::_construct
+masked,0x00408ED0,template,2,340,170,2,1 156,"pfvector<AddClothingInfo::ExtraInfo,const char *>::AppendAllocate"
+masked,0x00408FD0,template,13,520,480,10,1 56 69 73 75 86-87 97 136 156,pfvector_base<AddClothingInfo::ExtraInfo>::_copy
+masked,0x00409780,template,8,1272,1113,7,1 46 64 75 115 130 142,"pfvector<ClothingInfo *,const char *>::AppendAllocate"
+masked,0x00409860,template,2,120,60,2,1 139,pfvector_base<XMemory>::_deallocate
+masked,0x00409A40,template,20,340,323,16,1 3 46 48 56 60 68-69 73 86 104 130 136 142 147 156,pfvector_base<int>::_construct
+masked,0x00409A60,template,43,2365,2310,27,1 3 36 43 51 54-56 59 69 72-74 85-88 97 115 118 127 130 134 138 142 147 156,"pfvector<TextureLookup,const char *>::GrowSize"
+masked,0x00409D40,template,2,286,143,2,1 97,"pfvector<AddClothingInfo::ExtraInfo,const char *>::Allocate"
+masked,0x0040A460,template,2,78,39,2,1 97,pfvector_base<XMemory>::_destruct
+masked,0x0040A630,template,2,178,89,2,1 97,"pfvector<AddClothingInfo::ExtraInfo,const char *>::SetSize"
+masked,0x0040A7B0,other,7,175,150,5,1 36 44 123 134,SafeDelete
+masked,0x0040E840,destructor,25,125,120,23,2 43 59 61 121 123 126 128 132 137-139 148-150 153 155 163 173 180-181 190 194,CDxSound::CSoundInfo::~CSoundInfo
+masked,0x0040FD20,template,12,1680,1540,10,3 46 48 60 73 104 118 130 156 159,"pfvector<int,const char *>::Allocate"
+masked,0x0040FDB0,template,3,393,262,3,3 46 129,"pfvector<const char *,const char *>::Copy"
+masked,0x00410250,template,22,1892,1806,14,3 44 48 51 55 69 73 86-87 91 130 142 147 156,"pfvector<int,const char *>::SetSize"
+masked,0x00410B20,destructor,2,168,84,1,4,CWave::~CWave
+masked,0x00412290,other,2,198,99,1,5,lread
+masked,0x00417C10,very short,4,48,36,2,9 61,jpeg_destroy_decompress
+masked,0x004186E0,very short,2,24,12,2,11 44,init_source
+masked,0x00418E40,very short,21,63,60,13,12 30 42 61 104 117-118 137 139 142 155 190 194,dummy_consume_data
+masked,0x004234F0,very short,2,30,15,1,30,jpeg_get_small
+masked,0x00423500,very short,2,26,13,1,30,jpeg_free_small
+masked,0x00426D90,destructor,2,356,178,1,36,XBallGroupMaster::~XBallGroupMaster
+masked,0x004291E0,destructor,12,1332,1221,9,36 54 73 75 86 124 131 147 159,XSmartObject::~XSmartObject
+masked,0x0042EF30,very short,27,81,78,15,36 80 117-118 120 124 137 139 155 161 169 186-187 189 192,XBallzData::_AmIChild
+masked,0x0042EF40,very short,36,108,105,9,36 56 117-118 121 137-139 155,XBallzDataBase::_AmIChild
+masked,0x004303E0,template,2,6,3,2,36 50,"XTVector3<long,long>::XTVector3<long,long>"
+masked,0x00430430,template,4,144,108,3,36 49 132,"pfarray<int,512>::Copy"
+masked,0x00430460,template,2,230,115,2,36 56,XTRefCountSmartPtr<XBallzDataBase *>::operator=
+masked,0x004304E0,deleting destructor,3,33,22,1,36,XBallzDataBase::vector deleting dtor
+masked,0x004304F0,deleting destructor,3,24,16,2,36 169,XBallGroup::vector deleting dtor
+masked,0x00430510,template,20,940,893,18,36 49 56 59 68 71 73 75 78 86 117 121 137 139 144 146 151 159,XTSmartPtr<XSprite *>::Detach
+masked,0x00430540,template,10,750,675,9,36 56 75 86 137-139 151 159,XTSmartPtr<XSprite *>::operator=
+masked,0x00430590,template,11,242,220,8,36 59 88 124 132 139 144 146,XTSmartPtr<XSprite *>::XTSmartPtr<XSprite *>
+masked,0x004305B0,template,7,301,258,6,36 62 64 138-139 142,"pfvector<XTSmartPtr<XSprite *>,const char *>::pfvector<XTSmartPtr<XSprite *>,const char *>"
+masked,0x004305E0,template,8,480,420,8,36 79 86 101 124 138 142 151,"pfvector<XTSmartPtr<XSprite *>,const char *>::~pfvector<XTSmartPtr<XSprite *>,const char *>"
+masked,0x00430910,template,8,320,280,8,36 73 86 101 108 124 138 151,pfvector_base<XTSmartPtr<XSprite *>>::_destruct
+masked,0x00430940,template,6,366,305,6,36 73 108 124 151 159,pfvector_base<XTSmartPtr<XSprite *>>::_deallocate
+masked,0x00430A80,template,5,1330,1064,4,36 101 124 151,"pfvector<XTSmartPtr<XSprite *>,const char *>::Allocate"
+masked,0x00430B90,template,10,770,693,9,36 68 73 75 118 124 138 151 159,pfvector_base<XTSmartPtr<XSprite *>>::_construct
+masked,0x00430C20,template,2,420,210,2,36 115,"pfvector<XTSmartPtr<XSprite *>,const char *>::SetSize"
+masked,0x00430F10,very short,6,24,20,6,37 67-68 75 88 136,XBrain::GetCenterVal
+masked,0x00430F20,very short,2,8,4,2,37 43,XBrain::GetType
+masked,0x00430F80,very short,5,20,16,5,37 65 130 137 139,XBrain::GetVal
+masked,0x00431130,very short,2,20,10,2,37 45,XBrain::SetCenteringRate
+masked,0x00431310,very short,2,38,19,1,37,XBrain::StreamOut
+masked,0x00431440,other,2,522,261,2,38 41,XBallzData::CatzModifyRawBallzData
+masked,0x00434F90,constructor,2,32,16,2,40 42,XDib::XDib
+masked,0x00434FA0,destructor,2,90,45,1,40,XDib::~XDib
+masked,0x00434FD0,very short,2,6,3,2,40 49,XDib::GetBitmap
+masked,0x00439010,destructor,89,2759,2728,10,42 76 78-79 81-83 86-88,XDownload::~XDownload
+masked,0x00439A50,very short,2,26,13,1,42,PetzDelete
+masked,0x00439CA0,template,3,48,32,1,43,"pfarray<pfvector<char,const char *>,8>::~pfarray<pfvector<char,const char *>,8>"
+masked,0x00439CB0,template,2,54,27,1,43,"pfarray<pfvector<char,const char *>,8>::pfarray<pfvector<char,const char *>,8>"
+masked,0x00439CD0,template,3,78,52,1,43,"pfvector<char,const char *>::default ctor closure"
+masked,0x0043E900,very short,2,34,17,1,43,XDrawPort::SetOrigin
+masked,0x0043EAA0,template,2,72,36,2,43 145,pfvector_base<Vertex4List::VertexInfo>::_construct
+masked,0x0043EB20,template,2,186,93,2,43 46,"pfvector<unsigned char,const char *>::SetSize"
+masked,0x0043EB80,template,2,72,36,2,43 46,pfvector_base<char>::_copy
+masked,0x00443D20,template,3,171,114,3,44 97 156,pfvector_unsafe<Filmstrip::Data *>::Remove
+masked,0x00446550,template,2,180,90,1,46,"pfvector<int,const char *>::pfvector<int,const char *>"
+masked,0x004465B0,template,2,92,46,2,46 59,"pfvector<XFurInfo::PBInfo,const char *>::PBInfo,const char *>"
+masked,0x00446E50,template,3,210,140,2,46 59,pfvector_base<XFurInfo::AreaInfo>::_construct
+masked,0x00446EB0,template,2,352,176,2,46 59,"pfvector<XFurInfo::BallFurInfo,const char *>::AppendAllocate"
+masked,0x00447760,template,2,450,225,2,46 59,"pfvector<XFurInfo::PBInfo,const char *>::SetN"
+masked,0x00448410,"goal, plan or state",2,186,93,2,48 87,XLibraryListLarge::Clone
+masked,0x0044F7F0,template,2,336,168,2,49 56,XTRefCountSmartPtr<XBallzDataBase *>::~XTRefCountSmartPtr<XBallzDataBase *>
+masked,0x0044F910,template,2,92,46,2,49 130,"pfvector<CachedEntry,const char *>::pfvector<CachedEntry,const char *>"
+masked,0x0044FA00,template,3,105,70,2,49 59,pfvector_base<WhiskerInfo>::_construct
+masked,0x004530E0,constructor,6,216,180,4,54 97 109 130,FindFiles::FindFiles
+masked,0x00453110,destructor,6,204,170,4,54 97 109 117,FindFiles::~FindFiles
+masked,0x00453140,very short,2,10,5,2,54 137,FindFiles::FoundFileProgress
+masked,0x00453150,very short,3,15,10,3,54 73 75,FindFiles::FoundAFile
+masked,0x00454E80,other,9,423,376,7,54 73 75 86 124 131 147,PetzMatch::Clone
+masked,0x00456210,template,9,1557,1384,5,55 75 87 91 130,"pfvector<long,const char *>::Append"
+masked,0x00456C90,template,2,266,133,1,56,"DualArray<ActionInfo,100000>::~DualArray<ActionInfo,100000>"
+masked,0x00457170,very short,2,26,13,2,56 85,ScriptSprite::RestoreFromClone
+masked,0x00457580,very short,2,22,11,1,56,ScriptSprite::GetOtherPetPtr_NoNull
+masked,0x0045D180,other,2,112,56,2,56 62,XSprite::GetDrawPoint
+masked,0x0045D500,very short,22,110,105,9,56 62 118 126 137 155 159 173 194,ScriptSprite::MapFromUBall
+masked,0x00465B10,template,2,318,159,2,59 68,XTRefCountSmartPtr<XPhenotype::AncestorList *>::~AncestorList *>
+masked,0x00465D60,template,2,86,43,1,59,"pfvector<XSex::ParentLine,const char *>::ParentLine,const char *>"
+masked,0x00467C00,other,6,120,100,1,61,XSound::XSoundPlay
+masked,0x00467D50,other,2,26,13,1,61,XSound::XSoundStopAll
+masked,0x00467D70,very short,5,25,20,2,61 159,XSound::XSoundQueue
+masked,0x00468950,very short,20,60,57,11,62 69 71 97 117-118 131 137-138 166 172,XSprite::RestoreFromClone
+masked,0x0046C390,very short,2,40,20,1,66,CXRGBColor::operator=
+masked,0x0046CB20,other,2,336,168,1,67,mystring::LoadWOAssert
+masked,0x0046E0B0,template,2,118,59,2,68 75,XTSmartPtr<XTexture::XTiled *>::operator=
+masked,0x0046E8A0,other,4,108,81,1,69,VoiceRec::MicOnCB
+masked,0x0047C690,constructor,3,72,48,3,73 86 94,Match::Match
+masked,0x00481B00,destructor,221,2431,2420,2,73 87,TaggedCommentInfo::~TaggedCommentInfo
+masked,0x00484050,constructor,4,112,84,4,73 128 139 141,AllCommentInfo::AllCommentInfo
+masked,0x00484070,template,4,236,177,4,73 97 127 130,AllCommentInfo::~AllCommentInfo
+masked,0x0048B060,other,4,1436,1077,2,73 86,RealGetAlpoList
+masked,0x004913C0,template,2,592,296,2,75 151,"pfvector<XTSmartPtr<AlpoSprite *>,const char *>::AppendAllocate"
+masked,0x004916A0,"goal, plan or state",78,6630,6545,16,76 78-79 81-83 86 91 93 96 107 110-111 113 116 140,StatePreStalking::Clone
+masked,0x00491780,constructor,297,7425,7400,20,76 78-79 81-83 85-86 91 93 96 99 101 104 107 110-111 113 116 140,StatePreStalking::StatePreStalking
+masked,0x00493AA0,destructor,5,415,332,4,78 84-85 88,BehaviorToken::~BehaviorToken
+masked,0x0049BA30,constructor,2,36,18,2,85 128,EventToken::EventToken
+masked,0x004A8110,other,2,64,32,2,86 94,GetAlpoList
+masked,0x004A8A90,other,2,66,33,1,87,SBehaviorRegistry::DispatchGoal
+masked,0x004A8C00,other,3,201,134,1,87,SBehaviorRegistry::ReplaceGoal
+masked,0x004AAA60,"goal, plan or state",110,10230,10137,2,87-88,GoalActNeglected::Clone
+masked,0x004B0570,"goal, plan or state",110,10230,10137,1,87,PlanActNeglected::Clone
+masked,0x004B5B40,"goal, plan or state",7,651,558,1,87,StateLocomote::Clone
+masked,0x004B83D0,very short,2,30,15,1,88,GoalRequestToken::Initialize
+masked,0x004B8690,very short,34,170,165,2,88 99,Goal::Filter
+masked,0x004BA4A0,template,2,118,59,2,88 127,"pfvector<GoalRequestToken,const char *>::~pfvector<GoalRequestToken,const char *>"
+masked,0x004BA7A0,template,2,78,39,2,88 127,pfvector_base<GoalRequestToken>::_destruct
+masked,0x004C2110,constructor,8,528,462,1,92,State::State
+masked,0x004CD110,other,2,82,41,1,97,Personality::GetAttitudeTowardsSprite
+masked,0x004CD8E0,other,2,56,28,1,97,Personality::CalcAttitudeTowardsSprite
+masked,0x004CF740,constructor,3,660,440,1,97,BehaviorDescriptor::BehaviorDescriptor
+masked,0x004CF950,constructor,3,663,442,1,97,BehaviorDescriptor::BehaviorDescriptor
+masked,0x004CFA30,destructor,3,204,136,1,97,BehaviorDescriptor::~BehaviorDescriptor
+masked,0x004D0850,constructor,2,94,47,1,97,SpriteIdentifier::SpriteIdentifier
+masked,0x004D0920,constructor,2,38,19,1,97,AffinityDescriptor::AffinityDescriptor
+masked,0x004D09E0,constructor,2,138,69,1,97,One2OneDescriptor::One2OneDescriptor
+masked,0x004D1600,other,2,76,38,1,97,SpriteIdentifier::StreamOut
+masked,0x004D1B50,other,2,76,38,1,97,AffinityDescriptor::StreamOut
+masked,0x004D1BB0,other,2,160,80,1,97,One2OneDescriptor::StreamOut
+masked,0x004D27D0,template,2,78,39,2,97 130,pfvector_base<GoalKey>::_destruct
+masked,0x004D2ED0,other,3,96,64,3,98 100 102,PetSprite::GetEmotionStringName
+masked,0x004D30C0,other,2,152,76,1,98,PetSprite::EmotionHappy
+masked,0x004D4160,"goal, plan or state",2,530,265,1,99,GoalAdultAndChildTogether::Filter
+masked,0x004D4B10,"goal, plan or state",2,544,272,1,99,GoalBattEyes::Filter
+masked,0x004D77B0,"goal, plan or state",4,1072,804,1,99,GoalChaseFlirt::Filter
+masked,0x004D92C0,"goal, plan or state",2,514,257,1,99,GoalDealWithEnemy::Filter
+masked,0x004DDA00,"goal, plan or state",2,536,268,1,99,GoalGroomOther::Filter
+masked,0x004DFDA0,"goal, plan or state",2,536,268,1,99,GoalLickNoses::Filter
+masked,0x004E11C0,"goal, plan or state",2,1234,617,1,99,GoalMothering::Filter
+masked,0x004EFD00,very short,3,21,14,3,100 102 139,PetSprite::MapGoal
+masked,0x004F02C0,constructor,100,3100,3069,1,101,PlanActNeglected::PlanActNeglected
+masked,0x00514860,other,2,970,485,2,108 124,RealGetAlpoList
+masked,0x0051A6B0,other,2,84,42,1,114,PetSprite::MapFromUNeutral
+masked,0x0051C930,other,2,112,56,1,115,PetSprite::AmIAnAdultToYou
+masked,0x00520880,very short,3,15,10,3,117-118 139,AlpoSprite::PatchDownloadedScripts
+masked,0x00520BD0,very short,2,48,24,1,117,AlpoSprite::GetInBasketPoint
+masked,0x00520D00,very short,5,15,12,5,117-118 126 137 139,AlpoSprite::GetFreeBallToAttachTo
+masked,0x00520D30,very short,5,15,12,3,117 124 139,AlpoSprite::MoveAwayFrameTo
+masked,0x00520D60,deleting destructor,4,164,123,4,117 149 153 180,AlpoSprite::scalar deleting dtor
+masked,0x00521F90,other,2,212,106,1,117,AlpoSprite::AddAlpoExtraCode
+masked,0x005269D0,deleting destructor,62,682,671,51,117 123 126 137 139 144-153 155 160-168 170-195,AlpoSprite::vector deleting dtor
+masked,0x005269E0,deleting destructor,4,44,33,4,117 149 153 180,AlpoSprite::vector deleting dtor
+masked,0x00527090,very short,3,18,12,3,118 161 186,Area::GetShlMode
+masked,0x00527110,deleting destructor,2,102,51,2,118 138,Area::scalar deleting dtor
+masked,0x0052AC10,deleting destructor,2,22,11,1,118,TransitionArea::vector deleting dtor
+masked,0x0052AD40,other,2,194,97,2,119-120,Area_Transitory::GetMaxWindowSize
+masked,0x0052B3E0,deleting destructor,2,102,51,2,120 138,Area_Playpen::scalar deleting dtor
+masked,0x0052B910,very short,3,45,30,3,120-121 138,Area_Playpen::DoPhysics
+masked,0x0052BB30,very short,2,18,9,2,121 124,Area_ScreenSaver::UsesBackground
+masked,0x0052BC80,other,2,112,56,2,121 138,Area_ScreenSaver::RealInitArea
+masked,0x00532A90,destructor,2,82,41,1,125,TextInfo::~TextInfo
+masked,0x00535DB0,destructor,2,118,59,2,127 139,"pfvector<DictionaryWordToken,const char *>::~pfvector<DictionaryWordToken,const char *>"
+masked,0x005365D0,template,2,78,39,2,127 139,pfvector_base<DictionaryWordToken>::_destruct
+masked,0x00536600,template,2,120,60,2,127 139,pfvector_base<DictionaryWordToken>::_deallocate
+masked,0x005387A0,other,3,900,600,1,130,BehaviorChromosome::Clone
+masked,0x00539820,constructor,4,952,714,1,130,Chromosome::Chromosome
+masked,0x00539910,destructor,4,272,204,1,130,Chromosome::~Chromosome
+masked,0x0053A080,other,2,142,71,1,130,Allele::StreamOut
+masked,0x00546CE0,template,2,226,113,2,136 151,pfvector_base<XTSmartPtr<AlpoSprite *>>::_copy
+masked,0x00546FE0,very short,2,26,13,2,137 139,GlobalMouseStateMachine::NewState
+masked,0x00548350,other,2,56,28,2,137 155,MouseSprite::Draw
+masked,0x00548D20,deleting destructor,5,55,44,2,137 139,MouseSprite::vector deleting dtor
+masked,0x00549960,very short,2,12,6,2,138 186,Area_Fullscreen::GetShlMode
+masked,0x0054C330,very short,6,66,55,1,139,PetSprite::GetIsNewborn
+masked,0x0054C420,deleting destructor,3,123,82,1,139,PetSprite::scalar deleting dtor
+masked,0x0054F7F0,constructor,2,358,179,1,139,CatSprite::CatSprite
+masked,0x0054FDA0,deleting destructor,3,33,22,1,139,CatSprite::vector deleting dtor
+masked,0x00556D00,other,2,56,28,1,142,PetzInfo::GetIsReallyAdult
+masked,0x0055A530,very short,2,52,26,2,144 146,Sprite_Adpt::GetIconIndex
+masked,0x0055AB20,very short,2,10,5,2,145 151,Sprite_Cabn::GetClassID
+masked,0x0055AB40,deleting destructor,2,82,41,2,145 169,Sprite_Cabn::scalar deleting dtor
+masked,0x0055B1F0,toy or prop,4,120,90,4,145 147 152 180,Sprite_Cabn::RunUpdate
+masked,0x0055BC90,toy or prop,2,158,79,2,145-146,Sprite_Cabn::AddAlpoExtraCode
+masked,0x0055C020,deleting destructor,2,22,11,2,145 169,Sprite_Cabn::vector deleting dtor
+masked,0x0055F790,constructor,2,1392,696,2,147 152,Sprite_CClo::Sprite_CClo
+masked,0x0055FA60,deleting destructor,2,82,41,2,147 152,Sprite_CClo::scalar deleting dtor
+masked,0x0055FA90,destructor,2,772,386,2,147 152,Sprite_CClo::~Sprite_CClo
+masked,0x0055FC20,toy or prop,2,942,471,2,147 152,Sprite_CClo::InitCClo
+masked,0x0055FE00,toy or prop,2,536,268,2,147 152,Sprite_CClo::RunAlways
+masked,0x0055FF10,toy or prop,2,2968,1484,2,147 152,Sprite_CClo::RunClicks
+masked,0x00560500,toy or prop,2,1174,587,2,147 152,Sprite_CClo::FixRects
+masked,0x00560750,toy or prop,2,482,241,2,147 152,Sprite_CClo::GetDropTest
+masked,0x00560F00,toy or prop,2,166,83,2,147 152,Sprite_CClo::KillClotData
+masked,0x00561960,deleting destructor,2,22,11,2,147 152,Sprite_CClo::vector deleting dtor
+masked,0x00562210,very short,3,54,36,2,148 169,Sprite_Door::MoveAlpoInside
+masked,0x005628E0,constructor,2,402,201,2,149 180,Sprite_Foot::Sprite_Foot
+masked,0x00567AE0,deleting destructor,11,451,410,11,155 165 167 175-176 178 184-186 188 192,ToySprite::scalar deleting dtor
+masked,0x00567B10,destructor,29,4060,3920,23,155 160-161 164-167 170 172 175 177-179 184-189 191-193 195,ToySprite::~ToySprite
+masked,0x00567DE0,other,2,56,28,2,155 179,ToySprite::RunUpdate
+masked,0x00568420,toy or prop,4,100,75,4,155 163 190 194,ToySprite3D::GetRestingZ
+masked,0x00568440,deleting destructor,6,246,205,6,155 163 173 181 190 194,ToySprite3D::scalar deleting dtor
+masked,0x0056A0F0,deleting destructor,11,121,110,11,155 165 167 175-176 178 184-186 188 192,ToySprite::vector deleting dtor
+masked,0x0056A110,deleting destructor,6,66,55,6,155 163 173 181 190 194,ToySprite3D::vector deleting dtor
+masked,0x0056A590,other,2,76,38,1,156,BiorhythmInfo::StreamOut
+masked,0x0056DF50,very short,3,36,24,1,159,Thunk_XPolyRegionQuerry::Thunk_Virtual
+masked,0x0056E370,very short,2,12,6,1,159,Thunk_XPolyRegionQuerry::GetRandomContainedRect
+masked,0x0056F3A0,very short,2,12,6,1,159,XPolyRegionQuerry::GetRandomContainedRect
+masked,0x0056FAA0,deleting destructor,6,246,205,6,160 166 172 175 182 189,Sprite_Ball::scalar deleting dtor
+masked,0x0056FDB0,deleting destructor,6,66,55,6,160 166 172 175 182 189,Sprite_Ball::vector deleting dtor
+masked,0x00570020,deleting destructor,10,410,369,10,161-162 168 171 179 186-187 189 191-192,Sprite_Bask::scalar deleting dtor
+masked,0x005700E0,very short,2,36,18,2,161 186,Sprite_Bask::InitToyHostStuff
+masked,0x00570260,toy or prop,2,550,275,2,161 177,Sprite_Bask::PutStuffInShelf
+masked,0x005703E0,toy or prop,4,548,411,4,161 184-186,Sprite_Bask::RemInHostExtraCode
+masked,0x005709F0,deleting destructor,10,110,99,10,161-162 168 171 179 186-187 189 191-192,Sprite_Bask::vector deleting dtor
+masked,0x00570D30,toy or prop,3,1005,670,3,162 170 174,Sprite_Balloon::InitToyResources
+masked,0x005713B0,toy or prop,2,182,91,1,163,Sprite_Bone::GetRestingX
+masked,0x00571760,very short,2,14,7,2,164 182,Sprite_Bowl::GetEatenSize
+masked,0x005717E0,deleting destructor,3,123,82,3,164 169 174,Sprite_Bowl::scalar deleting dtor
+masked,0x00571CE0,toy or prop,2,172,86,2,164 187,Sprite_Bowl::GetEatOffset
+masked,0x00571F00,deleting destructor,3,33,22,3,164 169 174,Sprite_Bowl::vector deleting dtor
+masked,0x00572000,constructor,2,392,196,2,165 175,Sprite_Brus::Sprite_Brus
+masked,0x005727F0,constructor,2,412,206,2,167 188,Sprite_Chew::Sprite_Chew
+masked,0x005731A0,toy or prop,2,138,69,2,168 183,Sprite_Cloc::RemInHostExtraCode
+masked,0x00573D60,toy or prop,2,260,130,1,169,Sprite_Clot_Flat::RunClicksDropped
+masked,0x00574220,deleting destructor,2,22,11,1,169,Sprite_Clot_More::vector deleting dtor
+masked,0x00574520,deleting destructor,4,164,123,4,170 177 182 195,Sprite_Crab::scalar deleting dtor
+masked,0x005750E0,deleting destructor,4,44,33,4,170 177 182 195,Sprite_Crab::vector deleting dtor
+masked,0x00576190,very short,2,26,13,1,172,Sprite_PPom::InitToyExtraCode
+masked,0x00576DF0,toy or prop,2,74,37,2,172 189,Sprite_Danc::SetShouldIBeDeleted
+masked,0x00577540,destructor,2,372,186,2,174 176,Sprite_FBug::~Sprite_FBug
+masked,0x0057A690,toy or prop,2,56,28,2,181 194,Sprite_Milk::RunUpdate
+masked,0x0057B300,very short,2,14,7,2,182 187,Sprite_PCan::GetColor
+masked,0x0057EE70,very short,2,14,7,1,187,Sprite_Seed::GetLive
+masked,0x0057F760,constructor,2,464,232,2,187 192,Sprite_SBox::Sprite_SBox
+masked,0x0057F920,toy or prop,2,64,32,2,187 192,Sprite_SBox::InitToyHostStuff
+masked,0x0057FAB0,toy or prop,2,96,48,2,187 192,Sprite_SBox::RemAlpoExtraCode
+masked,0x0057FCA0,toy or prop,2,106,53,2,187 192,Sprite_SBox::GetNewSeed
+masked,0x00580E30,toy or prop,2,222,111,1,190,Sprite_Stic::GetRestingX
+shape,0x00401C70,deleting destructor,417,12510,12480,58,1 36 43-44 48-49 54 56 59 61 64 68 71 73 75-76 78-79 81-88 91-93 96-97 107 109-111 113 116-117 121 124-125 127 129-131 133 136-140 142 144 146-147 151 159 169,ClothingInfo::scalar deleting dtor
+shape,0x00401C90,very short,15,90,84,11,1 75 98 118 121 138 142 161 181 186 190,FlatClothingInfo::GetTag
+shape,0x00402030,very short,6,99,78,5,1 56 88 158 162,ClothingInfo::ClearBeingWorn
+shape,0x00402C30,template,57,1490,1462,30,1 36 43-44 46 48-49 54 56 59-60 64 69 71 73-75 86 97 115 118 128 131 134 136 138 142 145 147 156,FlatClothingInfo::BallDrawInfo::~BallDrawInfo
+shape,0x004032A0,other,2,58,29,2,1 36,XDLink::Detach
+shape,0x00403CC0,deleting destructor,2,98,46,2,1 142,myistrstream::scalar deleting dtor
+shape,0x00403CF0,other,2,45,21,2,1 142,myistrstream::vbase dtor
+shape,0x00403D10,destructor,2,12,6,2,1 142,myistrstream::~myistrstream
+shape,0x00404F20,template,27,1610,1548,17,1 36 73 79 84 86 88 97 101 124 127 130 137-139 142 151,pfvector_unsafe<FlatClothingInfo>::~pfvector_unsafe<FlatClothingInfo>
+shape,0x004063E0,very short,85,85,84,47,1-2 4 11 13 30-32 36 43-44 49 54-56 59 61 68 71 73 75 78 86 90 93 97 104 106 109 112 117-118 121 124 127 130 137-139 141 144 146 151 155-156 159 172,dprintf
+shape,0x004064D0,template,21,735,700,19,1 36 49 56 59 68 71 73 75 78 86 117 121 137 139 144 146 151 159,XDLink::~XDLink
+shape,0x00406500,destructor,12,87,79,11,1 37 43 49 56 67 73 85 88 130 139,XLibraryList::~XLibraryList
+shape,0x00406510,deleting destructor,9,288,256,9,1 37 43 49 73 85 88 130 139,XLibraryList::scalar deleting dtor
+shape,0x00406590,template,24,1032,989,15,1 36 44 46 56 59 62 64 75 86 131 138-139 142 156,"pfvector<int,const char *>::pfvector<int,const char *>"
+shape,0x004065E0,very short,6,36,29,6,1 49 56 118 137 183,XLibraryListSmall::GetInstanceList
+shape,0x004067E0,template,8,368,322,6,1 46 49 59 130 139,"pfvector<PaintBallInfo,const char *>::pfvector<PaintBallInfo,const char *>"
+shape,0x00406D20,template,6,348,290,5,1 46 118 134 141,"pfvector<FlatClothingInfo::BallDrawInfo,const char *>::~BallDrawInfo,const char *>"
+shape,0x00406D60,other,4,94,69,4,1 49 64 134,TextureLookup::Clear
+shape,0x00406E00,template,2,98,49,2,1 134,"pfvector<FlatClothingInfo::LineDrawInfo,const char *>::LineDrawInfo,const char *>"
+shape,0x00406FE0,template,2,182,91,2,1 156,"pfvector<AddClothingInfo::ExtraInfo,const char *>::ExtraInfo,const char *>"
+shape,0x00407060,template,2,104,52,2,1 46,"pfvector<BallAdd,const char *>::pfvector<BallAdd,const char *>"
+shape,0x00407490,template,9,90,80,7,1 49 56 64 94 143 147,"pfvector<ClothingInfo *,const char *>::SetNull"
+shape,0x00407C80,template,2,58,29,2,1 43,pfvector_base<bool>::_construct
+shape,0x00407CA0,template,92,276,273,41,1 36 43 46 49 54-55 59-60 62 65 68-69 71 73-75 83 85 87-88 97 99 101 109 117-118 124 126-127 130-131 136-139 142 147 155 166 172,pfvector_base<bool>::_destruct
+shape,0x00407CB0,template,35,1050,1020,20,1 43 46 48 54-56 59 64 69 73 75 86-87 94 109 128 142 145 156,pfvector_base<int>::_deallocate
+shape,0x00407CD0,template,4,724,543,4,1 56 69 136,"pfvector<int,const char *>::SetN"
+shape,0x00407E60,template,2,98,49,1,1,pfvector_base<TextureLookup>::_construct
+shape,0x00407EA0,template,5,245,196,5,1 115 118 142 147,pfvector_base<TextureLookup>::_destruct
+shape,0x00408470,template,7,244,209,4,1 36 49 59,pfvector_base<LinezInfo>::_construct
+shape,0x004084B0,template,6,316,260,4,1 42 56 128,pfvector_base<LinezInfo>::_copy
+shape,0x00408AB0,template,5,190,152,5,1 46 97 118 134,pfvector_base<FlatClothingInfo::BallDrawInfo>::_destruct
+shape,0x00408AE0,template,4,236,177,3,1 46 118,pfvector_base<FlatClothingInfo::BallDrawInfo>::_deallocate
+shape,0x00408ED0,template,2,340,170,2,1 156,"pfvector<AddClothingInfo::ExtraInfo,const char *>::AppendAllocate"
+shape,0x00408FD0,template,13,520,480,10,1 56 69 73 75 86-87 97 136 156,pfvector_base<AddClothingInfo::ExtraInfo>::_copy
+shape,0x00409370,template,22,878,836,16,1 36 51 73 86 88 97 101 108 124 127 130 137-139 151,pfvector_base<FlatClothingInfo>::_destruct
+shape,0x00409780,template,8,1272,1113,7,1 46 64 75 115 130 142,"pfvector<ClothingInfo *,const char *>::AppendAllocate"
+shape,0x00409860,template,12,726,665,9,1 36 73 108 124 127 139 151 159,pfvector_base<XMemory>::_deallocate
+shape,0x00409A40,template,20,340,323,16,1 3 46 48 56 60 68-69 73 86 104 130 136 142 147 156,pfvector_base<int>::_construct
+shape,0x00409A60,template,43,2365,2310,27,1 3 36 43 51 54-56 59 69 72-74 85-88 97 115 118 127 130 134 138 142 147 156,"pfvector<TextureLookup,const char *>::GrowSize"
+shape,0x00409B80,deleting destructor,147,1602,1591,59,1 36 44 56 62 117-118 123 126 137 139 142 144-153 155 160-195,XLibraryListSmall::vector deleting dtor
+shape,0x00409D40,template,2,286,143,2,1 97,"pfvector<AddClothingInfo::ExtraInfo,const char *>::Allocate"
+shape,0x0040A630,template,2,178,89,2,1 97,"pfvector<AddClothingInfo::ExtraInfo,const char *>::SetSize"
+shape,0x0040A7B0,other,7,175,150,5,1 36 44 123 134,SafeDelete
+shape,0x0040E840,destructor,25,125,120,23,2 43 59 61 121 123 126 128 132 137-139 148-150 153 155 163 173 180-181 190 194,CDxSound::CSoundInfo::~CSoundInfo
+shape,0x0040FCE0,template,7,423,361,5,3 36 59 127 134,"pfvector<XMemory,const char *>::SetNull"
+shape,0x0040FD20,template,12,1680,1540,10,3 46 48 60 73 104 118 130 156 159,"pfvector<int,const char *>::Allocate"
+shape,0x0040FDB0,template,3,393,262,3,3 46 129,"pfvector<const char *,const char *>::Copy"
+shape,0x00410250,template,22,1892,1806,14,3 44 48 51 55 69 73 86-87 91 130 142 147 156,"pfvector<int,const char *>::SetSize"
+shape,0x00410B20,destructor,2,168,84,1,4,CWave::~CWave
+shape,0x00411340,very short,13,168,153,6,4 56 117 133 145 164,CWave::SetBitsPerSample
+shape,0x00412290,other,2,198,99,1,5,lread
+shape,0x00417A00,jpeg library,2,56,28,1,8,jpeg_alloc_quant_table
+shape,0x00417C10,very short,4,48,36,2,9 61,jpeg_destroy_decompress
+shape,0x00417F10,jpeg library,2,138,69,1,9,jpeg_input_complete
+shape,0x004186E0,very short,4,56,39,4,11 16 32 44,init_source
+shape,0x00418E40,very short,21,63,60,13,12 30 42 61 104 117-118 137 139 142 155 190 194,dummy_consume_data
+shape,0x004206E0,template,2,19,8,2,23 49,fullsize_upsample
+shape,0x00422C80,jpeg library,2,208,104,1,29,request_virt_sarray
+shape,0x004234F0,very short,2,30,15,1,30,jpeg_get_small
+shape,0x00423500,very short,4,52,39,2,30 42,jpeg_free_small
+shape,0x00423530,very short,44,246,239,25,30 37 40 43 48-49 56 65 67-68 75 88 92 117-118 124 127 130 136-137 139 164 172 182 187,jpeg_mem_available
+shape,0x00423540,jpeg library,2,40,20,2,30-31,jpeg_open_backing_store
+shape,0x00426D90,destructor,2,356,178,1,36,XBallGroupMaster::~XBallGroupMaster
+shape,0x004291E0,destructor,12,1332,1221,9,36 54 73 75 86 124 131 147 159,XSmartObject::~XSmartObject
+shape,0x0042EF30,very short,43,161,156,30,36 80 117-118 120 123-124 126 137 139 144-153 155 161 169 173 177 180 186-187 189 192,XBallzData::_AmIChild
+shape,0x0042EF40,very short,36,108,105,9,36 56 117-118 121 137-139 155,XBallzDataBase::_AmIChild
+shape,0x004303E0,template,2,6,3,2,36 50,"XTVector3<long,long>::XTVector3<long,long>"
+shape,0x00430430,template,4,144,108,3,36 49 132,"pfarray<int,512>::Copy"
+shape,0x00430460,template,2,230,115,2,36 56,XTRefCountSmartPtr<XBallzDataBase *>::operator=
+shape,0x00430510,template,20,940,893,18,36 49 56 59 68 71 73 75 78 86 117 121 137 139 144 146 151 159,XTSmartPtr<XSprite *>::Detach
+shape,0x00430540,template,11,819,744,9,36 56 75 86 137-139 151 159,XTSmartPtr<XSprite *>::operator=
+shape,0x00430590,template,11,242,220,8,36 59 88 124 132 139 144 146,XTSmartPtr<XSprite *>::XTSmartPtr<XSprite *>
+shape,0x004306B0,template,3,104,68,3,36 43 145,pfvector_base<short>::_construct
+shape,0x00430A80,template,5,1330,1064,4,36 101 124 151,"pfvector<XTSmartPtr<XSprite *>,const char *>::Allocate"
+shape,0x00430B90,template,10,770,693,9,36 68 73 75 118 124 138 151 159,pfvector_base<XTSmartPtr<XSprite *>>::_construct
+shape,0x00430C20,template,3,624,414,3,36 115 138,"pfvector<XTSmartPtr<XSprite *>,const char *>::SetSize"
+shape,0x00430F60,very short,3,51,34,2,37 43,XBrain::InitBrain
+shape,0x004310E0,very short,13,144,131,8,37 39 42 45 56 80 117 123,XBrain::SetPeriodicity
+shape,0x00431310,very short,2,38,19,1,37,XBrain::StreamOut
+shape,0x00431440,other,2,522,261,2,38 41,XBallzData::CatzModifyRawBallzData
+shape,0x00431550,other,2,826,410,2,38 41,XBallzData::CatzUpdateAlignmentList
+shape,0x004338E0,other,2,816,408,2,38 41,XBallzData::CatzEnlargeHead
+shape,0x00433C10,other,2,1934,949,2,38 41,XBallzData::CatzEnlargeFeet
+shape,0x00434F90,constructor,4,64,48,4,40 42 46 97,XDib::XDib
+shape,0x00434FA0,destructor,2,90,45,1,40,XDib::~XDib
+shape,0x00439010,destructor,89,2759,2728,10,42 76 78-79 81-83 86-88,XDownload::~XDownload
+shape,0x00439CA0,template,5,83,64,3,43 49 141,"pfarray<pfvector<char,const char *>,8>::~pfarray<pfvector<char,const char *>,8>"
+shape,0x00439CB0,template,2,54,27,1,43,"pfarray<pfvector<char,const char *>,8>::pfarray<pfvector<char,const char *>,8>"
+shape,0x00439CD0,template,3,78,52,1,43,"pfvector<char,const char *>::default ctor closure"
+shape,0x0043E680,very short,4,84,60,2,43 117,XDrawPort::GetSize
+shape,0x0043E7B0,template,2,392,192,2,43 145,"pfvector<short,const char *>::SetN"
+shape,0x0043E880,very short,2,32,16,2,43 117,XAbstractDraw::GetOrigin
+shape,0x0043EB20,template,2,186,93,2,43 46,"pfvector<unsigned char,const char *>::SetSize"
+shape,0x0043EB80,template,2,72,36,2,43 46,pfvector_base<char>::_copy
+shape,0x0043F670,very short,8,84,73,3,44 118 139,Filmstrip::StInfoLocker::~StInfoLocker
+shape,0x0043F770,other,2,216,108,1,44,Filmstrip::GetBounds
+shape,0x0043FBF0,other,2,56,27,1,44,Filmstrip::Reset
+shape,0x00443D20,template,3,171,114,3,44 97 156,pfvector_unsafe<Filmstrip::Data *>::Remove
+shape,0x00444110,very short,2,31,14,1,45,Fudger::SetDriftTarget
+shape,0x00445DB0,very short,2,33,15,2,46 117,XFurInfo::SetRampBaseIndex
+shape,0x00446550,template,2,180,90,1,46,"pfvector<int,const char *>::pfvector<int,const char *>"
+shape,0x00446E50,template,3,210,140,2,46 59,pfvector_base<XFurInfo::AreaInfo>::_construct
+shape,0x00446EB0,template,2,352,176,2,46 59,"pfvector<XFurInfo::BallFurInfo,const char *>::AppendAllocate"
+shape,0x00447760,template,2,450,225,2,46 59,"pfvector<XFurInfo::PBInfo,const char *>::SetN"
+shape,0x00448410,"goal, plan or state",229,21297,21204,3,48 87-88,XLibraryListLarge::Clone
+shape,0x00448A10,very short,4,39,26,4,49 71 129 134,Linez::GetRandSeed
+shape,0x0044F760,very short,3,30,20,1,49,BallAddRef_fuzz::operator()
+shape,0x0044F7C0,template,3,90,60,3,49 59 134,"pfarray<int,512>::Set"
+shape,0x0044F7F0,template,4,654,486,4,49 56 59 68,XTRefCountSmartPtr<XBallzDataBase *>::~XTRefCountSmartPtr<XBallzDataBase *>
+shape,0x00452D50,other,2,44,22,1,52,CDataFile::SetInstPFBool
+shape,0x004530E0,constructor,6,216,180,4,54 97 109 130,FindFiles::FindFiles
+shape,0x00453110,destructor,7,238,204,5,54 97 109 117 129,FindFiles::~FindFiles
+shape,0x00453140,very short,5,25,20,4,54 73 75 137,FindFiles::FoundFileProgress
+shape,0x004532D0,other,2,114,55,1,54,FindFiles::GetFoundFileName
+shape,0x00454E80,other,9,423,376,7,54 73 75 86 124 131 147,PetzMatch::Clone
+shape,0x00454F40,very short,9,120,105,8,54 73 120-121 124 131 138 147,PetzMatch::Test
+shape,0x00456210,template,9,1557,1384,5,55 75 87 91 130,"pfvector<long,const char *>::Append"
+shape,0x004563F0,template,2,64,32,2,55-56,"pfvector_base<XTRect<int,long>>::_construct"
+shape,0x00456BA0,deleting destructor,66,2706,2665,54,56 62 117 123 126 137 139 144-153 155 160-195,ScriptSprite::scalar deleting dtor
+shape,0x00456C90,template,2,266,133,1,56,"DualArray<ActionInfo,100000>::~DualArray<ActionInfo,100000>"
+shape,0x00456DB0,destructor,3,319,212,3,56 71 156,XRegion::~XRegion
+shape,0x00457170,very short,2,26,13,2,56 85,ScriptSprite::RestoreFromClone
+shape,0x00457580,very short,2,22,11,1,56,ScriptSprite::GetOtherPetPtr_NoNull
+shape,0x004591B0,other,2,60,30,1,56,ScriptSprite::IsCued
+shape,0x0045CE60,template,2,392,196,2,56 62,"pfvector<ActionInfo,const char *>::SetN"
+shape,0x0045D170,very short,4,29,21,2,56 118,XSprite::GetLevitateRect
+shape,0x0045D180,other,4,211,155,4,56 62 86 117,XSprite::GetDrawPoint
+shape,0x0045D460,very short,29,202,194,9,56 60 85 117 137 139 142 164 187,XSprite::GetShouldIBeDeleted
+shape,0x0045D500,very short,60,300,295,12,56 62 88 99 118 126 137 143 155 159 173 194,ScriptSprite::MapFromUBall
+shape,0x00463550,very short,2,33,15,2,59 165,XSex::SetBaseTexture
+shape,0x00463A90,other,2,188,94,1,59,XSex::MixPrimaryMarkingPaintBalls
+shape,0x00465530,destructor,2,348,173,2,59 133,XPhenotype::AncestorList::~AncestorList
+shape,0x00467C00,other,6,120,100,1,61,XSound::XSoundPlay
+shape,0x00467D50,other,2,26,13,1,61,XSound::XSoundStopAll
+shape,0x00467D70,very short,9,45,40,6,61 117-118 137 139 159,XSound::XSoundQueue
+shape,0x0046C390,very short,2,40,20,1,66,CXRGBColor::operator=
+shape,0x0046CB20,other,2,336,168,1,67,mystring::LoadWOAssert
+shape,0x0046E0B0,template,2,118,59,2,68 75,XTSmartPtr<XTexture::XTiled *>::operator=
+shape,0x0046E8A0,other,4,108,81,1,69,VoiceRec::MicOnCB
+shape,0x0046F530,other,2,294,147,1,69,VoiceRec::TurnMicOn
+shape,0x00475260,other,2,72,36,1,71,PetzApp::DoWM_LBUTTONDBLCLK
+shape,0x004752C0,other,2,166,83,1,71,PetzApp::DoWM_LBUTTONDOWN
+shape,0x00475380,other,2,90,45,1,71,PetzApp::DoWM_LBUTTONUP
+shape,0x0047A1D0,other,3,291,194,1,73,DoGeneralDialog
+shape,0x0047C690,constructor,3,72,48,3,73 86 94,Match::Match
+shape,0x00481A90,constructor,2,53,25,2,73 142,TaggedCommentInfo::TaggedCommentInfo
+shape,0x00481B00,destructor,221,2431,2420,2,73 87,TaggedCommentInfo::~TaggedCommentInfo
+shape,0x00482E00,very short,3,29,18,3,73 121 124,GetAscii
+shape,0x00484050,constructor,4,112,84,4,73 128 139 141,AllCommentInfo::AllCommentInfo
+shape,0x0048B060,other,4,1436,1077,2,73 86,RealGetAlpoList
+shape,0x0048E1F0,other,16,1744,1635,1,75,PetSprite::BePaintedBySprite1
+shape,0x0048E350,other,3,357,238,1,75,PetSprite::BounceContactDockToSprite2
+shape,0x0048E550,other,3,114,76,1,75,PetSprite::BounceToRotation1
+shape,0x0048E5F0,other,3,378,252,1,75,PetSprite::CatFight2
+shape,0x0048E670,other,5,130,104,1,75,PetSprite::CatMoment0
+shape,0x0048E990,other,2,54,27,1,75,PetSprite::EyeTrackSprite1
+shape,0x0048F400,other,3,642,428,1,75,PetSprite::PlayCatAction4
+shape,0x0048F960,other,3,321,214,1,75,PetSprite::RideOnSprite1
+shape,0x004913C0,template,2,592,296,2,75 151,"pfvector<XTSmartPtr<AlpoSprite *>,const char *>::AppendAllocate"
+shape,0x00491680,constructor,78,1950,1925,16,76 78-79 81-83 86 91 93 96 107 110-111 113 116 140,StatePreStalking::StatePreStalking
+shape,0x004916A0,"goal, plan or state",78,6630,6545,16,76 78-79 81-83 86 91 93 96 107 110-111 113 116 140,StatePreStalking::Clone
+shape,0x00491780,constructor,297,7425,7400,20,76 78-79 81-83 85-86 91 93 96 99 101 104 107 110-111 113 116 140,StatePreStalking::StatePreStalking
+shape,0x00493AA0,destructor,5,415,332,4,78 84-85 88,BehaviorToken::~BehaviorToken
+shape,0x0049B330,destructor,11,760,680,5,84 97 127 130 142,EmotionManager::~EmotionManager
+shape,0x0049B430,"goal, plan or state",2,46,23,2,84 88,EmotionManager::ClearEmotion
+shape,0x0049BA30,constructor,2,36,18,2,85 128,EventToken::EventToken
+shape,0x0049CA50,destructor,2,255,126,2,85 139,PlanVariablesType::~PlanVariablesType
+shape,0x004A8110,other,2,64,32,2,86 94,GetAlpoList
+shape,0x004A8A90,other,2,66,33,1,87,SBehaviorRegistry::DispatchGoal
+shape,0x004A8AF0,other,2,70,35,1,87,SBehaviorRegistry::GetGoalStringName
+shape,0x004A8B50,other,2,100,50,1,87,SBehaviorRegistry::GetGoalByClassID
+shape,0x004A8C00,other,3,201,134,1,87,SBehaviorRegistry::ReplaceGoal
+shape,0x004B0530,other,2,78,39,2,87 124,Plan::operator==
+shape,0x004B92B0,"goal, plan or state",2,66,33,1,88,GoalManager::PlanSuccess
+shape,0x004C2010,constructor,8,288,252,1,92,State::State
+shape,0x004C2110,constructor,8,528,462,1,92,State::State
+shape,0x004C77C0,very short,3,24,16,3,93 118 139,PetSprite::GetMyCompatibilityWithYou
+shape,0x004C7880,other,2,187,93,1,93,PetSprite::AmIYourFather
+shape,0x004CBA70,other,2,98,49,1,95,CMouseTrap::SetMass
+shape,0x004CBAF0,other,2,56,28,1,95,CMouseTrap::On
+shape,0x004CCFF0,destructor,2,76,38,2,97 139,Personality::~Personality
+shape,0x004CD020,very short,3,48,32,1,97,Personality::GetMatrix
+shape,0x004CD110,other,2,82,41,1,97,Personality::GetAttitudeTowardsSprite
+shape,0x004CD8E0,other,2,56,28,1,97,Personality::CalcAttitudeTowardsSprite
+shape,0x004CF740,constructor,6,1323,1102,1,97,BehaviorDescriptor::BehaviorDescriptor
+shape,0x004CFBB0,constructor,2,606,303,1,97,SpriteDescriptor::SpriteDescriptor
+shape,0x004D0850,constructor,2,94,47,1,97,SpriteIdentifier::SpriteIdentifier
+shape,0x004D0920,constructor,2,38,19,1,97,AffinityDescriptor::AffinityDescriptor
+shape,0x004D09E0,constructor,2,138,69,1,97,One2OneDescriptor::One2OneDescriptor
+shape,0x004D0AF0,very short,5,53,40,3,97 172 174,One2OneDescriptor::ResetRelations
+shape,0x004D10E0,other,2,156,78,2,97 130,BehaviorDescriptor::StreamOut
+shape,0x004D1600,other,4,152,114,1,97,SpriteIdentifier::StreamOut
+shape,0x004D1BB0,other,2,160,80,1,97,One2OneDescriptor::StreamOut
+shape,0x004D2ED0,other,3,96,64,3,98 100 102,PetSprite::GetEmotionStringName
+shape,0x004D30C0,other,2,152,76,1,98,PetSprite::EmotionHappy
+shape,0x004D3F50,constructor,30,1080,1044,1,99,GoalActNeglected::GoalActNeglected
+shape,0x004D4080,constructor,46,1843,1800,1,99,GoalAdoptionKitFaceoff::GoalAdoptionKitFaceoff
+shape,0x004D40E0,"goal, plan or state",6,288,240,1,99,GoalAdoptionKitFaceoff::Execute
+shape,0x004D4110,constructor,14,628,581,1,99,GoalAdultAndChildTogether::GoalAdultAndChildTogether
+shape,0x004D4160,"goal, plan or state",3,795,530,1,99,GoalAdultAndChildTogether::Filter
+shape,0x004D4AC0,constructor,12,576,528,1,99,GoalBattEyes::GoalBattEyes
+shape,0x004D4B10,"goal, plan or state",2,544,272,1,99,GoalBattEyes::Filter
+shape,0x004D5510,"goal, plan or state",5,320,256,1,99,GoalBondWithBuddy::Execute
+shape,0x004D77B0,"goal, plan or state",8,2144,1876,1,99,GoalChaseFlirt::Filter
+shape,0x004D78C0,"goal, plan or state",2,266,133,1,99,GoalChaseFlirt::Execute
+shape,0x004D92C0,"goal, plan or state",2,514,257,1,99,GoalDealWithEnemy::Filter
+shape,0x004D9750,"goal, plan or state",8,440,385,1,99,GoalDefendToy::Execute
+shape,0x004DACB0,constructor,3,174,113,1,99,GoalFollowSprite::GoalFollowSprite
+shape,0x004DC1E0,"goal, plan or state",2,372,186,1,99,GoalGivingGiftsTogether::Execute
+shape,0x004DCF60,"goal, plan or state",2,246,123,1,99,GoalGreetNewSpecies::Execute
+shape,0x004DEA90,constructor,2,108,54,1,99,GoalIdleWithPet::GoalIdleWithPet
+shape,0x004E11C0,"goal, plan or state",2,1234,617,1,99,GoalMothering::Filter
+shape,0x004E9610,"goal, plan or state",2,134,67,1,99,GoalSleepTogether::Execute
+shape,0x004EFD00,very short,3,21,14,3,100 102 139,PetSprite::MapGoal
+shape,0x004F02C0,constructor,110,3380,3349,2,101 104,PlanActNeglected::PlanActNeglected
+shape,0x0050FF10,other,2,1478,739,1,104,PetSprite::FindSmallDesktopToy
+shape,0x00514860,other,2,970,485,2,108 124,RealGetAlpoList
+shape,0x0051A6B0,other,2,84,42,1,114,PetSprite::MapFromUNeutral
+shape,0x0051BAA0,other,2,172,86,1,115,PetSprite::GetCaseIcon
+shape,0x0051C930,other,2,112,56,1,115,PetSprite::AmIAnAdultToYou
+shape,0x00520730,very short,2,28,14,2,117 140,AlpoSprite::GetAdjValue
+shape,0x00520A00,very short,5,110,88,5,117 162 169 171 178,AlpoSprite::GetHoldMagic
+shape,0x00520C80,other,2,42,21,1,117,AlpoSprite::IsThisAPet
+shape,0x00520CC0,very short,2,14,7,1,117,AlpoSprite::GetSpeed
+shape,0x00520CD0,very short,2,26,13,1,117,AlpoSprite::SetSpeed
+shape,0x00521F90,other,2,212,106,1,117,AlpoSprite::AddAlpoExtraCode
+shape,0x00522070,other,2,110,55,1,117,AlpoSprite::AddInHostExtraCode
+shape,0x005270A0,very short,2,46,23,2,118 169,Area::GetMinWindowSizeAbsolute
+shape,0x00527110,deleting destructor,7,357,306,5,118 120-121 131 138,Area::scalar deleting dtor
+shape,0x00528960,very short,2,26,13,1,118,DownloadArea::GetIsNeeded
+shape,0x00528A30,other,2,222,111,1,118,DownloadArea::GetHorizonAt
+shape,0x00528BB0,deleting destructor,2,102,51,1,118,DownloadArea::scalar deleting dtor
+shape,0x0052AD40,other,2,194,97,2,119-120,Area_Transitory::GetMaxWindowSize
+shape,0x0052BC20,destructor,3,126,84,2,121 138,Area_Transitory::~Area_Transitory
+shape,0x0052BC80,other,2,112,56,2,121 138,Area_ScreenSaver::RealInitArea
+shape,0x005306E0,other,5,285,228,1,124,CharacterSprite::EyesNormal
+shape,0x00530720,other,2,62,31,1,124,CharacterSprite::EyesClosed
+shape,0x00532A90,destructor,2,82,41,1,125,TextInfo::~TextInfo
+shape,0x005333A0,constructor,3,603,402,3,126 149 180,CursorSprite::CursorSprite
+shape,0x00533D40,other,2,36,18,2,126 140,CursorSprite::ClearCursorWigglingHistory
+shape,0x00536100,template,2,258,129,2,127 137,pfvector_base<VoiceRecWordToken>::_construct
+shape,0x005379B0,template,2,78,39,2,128 147,pfvector_base<PetzFindStruct>::_construct
+shape,0x005387A0,other,3,900,600,1,130,BehaviorChromosome::Clone
+shape,0x00539820,constructor,4,952,714,1,130,Chromosome::Chromosome
+shape,0x0053A080,other,2,142,71,1,130,Allele::StreamOut
+shape,0x00546CE0,template,2,226,113,2,136 151,pfvector_base<XTSmartPtr<AlpoSprite *>>::_copy
+shape,0x00546FE0,very short,2,26,13,2,137 139,GlobalMouseStateMachine::NewState
+shape,0x00548350,other,2,56,28,2,137 155,MouseSprite::Draw
+shape,0x0054A5D0,other,2,105,52,1,138,Oberon::MoveAlpoToHere
+shape,0x0054F7F0,constructor,2,358,179,1,139,CatSprite::CatSprite
+shape,0x00556BA0,other,2,72,36,1,142,PetzInfo::GetIsInfant
+shape,0x00556D00,other,2,56,28,1,142,PetzInfo::GetIsReallyAdult
+shape,0x005595B0,toy or prop,2,102,51,2,144 146,Sprite_Adpt::RunUpdate
+shape,0x005597D0,toy or prop,2,68,34,2,144 146,Sprite_Adpt::PickLoadPetz
+shape,0x0055A500,toy or prop,2,82,41,2,144 150,Sprite_Adpt::GetButtIndex
+shape,0x0055A530,very short,2,52,26,2,144 146,Sprite_Adpt::GetIconIndex
+shape,0x0055B1F0,toy or prop,4,120,90,4,145 147 152 180,Sprite_Cabn::RunUpdate
+shape,0x0055BC90,toy or prop,2,158,79,2,145-146,Sprite_Cabn::AddAlpoExtraCode
+shape,0x0055F790,constructor,2,1392,696,2,147 152,Sprite_CClo::Sprite_CClo
+shape,0x0055FA90,destructor,2,772,386,2,147 152,Sprite_CClo::~Sprite_CClo
+shape,0x0055FC20,toy or prop,2,942,471,2,147 152,Sprite_CClo::InitCClo
+shape,0x0055FE00,toy or prop,2,536,268,2,147 152,Sprite_CClo::RunAlways
+shape,0x0055FF10,toy or prop,2,2968,1484,2,147 152,Sprite_CClo::RunClicks
+shape,0x00560500,toy or prop,2,1174,587,2,147 152,Sprite_CClo::FixRects
+shape,0x00560750,toy or prop,2,482,241,2,147 152,Sprite_CClo::GetDropTest
+shape,0x00560850,toy or prop,2,688,344,2,147 152,Sprite_CClo::MoveAlpoInside
+shape,0x00560F00,toy or prop,2,166,83,2,147 152,Sprite_CClo::KillClotData
+shape,0x00562210,very short,3,54,36,2,148 169,Sprite_Door::MoveAlpoInside
+shape,0x00567B10,destructor,29,4060,3920,23,155 160-161 164-167 170 172 175 177-179 184-189 191-193 195,ToySprite::~ToySprite
+shape,0x00567DE0,toy or prop,4,112,84,4,155 179 181 194,ToySprite::RunUpdate
+shape,0x00568420,toy or prop,4,100,75,4,155 163 190 194,ToySprite3D::GetRestingZ
+shape,0x00568550,toy or prop,4,1340,1005,4,155 162 170 174,ToySprite3D::InitToyResources
+shape,0x0056A590,other,2,76,38,1,156,BiorhythmInfo::StreamOut
+shape,0x0056B5B0,other,3,297,198,1,156,AncestryInfo::SetName
+shape,0x0056DF50,very short,3,36,24,1,159,Thunk_XPolyRegionQuerry::Thunk_Virtual
+shape,0x0056E370,very short,4,24,18,1,159,Thunk_XPolyRegionQuerry::GetRandomContainedRect
+shape,0x0056FFC0,toy or prop,3,132,88,2,161 186,Sprite_Bask::GetInBasketPoint
+shape,0x005700E0,very short,3,54,36,3,161 182 186,Sprite_Bask::InitToyHostStuff
+shape,0x00570150,toy or prop,2,438,219,2,161 186,Sprite_Bask::GetDropTest
+shape,0x00570260,toy or prop,2,550,275,2,161 177,Sprite_Bask::PutStuffInShelf
+shape,0x005703E0,toy or prop,4,548,411,4,161 184-186,Sprite_Bask::RemInHostExtraCode
+shape,0x005713B0,toy or prop,2,182,91,1,163,Sprite_Bone::GetRestingX
+shape,0x005714D0,toy or prop,3,249,166,3,163 181 190,Sprite_Bone::GetFreeBallToAttachTo
+shape,0x00571A90,very short,3,66,44,3,164 175 179,Sprite_Bowl::RunClicksGrabbed
+shape,0x00571AB0,toy or prop,3,93,62,3,164 175 179,Sprite_Bowl::RunClicksDropped
+shape,0x00571AD0,toy or prop,2,184,92,2,164 179,Sprite_Bowl::SetUsed
+shape,0x00571CE0,toy or prop,3,258,172,3,164 179 187,Sprite_Bowl::GetEatOffset
+shape,0x00571DE0,toy or prop,2,72,36,2,164 179,Sprite_Bowl::RemInHostExtraCode
+shape,0x00572000,constructor,2,392,196,2,165 175,Sprite_Brus::Sprite_Brus
+shape,0x005727F0,constructor,2,412,206,2,167 188,Sprite_Chew::Sprite_Chew
+shape,0x00572BF0,destructor,3,1131,754,2,168 182,Sprite_Cloc::~Sprite_Cloc
+shape,0x005731A0,toy or prop,2,138,69,2,168 183,Sprite_Cloc::RemInHostExtraCode
+shape,0x00573A10,constructor,2,516,258,1,169,Sprite_Clot_Flat::Sprite_Clot_Flat
+shape,0x00573D60,toy or prop,2,260,130,1,169,Sprite_Clot_Flat::RunClicksDropped
+shape,0x00576220,very short,2,26,13,1,172,Sprite_PPom::RunClicksGrabbed
+shape,0x00576DF0,toy or prop,2,74,37,2,172 189,Sprite_Danc::SetShouldIBeDeleted
+shape,0x00577540,destructor,2,372,186,2,174 176,Sprite_FBug::~Sprite_FBug
+shape,0x00578380,constructor,2,394,197,2,175 192,Sprite_Crum::Sprite_Crum
+shape,0x005790E0,toy or prop,4,876,657,4,177 182 187 192,Sprite_Hole::GetDropTest
+shape,0x0057ABA0,toy or prop,2,192,96,1,182,Sprite_PBru::InitToyExtraCode
+shape,0x0057AC70,toy or prop,2,74,37,1,182,Sprite_PBru::SetUsed
+shape,0x0057F760,constructor,2,464,232,2,187 192,Sprite_SBox::Sprite_SBox
+shape,0x0057F920,toy or prop,2,64,32,2,187 192,Sprite_SBox::InitToyHostStuff
+shape,0x0057FA20,toy or prop,2,284,142,2,187 192,Sprite_SBox::MoveAlpoInside
+shape,0x0057FAB0,toy or prop,2,96,48,2,187 192,Sprite_SBox::RemAlpoExtraCode
+shape,0x0057FAE0,toy or prop,2,866,433,2,187 192,Sprite_SBox::FixRects
+shape,0x0057FCA0,toy or prop,2,106,53,2,187 192,Sprite_SBox::GetNewSeed
+shape,0x005808B0,constructor,2,446,223,2,189-190,Sprite_Spra::Sprite_Spra
+shape,0x00580E30,toy or prop,2,222,111,1,190,Sprite_Stic::GetRestingX
+shape,0x00580F70,toy or prop,2,238,119,2,190 194,Sprite_Stic::GetHoldPoint
+kin,0x00401C10,destructor,12,850,760,6,1 84 97 127 130 142,ClothingInfo::~ClothingInfo
+kin,0x00401C70,deleting destructor,460,14526,14485,101,1 36 43-44 48-49 54 56 59 61-62 64 68 73 75-76 78-79 81-88 91-93 96-97 107 109-111 113 116-117 123-127 129-131 133 136-140 142 144-153 155 159-195,ClothingInfo::scalar deleting dtor
+kin,0x00402C30,destructor,7,190,162,6,1 44 49 71 128 134,FlatClothingInfo::BallDrawInfo::~BallDrawInfo
+kin,0x004032A0,other,2,58,29,2,1 36,XDLink::Detach
+kin,0x00403CC0,deleting destructor,10,502,450,8,1 49 118 120-121 131 138 142,myistrstream::scalar deleting dtor
+kin,0x00403CF0,other,2,45,21,2,1 142,myistrstream::vbase dtor
+kin,0x00404F20,template,4,242,180,2,1 97,pfvector_unsafe<FlatClothingInfo>::~pfvector_unsafe<FlatClothingInfo>
+kin,0x004064D0,destructor,4,155,111,4,1 97 124 139,XDLink::~XDLink
+kin,0x00406510,deleting destructor,9,288,256,9,1 37 43 49 73 85 88 130 139,XLibraryList::scalar deleting dtor
+kin,0x00406590,template,19,817,774,12,1 36 46 56 59 62 75 86 131 138-139 156,"pfvector<int,const char *>::pfvector<int,const char *>"
+kin,0x004065C0,template,40,1040,1014,23,1 36 43 46 48 54 56 59-60 64 69 73-75 86 115 118 131 136 142 145 147 156,"pfvector<int,const char *>::~pfvector<int,const char *>"
+kin,0x00406620,template,24,1441,1369,17,1 36 46 72 79 84 86 88 97 101 118 124 127 130 134 137 141,"pfvector<TextureLookup,const char *>::~pfvector<TextureLookup,const char *>"
+kin,0x00406790,template,9,550,481,6,1 3 36 59 127 134,"pfvector<TextureLookup,const char *>::SetNull"
+kin,0x004067E0,template,8,368,322,6,1 46 49 59 130 139,"pfvector<PaintBallInfo,const char *>::pfvector<PaintBallInfo,const char *>"
+kin,0x00406E00,template,2,98,49,2,1 134,"pfvector<FlatClothingInfo::LineDrawInfo,const char *>::LineDrawInfo,const char *>"
+kin,0x00406E40,template,2,229,113,1,1,"pfvector<FlatClothingInfo::LineDrawInfo,const char *>::LineDrawInfo,const char *>"
+kin,0x00406FE0,template,3,279,182,3,1 46 156,"pfvector<AddClothingInfo::ExtraInfo,const char *>::ExtraInfo,const char *>"
+kin,0x00407060,template,2,104,52,2,1 46,"pfvector<BallAdd,const char *>::pfvector<BallAdd,const char *>"
+kin,0x00407380,template,2,454,224,1,1,"pfvector<BallAdd,const char *>::SetN"
+kin,0x00407930,template,5,1382,1098,4,1 97 127 130,"pfvector<FlatClothingInfo::BallDrawInfo,const char *>::SetN"
+kin,0x00407C80,template,2,58,29,2,1 43,pfvector_base<bool>::_construct
+kin,0x00407CB0,template,35,1050,1020,20,1 43 46 48 54-56 59 64 69 73 75 86-87 94 109 128 142 145 156,pfvector_base<int>::_deallocate
+kin,0x00407CD0,template,7,1317,1116,6,1 43 56 69 136 145,"pfvector<int,const char *>::SetN"
+kin,0x00407D90,template,4,813,606,4,1 72 97 134,"pfvector<TextureLookup,const char *>::Allocate"
+kin,0x00407E60,template,2,98,49,1,1,pfvector_base<TextureLookup>::_construct
+kin,0x00407EE0,template,13,796,726,9,1 36 73 108 124 127 139 151 159,pfvector_base<TextureLookup>::_deallocate
+kin,0x00408470,template,14,503,453,9,1 36 43 49 55-56 59 131 145,pfvector_base<LinezInfo>::_construct
+kin,0x004084B0,template,6,316,260,4,1 42 56 128,pfvector_base<LinezInfo>::_copy
+kin,0x00408A10,template,4,570,421,4,1 3 84 97,pfvector_base<FlatClothingInfo::BallDrawInfo>::_construct
+kin,0x00408AB0,template,5,190,152,5,1 46 97 118 134,pfvector_base<FlatClothingInfo::BallDrawInfo>::_destruct
+kin,0x00408AE0,template,4,236,177,3,1 46 118,pfvector_base<FlatClothingInfo::BallDrawInfo>::_deallocate
+kin,0x00408B20,template,5,596,471,3,1 74 142,"pfvector<FlatClothingInfo::LineDrawInfo,const char *>::SetSize"
+kin,0x00408BA0,template,3,640,416,2,1 74,"pfvector<FlatClothingInfo::LineDrawInfo,const char *>::AppendAllocate"
+kin,0x00408D30,template,2,374,180,2,1 147,"pfvector<LinezInfo,const char *>::Allocate"
+kin,0x00408DF0,template,2,441,209,2,1 147,"pfvector<LinezInfo,const char *>::AppendAllocate"
+kin,0x00408ED0,template,5,925,692,5,1 46 59 134 156,"pfvector<AddClothingInfo::ExtraInfo,const char *>::AppendAllocate"
+kin,0x00408FD0,template,14,566,520,11,1 56 69 73 75 86-87 97 136 145 156,pfvector_base<AddClothingInfo::ExtraInfo>::_copy
+kin,0x00409020,template,3,534,351,2,1 74,"pfvector<BallAdd,const char *>::Allocate"
+kin,0x00409370,template,22,878,836,16,1 36 51 73 86 88 97 101 108 124 127 130 137-139 151,pfvector_base<FlatClothingInfo>::_destruct
+kin,0x00409780,template,8,1272,1113,7,1 46 64 75 115 130 142,"pfvector<ClothingInfo *,const char *>::AppendAllocate"
+kin,0x004098A0,template,3,392,258,3,1 127 137,pfvector_base<ClothingSpec>::_construct
+kin,0x00409930,deleting destructor,2,94,43,2,1 76,TextureLookup::scalar deleting dtor
+kin,0x00409A60,template,43,2365,2310,27,1 3 36 43 51 54-56 59 69 72-74 85-88 97 115 118 127 130 134 138 142 147 156,"pfvector<TextureLookup,const char *>::GrowSize"
+kin,0x00409AA0,template,6,880,728,6,1 51 72 85 97 134,"pfvector<TextureLookup,const char *>::SetSize"
+kin,0x00409CC0,template,2,250,122,2,1 56,"pfvector<LinezInfo,const char *>::SetSize"
+kin,0x00409D40,template,2,286,143,2,1 97,"pfvector<AddClothingInfo::ExtraInfo,const char *>::Allocate"
+kin,0x00409E90,template,2,919,442,1,1,"pfvector<FlatClothingInfo,const char *>::Allocate"
+kin,0x0040A630,template,2,178,89,2,1 97,"pfvector<AddClothingInfo::ExtraInfo,const char *>::SetSize"
+kin,0x0040A7B0,other,7,175,150,5,1 36 44 123 134,SafeDelete
+kin,0x0040CB70,other,2,538,253,1,2,CDxSound::Play
+kin,0x0040FD20,template,12,1680,1540,10,3 46 48 60 73 104 118 130 156 159,"pfvector<int,const char *>::Allocate"
+kin,0x0040FDB0,template,3,393,262,3,3 46 129,"pfvector<const char *,const char *>::Copy"
+kin,0x004100E0,template,3,519,321,3,3 88 142,"pfvector<XMemory,const char *>::SetSize"
+kin,0x00410190,template,6,791,652,6,3 42 51 73 85 97,pfvector_base<XMemory>::_construct
+kin,0x00410250,template,22,1892,1806,14,3 44 48 51 55 69 73 86-87 91 130 142 147 156,"pfvector<int,const char *>::SetSize"
+kin,0x00413980,other,2,600,244,1,6,XDrawPort::XFrameRect
+kin,0x00426D90,destructor,2,356,178,1,36,XBallGroupMaster::~XBallGroupMaster
+kin,0x00428490,destructor,2,831,397,1,36,XBallzDataBase::~XBallzDataBase
+kin,0x004291E0,destructor,12,1332,1221,9,36 54 73 75 86 124 131 147 159,XSmartObject::~XSmartObject
+kin,0x00430430,template,4,144,108,3,36 49 132,"pfarray<int,512>::Copy"
+kin,0x00430460,template,3,326,211,3,36 56 59,XTRefCountSmartPtr<XBallzDataBase *>::operator=
+kin,0x00430510,template,20,940,893,18,36 49 56 59 68 71 73 75 78 86 117 121 137 139 144 146 151 159,XTSmartPtr<XSprite *>::Detach
+kin,0x00430540,template,14,1002,927,11,36 56 68 73 75 86 137-139 151 159,XTSmartPtr<XSprite *>::operator=
+kin,0x00430660,template,19,570,540,17,36 56 59 68 71 73 75 78 86 117 121 137 139 144 146 151 159,XTSmartPtr<XSprite *>::scalar deleting dtor
+kin,0x00430680,template,20,700,665,18,36 49 56 59 68 71 73 75 78 86 117 121 137 139 144 146 151 159,XTSmartPtr<XSprite *>::~XTSmartPtr<XSprite *>
+kin,0x00430700,template,3,676,450,3,36 46 59,"pfvector<XPointRot3_16,const char *>::SetN"
+kin,0x00430980,template,2,361,180,2,36 46,"pfvector<XPointRot3_16,const char *>::Allocate"
+kin,0x00430A80,template,7,1835,1569,6,36 68 74 101 124 151,"pfvector<XTSmartPtr<XSprite *>,const char *>::Allocate"
+kin,0x00430B90,template,11,836,759,10,36 68 71 73 75 118 124 138 151 159,pfvector_base<XTSmartPtr<XSprite *>>::_construct
+kin,0x00430C20,template,5,1017,807,5,36 74 115 118 138,"pfvector<XTSmartPtr<XSprite *>,const char *>::SetSize"
+kin,0x00439010,destructor,89,2759,2728,10,42 76 78-79 81-83 86-88,XDownload::~XDownload
+kin,0x00439CB0,template,2,54,27,1,43,"pfarray<pfvector<char,const char *>,8>::pfarray<pfvector<char,const char *>,8>"
+kin,0x00439CD0,template,3,78,52,1,43,"pfvector<char,const char *>::default ctor closure"
+kin,0x0043E6C0,template,4,779,579,4,43 46 56 62,"pfvector<char,const char *>::SetN"
+kin,0x0043EB20,template,2,186,93,2,43 46,"pfvector<unsigned char,const char *>::SetSize"
+kin,0x0043EB80,template,2,72,36,2,43 46,pfvector_base<char>::_copy
+kin,0x0043EC20,template,7,182,156,6,44 56 97 131 142 156,pfvector_unsafe<Filmstrip::Data *>::~Data *>
+kin,0x00443CF0,template,4,172,129,3,44 64 139,pfvector_unsafe<Filmstrip::Data *>::Data *>
+kin,0x00443D20,template,3,171,114,3,44 97 156,pfvector_unsafe<Filmstrip::Data *>::Remove
+kin,0x00444FD0,destructor,2,377,150,1,46,XFurInfo::~XFurInfo
+kin,0x00446550,template,2,180,90,1,46,"pfvector<int,const char *>::pfvector<int,const char *>"
+kin,0x00446E50,template,4,284,210,2,46 59,pfvector_base<XFurInfo::AreaInfo>::_construct
+kin,0x00447500,template,2,126,60,2,46 55,pfvector_base<XFurInfo::PBInfo>::_copy
+kin,0x00448410,"goal, plan or state",229,21297,21204,3,48 87-88,XLibraryListLarge::Clone
+kin,0x0044CD70,other,3,83,52,2,49 157,Linez::SOneStrSet::operator=
+kin,0x0044F790,constructor,5,152,112,5,49 73 128 139 141,TextureInfo::TextureInfo
+kin,0x0044F7C0,template,3,90,60,3,49 59 134,"pfarray<int,512>::Set"
+kin,0x0044F7F0,template,4,654,486,4,49 56 59 68,XTRefCountSmartPtr<XBallzDataBase *>::~XTRefCountSmartPtr<XBallzDataBase *>
+kin,0x0044F950,template,4,120,90,4,49 56 59 68,XTRefCountSmartPtr<XBallzDataBase *>::scalar deleting dtor
+kin,0x0044FB60,destructor,2,377,170,2,49 134,Clothing::~Clothing
+kin,0x004530E0,constructor,7,271,216,5,54 97 109 129-130,FindFiles::FindFiles
+kin,0x00453110,destructor,9,320,279,6,54 97 109 117 125 129,FindFiles::~FindFiles
+kin,0x00454E80,other,10,482,423,8,54 73 75 86 124 131 147 159,PetzMatch::Clone
+kin,0x00456210,template,9,1557,1384,5,55 75 87 91 130,"pfvector<long,const char *>::Append"
+kin,0x00456DB0,destructor,3,319,212,3,56 71 156,XRegion::~XRegion
+kin,0x0045D240,other,2,438,192,2,56 117,XSprite::SetHoldPoint
+kin,0x00465530,destructor,3,553,348,3,59 133 136,XPhenotype::AncestorList::~AncestorList
+kin,0x00467510,other,2,1482,695,1,61,XSound::XSoundPlay
+kin,0x0046C520,constructor,2,144,72,1,67,mystring::mystring
+kin,0x0046C800,other,2,196,97,1,67,mystring::operator=
+kin,0x0046E4C0,constructor,4,416,294,3,69 127 156,VoiceRec::VoiceRec
+kin,0x00471D70,template,3,78,52,3,71 118 138,pfvector_safe<WMTimerClient *>::~pfvector_safe<WMTimerClient *>
+kin,0x00481A90,constructor,2,53,25,2,73 142,TaggedCommentInfo::TaggedCommentInfo
+kin,0x00484070,destructor,4,236,177,2,73 139,AllCommentInfo::~AllCommentInfo
+kin,0x0048AD90,template,2,348,171,2,73 84,"pfvector<TaggedCommentInfo,const char *>::SetSize"
+kin,0x0048B060,other,4,1436,1077,2,73 86,RealGetAlpoList
+kin,0x0048DB40,template,4,1112,816,4,74-75 127 151,"pfvector<XTSmartPtr<PetzInfo *>,const char *>::AppendAllocate"
+kin,0x00491680,constructor,78,1950,1925,16,76 78-79 81-83 86 91 93 96 107 110-111 113 116 140,StatePreStalking::StatePreStalking
+kin,0x004916A0,"goal, plan or state",78,6630,6545,16,76 78-79 81-83 86 91 93 96 107 110-111 113 116 140,StatePreStalking::Clone
+kin,0x00491780,constructor,297,7425,7400,20,76 78-79 81-83 85-86 91 93 96 99 101 104 107 110-111 113 116 140,StatePreStalking::StatePreStalking
+kin,0x00493AA0,destructor,6,495,412,5,78 84-85 88 139,BehaviorToken::~BehaviorToken
+kin,0x00494D70,template,3,310,201,3,78 84 139,XTSmartPtr<AlpoSprite *>::XTSmartPtr<AlpoSprite *>
+kin,0x0049B050,constructor,3,722,474,3,84-85 88,EmotionToken::EmotionToken
+kin,0x0049B1D0,constructor,3,925,606,2,84 97,EmotionManager::EmotionManager
+kin,0x0049CA50,destructor,2,255,126,2,85 139,PlanVariablesType::~PlanVariablesType
+kin,0x004A0490,"goal, plan or state",2,4913,2182,2,86 92,StateMetascript::Execute
+kin,0x004A8110,other,2,64,32,2,86 94,GetAlpoList
+kin,0x004B0530,other,2,78,39,2,87 124,Plan::operator==
+kin,0x004B6900,constructor,2,352,167,1,88,InteractionToken::InteractionToken
+kin,0x004B6AC0,constructor,3,684,436,1,88,InteractionToken::InteractionToken
+kin,0x004B6C00,"goal, plan or state",4,776,531,1,88,InteractionToken::operator=
+kin,0x004B6F90,"goal, plan or state",2,225,110,1,88,BehaviorToken::Initialize
+kin,0x004B70C0,constructor,2,411,167,1,88,PlanToken::PlanToken
+kin,0x004B8730,constructor,9,598,528,2,88 92,Plan::Plan
+kin,0x004B87A0,other,2,240,118,2,88 92,Plan::Clone
+kin,0x004B8B00,destructor,2,570,256,2,88 151,GoalManager::~GoalManager
+kin,0x004CCEB0,constructor,2,86,42,1,97,Personality::Personality
+kin,0x004CDE90,other,2,205,96,1,97,Personality::SetTemporaryAffinity
+kin,0x004CDF00,other,2,171,79,1,97,Personality::ResetAffinity
+kin,0x004CF740,constructor,7,1554,1323,2,97 127,BehaviorDescriptor::BehaviorDescriptor
+kin,0x004D0850,constructor,2,116,47,1,97,SpriteIdentifier::SpriteIdentifier
+kin,0x004D0880,other,2,116,47,1,97,SpriteIdentifier::operator=
+kin,0x004D0B50,constructor,4,472,326,2,97 129,AssociationKey::AssociationKey
+kin,0x004D0BF0,"goal, plan or state",2,292,142,1,97,AssociationKey::operator=
+kin,0x004D10E0,other,2,156,78,2,97 130,BehaviorDescriptor::StreamOut
+kin,0x004D12B0,other,3,255,160,1,97,AssociationKey::StreamOut
+kin,0x004D1300,"goal, plan or state",2,376,177,1,97,AssociationKey::StreamIn
+kin,0x004D1600,other,3,132,76,2,97 135,SpriteIdentifier::StreamOut
+kin,0x004D1630,other,2,76,38,1,97,SpriteIdentifier::StreamIn
+kin,0x004D21B0,template,2,610,289,1,97,"pfvector<SpriteKey,const char *>::AppendAllocate"
+kin,0x004D3F50,constructor,215,7681,7620,3,99 101 104,GoalActNeglected::GoalActNeglected
+kin,0x004D3FB0,"goal, plan or state",3,655,426,1,99,GoalActNeglected::Execute
+kin,0x004D40E0,"goal, plan or state",6,288,240,1,99,GoalAdoptionKitFaceoff::Execute
+kin,0x004D4160,"goal, plan or state",17,4566,4272,1,99,GoalAdultAndChildTogether::Filter
+kin,0x004D5510,"goal, plan or state",5,320,256,1,99,GoalBondWithBuddy::Execute
+kin,0x004D55B0,"goal, plan or state",5,1791,1351,1,99,GoalBringSpriteToSprite::Execute
+kin,0x004D5870,"goal, plan or state",2,3008,1384,1,99,GoalBurySprite::Filter
+kin,0x004D6440,"goal, plan or state",2,1609,786,1,99,GoalCatNap::Filter
+kin,0x004D78C0,"goal, plan or state",2,266,133,1,99,GoalChaseFlirt::Execute
+kin,0x004D92C0,"goal, plan or state",3,801,514,1,99,GoalDealWithEnemy::Filter
+kin,0x004D93D0,"goal, plan or state",2,304,128,1,99,GoalDealWithEnemy::Execute
+kin,0x004D94B0,"goal, plan or state",2,270,126,1,99,GoalDefendMe::Execute
+kin,0x004D9750,"goal, plan or state",8,440,385,1,99,GoalDefendToy::Execute
+kin,0x004DAC60,"goal, plan or state",4,261,194,1,99,GoalFierceInfant::Execute
+kin,0x004DC1E0,"goal, plan or state",2,372,186,1,99,GoalGivingGiftsTogether::Execute
+kin,0x004DC3A0,"goal, plan or state",2,545,263,1,99,GoalGoToSprite::Execute
+kin,0x004DCC40,constructor,4,219,162,1,99,GoalGreetPet::GoalGreetPet
+kin,0x004DCF60,"goal, plan or state",3,341,218,1,99,GoalGreetNewSpecies::Execute
+kin,0x004DD540,"goal, plan or state",4,2520,1848,1,99,GoalGroomCapturedSprite::Filter
+kin,0x004DD7B0,"goal, plan or state",2,1186,508,1,99,GoalGroomCapturedSprite::Execute
+kin,0x004DDF90,"goal, plan or state",3,1974,1277,1,99,GoalHoardSprites::Filter
+kin,0x004DF110,"goal, plan or state",2,458,213,1,99,GoalInBasket::Execute
+kin,0x004E1D90,"goal, plan or state",2,2493,1221,1,99,GoalNesting::Filter
+kin,0x004F1F00,"goal, plan or state",3,1127,710,1,101,PlanBringToyInShame::Execute
+kin,0x004F3540,"goal, plan or state",3,1631,1062,1,101,PlanCatFight::Execute
+kin,0x004F37C0,"goal, plan or state",5,1076,839,1,101,PlanCatMoment::Execute
+kin,0x004F6570,"goal, plan or state",2,690,329,1,101,PlanEatCapturedSprite::Execute
+kin,0x004FDAD0,"goal, plan or state",2,746,331,1,101,PlanMetascript::Execute
+kin,0x00502E10,"goal, plan or state",2,1033,509,1,101,PlanRideOnSprite::Execute
+kin,0x0050BC70,"goal, plan or state",2,1654,757,1,104,PlanTrickBounceOnSprite::Execute
+kin,0x0050C380,"goal, plan or state",2,908,403,1,104,PlanTrickPerformLeftOrRight::Execute
+kin,0x00514860,other,2,970,485,2,108 124,RealGetAlpoList
+kin,0x0051EE60,template,4,196,147,4,115 118 142 147,pfvector_base<Chromosome *>::_deletePointers
+kin,0x00522E60,other,2,170,82,2,117-118,AlpoSprite::PlaySoundIndex
+kin,0x00527AC0,other,2,215,104,1,118,Area::AdjustNormalOrigin
+kin,0x00528BB0,deleting destructor,2,102,51,1,118,DownloadArea::scalar deleting dtor
+kin,0x005297D0,other,2,138,68,2,118 120,DownloadArea::HandleWindozMessage
+kin,0x00529820,other,2,406,200,2,118 120,DownloadArea::MoveMyWindow
+kin,0x00529F60,constructor,11,2025,1828,9,118 139 153 165 175 184-186 192,TransitionArea::TransitionArea
+kin,0x0052AD40,other,2,194,97,2,119-120,Area_Transitory::GetMaxWindowSize
+kin,0x0052AFA0,other,3,175,112,3,119 121 138,Area_Fullscreen::RealInitArea
+kin,0x0052B320,constructor,13,2734,2491,13,120 126 149-150 161 168 173 177 180 186-187 189 192,Area_Playpen::Area_Playpen
+kin,0x0052BC20,destructor,3,126,84,2,121 138,Area_Transitory::~Area_Transitory
+kin,0x00532990,constructor,3,419,273,1,125,TextInfo::TextInfo
+kin,0x00532B90,other,2,156,69,1,125,TextInfo::StreamIn
+kin,0x00533FA0,constructor,2,289,141,1,127,DictionaryWordToken::DictionaryWordToken
+kin,0x00534190,other,2,485,241,1,127,DictionaryWordToken::Clear
+kin,0x00534360,other,2,102,46,1,127,DictionaryWordToken::operator==
+kin,0x00535E70,template,2,458,202,2,127 137,"pfvector<VoiceRecWordToken,const char *>::Allocate"
+kin,0x00536500,template,2,396,194,1,127,pfvector_base<DictionaryWordToken>::_construct
+kin,0x00536750,template,2,319,144,2,127 130,"pfvector<VoiceRecWordToken,const char *>::SetSize"
+kin,0x005379B0,template,2,78,39,2,128 147,pfvector_base<PetzFindStruct>::_construct
+kin,0x00537E90,other,2,261,123,1,129,DramaVariableToken::GetUrgencyOfOccuring
+kin,0x005387A0,other,3,900,600,1,130,BehaviorChromosome::Clone
+kin,0x00538A10,constructor,2,921,448,1,130,Genome::Genome
+kin,0x00539820,constructor,4,952,714,1,130,Chromosome::Chromosome
+kin,0x0053A0D0,other,2,162,71,1,130,Allele::StreamIn
+kin,0x0053A910,constructor,2,612,306,1,130,BehaviorChromosome::BehaviorChromosome
+kin,0x00546CE0,template,2,226,113,2,136 151,pfvector_base<XTSmartPtr<AlpoSprite *>>::_copy
+kin,0x00548160,other,2,384,183,2,137 139,MouseSprite::NewState
+kin,0x00548350,other,2,56,28,2,137 155,MouseSprite::Draw
+kin,0x00548FE0,template,3,180,120,3,138 142 151,pfvector_safe<XTSmartPtr<Area *>>::~pfvector_safe<XTSmartPtr<Area *>>
+kin,0x00549A00,constructor,3,538,348,3,138 155 172,Area_Transitory::Area_Transitory
+kin,0x00558380,destructor,2,238,118,1,143,WatchWindow::~WatchWindow
+kin,0x005595B0,toy or prop,6,222,171,6,144-147 152 180,Sprite_Adpt::RunUpdate
+kin,0x005597D0,toy or prop,2,68,34,2,144 146,Sprite_Adpt::PickLoadPetz
+kin,0x0055A500,toy or prop,2,82,41,2,144 150,Sprite_Adpt::GetButtIndex
+kin,0x0055A9D0,constructor,2,616,285,2,145 148,Sprite_Cabn::Sprite_Cabn
+kin,0x0055B210,toy or prop,2,689,338,2,145-146,Sprite_Cabn::GetDropTest
+kin,0x0055B370,toy or prop,2,2586,1248,2,145-146,Sprite_Cabn::MoveAlpoInside
+kin,0x0055BC90,toy or prop,2,158,79,2,145-146,Sprite_Cabn::AddAlpoExtraCode
+kin,0x0055F790,constructor,2,1392,696,2,147 152,Sprite_CClo::Sprite_CClo
+kin,0x0055FA90,destructor,2,772,386,2,147 152,Sprite_CClo::~Sprite_CClo
+kin,0x0055FE00,toy or prop,2,536,268,2,147 152,Sprite_CClo::RunAlways
+kin,0x0055FF10,toy or prop,2,2968,1484,2,147 152,Sprite_CClo::RunClicks
+kin,0x00560500,toy or prop,2,1174,587,2,147 152,Sprite_CClo::FixRects
+kin,0x00560750,toy or prop,8,1796,1555,8,147 152 161 177 182 186-187 192,Sprite_CClo::GetDropTest
+kin,0x00560850,toy or prop,2,688,344,2,147 152,Sprite_CClo::MoveAlpoInside
+kin,0x00561140,toy or prop,2,1992,995,2,147 152,Sprite_CClo::Draw
+kin,0x00567B10,destructor,32,4652,4432,25,155 160-161 164-167 170 172 174-179 184-189 191-193 195,ToySprite::~ToySprite
+kin,0x00567C10,toy or prop,5,1796,1340,4,155 162 170 174,ToySprite::InitToyResources
+kin,0x00567DE0,toy or prop,4,112,84,4,155 179 181 194,ToySprite::RunUpdate
+kin,0x00568420,toy or prop,4,100,75,4,155 163 190 194,ToySprite3D::GetRestingZ
+kin,0x0056F9C0,constructor,8,1730,1494,8,160 163 166-167 176 178 181 188,Sprite_Ball::Sprite_Ball
+kin,0x0056FFC0,toy or prop,2,88,44,2,161 186,Sprite_Bask::GetInBasketPoint
+kin,0x0056FFF0,toy or prop,2,79,35,2,161 186,Sprite_Bask::GetCenterLipPoint
+kin,0x00570260,toy or prop,3,843,550,3,161 177 186,Sprite_Bask::PutStuffInShelf
+kin,0x005703E0,toy or prop,4,548,411,4,161 184-186,Sprite_Bask::RemInHostExtraCode
+kin,0x00570470,toy or prop,2,1303,638,2,161 186,Sprite_Bask::FixRects
+kin,0x00570810,toy or prop,2,940,462,2,161 186,Sprite_Bask::Draw
+kin,0x00570AF0,constructor,4,1012,747,4,162 171 174 191,Sprite_Balloon::Sprite_Balloon
+kin,0x005713B0,toy or prop,2,202,91,2,163 190,Sprite_Bone::GetRestingX
+kin,0x00571410,toy or prop,2,202,91,2,163 190,Sprite_Bone::GetRestingY
+kin,0x005714D0,toy or prop,4,333,249,4,163 181 190 194,Sprite_Bone::GetFreeBallToAttachTo
+kin,0x00571A00,toy or prop,2,255,123,2,164 184,Sprite_Bowl::RunUpdate
+kin,0x00571AB0,toy or prop,3,93,62,3,164 175 179,Sprite_Bowl::RunClicksDropped
+kin,0x00571AD0,toy or prop,2,184,92,2,164 179,Sprite_Bowl::SetUsed
+kin,0x00571B30,toy or prop,2,388,193,2,164 187,Sprite_Bowl::SetRush
+kin,0x00571C00,toy or prop,2,448,218,2,164 187,Sprite_Bowl::Eat
+kin,0x00571CE0,toy or prop,3,258,172,3,164 179 187,Sprite_Bowl::GetEatOffset
+kin,0x00571DE0,toy or prop,2,72,36,2,164 179,Sprite_Bowl::RemInHostExtraCode
+kin,0x00572BF0,destructor,4,1539,1131,3,168 171 182,Sprite_Cloc::~Sprite_Cloc
+kin,0x00572D70,toy or prop,2,257,121,2,168 171,Sprite_Cloc::InitToyExtraCode
+kin,0x005731A0,toy or prop,2,138,69,2,168 183,Sprite_Cloc::RemInHostExtraCode
+kin,0x00573A10,constructor,2,516,258,1,169,Sprite_Clot_Flat::Sprite_Clot_Flat
+kin,0x00573B80,destructor,2,517,216,1,169,Sprite_Clot_Flat::~Sprite_Clot_Flat
+kin,0x00573D60,toy or prop,2,260,130,1,169,Sprite_Clot_Flat::RunClicksDropped
+kin,0x00576DF0,toy or prop,2,74,37,2,172 189,Sprite_Danc::SetShouldIBeDeleted
+kin,0x005791C0,toy or prop,2,224,99,2,177 182,Sprite_Hole::MoveAlpoInside
+kin,0x00579230,toy or prop,2,702,321,2,177 180,Sprite_Hole::FixRects
+kin,0x00579A60,constructor,4,928,685,4,179 182 189-190,Sprite_HotC::Sprite_HotC
+kin,0x0057A710,toy or prop,3,347,228,3,181 190 194,Sprite_Milk::GetHoldPoint
+kin,0x0057ABA0,toy or prop,2,192,96,1,182,Sprite_PBru::InitToyExtraCode
+kin,0x0057AC00,toy or prop,2,174,71,1,182,Sprite_PBru::RunUpdate
+kin,0x0057AC70,toy or prop,2,74,37,1,182,Sprite_PBru::SetUsed
+kin,0x0057ACF0,toy or prop,2,1526,738,1,182,Sprite_PBru::Paint
+kin,0x0057B1D0,constructor,2,560,258,2,182 194,Sprite_PCan::Sprite_PCan
+kin,0x0057BDA0,toy or prop,2,143,68,2,182 186,Sprite_PCan::MoveAwayFrameTo
+kin,0x0057C1F0,constructor,2,475,214,2,183 195,Sprite_Pict::Sprite_Pict
+kin,0x0057F920,toy or prop,2,64,32,2,187 192,Sprite_SBox::InitToyHostStuff
+kin,0x0057FA20,toy or prop,2,284,142,2,187 192,Sprite_SBox::MoveAlpoInside
+kin,0x0057FAB0,toy or prop,2,96,48,2,187 192,Sprite_SBox::RemAlpoExtraCode
+kin,0x0057FAE0,toy or prop,2,866,433,2,187 192,Sprite_SBox::FixRects
+joined,0x00401C10,destructor,12,850,760,6,1 84 97 127 130 142,ClothingInfo::~ClothingInfo
+joined,0x00401C70,deleting destructor,483,15216,15175,103,1 36 43-44 48-49 54 56 59 61-62 64 68 71 73 75-76 78-79 81-88 91-93 96-97 107 109-111 113 116-117 121 123-127 129-131 133 136-140 142 144-153 155 159-195,ClothingInfo::scalar deleting dtor
+joined,0x00401C90,very short,15,90,84,11,1 75 98 118 121 138 142 161 181 186 190,FlatClothingInfo::GetTag
+joined,0x00402030,very short,6,99,78,5,1 56 88 158 162,ClothingInfo::ClearBeingWorn
+joined,0x00402C30,template,57,1490,1462,30,1 36 43-44 46 48-49 54 56 59-60 64 69 71 73-75 86 97 115 118 128 131 134 136 138 142 145 147 156,FlatClothingInfo::BallDrawInfo::~BallDrawInfo
+joined,0x004032A0,other,2,58,29,2,1 36,XDLink::Detach
+joined,0x00403CC0,deleting destructor,10,502,450,8,1 49 118 120-121 131 138 142,myistrstream::scalar deleting dtor
+joined,0x00403CF0,other,2,45,21,2,1 142,myistrstream::vbase dtor
+joined,0x00403D10,destructor,2,12,6,2,1 142,myistrstream::~myistrstream
+joined,0x00404F20,template,35,2099,2027,22,1 36 46 72-73 79 84 86 88 97 101 118 124 127 130 134 137-139 141-142 151,pfvector_unsafe<FlatClothingInfo>::~pfvector_unsafe<FlatClothingInfo>
+joined,0x004063E0,very short,85,85,84,47,1-2 4 11 13 30-32 36 43-44 49 54-56 59 61 68 71 73 75 78 86 90 93 97 104 106 109 112 117-118 121 124 127 130 137-139 141 144 146 151 155-156 159 172,dprintf
+joined,0x004064D0,template,24,855,811,21,1 36 49 56 59 68 71 73 75 78 86 97 117 121 124 137 139 144 146 151 159,XDLink::~XDLink
+joined,0x00406500,destructor,12,87,79,11,1 37 43 49 56 67 73 85 88 130 139,XLibraryList::~XLibraryList
+joined,0x00406510,deleting destructor,9,288,256,9,1 37 43 49 73 85 88 130 139,XLibraryList::scalar deleting dtor
+joined,0x00406590,template,24,1032,989,15,1 36 44 46 56 59 62 64 75 86 131 138-139 142 156,"pfvector<int,const char *>::pfvector<int,const char *>"
+joined,0x004065E0,very short,6,36,29,6,1 49 56 118 137 183,XLibraryListSmall::GetInstanceList
+joined,0x00406790,template,9,550,481,6,1 3 36 59 127 134,"pfvector<TextureLookup,const char *>::SetNull"
+joined,0x004067E0,template,8,368,322,6,1 46 49 59 130 139,"pfvector<PaintBallInfo,const char *>::pfvector<PaintBallInfo,const char *>"
+joined,0x00406D60,other,4,94,69,4,1 49 64 134,TextureLookup::Clear
+joined,0x00406E00,template,2,98,49,2,1 134,"pfvector<FlatClothingInfo::LineDrawInfo,const char *>::LineDrawInfo,const char *>"
+joined,0x00406E40,template,2,229,113,1,1,"pfvector<FlatClothingInfo::LineDrawInfo,const char *>::LineDrawInfo,const char *>"
+joined,0x00406FE0,template,3,279,182,3,1 46 156,"pfvector<AddClothingInfo::ExtraInfo,const char *>::ExtraInfo,const char *>"
+joined,0x00407060,template,2,104,52,2,1 46,"pfvector<BallAdd,const char *>::pfvector<BallAdd,const char *>"
+joined,0x00407380,template,2,454,224,1,1,"pfvector<BallAdd,const char *>::SetN"
+joined,0x00407490,template,9,90,80,7,1 49 56 64 94 143 147,"pfvector<ClothingInfo *,const char *>::SetNull"
+joined,0x00407930,template,5,1382,1098,4,1 97 127 130,"pfvector<FlatClothingInfo::BallDrawInfo,const char *>::SetN"
+joined,0x00407C80,template,2,58,29,2,1 43,pfvector_base<bool>::_construct
+joined,0x00407CA0,template,92,276,273,41,1 36 43 46 49 54-55 59-60 62 65 68-69 71 73-75 83 85 87-88 97 99 101 109 117-118 124 126-127 130-131 136-139 142 147 155 166 172,pfvector_base<bool>::_destruct
+joined,0x00407CB0,template,35,1050,1020,20,1 43 46 48 54-56 59 64 69 73 75 86-87 94 109 128 142 145 156,pfvector_base<int>::_deallocate
+joined,0x00407CD0,template,7,1317,1116,6,1 43 56 69 136 145,"pfvector<int,const char *>::SetN"
+joined,0x00407D90,template,4,813,606,4,1 72 97 134,"pfvector<TextureLookup,const char *>::Allocate"
+joined,0x00407E60,template,2,98,49,1,1,pfvector_base<TextureLookup>::_construct
+joined,0x00407EA0,template,5,245,196,5,1 115 118 142 147,pfvector_base<TextureLookup>::_destruct
+joined,0x00407EE0,template,13,796,726,9,1 36 73 108 124 127 139 151 159,pfvector_base<TextureLookup>::_deallocate
+joined,0x00408470,template,14,503,453,9,1 36 43 49 55-56 59 131 145,pfvector_base<LinezInfo>::_construct
+joined,0x004084B0,template,6,316,260,4,1 42 56 128,pfvector_base<LinezInfo>::_copy
+joined,0x00408A10,template,4,570,421,4,1 3 84 97,pfvector_base<FlatClothingInfo::BallDrawInfo>::_construct
+joined,0x00408AB0,template,5,190,152,5,1 46 97 118 134,pfvector_base<FlatClothingInfo::BallDrawInfo>::_destruct
+joined,0x00408AE0,template,4,236,177,3,1 46 118,pfvector_base<FlatClothingInfo::BallDrawInfo>::_deallocate
+joined,0x00408B20,template,5,596,471,3,1 74 142,"pfvector<FlatClothingInfo::LineDrawInfo,const char *>::SetSize"
+joined,0x00408BA0,template,3,640,416,2,1 74,"pfvector<FlatClothingInfo::LineDrawInfo,const char *>::AppendAllocate"
+joined,0x00408D30,template,2,374,180,2,1 147,"pfvector<LinezInfo,const char *>::Allocate"
+joined,0x00408DF0,template,2,441,209,2,1 147,"pfvector<LinezInfo,const char *>::AppendAllocate"
+joined,0x00408ED0,template,5,925,692,5,1 46 59 134 156,"pfvector<AddClothingInfo::ExtraInfo,const char *>::AppendAllocate"
+joined,0x00408FD0,template,14,566,520,11,1 56 69 73 75 86-87 97 136 145 156,pfvector_base<AddClothingInfo::ExtraInfo>::_copy
+joined,0x00409020,template,3,534,351,2,1 74,"pfvector<BallAdd,const char *>::Allocate"
+joined,0x00409370,template,22,878,836,16,1 36 51 73 86 88 97 101 108 124 127 130 137-139 151,pfvector_base<FlatClothingInfo>::_destruct
+joined,0x00409780,template,8,1272,1113,7,1 46 64 75 115 130 142,"pfvector<ClothingInfo *,const char *>::AppendAllocate"
+joined,0x004098A0,template,3,392,258,3,1 127 137,pfvector_base<ClothingSpec>::_construct
+joined,0x00409930,deleting destructor,2,94,43,2,1 76,TextureLookup::scalar deleting dtor
+joined,0x00409A40,template,20,340,323,16,1 3 46 48 56 60 68-69 73 86 104 130 136 142 147 156,pfvector_base<int>::_construct
+joined,0x00409A60,template,43,2365,2310,27,1 3 36 43 51 54-56 59 69 72-74 85-88 97 115 118 127 130 134 138 142 147 156,"pfvector<TextureLookup,const char *>::GrowSize"
+joined,0x00409AA0,template,6,880,728,6,1 51 72 85 97 134,"pfvector<TextureLookup,const char *>::SetSize"
+joined,0x00409B80,deleting destructor,147,1602,1591,59,1 36 44 56 62 117-118 123 126 137 139 142 144-153 155 160-195,XLibraryListSmall::vector deleting dtor
+joined,0x00409CC0,template,2,250,122,2,1 56,"pfvector<LinezInfo,const char *>::SetSize"
+joined,0x00409D40,template,2,286,143,2,1 97,"pfvector<AddClothingInfo::ExtraInfo,const char *>::Allocate"
+joined,0x00409E90,template,2,919,442,1,1,"pfvector<FlatClothingInfo,const char *>::Allocate"
+joined,0x0040A630,template,2,178,89,2,1 97,"pfvector<AddClothingInfo::ExtraInfo,const char *>::SetSize"
+joined,0x0040A7B0,other,7,175,150,5,1 36 44 123 134,SafeDelete
+joined,0x0040CB70,other,2,538,253,1,2,CDxSound::Play
+joined,0x0040E840,destructor,25,125,120,23,2 43 59 61 121 123 126 128 132 137-139 148-150 153 155 163 173 180-181 190 194,CDxSound::CSoundInfo::~CSoundInfo
+joined,0x0040FD20,template,12,1680,1540,10,3 46 48 60 73 104 118 130 156 159,"pfvector<int,const char *>::Allocate"
+joined,0x0040FDB0,template,3,393,262,3,3 46 129,"pfvector<const char *,const char *>::Copy"
+joined,0x004100E0,template,3,519,321,3,3 88 142,"pfvector<XMemory,const char *>::SetSize"
+joined,0x00410190,template,6,791,652,6,3 42 51 73 85 97,pfvector_base<XMemory>::_construct
+joined,0x00410250,template,22,1892,1806,14,3 44 48 51 55 69 73 86-87 91 130 142 147 156,"pfvector<int,const char *>::SetSize"
+joined,0x00410B20,destructor,2,168,84,1,4,CWave::~CWave
+joined,0x00411340,very short,13,168,153,6,4 56 117 133 145 164,CWave::SetBitsPerSample
+joined,0x00412290,other,2,198,99,1,5,lread
+joined,0x00413980,other,2,600,244,1,6,XDrawPort::XFrameRect
+joined,0x00417A00,jpeg library,2,56,28,1,8,jpeg_alloc_quant_table
+joined,0x00417C10,very short,4,48,36,2,9 61,jpeg_destroy_decompress
+joined,0x00417F10,jpeg library,2,138,69,1,9,jpeg_input_complete
+joined,0x004186E0,very short,4,56,39,4,11 16 32 44,init_source
+joined,0x00418E40,very short,21,63,60,13,12 30 42 61 104 117-118 137 139 142 155 190 194,dummy_consume_data
+joined,0x004206E0,template,2,19,8,2,23 49,fullsize_upsample
+joined,0x00422C80,jpeg library,2,208,104,1,29,request_virt_sarray
+joined,0x004234F0,very short,2,30,15,1,30,jpeg_get_small
+joined,0x00423500,very short,4,52,39,2,30 42,jpeg_free_small
+joined,0x00423530,very short,44,246,239,25,30 37 40 43 48-49 56 65 67-68 75 88 92 117-118 124 127 130 136-137 139 164 172 182 187,jpeg_mem_available
+joined,0x00423540,jpeg library,2,40,20,2,30-31,jpeg_open_backing_store
+joined,0x00426D90,destructor,2,356,178,1,36,XBallGroupMaster::~XBallGroupMaster
+joined,0x00428490,destructor,2,831,397,1,36,XBallzDataBase::~XBallzDataBase
+joined,0x004291E0,destructor,12,1332,1221,9,36 54 73 75 86 124 131 147 159,XSmartObject::~XSmartObject
+joined,0x0042EF30,very short,43,161,156,30,36 80 117-118 120 123-124 126 137 139 144-153 155 161 169 173 177 180 186-187 189 192,XBallzData::_AmIChild
+joined,0x0042EF40,very short,36,108,105,9,36 56 117-118 121 137-139 155,XBallzDataBase::_AmIChild
+joined,0x004303E0,template,2,6,3,2,36 50,"XTVector3<long,long>::XTVector3<long,long>"
+joined,0x00430430,template,4,144,108,3,36 49 132,"pfarray<int,512>::Copy"
+joined,0x00430460,template,3,326,211,3,36 56 59,XTRefCountSmartPtr<XBallzDataBase *>::operator=
+joined,0x00430510,template,20,940,893,18,36 49 56 59 68 71 73 75 78 86 117 121 137 139 144 146 151 159,XTSmartPtr<XSprite *>::Detach
+joined,0x00430540,template,14,1002,927,11,36 56 68 73 75 86 137-139 151 159,XTSmartPtr<XSprite *>::operator=
+joined,0x00430590,template,11,242,220,8,36 59 88 124 132 139 144 146,XTSmartPtr<XSprite *>::XTSmartPtr<XSprite *>
+joined,0x00430700,template,3,676,450,3,36 46 59,"pfvector<XPointRot3_16,const char *>::SetN"
+joined,0x00430980,template,2,361,180,2,36 46,"pfvector<XPointRot3_16,const char *>::Allocate"
+joined,0x00430A80,template,7,1835,1569,6,36 68 74 101 124 151,"pfvector<XTSmartPtr<XSprite *>,const char *>::Allocate"
+joined,0x00430B90,template,11,836,759,10,36 68 71 73 75 118 124 138 151 159,pfvector_base<XTSmartPtr<XSprite *>>::_construct
+joined,0x00430C20,template,5,1017,807,5,36 74 115 118 138,"pfvector<XTSmartPtr<XSprite *>,const char *>::SetSize"
+joined,0x00430F60,very short,3,51,34,2,37 43,XBrain::InitBrain
+joined,0x004310E0,very short,13,144,131,8,37 39 42 45 56 80 117 123,XBrain::SetPeriodicity
+joined,0x00431310,very short,2,38,19,1,37,XBrain::StreamOut
+joined,0x00431440,other,2,522,261,2,38 41,XBallzData::CatzModifyRawBallzData
+joined,0x00431550,other,2,826,410,2,38 41,XBallzData::CatzUpdateAlignmentList
+joined,0x004338E0,other,2,816,408,2,38 41,XBallzData::CatzEnlargeHead
+joined,0x00433C10,other,2,1934,949,2,38 41,XBallzData::CatzEnlargeFeet
+joined,0x00434F90,constructor,4,64,48,4,40 42 46 97,XDib::XDib
+joined,0x00434FA0,destructor,2,90,45,1,40,XDib::~XDib
+joined,0x00439010,destructor,89,2759,2728,10,42 76 78-79 81-83 86-88,XDownload::~XDownload
+joined,0x00439CA0,template,5,83,64,3,43 49 141,"pfarray<pfvector<char,const char *>,8>::~pfarray<pfvector<char,const char *>,8>"
+joined,0x00439CB0,template,2,54,27,1,43,"pfarray<pfvector<char,const char *>,8>::pfarray<pfvector<char,const char *>,8>"
+joined,0x00439CD0,template,3,78,52,1,43,"pfvector<char,const char *>::default ctor closure"
+joined,0x0043E680,very short,4,84,60,2,43 117,XDrawPort::GetSize
+joined,0x0043E6C0,template,4,779,579,4,43 46 56 62,"pfvector<char,const char *>::SetN"
+joined,0x0043E880,very short,2,32,16,2,43 117,XAbstractDraw::GetOrigin
+joined,0x0043EB20,template,2,186,93,2,43 46,"pfvector<unsigned char,const char *>::SetSize"
+joined,0x0043EB80,template,2,72,36,2,43 46,pfvector_base<char>::_copy
+joined,0x0043F670,very short,8,84,73,3,44 118 139,Filmstrip::StInfoLocker::~StInfoLocker
+joined,0x0043F770,other,2,216,108,1,44,Filmstrip::GetBounds
+joined,0x0043FBF0,other,2,56,27,1,44,Filmstrip::Reset
+joined,0x00443D20,template,3,171,114,3,44 97 156,pfvector_unsafe<Filmstrip::Data *>::Remove
+joined,0x00444110,very short,2,31,14,1,45,Fudger::SetDriftTarget
+joined,0x00444FD0,destructor,2,377,150,1,46,XFurInfo::~XFurInfo
+joined,0x00445DB0,very short,2,33,15,2,46 117,XFurInfo::SetRampBaseIndex
+joined,0x00446550,template,2,180,90,1,46,"pfvector<int,const char *>::pfvector<int,const char *>"
+joined,0x00446E50,template,4,284,210,2,46 59,pfvector_base<XFurInfo::AreaInfo>::_construct
+joined,0x00447500,template,2,126,60,2,46 55,pfvector_base<XFurInfo::PBInfo>::_copy
+joined,0x00448410,"goal, plan or state",229,21297,21204,3,48 87-88,XLibraryListLarge::Clone
+joined,0x00448A10,very short,4,39,26,4,49 71 129 134,Linez::GetRandSeed
+joined,0x0044CD70,other,3,83,52,2,49 157,Linez::SOneStrSet::operator=
+joined,0x0044F760,very short,3,30,20,1,49,BallAddRef_fuzz::operator()
+joined,0x0044F790,constructor,5,152,112,5,49 73 128 139 141,TextureInfo::TextureInfo
+joined,0x0044F7C0,template,3,90,60,3,49 59 134,"pfarray<int,512>::Set"
+joined,0x0044F7F0,template,4,654,486,4,49 56 59 68,XTRefCountSmartPtr<XBallzDataBase *>::~XTRefCountSmartPtr<XBallzDataBase *>
+joined,0x0044FB60,destructor,2,377,170,2,49 134,Clothing::~Clothing
+joined,0x00452D50,other,2,44,22,1,52,CDataFile::SetInstPFBool
+joined,0x004530E0,constructor,7,271,216,5,54 97 109 129-130,FindFiles::FindFiles
+joined,0x00453110,destructor,9,320,279,6,54 97 109 117 125 129,FindFiles::~FindFiles
+joined,0x00453140,very short,5,25,20,4,54 73 75 137,FindFiles::FoundFileProgress
+joined,0x004532D0,other,2,114,55,1,54,FindFiles::GetFoundFileName
+joined,0x00454E80,other,10,482,423,8,54 73 75 86 124 131 147 159,PetzMatch::Clone
+joined,0x00454F40,very short,9,120,105,8,54 73 120-121 124 131 138 147,PetzMatch::Test
+joined,0x00456210,template,9,1557,1384,5,55 75 87 91 130,"pfvector<long,const char *>::Append"
+joined,0x00456C90,template,2,266,133,1,56,"DualArray<ActionInfo,100000>::~DualArray<ActionInfo,100000>"
+joined,0x00456DB0,destructor,3,319,212,3,56 71 156,XRegion::~XRegion
+joined,0x00457170,very short,2,26,13,2,56 85,ScriptSprite::RestoreFromClone
+joined,0x00457580,very short,2,22,11,1,56,ScriptSprite::GetOtherPetPtr_NoNull
+joined,0x004591B0,other,2,60,30,1,56,ScriptSprite::IsCued
+joined,0x0045D170,very short,4,29,21,2,56 118,XSprite::GetLevitateRect
+joined,0x0045D180,other,4,211,155,4,56 62 86 117,XSprite::GetDrawPoint
+joined,0x0045D240,other,2,438,192,2,56 117,XSprite::SetHoldPoint
+joined,0x0045D460,very short,29,202,194,9,56 60 85 117 137 139 142 164 187,XSprite::GetShouldIBeDeleted
+joined,0x0045D500,very short,60,300,295,12,56 62 88 99 118 126 137 143 155 159 173 194,ScriptSprite::MapFromUBall
+joined,0x00463550,very short,2,33,15,2,59 165,XSex::SetBaseTexture
+joined,0x00463A90,other,2,188,94,1,59,XSex::MixPrimaryMarkingPaintBalls
+joined,0x00465530,destructor,3,553,348,3,59 133 136,XPhenotype::AncestorList::~AncestorList
+joined,0x00467510,other,2,1482,695,1,61,XSound::XSoundPlay
+joined,0x00467C00,other,6,120,100,1,61,XSound::XSoundPlay
+joined,0x00467D50,other,2,26,13,1,61,XSound::XSoundStopAll
+joined,0x00467D70,very short,9,45,40,6,61 117-118 137 139 159,XSound::XSoundQueue
+joined,0x0046C390,very short,2,40,20,1,66,CXRGBColor::operator=
+joined,0x0046C520,constructor,2,144,72,1,67,mystring::mystring
+joined,0x0046C800,other,2,196,97,1,67,mystring::operator=
+joined,0x0046CB20,other,2,336,168,1,67,mystring::LoadWOAssert
+joined,0x0046E4C0,constructor,4,416,294,3,69 127 156,VoiceRec::VoiceRec
+joined,0x0046E8A0,other,4,108,81,1,69,VoiceRec::MicOnCB
+joined,0x0046F530,other,2,294,147,1,69,VoiceRec::TurnMicOn
+joined,0x00475260,other,2,72,36,1,71,PetzApp::DoWM_LBUTTONDBLCLK
+joined,0x004752C0,other,2,166,83,1,71,PetzApp::DoWM_LBUTTONDOWN
+joined,0x00475380,other,2,90,45,1,71,PetzApp::DoWM_LBUTTONUP
+joined,0x0047A1D0,other,3,291,194,1,73,DoGeneralDialog
+joined,0x0047C690,constructor,3,72,48,3,73 86 94,Match::Match
+joined,0x00481A90,constructor,2,53,25,2,73 142,TaggedCommentInfo::TaggedCommentInfo
+joined,0x00481B00,destructor,221,2431,2420,2,73 87,TaggedCommentInfo::~TaggedCommentInfo
+joined,0x00482E00,very short,3,29,18,3,73 121 124,GetAscii
+joined,0x0048AD90,template,2,348,171,2,73 84,"pfvector<TaggedCommentInfo,const char *>::SetSize"
+joined,0x0048B060,other,4,1436,1077,2,73 86,RealGetAlpoList
+joined,0x0048DB40,template,4,1112,816,4,74-75 127 151,"pfvector<XTSmartPtr<PetzInfo *>,const char *>::AppendAllocate"
+joined,0x0048E1F0,other,16,1744,1635,1,75,PetSprite::BePaintedBySprite1
+joined,0x0048E350,other,3,357,238,1,75,PetSprite::BounceContactDockToSprite2
+joined,0x0048E550,other,3,114,76,1,75,PetSprite::BounceToRotation1
+joined,0x0048E5F0,other,3,378,252,1,75,PetSprite::CatFight2
+joined,0x0048E670,other,5,130,104,1,75,PetSprite::CatMoment0
+joined,0x0048E990,other,2,54,27,1,75,PetSprite::EyeTrackSprite1
+joined,0x0048F400,other,3,642,428,1,75,PetSprite::PlayCatAction4
+joined,0x0048F960,other,3,321,214,1,75,PetSprite::RideOnSprite1
+joined,0x00491680,constructor,78,1950,1925,16,76 78-79 81-83 86 91 93 96 107 110-111 113 116 140,StatePreStalking::StatePreStalking
+joined,0x004916A0,"goal, plan or state",78,6630,6545,16,76 78-79 81-83 86 91 93 96 107 110-111 113 116 140,StatePreStalking::Clone
+joined,0x00491780,constructor,297,7425,7400,20,76 78-79 81-83 85-86 91 93 96 99 101 104 107 110-111 113 116 140,StatePreStalking::StatePreStalking
+joined,0x00493AA0,destructor,6,495,412,5,78 84-85 88 139,BehaviorToken::~BehaviorToken
+joined,0x00494D70,template,3,310,201,3,78 84 139,XTSmartPtr<AlpoSprite *>::XTSmartPtr<AlpoSprite *>
+joined,0x0049B050,constructor,3,722,474,3,84-85 88,EmotionToken::EmotionToken
+joined,0x0049B1D0,constructor,3,925,606,2,84 97,EmotionManager::EmotionManager
+joined,0x0049B430,"goal, plan or state",2,46,23,2,84 88,EmotionManager::ClearEmotion
+joined,0x0049BA30,constructor,2,36,18,2,85 128,EventToken::EventToken
+joined,0x0049CA50,destructor,2,255,126,2,85 139,PlanVariablesType::~PlanVariablesType
+joined,0x004A0490,"goal, plan or state",2,4913,2182,2,86 92,StateMetascript::Execute
+joined,0x004A8110,other,2,64,32,2,86 94,GetAlpoList
+joined,0x004A8A90,other,2,66,33,1,87,SBehaviorRegistry::DispatchGoal
+joined,0x004A8AF0,other,2,70,35,1,87,SBehaviorRegistry::GetGoalStringName
+joined,0x004A8B50,other,2,100,50,1,87,SBehaviorRegistry::GetGoalByClassID
+joined,0x004A8C00,other,3,201,134,1,87,SBehaviorRegistry::ReplaceGoal
+joined,0x004B0530,other,2,78,39,2,87 124,Plan::operator==
+joined,0x004B6900,constructor,2,352,167,1,88,InteractionToken::InteractionToken
+joined,0x004B6AC0,constructor,3,684,436,1,88,InteractionToken::InteractionToken
+joined,0x004B6C00,"goal, plan or state",4,776,531,1,88,InteractionToken::operator=
+joined,0x004B6F90,"goal, plan or state",2,225,110,1,88,BehaviorToken::Initialize
+joined,0x004B70C0,constructor,2,411,167,1,88,PlanToken::PlanToken
+joined,0x004B8730,constructor,9,598,528,2,88 92,Plan::Plan
+joined,0x004B87A0,other,2,240,118,2,88 92,Plan::Clone
+joined,0x004B8B00,destructor,2,570,256,2,88 151,GoalManager::~GoalManager
+joined,0x004B92B0,"goal, plan or state",2,66,33,1,88,GoalManager::PlanSuccess
+joined,0x004C2010,constructor,8,288,252,1,92,State::State
+joined,0x004C77C0,very short,3,24,16,3,93 118 139,PetSprite::GetMyCompatibilityWithYou
+joined,0x004C7880,other,2,187,93,1,93,PetSprite::AmIYourFather
+joined,0x004CBA70,other,2,98,49,1,95,CMouseTrap::SetMass
+joined,0x004CBAF0,other,2,56,28,1,95,CMouseTrap::On
+joined,0x004CCEB0,constructor,2,86,42,1,97,Personality::Personality
+joined,0x004CD020,very short,3,48,32,1,97,Personality::GetMatrix
+joined,0x004CD110,other,2,82,41,1,97,Personality::GetAttitudeTowardsSprite
+joined,0x004CD8E0,other,2,56,28,1,97,Personality::CalcAttitudeTowardsSprite
+joined,0x004CDE90,other,2,205,96,1,97,Personality::SetTemporaryAffinity
+joined,0x004CDF00,other,2,171,79,1,97,Personality::ResetAffinity
+joined,0x004CF740,constructor,7,1554,1323,2,97 127,BehaviorDescriptor::BehaviorDescriptor
+joined,0x004D0850,constructor,4,232,163,1,97,SpriteIdentifier::SpriteIdentifier
+joined,0x004D0920,constructor,2,38,19,1,97,AffinityDescriptor::AffinityDescriptor
+joined,0x004D0AF0,very short,5,53,40,3,97 172 174,One2OneDescriptor::ResetRelations
+joined,0x004D0B50,constructor,4,472,326,2,97 129,AssociationKey::AssociationKey
+joined,0x004D0BF0,"goal, plan or state",2,292,142,1,97,AssociationKey::operator=
+joined,0x004D10E0,other,2,156,78,2,97 130,BehaviorDescriptor::StreamOut
+joined,0x004D12B0,other,3,255,160,1,97,AssociationKey::StreamOut
+joined,0x004D1300,"goal, plan or state",2,376,177,1,97,AssociationKey::StreamIn
+joined,0x004D1600,other,5,208,152,2,97 135,SpriteIdentifier::StreamOut
+joined,0x004D1BB0,other,2,160,80,1,97,One2OneDescriptor::StreamOut
+joined,0x004D21B0,template,2,610,289,1,97,"pfvector<SpriteKey,const char *>::AppendAllocate"
+joined,0x004D2ED0,other,3,96,64,3,98 100 102,PetSprite::GetEmotionStringName
+joined,0x004D30C0,other,2,152,76,1,98,PetSprite::EmotionHappy
+joined,0x004D3F50,constructor,215,7681,7620,3,99 101 104,GoalActNeglected::GoalActNeglected
+joined,0x004D3FB0,"goal, plan or state",3,655,426,1,99,GoalActNeglected::Execute
+joined,0x004D40E0,"goal, plan or state",6,288,240,1,99,GoalAdoptionKitFaceoff::Execute
+joined,0x004D4160,"goal, plan or state",17,4566,4272,1,99,GoalAdultAndChildTogether::Filter
+joined,0x004D5510,"goal, plan or state",5,320,256,1,99,GoalBondWithBuddy::Execute
+joined,0x004D55B0,"goal, plan or state",5,1791,1351,1,99,GoalBringSpriteToSprite::Execute
+joined,0x004D5870,"goal, plan or state",2,3008,1384,1,99,GoalBurySprite::Filter
+joined,0x004D6440,"goal, plan or state",2,1609,786,1,99,GoalCatNap::Filter
+joined,0x004D78C0,"goal, plan or state",2,266,133,1,99,GoalChaseFlirt::Execute
+joined,0x004D92C0,"goal, plan or state",3,801,514,1,99,GoalDealWithEnemy::Filter
+joined,0x004D93D0,"goal, plan or state",2,304,128,1,99,GoalDealWithEnemy::Execute
+joined,0x004D94B0,"goal, plan or state",2,270,126,1,99,GoalDefendMe::Execute
+joined,0x004D9750,"goal, plan or state",8,440,385,1,99,GoalDefendToy::Execute
+joined,0x004DAC60,"goal, plan or state",4,261,194,1,99,GoalFierceInfant::Execute
+joined,0x004DC1E0,"goal, plan or state",2,372,186,1,99,GoalGivingGiftsTogether::Execute
+joined,0x004DC3A0,"goal, plan or state",2,545,263,1,99,GoalGoToSprite::Execute
+joined,0x004DCC40,constructor,4,219,162,1,99,GoalGreetPet::GoalGreetPet
+joined,0x004DCF60,"goal, plan or state",3,341,218,1,99,GoalGreetNewSpecies::Execute
+joined,0x004DD540,"goal, plan or state",4,2520,1848,1,99,GoalGroomCapturedSprite::Filter
+joined,0x004DD7B0,"goal, plan or state",2,1186,508,1,99,GoalGroomCapturedSprite::Execute
+joined,0x004DDF90,"goal, plan or state",3,1974,1277,1,99,GoalHoardSprites::Filter
+joined,0x004DF110,"goal, plan or state",2,458,213,1,99,GoalInBasket::Execute
+joined,0x004E1D90,"goal, plan or state",2,2493,1221,1,99,GoalNesting::Filter
+joined,0x004EFD00,very short,3,21,14,3,100 102 139,PetSprite::MapGoal
+joined,0x004F1F00,"goal, plan or state",3,1127,710,1,101,PlanBringToyInShame::Execute
+joined,0x004F3540,"goal, plan or state",3,1631,1062,1,101,PlanCatFight::Execute
+joined,0x004F37C0,"goal, plan or state",5,1076,839,1,101,PlanCatMoment::Execute
+joined,0x004F6570,"goal, plan or state",2,690,329,1,101,PlanEatCapturedSprite::Execute
+joined,0x004FDAD0,"goal, plan or state",2,746,331,1,101,PlanMetascript::Execute
+joined,0x00502E10,"goal, plan or state",2,1033,509,1,101,PlanRideOnSprite::Execute
+joined,0x0050BC70,"goal, plan or state",2,1654,757,1,104,PlanTrickBounceOnSprite::Execute
+joined,0x0050C380,"goal, plan or state",2,908,403,1,104,PlanTrickPerformLeftOrRight::Execute
+joined,0x0050FF10,other,2,1478,739,1,104,PetSprite::FindSmallDesktopToy
+joined,0x00514860,other,2,970,485,2,108 124,RealGetAlpoList
+joined,0x0051A6B0,other,2,84,42,1,114,PetSprite::MapFromUNeutral
+joined,0x0051BAA0,other,2,172,86,1,115,PetSprite::GetCaseIcon
+joined,0x0051C930,other,2,112,56,1,115,PetSprite::AmIAnAdultToYou
+joined,0x00520730,very short,2,28,14,2,117 140,AlpoSprite::GetAdjValue
+joined,0x00520A00,very short,5,110,88,5,117 162 169 171 178,AlpoSprite::GetHoldMagic
+joined,0x00520C80,other,2,42,21,1,117,AlpoSprite::IsThisAPet
+joined,0x00520CC0,very short,2,14,7,1,117,AlpoSprite::GetSpeed
+joined,0x00520CD0,very short,2,26,13,1,117,AlpoSprite::SetSpeed
+joined,0x00521F90,other,2,212,106,1,117,AlpoSprite::AddAlpoExtraCode
+joined,0x00522070,other,2,110,55,1,117,AlpoSprite::AddInHostExtraCode
+joined,0x00522E60,other,2,170,82,2,117-118,AlpoSprite::PlaySoundIndex
+joined,0x005270A0,very short,2,46,23,2,118 169,Area::GetMinWindowSizeAbsolute
+joined,0x00527AC0,other,2,215,104,1,118,Area::AdjustNormalOrigin
+joined,0x00528960,very short,2,26,13,1,118,DownloadArea::GetIsNeeded
+joined,0x00528A30,other,2,222,111,1,118,DownloadArea::GetHorizonAt
+joined,0x00528BB0,deleting destructor,2,102,51,1,118,DownloadArea::scalar deleting dtor
+joined,0x005297D0,other,2,138,68,2,118 120,DownloadArea::HandleWindozMessage
+joined,0x00529820,other,2,406,200,2,118 120,DownloadArea::MoveMyWindow
+joined,0x00529F60,constructor,11,2025,1828,9,118 139 153 165 175 184-186 192,TransitionArea::TransitionArea
+joined,0x0052AD40,other,2,194,97,2,119-120,Area_Transitory::GetMaxWindowSize
+joined,0x0052AFA0,other,3,175,112,3,119 121 138,Area_Fullscreen::RealInitArea
+joined,0x0052B320,constructor,13,2734,2491,13,120 126 149-150 161 168 173 177 180 186-187 189 192,Area_Playpen::Area_Playpen
+joined,0x0052BC20,destructor,3,126,84,2,121 138,Area_Transitory::~Area_Transitory
+joined,0x005306E0,other,5,285,228,1,124,CharacterSprite::EyesNormal
+joined,0x00530720,other,2,62,31,1,124,CharacterSprite::EyesClosed
+joined,0x00532990,constructor,3,419,273,1,125,TextInfo::TextInfo
+joined,0x00532B90,other,2,156,69,1,125,TextInfo::StreamIn
+joined,0x00533D40,other,2,36,18,2,126 140,CursorSprite::ClearCursorWigglingHistory
+joined,0x00533FA0,constructor,2,289,141,1,127,DictionaryWordToken::DictionaryWordToken
+joined,0x00534190,other,2,485,241,1,127,DictionaryWordToken::Clear
+joined,0x00534360,other,2,102,46,1,127,DictionaryWordToken::operator==
+joined,0x00535E70,template,2,458,202,2,127 137,"pfvector<VoiceRecWordToken,const char *>::Allocate"
+joined,0x00536500,template,2,396,194,1,127,pfvector_base<DictionaryWordToken>::_construct
+joined,0x00536750,template,2,319,144,2,127 130,"pfvector<VoiceRecWordToken,const char *>::SetSize"
+joined,0x005379B0,template,2,78,39,2,128 147,pfvector_base<PetzFindStruct>::_construct
+joined,0x00537E90,other,2,261,123,1,129,DramaVariableToken::GetUrgencyOfOccuring
+joined,0x005387A0,other,3,900,600,1,130,BehaviorChromosome::Clone
+joined,0x00538A10,constructor,2,921,448,1,130,Genome::Genome
+joined,0x00539820,constructor,4,952,714,1,130,Chromosome::Chromosome
+joined,0x0053A080,other,3,233,142,1,130,Allele::StreamOut
+joined,0x0053A910,constructor,2,612,306,1,130,BehaviorChromosome::BehaviorChromosome
+joined,0x00546CE0,template,2,226,113,2,136 151,pfvector_base<XTSmartPtr<AlpoSprite *>>::_copy
+joined,0x00546FE0,very short,2,26,13,2,137 139,GlobalMouseStateMachine::NewState
+joined,0x00548160,other,2,384,183,2,137 139,MouseSprite::NewState
+joined,0x00548350,other,2,56,28,2,137 155,MouseSprite::Draw
+joined,0x00549A00,constructor,3,538,348,3,138 155 172,Area_Transitory::Area_Transitory
+joined,0x0054A5D0,other,2,105,52,1,138,Oberon::MoveAlpoToHere
+joined,0x00556BA0,other,2,72,36,1,142,PetzInfo::GetIsInfant
+joined,0x00556D00,other,2,56,28,1,142,PetzInfo::GetIsReallyAdult
+joined,0x00558380,destructor,2,238,118,1,143,WatchWindow::~WatchWindow
+joined,0x005595B0,toy or prop,6,222,171,6,144-147 152 180,Sprite_Adpt::RunUpdate
+joined,0x005597D0,toy or prop,2,68,34,2,144 146,Sprite_Adpt::PickLoadPetz
+joined,0x0055A500,toy or prop,2,82,41,2,144 150,Sprite_Adpt::GetButtIndex
+joined,0x0055A530,very short,2,52,26,2,144 146,Sprite_Adpt::GetIconIndex
+joined,0x0055A9D0,constructor,2,616,285,2,145 148,Sprite_Cabn::Sprite_Cabn
+joined,0x0055B210,toy or prop,2,689,338,2,145-146,Sprite_Cabn::GetDropTest
+joined,0x0055B370,toy or prop,2,2586,1248,2,145-146,Sprite_Cabn::MoveAlpoInside
+joined,0x0055BC90,toy or prop,2,158,79,2,145-146,Sprite_Cabn::AddAlpoExtraCode
+joined,0x0055F790,constructor,2,1392,696,2,147 152,Sprite_CClo::Sprite_CClo
+joined,0x0055FA90,destructor,2,772,386,2,147 152,Sprite_CClo::~Sprite_CClo
+joined,0x0055FC20,toy or prop,2,942,471,2,147 152,Sprite_CClo::InitCClo
+joined,0x0055FE00,toy or prop,2,536,268,2,147 152,Sprite_CClo::RunAlways
+joined,0x0055FF10,toy or prop,2,2968,1484,2,147 152,Sprite_CClo::RunClicks
+joined,0x00560500,toy or prop,2,1174,587,2,147 152,Sprite_CClo::FixRects
+joined,0x00560750,toy or prop,8,1796,1555,8,147 152 161 177 182 186-187 192,Sprite_CClo::GetDropTest
+joined,0x00560850,toy or prop,2,688,344,2,147 152,Sprite_CClo::MoveAlpoInside
+joined,0x00560F00,toy or prop,2,166,83,2,147 152,Sprite_CClo::KillClotData
+joined,0x00561140,toy or prop,2,1992,995,2,147 152,Sprite_CClo::Draw
+joined,0x00562210,very short,3,54,36,2,148 169,Sprite_Door::MoveAlpoInside
+joined,0x00567B10,destructor,32,4652,4432,25,155 160-161 164-167 170 172 174-179 184-189 191-193 195,ToySprite::~ToySprite
+joined,0x00567C10,toy or prop,5,1796,1340,4,155 162 170 174,ToySprite::InitToyResources
+joined,0x00567DE0,toy or prop,4,112,84,4,155 179 181 194,ToySprite::RunUpdate
+joined,0x00568420,toy or prop,4,100,75,4,155 163 190 194,ToySprite3D::GetRestingZ
+joined,0x0056A590,other,2,76,38,1,156,BiorhythmInfo::StreamOut
+joined,0x0056B5B0,other,3,297,198,1,156,AncestryInfo::SetName
+joined,0x0056DF50,very short,3,36,24,1,159,Thunk_XPolyRegionQuerry::Thunk_Virtual
+joined,0x0056E370,very short,4,24,18,1,159,Thunk_XPolyRegionQuerry::GetRandomContainedRect
+joined,0x0056F9C0,constructor,8,1730,1494,8,160 163 166-167 176 178 181 188,Sprite_Ball::Sprite_Ball
+joined,0x0056FFC0,toy or prop,4,167,123,2,161 186,Sprite_Bask::GetInBasketPoint
+joined,0x005700E0,very short,3,54,36,3,161 182 186,Sprite_Bask::InitToyHostStuff
+joined,0x00570260,toy or prop,3,843,550,3,161 177 186,Sprite_Bask::PutStuffInShelf
+joined,0x005703E0,toy or prop,4,548,411,4,161 184-186,Sprite_Bask::RemInHostExtraCode
+joined,0x00570470,toy or prop,2,1303,638,2,161 186,Sprite_Bask::FixRects
+joined,0x00570810,toy or prop,2,940,462,2,161 186,Sprite_Bask::Draw
+joined,0x00570AF0,constructor,4,1012,747,4,162 171 174 191,Sprite_Balloon::Sprite_Balloon
+joined,0x005713B0,toy or prop,4,404,293,2,163 190,Sprite_Bone::GetRestingX
+joined,0x005714D0,toy or prop,4,333,249,4,163 181 190 194,Sprite_Bone::GetFreeBallToAttachTo
+joined,0x00571A00,toy or prop,2,255,123,2,164 184,Sprite_Bowl::RunUpdate
+joined,0x00571A90,very short,3,66,44,3,164 175 179,Sprite_Bowl::RunClicksGrabbed
+joined,0x00571AB0,toy or prop,3,93,62,3,164 175 179,Sprite_Bowl::RunClicksDropped
+joined,0x00571AD0,toy or prop,2,184,92,2,164 179,Sprite_Bowl::SetUsed
+joined,0x00571B30,toy or prop,2,388,193,2,164 187,Sprite_Bowl::SetRush
+joined,0x00571C00,toy or prop,2,448,218,2,164 187,Sprite_Bowl::Eat
+joined,0x00571CE0,toy or prop,3,258,172,3,164 179 187,Sprite_Bowl::GetEatOffset
+joined,0x00571DE0,toy or prop,2,72,36,2,164 179,Sprite_Bowl::RemInHostExtraCode
+joined,0x00572BF0,destructor,4,1539,1131,3,168 171 182,Sprite_Cloc::~Sprite_Cloc
+joined,0x00572D70,toy or prop,2,257,121,2,168 171,Sprite_Cloc::InitToyExtraCode
+joined,0x005731A0,toy or prop,2,138,69,2,168 183,Sprite_Cloc::RemInHostExtraCode
+joined,0x00573A10,constructor,2,516,258,1,169,Sprite_Clot_Flat::Sprite_Clot_Flat
+joined,0x00573B80,destructor,2,517,216,1,169,Sprite_Clot_Flat::~Sprite_Clot_Flat
+joined,0x00573D60,toy or prop,2,260,130,1,169,Sprite_Clot_Flat::RunClicksDropped
+joined,0x00576220,very short,2,26,13,1,172,Sprite_PPom::RunClicksGrabbed
+joined,0x00576DF0,toy or prop,2,74,37,2,172 189,Sprite_Danc::SetShouldIBeDeleted
+joined,0x005791C0,toy or prop,2,224,99,2,177 182,Sprite_Hole::MoveAlpoInside
+joined,0x00579230,toy or prop,2,702,321,2,177 180,Sprite_Hole::FixRects
+joined,0x00579A60,constructor,4,928,685,4,179 182 189-190,Sprite_HotC::Sprite_HotC
+joined,0x0057A710,toy or prop,3,347,228,3,181 190 194,Sprite_Milk::GetHoldPoint
+joined,0x0057ABA0,toy or prop,2,192,96,1,182,Sprite_PBru::InitToyExtraCode
+joined,0x0057AC00,toy or prop,2,174,71,1,182,Sprite_PBru::RunUpdate
+joined,0x0057AC70,toy or prop,2,74,37,1,182,Sprite_PBru::SetUsed
+joined,0x0057ACF0,toy or prop,2,1526,738,1,182,Sprite_PBru::Paint
+joined,0x0057B1D0,constructor,2,560,258,2,182 194,Sprite_PCan::Sprite_PCan
+joined,0x0057BDA0,toy or prop,2,143,68,2,182 186,Sprite_PCan::MoveAwayFrameTo
+joined,0x0057C1F0,constructor,2,475,214,2,183 195,Sprite_Pict::Sprite_Pict
+joined,0x0057F920,toy or prop,2,64,32,2,187 192,Sprite_SBox::InitToyHostStuff
+joined,0x0057FA20,toy or prop,2,284,142,2,187 192,Sprite_SBox::MoveAlpoInside
+joined,0x0057FAB0,toy or prop,2,96,48,2,187 192,Sprite_SBox::RemAlpoExtraCode
+joined,0x0057FAE0,toy or prop,2,866,433,2,187 192,Sprite_SBox::FixRects
+joined,0x0057FCA0,toy or prop,2,106,53,2,187 192,Sprite_SBox::GetNewSeed

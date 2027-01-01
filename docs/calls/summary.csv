@@ -1,0 +1,35 @@
+what,number,bytes
+functions looked at,6859,1485248
+calls: call,18709,
+calls: jump,418,
+calls: import,6615,
+calls: pointer,89,
+calls: address,256,
+calls: unwind,4014,
+calls: unwind import,58,
+"calls: virtual, class known from names",7592,
+"calls: virtual, class inferred from other uses",2160,
+"calls: virtual, of these with one possible target",9106,
+"calls: virtual, DirectX interfaces",9,
+"calls: through some table, class not known",1888,
+calls: through a pointer in a structure,693,
+calls: not known,256,
+returns with the stack right,9193,
+returns with the stack wrong,7,
+returns with the stack lost,1992,
+members seen (class and offset),5900,
+members with a class inferred,307,
+"points, everything alone",61480,
+"points, copies counted less",53701,
+headers,626,
+headers prepared before (hubs),111,
+pieces,146,
+waves,39,
+DLL functions,4577,659778
+DLL functions equal to one in the exe,1200,21832
+DLL functions equal but for names to one in the exe,3,18
+DLL functions equal but for names to one in an earlier DLL,2166,238491
+DLL functions of the shape of one in the exe,39,740
+DLL functions new,1169,398697
+DLL functions distinct after blanking,1270,401976
+DLL functions distinct shapes,1016,

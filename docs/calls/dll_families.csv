@@ -1,0 +1,250 @@
+functions,files,size,bytes,different_checksums,in_exe,exe_addr,checksum,example,name
+99,99,296,29304,1,,,24c57fc6,_GetSprite,_GetSprite
+69,69,296,20424,1,,,9f9c7004,_GetSprite,_GetSprite
+353,353,44,15532,1,,,440072a0,_GetLoadInfo,_GetLoadInfo
+40,40,343,13720,1,,,d9bbe3d6,Sprite_Clot_PantsAmeoba::InitToyExtraCode,?InitToyExtraCode@Sprite_Clot_PantsAmeoba@@UAEX_NPAVHost@@@Z
+353,353,33,11649,1,,,77f8b7b2,_GetFilmstrip,_GetFilmstrip
+30,30,343,10290,1,,,f48c5045,Sprite_Clot_SweaterArgile::InitToyExtraCode,?InitToyExtraCode@Sprite_Clot_SweaterArgile@@UAEX_NPAVHost@@@Z
+28,26,361,10108,1,,,ccdcee75,RealGetAlpoList,?RealGetAlpoList@@YAHABVHost@@AAV?$pfvector@PAVAlpoSprite@@PBD@@ABVMatch@@HPAVAlpoSprite@@@Z
+29,29,343,9947,1,,,dd4f7921,Sprite_Clot_MittensBlue::InitToyExtraCode,?InitToyExtraCode@Sprite_Clot_MittensBlue@@UAEX_NPAVHost@@@Z
+28,28,284,7952,1,,,8932b01a,_GetSprite,_GetSprite
+17,17,343,5831,1,,,5a038196,Sprite_Clot_HatAdmiralSouthHost::InitToyExtraCode,?InitToyExtraCode@Sprite_Clot_HatAdmiralSouthHost@@UAEX_NPAVHost@@@Z
+3,3,1908,5724,1,,,4f57ec26,GoalCatPlushToy::DoNonDLBehavior,?DoNonDLBehavior@GoalCatPlushToy@@UAEXPAVPetSprite@@V?$XTSmartPtr@PAVAlpoSprite@@@@H@Z
+19,19,292,5548,1,,,28eb0e1c,_GetSprite,_GetSprite
+353,353,15,5295,1,,,adafca0e,operator new,??2@YAPAXI@Z
+353,353,13,4589,1,equal,0x00439A50,98b18bf4,operator delete,?PetzDelete@@YAXPAX@Z
+26,10,174,4524,1,,,f1fee244,"pfvector<int,const char *>::Append",?Append@?$pfvector@HPBD@@QAEAAHABH@Z
+13,13,343,4459,1,,,93fe8071,Sprite_Clot_HatBowler::InitToyExtraCode,?InitToyExtraCode@Sprite_Clot_HatBowler@@UAEX_NPAVHost@@@Z
+11,11,343,3773,1,,,e7202e11,Sprite_Clot_PantsClownCircHost::InitToyExtraCode,?InitToyExtraCode@Sprite_Clot_PantsClownCircHost@@UAEX_NPAVHost@@@Z
+40,29,88,3520,1,,,5d019097,"pfvector<AlpoSprite *,const char *>::SetSize",?SetSize@?$pfvector@PAVAlpoSprite@@PBD@@QAEAAV1@H@Z
+8,8,416,3328,1,,,77fee11a,_GetSprite,_GetSprite
+7,7,343,2401,1,,,e9bbfbdd,Sprite_Clot_PantsChaps::InitToyExtraCode,?InitToyExtraCode@Sprite_Clot_PantsChaps@@UAEX_NPAVHost@@@Z
+6,6,400,2400,1,,,134802ce,Sprite_Pill_S1::InitToyResources,?InitToyResources@Sprite_Pill_S1@@UAEXXZ
+8,8,284,2272,1,,,491dfab3,_GetSprite,_GetSprite
+8,8,284,2272,1,,,b80af630,_GetSprite,_GetSprite
+13,13,167,2171,1,,,058f6872,Sprite_TBox_H1::PlayFoleySound,?PlayFoleySound@Sprite_TBox_H1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+359,359,6,2154,1,equal,0x00534CF0,1bea342a,_GetDLLVersion,?self@VoiceRec@@SAAAV1@XZ
+13,12,161,2093,1,,,fcbfabc9,"pfvector<Ledge *,const char *>::AppendAllocate",?AppendAllocate@?$pfvector@PAVLedge@@PBD@@QAEAAPAVLedge@@XZ
+5,5,416,2080,1,,,ff6c2bf2,_GetSprite,_GetSprite
+37,27,55,2035,1,equal,0x00409A60,1050db3e,"pfvector<AlpoSprite *,const char *>::GrowSize",?GrowSize@?$pfvector@VTextureLookup@@PBD@@QBEHH@Z
+67,37,27,1809,1,,,4ffdfa19,"pfvector<int,const char *>::~pfvector<int,const char *>",??1?$pfvector@HPBD@@QAE@XZ
+57,30,31,1767,1,equal,0x00439BD0,03aeffb7,pfvector_base<int>::_deallocate,?_deallocate@?$pfvector_base@VLoadInfo@@@@QAEXAAPAVLoadInfo@@H@Z
+37,22,47,1739,1,equal,0x00430510,f2afd569,XTSmartPtr<AlpoSprite *>::Detach,?Detach@?$XTSmartPtr@PAVXSprite@@@@UAEXXZ
+39,11,44,1716,1,,,94f64c70,"pfvector<int,const char *>::pfvector<int,const char *>",??0?$pfvector@HPBD@@QAE@H@Z
+5,5,343,1715,1,,,d3d4aced,Sprite_Clot_PantsCircus::InitToyExtraCode,?InitToyExtraCode@Sprite_Clot_PantsCircus@@UAEX_NPAVHost@@@Z
+6,6,284,1704,1,,,b302ec3e,_GetSprite,_GetSprite
+4,4,416,1664,1,,,fd09b83d,_GetSprite,_GetSprite
+22,22,75,1650,1,equal,0x00430540,075ecf2f,XTSmartPtr<Sprite_Adpt *>::operator=,??4?$XTSmartPtr@PAVXSprite@@@@QAEPAVXSprite@@PAV1@@Z
+11,9,142,1562,1,,,16e3ab58,"pfvector<Ledge *,const char *>::Allocate",?Allocate@?$pfvector@PAVLedge@@PBD@@QAEAAV1@H@Z
+6,6,260,1560,1,,,0d2d0d0e,Sprite_Seed_C2::InitToyResources,?InitToyResources@Sprite_Seed_C2@@UAEXXZ
+37,22,42,1554,1,,,aacede8b,XTSmartPtr<AlpoSprite *>::~XTSmartPtr<AlpoSprite *>,??1?$XTSmartPtr@PAVAlpoSprite@@@@UAE@XZ
+9,9,170,1530,1,,,d54f93ff,Sprite_Crum_C1::InitToyResources,?InitToyResources@Sprite_Crum_C1@@UAEXXZ
+5,5,300,1500,1,,,c862e689,_GetSprite,_GetSprite
+3,3,496,1488,1,,,a3cc1a4e,RealGetAlpoList,?RealGetAlpoList@@YAHABVHost@@AAV?$pfvector@V?$XTSmartPtr@PAVAlpoSprite@@@@PBD@@ABVMatch@@HABV?$XTSmartPtr@PAVAlpoSprite@@@@@Z
+5,5,292,1460,1,,,c717df53,_GetSprite,_GetSprite
+6,6,242,1452,1,,,a16ecea9,Sprite_SBox_C2::InitToyExtraCode,?InitToyExtraCode@Sprite_SBox_C2@@UAEX_NPAVHost@@@Z
+5,5,284,1420,1,,,4857a5b5,_GetSprite,_GetSprite
+5,5,280,1400,1,,,f10a5b05,_GetSprite,_GetSprite
+12,12,106,1272,1,equal,0x00494D70,a8a8e370,XTSmartPtr<AlpoSprite *>::XTSmartPtr<AlpoSprite *>,??0?$XTSmartPtr@PAVAlpoSprite@@@@QAE@PAVAlpoSprite@@@Z
+30,27,40,1200,1,equal,0x00408FD0,8b0e3b65,pfvector_base<AlpoSprite *>::_copy,?_copy@?$pfvector_base@UExtraInfo@AddClothingInfo@@@@QAEXPAUExtraInfo@AddClothingInfo@@PBU23@H@Z
+4,4,296,1184,1,,,e0ca54e2,_GetSprite,_GetSprite
+8,8,143,1144,1,,,518448e5,Sprite_Bowl_C2::PlayFoleySound,?PlayFoleySound@Sprite_Bowl_C2@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+7,1,162,1134,1,,,12c21122,WizDlgProc,?WizDlgProc@@YGHPAUHWND__@@IIJ@Z
+27,27,42,1134,1,,,d6215e77,Sprite_TBox_H1::NewNewTrea,?NewNewTrea@Sprite_TBox_H1@@UAEPAVSprite_Trea@@XZ
+4,4,280,1120,1,,,c0321d2f,_GetSprite,_GetSprite
+6,6,180,1080,1,,,11cea5cf,_GetSprite,_GetSprite
+2,2,539,1078,1,,,c1ac9e69,Sprite_Light::~Sprite_Light,??1Sprite_Light@@UAE@XZ
+12,10,87,1044,1,,,7fdccb22,GoalDistantDogBarking::Clone,?Clone@GoalDistantDogBarking@@UBEPAVGoal@@XZ
+3,3,343,1029,1,,,49afffc2,Sprite_Clot_SoxBootsWestHost::InitToyExtraCode,?InitToyExtraCode@Sprite_Clot_SoxBootsWestHost@@UAEX_NPAVHost@@@Z
+9,9,109,981,1,equal,0x0049B740,3397382f,XTSmartPtr<AlpoSprite *>::XTSmartPtr<AlpoSprite *>,??0?$XTSmartPtr@PAVAlpoSprite@@@@QAE@ABV0@@Z
+5,5,195,975,1,,,b8ffcce5,Area_ArabiaTrn::Area_ArabiaTrn,??0Area_ArabiaTrn@@QAE@XZ
+9,9,107,963,1,,,1a32d1ea,AlleycatSprite::InitBreedSprite,?InitBreedSprite@AlleycatSprite@@UAEXABVLoadInfo@@_N@Z
+9,9,107,963,1,,,d35330af,BulldogSprite::InitBreedSprite,?InitBreedSprite@BulldogSprite@@UAEXABVLoadInfo@@_N@Z
+2,2,456,912,1,,,ef2034d2,Sprite_Chew_D1::PatchDownloadedScripts,?PatchDownloadedScripts@Sprite_Chew_D1@@UAE_NPAVPetSprite@@PBD_N@Z
+2,2,442,884,1,,,a5e87b55,Sprite_TBox_C2::FixRects,?FixRects@Sprite_TBox_C2@@UAEX_N@Z
+3,3,292,876,1,,,4524b0ba,_GetSprite,_GetSprite
+4,3,218,872,1,,,52ef6760,Sprite_WinF::Sprite_WinF,??0Sprite_WinF@@QAE@XZ
+3,3,280,840,1,,,312511ac,_GetSprite,_GetSprite
+3,2,277,831,1,,,8197a3e4,Sprite_PBru_X1::InitToyResources,?InitToyResources@Sprite_PBru_X1@@UAEXXZ
+4,4,202,808,1,,,da86061d,GoalCatPlushToy::SpecificConditionsOkay,?SpecificConditionsOkay@GoalCatPlushToy@@UAE_NPAVPetSprite@@@Z
+3,3,268,804,1,,,6440b725,"pfvector<XTSmartPtr<AlpoSprite *>,const char *>::Allocate",?Allocate@?$pfvector@V?$XTSmartPtr@PAVAlpoSprite@@@@PBD@@QAEAAV1@H@Z
+4,4,199,796,1,,,9b1b4c67,Sprite_Shel_J1::InitToyExtraCode,?InitToyExtraCode@Sprite_Shel_J1@@UAEX_NPAVHost@@@Z
+9,8,87,783,1,,,da6d3d8e,PlanRunAndSlideMetascript::Clone,?Clone@PlanRunAndSlideMetascript@@UBEPAVPlan@@XZ
+46,31,17,782,1,equal,0x00409A40,173b9f4c,pfvector_base<Ledge *>::_construct,?_construct@?$pfvector_base@H@@QAEXPAHH@Z
+4,4,194,776,1,,,24baa7c7,Sprite_Arrw_X1::Sprite_Arrw_X1,??0Sprite_Arrw_X1@@QAE@XZ
+3,3,257,771,1,,,e172663f,Sprite_Seed_D1::InitToyExtraCode,?InitToyExtraCode@Sprite_Seed_D1@@UAEX_NPAVHost@@@Z
+3,3,257,771,1,,,f4c3a4c3,Sprite_Pill_S1::InitToyExtraCode,?InitToyExtraCode@Sprite_Pill_S1@@UAEX_NPAVHost@@@Z
+4,4,185,740,1,,,6a9d45a8,Sprite_Shel_G1::InitToyExtraCode,?InitToyExtraCode@Sprite_Shel_G1@@UAEX_NPAVHost@@@Z
+4,4,180,720,1,,,0da422b3,_GetSprite,_GetSprite
+5,5,141,705,1,,,2c43a853,Area_Arabia::SetHostCharacterInfo,?SetHostCharacterInfo@Area_Arabia@@UAEXPAVPetSprite@@@Z
+27,11,26,702,1,,,b98f875d,GoalDistantDogBarking::GoalDistantDogBarking,??0GoalDistantDogBarking@@QAE@ABV0@@Z
+2,2,343,686,1,,,124ce1d8,Sprite_Clot_EringLSpurWestHost::InitToyExtraCode,?InitToyExtraCode@Sprite_Clot_EringLSpurWestHost@@UAEX_NPAVHost@@@Z
+2,2,343,686,1,,,41cab310,Sprite_Clot_BadgeSheriff::InitToyExtraCode,?InitToyExtraCode@Sprite_Clot_BadgeSheriff@@UAEX_NPAVHost@@@Z
+2,2,343,686,1,,,8052fe25,Sprite_Clot_EarsElephant::InitToyExtraCode,?InitToyExtraCode@Sprite_Clot_EarsElephant@@UAEX_NPAVHost@@@Z
+3,2,219,657,1,,,b5eed37e,Sprite_Clds::InitClds,?InitClds@Sprite_Clds@@UAEXFPBVXLibraryList@@@Z
+2,2,324,648,1,,,45f37d1c,Sprite_Bowl_T1::InitToyExtraCode,?InitToyExtraCode@Sprite_Bowl_T1@@UAEX_NPAVHost@@@Z
+2,2,321,642,1,,,5db07a13,Sprite_Stic_D1::InitToyExtraCode,?InitToyExtraCode@Sprite_Stic_D1@@UAEX_NPAVHost@@@Z
+3,2,212,636,1,,,7d8c950a,Sprite_Plns::Sprite_Plns,??0Sprite_Plns@@QAE@XZ
+2,2,312,624,1,,,e4b1373e,_GetSprite,_GetSprite
+2,2,307,614,1,,,336f0af6,Sprite_Bone_F1::InitToyExtraCode,?InitToyExtraCode@Sprite_Bone_F1@@UAEX_NPAVHost@@@Z
+7,7,86,602,1,,,c7f2c139,Sprite_Cloc_M1::PlayFoleySound,?PlayFoleySound@Sprite_Cloc_M1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+2,2,292,584,1,,,2868a9eb,_GetSprite,_GetSprite
+3,3,194,582,1,,,7c242e22,Sprite_Cnon_C1::~Sprite_Cnon_C1,??1Sprite_Cnon_C1@@UAE@XZ
+4,4,143,572,1,,,f222ac87,Sprite_Mist_F1::InitToyResources,?InitToyResources@Sprite_Mist_F1@@UAEXXZ
+2,2,284,568,1,,,0aad5f90,_GetSprite,_GetSprite
+2,2,284,568,1,,,1cbd6b8c,_GetSprite,_GetSprite
+2,2,284,568,1,,,25165bd7,_GetSprite,_GetSprite
+3,3,189,567,1,,,c85181d6,Sprite_Blln_B1::Sprite_Blln_B1,??0Sprite_Blln_B1@@QAE@XZ
+2,2,280,560,1,,,c5b61028,_GetSprite,_GetSprite
+2,2,271,542,1,,,6ac7d99d,Sprite_Seed_C2::InitToyExtraCode,?InitToyExtraCode@Sprite_Seed_C2@@UAEX_NPAVHost@@@Z
+3,3,180,540,1,,,16d40410,_GetSprite,_GetSprite
+3,3,180,540,1,,,3454155d,Sprite_Blln_B1::PlayFoleySound,?PlayFoleySound@Sprite_Blln_B1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+4,4,135,540,1,,,c7a1dd89,Sprite_Tort_X1::LoadFilmstripByName,?LoadFilmstripByName@Sprite_Tort_X1@@QAEPAVFilmstrip@@PBD@Z
+4,4,134,536,1,,,d6d6cf2b,Area_Arabia::KillHostCharacter,?KillHostCharacter@Area_Arabia@@UAEXXZ
+2,2,257,514,1,,,f58474e0,Sprite_Pill_H1::InitToyExtraCode,?InitToyExtraCode@Sprite_Pill_H1@@UAEX_NPAVHost@@@Z
+3,3,164,492,1,,,5884cb5b,Sprite_Bowl_W2::PlayFoleySound,?PlayFoleySound@Sprite_Bowl_W2@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+2,1,243,486,1,,,d92ace39,Sprite_GeeseNS::InitGeese,?InitGeese@Sprite_GeeseNS@@UAEXFPBVXLibraryList@@@Z
+2,2,235,470,1,,,fb92a1c9,Sprite_Toss_G1::PlayFoleySound,?PlayFoleySound@Sprite_Toss_G1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+16,16,29,464,1,,,3953fb80,SafeDeleteVector,?SafeDeleteVector@@YAXAAPAD@Z
+2,2,229,458,1,,,4a63472c,Sprite_Stic_D1::PlayFoleySound,?PlayFoleySound@Sprite_Stic_D1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+5,5,88,440,1,,,7399d51a,Sprite_Shel_C1::PlayFoleySound,?PlayFoleySound@Sprite_Shel_C1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+2,2,218,436,1,,,3c637c21,Sprite_Clds::Sprite_Clds,??0Sprite_Clds@@QAE@XZ
+5,5,87,435,1,,,26043c59,StateRunAndSlideMetascript::Clone,?Clone@StateRunAndSlideMetascript@@UBEPAVState@@XZ
+2,2,213,426,1,,,2c26806e,Sprite_LocalCircusProp::Sprite_LocalCircusProp,??0Sprite_LocalCircusProp@@QAE@XZ
+3,3,138,414,1,,,2e6f234e,Sprite_Bttl_B1::PlayFoleySound,?PlayFoleySound@Sprite_Bttl_B1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+2,2,204,408,1,,,b44387bb,Sprite_Chew_D1::Sprite_Chew_D1,??0Sprite_Chew_D1@@QAE@XZ
+2,2,201,402,1,,,faac3b70,"pfvector<XTPoint<int>,const char *>::SetN",?SetN@?$pfvector@U?$XTPoint@H@@PBD@@QAEAAV1@H@Z
+4,4,97,388,1,,,9f3f22f5,Sprite_Shel_J1::RunUpdate,?RunUpdate@Sprite_Shel_J1@@UAEXXZ
+2,2,194,388,1,,,d9101bb8,Sprite_WinF::~Sprite_WinF,??1Sprite_WinF@@UAE@XZ
+2,2,190,380,1,,,4099e3a3,Sprite_Cloc_M1::Sprite_Cloc_M1,??0Sprite_Cloc_M1@@QAE@XZ
+2,2,188,376,1,,,5c25fae8,_GetSprite,_GetSprite
+2,2,184,368,1,,,e0516527,Sprite_Ball_B2::PlayFoleySound,?PlayFoleySound@Sprite_Ball_B2@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+2,2,180,360,1,,,4df4d3da,_GetSprite,_GetSprite
+2,2,180,360,1,,,72b50cc8,Area_ClothesCloset::Area_ClothesCloset,??0Area_ClothesCloset@@QAE@XZ
+4,4,90,360,1,,,b22b8758,Sprite_FBug_B1::InitToyExtraCode,?InitToyExtraCode@Sprite_FBug_B1@@UAEX_NPAVHost@@@Z
+2,2,179,358,1,,,032f5964,Sprite_Stol_S1::Sprite_Stol_S1,??0Sprite_Stol_S1@@QAE@XZ
+2,2,179,358,1,,,ae5de637,Sprite_Hoop_G1::Sprite_Hoop_G1,??0Sprite_Hoop_G1@@QAE@XZ
+11,11,32,352,1,equal,0x00455B70,313006c8,"XTRect<int,long>::Set",?Set@?$XTRect@HJ@@QAEAAU1@HHHH@Z
+2,2,170,340,1,,,90c3e5a4,Sprite_Shel_S1::InitToyExtraCode,?InitToyExtraCode@Sprite_Shel_S1@@UAEX_NPAVHost@@@Z
+3,3,107,321,1,,,2cd39298,Sprite_Shel_J2::PlayFoleySound,?PlayFoleySound@Sprite_Shel_J2@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+2,2,154,308,1,,,89900e3b,Sprite_Chew_D1::PlayFoleySound,?PlayFoleySound@Sprite_Chew_D1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+5,5,61,305,1,,,aa3d1f00,"pfvector<XTSmartPtr<AlpoSprite *>,const char *>::~pfvector<XTSmartPtr<AlpoSprite *>,const char *>",??1?$pfvector@V?$XTSmartPtr@PAVAlpoSprite@@@@PBD@@QAE@XZ
+2,2,150,300,1,,,b4bb1325,Sprite_Crpt_B1::InitToyExtraCode,?InitToyExtraCode@Sprite_Crpt_B1@@UAEX_NPAVHost@@@Z
+25,11,12,300,1,,,debd6861,GoalDistantDogBarking::~GoalDistantDogBarking,??1GoalDistantDogBarking@@UAE@XZ
+21,21,14,294,1,,,532db7de,AlleycatSprite::MapBreedSpecificAction,?MapBreedSpecificAction@AlleycatSprite@@UAEHW4UAction@@@Z
+2,2,141,282,1,,,783f65cc,Area_ClothesCloset::~Area_ClothesCloset,??1Area_ClothesCloset@@UAE@XZ
+3,2,93,279,1,,,56888c38,GoalBunnyStuff::Clone,?Clone@GoalBunnyStuff@@UBEPAVGoal@@XZ
+2,2,138,276,1,,,70563038,Sprite_Cloc_M1::RunUpdate,?RunUpdate@Sprite_Cloc_M1@@UAEXXZ
+2,2,137,274,1,,,5c264372,Sprite_Stol_S1::InitToyExtraCode,?InitToyExtraCode@Sprite_Stol_S1@@UAEX_NPAVHost@@@Z
+2,2,137,274,1,,,ea16d085,Sprite_Hoop_G1::InitToyExtraCode,?InitToyExtraCode@Sprite_Hoop_G1@@UAEX_NPAVHost@@@Z
+14,14,19,266,1,,,0f2e024f,Sprite_Arrw_X1::PlayFoleySound,?PlayFoleySound@Sprite_Arrw_X1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+3,3,84,252,1,,,7db01218,Sprite_Shel_C1::RunClicksDropped,?RunClicksDropped@Sprite_Shel_C1@@UAEXPBD0@Z
+3,3,83,249,1,,,7a9918c8,Sprite_Ball_T1::PlayFoleySound,?PlayFoleySound@Sprite_Ball_T1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+2,2,121,242,1,,,4384fb19,Sprite_GLmp_X1::GetAreaRect,?GetAreaRect@Sprite_GLmp_X1@@QBE?AU?$XTRect@HJ@@PBD@Z
+5,5,48,240,1,,,f3d1f5a0,AlleycatSprite::InitBreedSprite,?InitBreedSprite@AlleycatSprite@@UAEXABVLoadInfo@@PAD_N2@Z
+2,2,117,234,1,equal,0x00430D00,60766c02,_fround,?_fround@@YAJN@Z
+3,3,78,234,1,,,8d97c356,Sprite_Spra_F1::PlayFoleySound,?PlayFoleySound@Sprite_Spra_F1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+3,3,77,231,1,equal,0x00430B90,1bbdb025,pfvector_base<XTSmartPtr<AlpoSprite *>>::_construct,?_construct@?$pfvector_base@V?$XTSmartPtr@PAVXSprite@@@@@@QAEXPAV?$XTSmartPtr@PAVXSprite@@@@H@Z
+5,5,46,230,1,,,20879366,StateRunAndSlideMetascript::~StateRunAndSlideMetascript,??1StateRunAndSlideMetascript@@UAE@XZ
+5,5,45,225,1,equal,0x0052E310,fe415a25,"XTRect<int,long>::Size",?Size@?$XTRect@HJ@@QAEAAU1@HH@Z
+8,8,27,216,1,,,97cc284b,Area_AdoptionCenter::GetWorldBoundary,?GetWorldBoundary@Area_AdoptionCenter@@UBEXAAU?$XTRect@HJ@@@Z
+3,3,69,207,1,,,70f7b6ba,Sprite_Blln_B1::SetUsed,?SetUsed@Sprite_Blln_B1@@UAEXPAVAlpoSprite@@@Z
+2,2,102,204,1,,,7d859052,Sprite_GLmp_X1::GetAreaRect,?GetAreaRect@Sprite_GLmp_X1@@QBE?AU?$XTRect@HJ@@F@Z
+4,2,50,200,1,,,0e7ab440,GoalActCold::GoalActCold,??0GoalActCold@@QAE@XZ
+2,2,100,200,1,,,faf1ffb5,Sprite_Spra_L1::PlayFoleySound,?PlayFoleySound@Sprite_Spra_L1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+4,4,48,192,1,,,325f2a60,BulldogSprite::InitBreedSprite,?InitBreedSprite@BulldogSprite@@UAEXABVLoadInfo@@PAD_N2@Z
+1,1,191,191,1,equal,0x0049ADF0,b9481fc5,PigSprite::FindSomethingToEat,?FindSomethingToEat@PetSprite@@UAEPAVAlpoSprite@@XZ
+3,3,62,186,1,,,3f8dfa7e,pfvector_base<XTSmartPtr<AlpoSprite *>>::_deallocate,?_deallocate@?$pfvector_base@V?$XTSmartPtr@PAVAlpoSprite@@@@@@QAEXAAPAV?$XTSmartPtr@PAVAlpoSprite@@@@H@Z
+2,2,93,186,1,,,fddea276,CalicoSprite::EyesNormal,?EyesNormal@CalicoSprite@@UAEXXZ
+2,2,90,180,1,,,f2b021dd,Sprite_Post_B1::PlayFoleySound,?PlayFoleySound@Sprite_Post_B1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+2,2,90,180,1,,,fa42b218,Sprite_Brus_C1::PlayFoleySound,?PlayFoleySound@Sprite_Brus_C1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+3,3,59,177,1,,,14f1e2f7,Sprite_Bttl_B1::SetUsed,?SetUsed@Sprite_Bttl_B1@@UAEXPAVAlpoSprite@@@Z
+1,1,170,170,1,equal,0x0052A940,93c9b3cb,"pfvector<XTRect<int,long>,const char *>::Copy",?Copy@?$pfvector@U?$XTRect@HJ@@PBD@@QAEAAV1@ABV1@@Z
+2,2,83,166,1,,,46ab9c4f,Sprite_Chew_C1::SetUsed,?SetUsed@Sprite_Chew_C1@@UAEXPAVAlpoSprite@@@Z
+2,2,83,166,1,,,dbbfe958,Area_ArabiaTrn::RunUpdate,?RunUpdate@Area_ArabiaTrn@@UAEXXZ
+3,3,53,159,1,,,152bfa97,BWShorthairSprite::EyesNormal,?EyesNormal@BWShorthairSprite@@UAEXXZ
+2,2,74,148,1,equal,0x0046AE70,77be9ec8,"XTRect<int,long>::DoesIsect",?DoesIsect@?$XTRect@HJ@@QBE_NABU1@@Z
+2,2,72,144,1,,,c8bdbd8a,Area_Arabia::RunUpdate,?RunUpdate@Area_Arabia@@UAEXXZ
+2,2,68,136,1,,,75790ecf,Area_Circus::RealInitArea,?RealInitArea@Area_Circus@@UAEXXZ
+1,1,131,131,1,equal,0x004560B0,90d0157b,"XTRect<int,long>::Isect",?Isect@?$XTRect@HJ@@QAEAAU1@ABU1@0@Z
+1,1,131,131,1,equal,0x0040FDB0,d9103a85,"pfvector<long,const char *>::Copy",?Copy@?$pfvector@PBDPBD@@QAEAAV1@ABV1@@Z
+2,2,65,130,1,,,e51e7365,Sprite_XBox::GetNewLight,?GetNewLight@Sprite_XBox@@UAEXH@Z
+2,2,62,124,1,,,7168f9de,SiameseSprite::InitPersonalityBiorhythms,?InitPersonalityBiorhythms@SiameseSprite@@UAEXXZ
+2,2,62,124,1,,,b4096eca,Sprite_Bowl_N1::MoveAwayFrameTo,?MoveAwayFrameTo@Sprite_Bowl_N1@@UAEXHAAU?$XTRect@HJ@@AAU?$XTPoint@H@@@Z
+3,3,40,120,1,equal,0x00430910,248c304b,pfvector_base<XTSmartPtr<AlpoSprite *>>::_destruct,?_destruct@?$pfvector_base@V?$XTSmartPtr@PAVXSprite@@@@@@QAEXPAV?$XTSmartPtr@PAVXSprite@@@@H@Z
+2,2,56,112,1,,,b724a086,BWShorthairSprite::InitPersonalityBiorhythms,?InitPersonalityBiorhythms@BWShorthairSprite@@UAEXXZ
+2,2,55,110,1,,,606358de,XTPoint<int>::Speed,?Speed@?$XTPoint@H@@QBEMABU1@@Z
+2,2,53,106,1,,,0a0c2501,PigSprite::EyesNormal,?EyesNormal@PigSprite@@UAEXXZ
+2,2,53,106,1,,,0db0aaaf,PersianSprite::EyesNormal,?EyesNormal@PersianSprite@@UAEXXZ
+2,2,53,106,1,,,7b96e571,RagdollSprite::EyesNormal,?EyesNormal@RagdollSprite@@UAEXXZ
+2,2,53,106,1,,,a1223b65,DalmatianSprite::EyesNormal,?EyesNormal@DalmatianSprite@@UAEXXZ
+5,5,21,105,1,,,c46ae02c,Area_Arabia::RealExitArea,?RealExitArea@Area_Arabia@@UAEXXZ
+3,2,34,102,1,,,1ea37a2d,GoalBunnyStuff::GoalBunnyStuff,??0GoalBunnyStuff@@QAE@ABV0@@Z
+20,8,5,100,1,equal,0x0055AB20,26283e70,Sprite_Clds::GetClassID,?GetClassID@Sprite_Cabn@@UBEFXZ
+2,2,50,100,1,,,89fe68dd,Sprite_Light::RemInHostExtraCode,?RemInHostExtraCode@Sprite_Light@@UAEXAAVHost@@PBD1@Z
+2,1,49,98,1,equal,0x00407EA0,876f40c6,pfvector_base<XMemory *>::_deletePointers,?_destruct@?$pfvector_base@VTextureLookup@@@@QAEXPAVTextureLookup@@H@Z
+2,2,47,94,1,,,5c30259c,Sprite_Stol_S1::ComputeLedgeRect,?ComputeLedgeRect@Sprite_Stol_S1@@UAE?AU?$XTRect@HJ@@U2@@Z
+3,3,31,93,1,,,0ca6ed32,StateRunAndSlideMetascript::StateRunAndSlideMetascript,??0StateRunAndSlideMetascript@@QAE@XZ
+3,2,31,93,1,equal,0x00406D00,b7f21eeb,"XTRect<int,long>::operator=",??4?$XTRect@HJ@@QAEAAU0@ABU0@@Z
+2,2,46,92,1,,,1d03e947,Sprite_Light::GetDropTest,?GetDropTest@Sprite_Light@@UBE?AW4EDrop@@ABVAlpoSprite@@@Z
+2,2,46,92,1,equal,0x0055BFE0,a6ff0d9b,pfvector_base<XTPoint<int>>::_copy,?_copy@?$pfvector_base@U?$XTPoint@H@@@@QAEXPAU?$XTPoint@H@@PBU2@H@Z
+30,12,3,90,1,equal,0x00407CA0,5d047b2c,pfvector_base<int>::_destruct,?_destruct@?$pfvector_base@_N@@QAEXPA_NH@Z
+1,1,86,86,1,equal,0x00571CE0,2dbe8352,Sprite_Trough::GetEatOffset,?GetEatOffset@Sprite_Bowl@@UAE?AU?$XTPoint@H@@H@Z
+2,2,43,86,1,equal,0x004A7ED0,ccb15506,"XTRect<int,long>::GetCenter",?GetCenter@?$XTRect@HJ@@QBE?AU?$XTPoint@H@@XZ
+2,1,42,84,1,,,a1da654d,GoalNaughtyMakeAMess::GoalNaughtyMakeAMess,??0GoalNaughtyMakeAMess@@QAE@XZ
+1,1,80,80,1,equal,0x00573560,d605f953,"XTRect<int,long>::Contains",?Contains@?$XTRect@HJ@@QBE_NABU1@@Z
+2,2,39,78,1,,,85cf9d39,Sprite_WinF::Draw,?Draw@Sprite_WinF@@UAEXPAU?$XTRect@HJ@@0PAVXDrawPort@@W4EStackDraw@@@Z
+1,1,72,72,1,equal,0x00456060,836789be,"XTRect<int,long>::Union",?Union@?$XTRect@HJ@@QAEAAU1@ABU1@@Z
+2,2,36,72,1,equal,0x0043EAA0,9f9e9944,pfvector_base<XTPoint<int>>::_construct,?_construct@?$pfvector_base@UVertexInfo@Vertex4List@@@@QAEXPAUVertexInfo@Vertex4List@@H@Z
+3,3,22,66,1,equal,0x00430590,1f96e815,XTSmartPtr<AlpoSprite *>::XTSmartPtr<AlpoSprite *>,??0?$XTSmartPtr@PAVXSprite@@@@QAE@XZ
+1,1,66,66,1,equal,0x00456410,a73704ce,"pfvector_base<XTRect<int,long>>::_copy",?_copy@?$pfvector_base@U?$XTRect@HJ@@@@QAEXPAU?$XTRect@HJ@@PBU2@H@Z
+2,2,33,66,1,,,fa97a209,Sprite_BFly_X1::PlayFoleySound,?PlayFoleySound@Sprite_BFly_X1@@UAEXW4EFoleySound@@W4EFlavor@@@Z
+5,5,13,65,1,,,181bea5e,Area_ArabiaTrn::RealExitArea,?RealExitArea@Area_ArabiaTrn@@UAEXXZ
+2,1,32,64,1,,,01d5587c,PlanPigRollOnGround::PlanPigRollOnGround,??0PlanPigRollOnGround@@QAE@XZ
+2,2,32,64,1,,,754306af,PlanRunAndSlideMetascript::PlanRunAndSlideMetascript,??0PlanRunAndSlideMetascript@@QAE@XZ
+21,11,3,63,1,equal,0x0042EF40,2bc15f48,Area_AdoptionCenter::GetIsIndoor,?_AmIChild@XBallzDataBase@@UBE_NXZ
+21,17,3,63,1,equal,0x0042EF30,cd1bc7f1,Area_Arabia::GetHasMice,?_AmIChild@XBallzData@@UBE_NXZ
+59,37,1,59,1,equal,0x004063E0,d3c19a40,Area_Arabia::InitTempAlpo,?dprintf@@YAXPBDZZ
+2,2,29,58,1,,,af336726,Sprite_LocalCircusProp::RunUpdate,?RunUpdate@Sprite_LocalCircusProp@@UAEXXZ
+2,1,29,58,1,,,ef64db63,Area_Editor::GetRandomContainedRect,?GetRandomContainedRect@Area_Editor@@UBEABU?$XTRect@HJ@@H@Z
+3,3,19,57,1,,,637b45c5,Sprite_Cnon_C1::InitToyHostStuff,?InitToyHostStuff@Sprite_Cnon_C1@@UAEXXZ
+1,1,53,53,1,equal,0x0057FCA0,07c65551,Sprite_BagC_X1::GetNewTrea,?GetNewSeed@Sprite_SBox@@UAEXXZ
+1,1,51,51,1,equal,0x00407C40,ff68612e,"XTRect<int,long>::operator+=",??Y?$XTRect@HJ@@QAEAAU0@ABU?$XTPoint@H@@@Z
+6,6,8,48,1,,,49c12a1b,_DllMain@12,_DllMain@12
+2,2,24,48,1,,,625f58c3,Sprite_Pill_S1::RemInHostExtraCode,?RemInHostExtraCode@Sprite_Pill_S1@@UAEXAAVHost@@PBD1@Z
+1,1,48,48,1,equal,0x0057FCE0,b69f6648,"XTRect<int,long>::Contains",?Contains@?$XTRect@HJ@@QBE_NABU?$XTPoint@H@@@Z
+1,1,45,45,1,equal,0x00476360,ac0262ba,"XTRect<int,long>::Offset",?Offset@?$XTRect@HJ@@QAEAAU1@HH@Z
+2,2,22,44,1,equal,0x005752F0,30c3f86a,Sprite_Crpt::GetHoldMagic,?GetHoldMagic@Sprite_Crpt@@UBE?AU?$XTPoint@H@@XZ
+4,4,11,44,1,,,ca3af3f8,Sprite_Clot_HatCapBlack::GetRestingY,?GetRestingY@Sprite_Clot_HatCapBlack@@UAEH_N@Z
+2,2,19,38,1,,,be637347,Sprite_XBox::InitToyHostStuff,?InitToyHostStuff@Sprite_XBox@@UAEXXZ
+1,1,35,35,1,equal,0x0048AB00,765e1447,"XTRect<int,long>::IsNull",?IsNull@?$XTRect@HJ@@QBE_NXZ
+1,1,32,32,1,equal,0x00406380,02ef2891,XTPoint<int>::operator-,??G?$XTPoint@H@@QBE?AU0@ABU0@@Z
+1,1,32,32,1,equal,0x004563F0,71ced6e9,"pfvector_base<XTRect<int,long>>::_construct",?_construct@?$pfvector_base@U?$XTRect@HJ@@@@QAEXPAU?$XTRect@HJ@@H@Z
+2,1,14,28,1,,,2e0b7da8,Sprite_Outline::HideSprite,?HideSprite@Sprite_Outline@@UAEXXZ
+2,2,13,26,1,,,f260f4a3,Sprite_Light::SetColor,?SetColor@Sprite_Light@@UAEXH@Z
+1,1,25,25,1,equal,0x0040A7B0,47bb057e,SafeDelete,?SafeDelete@@YAXAAPAVXTexture@@@Z
+1,1,23,23,1,equal,0x005741F0,09cde966,Sprite_Ball_A1::GetFreeBallToAttachTo,?GetFreeBallToAttachTo@Sprite_Clot_More@@UAEXW4E3DToyAttach@@HPAH1@Z
+2,2,11,22,1,,,c93cc887,Sprite_Clot_HatBowPink::GetRestingX,?GetRestingX@Sprite_Clot_HatBowPink@@UAEH_N@Z
+3,3,7,21,1,,,3a419d4a,Sprite_BFly_X1::GetSpeed,?GetSpeed@Sprite_BFly_X1@@UAENXZ
+7,7,3,21,1,equal,0x00418E40,85a9ced9,Area_AdoptionCenter::GetShlMode,?dummy_consume_data@@YAHPAUjpeg_decompress_struct@@@Z
+3,3,6,18,1,masked,0x00403D10,7038c081,Sprite_BMP::RunClicks,??1myistrstream@@UAE@XZ
+1,1,18,18,1,equal,0x004D0900,edd53ada,CXTPoint<int>::CXTPoint<int>,??0AffinityDescriptor@@QAE@W4AffinityType@@W4AffinityModifier@@@Z
+3,3,6,18,1,,,f9894e93,BWShorthairSprite::GetPostureLayerToDo,?GetPostureLayerToDo@BWShorthairSprite@@UAE?AW4UAction@@XZ
+1,1,17,17,1,equal,0x00575EE0,e2dccb18,"XTRect<int,long>::GetTL",?GetTL@?$XTRect@HJ@@QBE?AU?$XTPoint@H@@XZ
+1,1,16,16,1,equal,0x004260E0,442ce568,"XTRect<int,long>::SetNull",?SetNull@?$XTRect@HJ@@QAEAAU1@XZ
+5,5,3,15,1,equal,0x00468950,18f1d2c8,Sprite_Outline::HandleOutlineMenu,?RestoreFromClone@XSprite@@UAEXPBV1@@Z
+2,2,7,14,1,equal,0x005763E0,12de4e83,Sprite_Light::GetColor,?GetPPom@Sprite_Danc@@UAEPAVAlpoSprite@@XZ
+2,2,7,14,1,,,e95dfd48,Sprite_WinF::GetActive,?GetActive@Sprite_WinF@@UBE_NXZ
+2,2,6,12,1,,,05873c9f,SiameseSprite::GetPostureLayerToDo,?GetPostureLayerToDo@SiameseSprite@@UAE?AW4UAction@@XZ
+2,1,6,12,1,,,5c123bef,Sprite_Clot_HatWeddingVeil::GetGrabbedY,?GetGrabbedY@Sprite_Clot_HatWeddingVeil@@UAEHXZ
+2,2,6,12,1,,,a8733af4,Sprite_Clot_HatCapBlack::GetGrabbedY,?GetGrabbedY@Sprite_Clot_HatCapBlack@@UAEHXZ
+2,2,5,10,1,equal,0x004B8690,13d30f1d,GoalBunnyStuff::Filter,?Filter@Goal@@UAEHAAVCharacterSprite@@W4GoalSearchContext@@W4EventName@@AAHAAV?$XTSmartPtr@PAVAlpoSprite@@@@4333@Z
+1,1,7,7,1,equal,0x0057B300,626e9d3f,Sprite_Fish_G1::GetFish,?GetColor@Sprite_PCan@@UAEHXZ
+1,1,7,7,1,equal,0x0057EE70,8fefc124,Sprite_Fire::GetActive,?GetLive@Sprite_Seed@@UAE_NXZ
+1,1,6,6,1,equal,0x00527090,8830b5fb,Sprite_Vase_M1::GetCleanUpOrder,?GetShlMode@Area@@UBE?AW4EShlMode@@XZ
+1,1,6,6,1,equal,0x00490B90,994ddf82,Area_ToyCloset::GetShlMode,?GetTestSize@ManyMatch@@UBEHXZ
+1,1,5,5,1,equal,0x00453150,72a5f43b,Sprite_Outline::OKToDrag,?FoundAFile@FindFiles@@UAE_NPBD0@Z
+1,1,5,5,1,equal,0x00453140,e81f4dc0,Sprite_Conf_X1::WantsToLoad,?FoundFileProgress@FindFiles@@UAE_NPBD@Z
+1,1,3,3,1,equal,0x00520D00,d6ef28e4,Sprite_Snow::Draw,?GetFreeBallToAttachTo@AlpoSprite@@UAEXW4E3DToyAttach@@HPAH1@Z
+1,1,3,3,1,equal,0x00520D30,d7781e4f,Sprite_Outline::ProcessOutlineMenu,?MoveAwayFrameTo@AlpoSprite@@UAEXHAAU?$XTRect@HJ@@AAU?$XTPoint@H@@@Z
+1,1,3,3,1,equal,0x004303E0,e2a42269,"XTVector3<double,double>::XTVector3<double,double>",??0?$XTVector3@JJ@@QAE@XZ

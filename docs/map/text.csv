@@ -1,0 +1,17 @@
+category,in_record,pieces,bytes
+functions,yes,6040,1450931
+functions: padding,yes,0,44061
+compiler-made functions (no source line),no,819,34317
+compiler-made functions (no source line): padding,no,0,3219
+static initialisers _$E,no,1843,36409
+static initialisers _$E: padding,no,0,20135
+runtime library code,no,14,899
+runtime library code: padding,no,0,1
+import jumps,no,410,2460
+import jumps: padding,no,0,36
+exception funclets: padding,no,0,11097
+exception funclets: unwind steps,no,4209,44265
+exception funclets: handler stubs,no,1178,11780
+TOTAL,yes,,1494992
+TOTAL,no,,164618
+TOTAL .text,,,1659610

@@ -1,0 +1,19 @@
+name,weight,meaning
+base,1,every function
+instrs,0.05,instructions
+nlogn,0.004,instructions times their base 2 logarithm: long functions cost more than their length
+branches,0.1,conditional jumps
+loops,0.8,places a backward jump goes to
+jump_tables,3,switch tables
+fp,0.08,floating point instructions
+strings,0.3,repeated string instructions (memcpy strlen and others put in place)
+locals,0.3,base 2 logarithm of the 4-byte words of locals (a buffer is one variable whatever its size)
+unwind,0.15,unwinding steps of the exception part
+tries,3,try blocks
+callees,0.15,different functions called
+inlined,1,classes whose constructor or destructor was put in place
+excess,0.004,bytes beyond the usual number per source line: inline functions probably expanded
+copy_equal,0.05,factor when a function with the same checksum is done
+copy_masked,0.1,factor when one with the same bytes but other symbols is done
+copy_shape,0.35,factor when one of the same shape is done
+copy_kin,0.65,factor when a similar one of the same name in another class is done

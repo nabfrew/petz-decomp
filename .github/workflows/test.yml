@@ -1,0 +1,24 @@
+# Runs the tests that work without the game and the compiler, which are not in this repository.
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tools:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python tools/fill_in.py --check
+      - run: mkdir build
+      - run: python -m unittest test_calls.Families test_calls.Files test_calls.Fit test_calls.Order test_classes.Tables test_kept test_map.Checksum test_room test_store.Store
+        working-directory: tools

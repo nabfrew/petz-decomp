@@ -1,0 +1,221 @@
+obj,run,file,functions,bytes,points_alone,points,longest,copies,copy_bytes,headers_needed,hubs_needed,other_headers,own_headers,waves,pieces
+1,Engine,Clothing.cpp,207,37145,1692,1428,1751,57,3383,29,18,BallAdd BallAttachInfo CachedEntry LinezInfo PaintBallInfo TextureLookup XTexture,AddClothingInfo Clothing ClothingAdjustment ClothingInfo FlatClothingInfo,33-34 37-38,129 133 141 143
+2,Engine,DxSound.cpp,41,16490,644,639,1719,2,254,5,1,CDxSoundFX CWave Exceptf,CDxSound DxSHandle,2-3,5 9
+3,Engine,LinezCache.cpp,30,5710,289,274,1137,7,564,6,5,CachedEntry,LinezCache LinezDict,1,1
+4,Engine,Wave.cpp,15,4051,163,160,1012,2,85,2,0,Exceptf,CWave,1,1
+5,Engine,WDib.cpp,16,3744,165,160,888,1,99,0,0,,,6,21
+6,Engine,WDraw.cpp,33,15722,539,536,1827,1,244,6,5,XRGBColor_tag,,3-4,10 13
+7,Engine,WSystem.cpp,27,5151,240,240,708,0,0,8,8,,XMemory XSystem,6,21
+8,Engine,x_jcomapi.cpp,4,143,8,7,56,1,28,1,1,,,4,14
+9,Engine,x_jdapimin.cpp,8,1287,54,51,611,2,81,1,1,,,4,14
+10,Engine,x_jdapistd.cpp,6,992,41,41,222,0,0,1,1,,,4,14
+11,Engine,x_jdatasrc.cpp,5,298,14,13,116,1,1,1,1,,,4,14
+12,Engine,x_jdcoefct.cpp,8,4091,154,153,1649,0,0,1,1,,,4,14
+13,Engine,x_jdcolor.cpp,8,1583,66,65,460,1,1,1,1,,,4,14
+14,Engine,x_jddctmgr.cpp,2,689,30,30,568,0,0,1,1,,,4,14
+15,Engine,x_jdhuff.cpp,6,2802,113,113,1173,0,0,1,1,,,5,17
+16,Engine,x_jdinput.cpp,6,2134,78,77,943,1,17,1,1,,,4,14
+17,Engine,x_jdmainct.cpp,5,1727,67,67,750,0,0,1,1,,,5,17
+18,Engine,x_jdmarker.cpp,17,7528,277,277,1330,0,0,1,1,,,3,11
+19,Engine,x_jdmaster.cpp,6,1816,73,73,651,0,0,1,1,,,5,17
+20,Engine,x_jdmerge.cpp,6,1441,51,51,528,0,0,1,1,,,5,17
+21,Engine,x_jdphuff.cpp,6,3625,136,136,1186,0,0,1,1,,,5,17
+22,Engine,x_jdpostct.cpp,5,844,30,30,249,0,0,1,1,,,3,11
+23,Engine,x_jdsample.cpp,10,1834,78,78,507,0,0,1,1,,,3,11
+24,Engine,x_jerror.cpp,6,431,23,23,167,0,0,1,1,,,3,11
+25,Engine,x_jidctflt.cpp,1,1076,45,45,1076,0,0,1,1,,,1,2
+26,Engine,x_jidctfst.cpp,1,1202,36,36,1202,0,0,1,1,,,1,2
+27,Engine,x_jidctint.cpp,1,1519,45,45,1519,0,0,1,1,,,1,2
+28,Engine,x_jidctred.cpp,3,1551,53,53,942,0,0,1,1,,,1,2
+29,Engine,x_jmemmgr.cpp,14,3042,138,135,379,1,104,1,1,,,1,2
+30,Engine,x_jmemnobs.cpp,8,85,11,6,20,4,32,1,1,,,3,11
+31,Engine,x_jquant1.cpp,11,3063,139,139,572,2,21,1,1,,,2,6
+32,Engine,x_jquant2.cpp,13,4938,219,218,1091,2,16,1,1,,,2,6
+33,Engine,x_jutils.cpp,5,171,13,13,70,0,0,0,0,,,3,11
+34,Engine,XAbstractDraw.cpp,3,1734,66,66,1274,0,0,4,4,,XAbstractDraw,7,25
+35,Engine,?,5,1254,47,47,429,0,0,6,5,BallMods,,7,25
+36,Engine,XBallz.cpp,159,41256,1664,1539,2676,32,1566,40,23,BallFrame CircleRenderBlock HeadTrackParams PaintBallInfo RenderBlock RotateParams StTakeOffClothes TextureLookup XIntRotation XPointRot3_16 XTVector3 XTexture,BallFrameEx BallState PetSavedColorInfo XBallGroup XBallGroupMaster XBallz XBallzData XBallzDataBase XBallzQuick,17 24-26,65 93 97 101
+37,Engine,XBrain.cpp,18,988,52,42,463,8,90,1,0,,XBrain,7,25
+38,Engine,?,18,11702,371,371,3593,0,0,7,5,BallFrameEx XPointRot3_16,,27,105
+39,Engine,XCursor.cpp,17,2756,107,107,1082,1,13,4,4,,XCursor,7,25
+40,Engine,Xdib.cpp,16,4127,171,167,1037,2,48,4,4,,XDib,7,25
+41,Engine,?,9,11433,352,305,3645,4,2034,5,4,BallFrameEx,,27,106
+42,Engine,xdownload.cpp,18,2971,135,129,1393,7,250,11,11,,XDownload,6,22
+43,Engine,XDrawPort.cpp,71,19375,889,870,2788,26,686,14,8,CalcPixelOffset CircleRenderBlock LineRenderBlock WhiskerRenderBlock XRGBColor_tag,Vertex4List XDrawPort,1-2,3 7
+44,Engine,Xflmstrp.cpp,69,20305,875,851,2916,12,424,16,14,CXRGBColor XTSize,Filmstrip,6-7,23 26
+45,Engine,XFudger.cpp,22,3106,140,136,887,4,43,1,1,,Fudger,6,22
+46,Engine,XFurInfo.cpp,58,10641,480,424,2409,33,2299,8,6,PaintBallSpec,XFurInfo,2,8
+47,Engine,XGUID.cpp,1,122,7,7,122,0,0,1,1,,XGUID,1,1
+48,Engine,XLibraryList.cpp,18,2232,115,79,419,11,602,6,5,,XLibraryList XLibraryListLarge XLibraryListSmall,6,22
+49,Engine,XLinez.cpp,104,29630,1200,1142,7292,29,697,44,22,BallAddRef BallAddRef_ballSize BallAddRef_fuzz BallAddRef_outlineColor BallAttachInfo BallMove CachedEntry CircleRenderBlock ClothingAdjustment LinezInfo LinezLookup RenderBlock StSaveValue TReverseIndex TextureInfo TextureLookup WhiskerInfo XFurInfo XTVector3 XTexture,ClothingSpec EyelidInfo Linez PaintBallInfo,32 35-36,125 137 139
+50,Engine,?,20,4820,239,239,525,1,3,8,2,XPointRot3_16 XTVector3,AxisRotate Euler XIntRotation XRotation,7,27
+51,Engine,XPhenotype.cpp,24,4646,215,205,721,5,468,9,8,,FurColor XPhenotype,7,27
+52,Engine,?,12,1882,98,97,822,1,22,3,3,,CDataFile,6,22
+53,Engine,?,0,0,0,0,0,0,0,0,0,,,1,4
+54,Engine,XPlatGlobals.cpp,45,10689,408,383,1405,9,320,21,18,PetzText StSaveCurrentDirectory XSecure,CDlgGlobals CSSvGlobals CShlGlobals FindFiles,11,41
+55,Engine,XPolyRegion.cpp,17,2445,114,99,975,9,277,6,5,,XPolyRegionQuerry XRegion,5,18
+56,Engine,XScrSprt.cpp,139,27034,1060,963,3253,54,1893,26,22,ActionInfo BallFrame DualArray DualArray2D,ScriptSprite,7-9,28-29 33
+57,Engine,?,9,15890,515,515,11797,0,0,14,13,BallFrame,,10,37
+58,Engine,XSecure.cpp,4,720,35,35,472,0,0,1,0,,XSecure,6,21
+59,Engine,XSex.cpp,89,18082,767,681,2163,33,1646,30,17,BallFrame BallMove BallProject PaintBallInfo PaintBallSpec StSetRandSeed TextureInfo TextureLookup XBallzQuick XFurInfo XSkeleton XTVector3,XSex,28 31,109 121
+60,Engine,XSkeleton.cpp,19,2559,125,112,598,6,207,6,5,,XSkeleton XSpeciesInfo,5,18
+61,Engine,XSound.cpp,25,4172,198,169,787,14,901,10,7,DxSHandle Exceptf XSoundFX,XSound,5,18
+62,Engine,XSprite.cpp,14,1907,71,65,471,7,355,8,8,,XSprite,5,18
+63,Engine,XStack.cpp,10,973,43,43,157,0,0,1,1,,Stack,5,19
+64,Engine,XStage.cpp,25,8315,344,325,2619,9,392,10,10,,XStage,6,24
+65,Engine,XStateMachine.cpp,10,743,41,39,363,3,11,2,2,,StateMachine,5,19
+66,Engine,XStruct.cpp,41,3673,194,193,365,1,20,6,4,XRGBColor_tag,CXRGBColor XTimestamp,5,19
+67,Engine,?,18,2144,124,109,271,5,351,4,4,,mystring,5,19
+68,Engine,Xtexture.cpp,31,4676,223,211,784,14,772,13,11,,XTexture XTextureSpec,5,20
+69,Shell,VoiceRec.cpp,41,9071,336,310,1596,13,669,6,6,,VoiceRec,3,12
+70,Shell,WarnErr.cpp,12,3808,136,136,1415,0,0,5,5,,WarnErr,4,15
+71,Petz,WinMain32.cpp,70,18546,755,732,3412,15,516,42,30,AdoptFonts Area_ScreenSaver Area_Transitory CXTRect CustomDictionary PetModule PetzText ShellRequest Sprite_CClo Sprite_PCan Sprite_Pict Sprite_TClo,PetzApp,28 31,110 122
+72,Petz,winmenu.cpp,33,13859,543,535,2531,4,485,10,9,Sprite_PCan,WinMenu,14-15,53 57
+73,Petz,Wintrfce.cpp,156,70669,2738,2584,4512,47,2889,48,38,CustomDictionary DiaryInfo PetzText StObjectHolder VoiceRecWordToken XSecure,AdoptFonts AllCommentInfo TaggedCommentInfo TravelDiary,18-24,69 73 77 81 85 89 94
+74,Shell,DirSpyTask.cpp,19,9816,387,372,3883,8,1070,22,20,Sprite_CClo Sprite_TClo,DirSpyTask,12,45
+75,Behavior,?,103,13088,552,370,716,60,4815,17,17,,,11,42
+76,Behavior,?,33,5559,232,178,1338,23,896,18,13,,StateCatStalking StatePouncing StatePreStalking StateSnagHanging StateSnagPouncing,15,58
+77,Behavior,?,0,0,0,0,0,0,0,0,0,,,1,4
+78,Behavior,?,48,7792,322,248,1468,34,1296,21,16,,StateDroppedInBasket StateEndPeekFromBasket StateJumpIntoBasket StateJumpOutOfBasket StatePeekFromBasket,15,58
+79,Behavior,?,22,3484,145,108,1489,16,648,13,10,,StateCatFightEnd StateCatFightee StateCatFighter,14,54
+80,Behavior,?,6,408,22,20,203,2,13,4,3,,CharacterDebugManager,14,54
+81,Behavior,?,36,3872,168,103,978,30,1176,14,8,,StateContactee StateMounter StateSniffer StateTossee StateTosseeCatch StateTosser,14,54
+82,Behavior,?,73,9884,424,293,1417,60,2352,24,12,,StateBlendDock StateBounceContactDock StateBounceDock StateBounceToRotation StateCarryPetDock StateDropSprite StateJumpOnAndRideSprite StateLeanOnLedge StatePickUpSprite StateRegrabSprite StateSkidorJumpDock StateThrowSprite,22,86
+83,Behavior,?,23,4812,196,162,1364,16,591,22,19,,StateEatCapturedSprite StateEatDrinkFromBowl StateEatFromHand,14,54
+84,Behavior,?,23,2269,121,98,319,8,693,11,10,WatchWindow,EmotionManager EmotionToken,22,86
+85,Behavior,?,40,18268,716,689,3088,12,756,27,23,VoicePhraseHistory VoicePhraseToken,EventList EventToken,20-21,78 82
+86,Behavior,?,98,32144,1240,1004,6057,81,3626,55,41,DoorMatch Sprite_Hole,StateCatMoment StateDropped StateEnterPetDoor StateExitPetDoor StateFailSafeState StateGimmeSpace StateHeld StateLookAroundAtToys StateMaltoscript StateMetascript StatePreExitPetDoor StateWaitBehindPetDoor,34-36,134 138 140
+87,Behavior,?,751,55337,2823,1149,7566,733,32908,312,6,GoalActNeglected GoalAdoptionKitFaceoff GoalAdultAndChildTogether GoalAffectionToCursor GoalBattEyes GoalBeOnLedge GoalBondWithBuddy GoalBringSpriteToSprite GoalBringToyInShame GoalBurySprite GoalCarryPet GoalCatFight GoalCatNap GoalChaseFlirt GoalChaseSprite GoalChewOnSprite GoalCircleTogether GoalClimbWall GoalClothed GoalComfortPet GoalDealWithEnemy GoalDefendMe GoalDefendToy GoalDigUpSprite GoalEat GoalEmotional GoalEnterPetDoor GoalExploreOceanWaves GoalFierceInfant GoalFollowSprite GoalGiveGiftSolo GoalGivingGiftsTogether GoalGoToOpenFullscreenArea GoalGoToSprite GoalGravityGame GoalGreetNewSpecies GoalGreetPet GoalGreetUser GoalGroom GoalGroomCapturedSprite GoalGroomOther GoalHairball GoalHoardSprites GoalHostPassThrough GoalIdle GoalIdleWithPet GoalInBasket GoalInsanity GoalInvestigateSprite GoalJumpThroughHoop GoalLickNoses GoalLonely GoalLookAroundAtToys GoalLookAtLover GoalLoveEyes GoalLureMouse GoalMarkTerritory GoalMate GoalMetascript GoalMothering GoalMotheringGroom GoalMountSprite GoalNaughty GoalNesting GoalNewbornWriggle GoalNipAtPet GoalNudged GoalNurse GoalPainted GoalPause GoalPlayFetch GoalPlayWithSprite GoalPostMating GoalPropUsed GoalPushWithNose GoalPutToBed GoalReactToSound GoalReactToYesNo GoalRideOnSprite GoalRollOnGround GoalRunAround GoalRunAwayFlirt GoalRunAwayFromSprite GoalSSBringProp GoalSSIdle GoalScarePet GoalSharpenClawsOnSprite GoalShowOff GoalSinkDrink GoalSleep GoalSleepTogether GoalSleepWalk GoalSniffPet GoalSniffSprite GoalSnubSprite GoalSpraySprite GoalSprayed GoalStalkAttackSprite GoalStealToy GoalSuckleSprite GoalSunYourself GoalSwitchSprite GoalTossSpriteWithPet GoalTrainTricks GoalTugOnSprite GoalVoiceBringSprite GoalWatchClouds GoalWatchObject GoalWrestlePet Plan PlanActNeglected PlanAdoptionKitFaceoff PlanAffectionToCursor PlanAmbushPet PlanBattEyes PlanBeOnLedge PlanBounceOffShelf PlanBringSpriteToSprite PlanBringToyInShame PlanCaptureSprite PlanCarryPet PlanCatFight PlanCatMoment PlanCatNap PlanChaseFlirt PlanChaseSprite PlanChewOnSprite PlanCircleTogether PlanClimbWall PlanComfortPet PlanDefendMe PlanDefendToy PlanDig PlanDropZone PlanEatCapturedSprite PlanEatDrinkFromBowl PlanEmotional PlanEnterPetDoor PlanExploreOceanWaves PlanFierceInfant PlanFollowSprite PlanGetFaceToFace PlanGivingGifts PlanGoToOpenArea PlanGoToOpenFullscreenArea PlanGoToSprite PlanGroomCapturedSprite PlanGuardSprites PlanHairball PlanHideBehindSprite PlanHoardSprites PlanInBasket PlanInsanity PlanInvestigateSprite PlanJumpThroughHoop PlanJumpToCeiling PlanLeanOnLedge PlanLonely PlanLookAroundAtToys PlanLookAtLover PlanLureMouse PlanMaltoscript PlanMarkTerritory PlanMate PlanMetascript PlanMothering PlanMountSprite PlanNaughtyHideAllToys PlanNaughtyMakeAMess PlanNaughtyMetascript PlanNewbornCrawl PlanNipAtPet PlanNudged PlanNurse PlanPainted PlanPickUpSprite PlanPlayFetch PlanPlayWithCapturedSprite PlanPostMating PlanPotatoBug PlanPushWithNose PlanPutToBed PlanReactToSound PlanRideOnSprite PlanRollOnGround PlanRunAround PlanRunAwayFlirt PlanRunAwayFromSprite PlanSSBringProp PlanSSIdle PlanScarePet PlanSharpenClawsOnSprite PlanSinkDrink PlanSleepOnSprite PlanSleepTogether PlanSleepWalk PlanSnagHangFromSprite PlanSniffPet PlanSniffSprite PlanSnubSprite PlanSnubSpriteFinicky PlanSpraySprite PlanSprayed PlanStalkAttackSprite PlanStealToy PlanSuckleSprite PlanSunYourself PlanSwatSprite PlanSwitchSprite PlanTossSpriteWithPet PlanTrickBounceOnSprite PlanTrickFetchSprite PlanTrickPerformLeftOrRight PlanTrickPerformMetascript PlanTrickPreWait PlanTrickSlideOnWall PlanTrickToyBalance PlanTugOnSprite PlanWantAttention PlanWatchClouds PlanWrestlePet StateAfterPetting StateBeOnLedge StateBlendDock StateBounceContactDock StateBounceDock StateBounceToRotation StateCarryPetDock StateCatFightEnd StateCatFightee StateCatFighter StateCatJumpToCeiling StateCatMoment StateCatStalking StateConceive StateContactee StateCrawlAlongCeiling StateCrawlUpEdge StateDropSprite StateDropped StateDroppedInBasket StateDroppedOntoLedge StateEatCapturedSprite StateEatDrinkFromBowl StateEatFromHand StateEndPeekFromBasket StateEnterPetDoor StateExitPetDoor StateFailSafeState StateGimmeSpace StateHeld StateJumpIntoBasket StateJumpOnAndRideSprite StateJumpOutOfBasket StateJumpToEdge StateJumpToLedge StateLeanOnLedge StateLocomote StateLookAroundAtToys StateMaltoscript StateMayEndPetting StateMayEndSwatting StateMetascript StateMounter StateNewbornCrawl StateNipToWrestle StateNippee StateNipper StatePainted StatePeekFromBasket StatePerformLocomote StatePetting StatePickUpSprite StatePotatoBug StatePouncing StatePreExitPetDoor StatePreStalking StatePrepareForJump StateRegrabSprite StateSkidorJumpDock StateSleepWalk StateSnagHanging StateSnagPouncing StateSniffer StateSpinOnAFoot StateSprayed StateStealToyAttempt StateSucklingOnBack StateSucklingStand StateSwatting StateThrowSprite StateTossee StateTosseeCatch StateTosser StateTripAndSkid StateTugEnd StateTuggee StateTugger StateTuggingToSnagging StateUpsetPetting StateUserTugToyTugging StateWaitBehindPetDoor StateWaitBelowHorizon StateWrestleSwitch StateWrestlee StateWrestler,SBehaviorRegistry,37-39,142 144-145
+88,Behavior,?,100,16572,742,658,1040,38,2872,20,16,WatchWindow,BehaviorToken Goal GoalHistoryToken GoalManager GoalRequestToken GoalToken InteractionToken Plan PlanToken,16 18,61 70
+89,Behavior,?,11,7613,279,279,1704,0,0,24,24,,,16,62
+90,Behavior,?,10,6758,233,232,3403,1,1,18,17,MouseSprite,,21,83
+91,Behavior,?,48,13752,530,446,5540,32,1673,32,24,EventToken,StateBeOnLedge StateCrawlAlongCeiling StateCrawlUpEdge StateDroppedOntoLedge StateJumpToEdge StateJumpToLedge StatePrepareForJump,22,87
+92,Behavior,?,41,20144,771,733,8190,19,3114,39,31,Sprite_Hole,State StateLocomote StateNewbornCrawl StatePerformLocomote StateSleepWalk StateSpinOnAFoot StateTripAndSkid StateWaitBelowHorizon,32-33,126 130
+93,Behavior,?,21,4065,160,149,1340,6,259,9,7,Sprite_Hart,StateConceive,16,62
+94,Behavior,?,26,13494,513,509,2492,4,96,25,22,GlobalMouseStateMachine MouseSprite XBrain,,19,74
+95,Behavior,?,10,875,46,43,244,2,77,1,1,,CMouseTrap,14,54
+96,Behavior,?,18,3984,148,124,985,12,495,11,8,,StateNipToWrestle StateNippee StateNipper,21,83
+97,Behavior,?,169,23103,1184,952,815,81,6221,27,17,Chromosome,AffinityDescriptor AssociationKey AssociationMatrix BehaviorDescriptor GoalDescriptor GoalKey One2OneDescriptor Personality SpriteDescriptor SpriteIdentifier SpriteKey,25-26 28,98 102 111
+98,Behavior,?,11,3916,160,154,1570,2,82,13,13,,,15,59
+99,Behavior,?,442,110537,4288,3637,4056,310,23855,137,28,,GoalActNeglected GoalAdoptionKitFaceoff GoalAdultAndChildTogether GoalAffectionToCursor GoalBattEyes GoalBeOnLedge GoalBondWithBuddy GoalBringSpriteToSprite GoalBringToyInShame GoalBurySprite GoalCarryPet GoalCatFight GoalCatNap GoalChaseFlirt GoalChaseSprite GoalChewOnSprite GoalCircleTogether GoalClimbWall GoalClothed GoalComfortPet GoalDealWithEnemy GoalDefendMe GoalDefendToy GoalDigUpSprite GoalEat GoalEmotional GoalEnterPetDoor GoalExploreOceanWaves GoalFierceInfant GoalFollowSprite GoalGiveGiftSolo GoalGivingGiftsTogether GoalGoToOpenFullscreenArea GoalGoToSprite GoalGravityGame GoalGreetNewSpecies GoalGreetPet GoalGreetUser GoalGroom GoalGroomCapturedSprite GoalGroomOther GoalHairball GoalHoardSprites GoalHostPassThrough GoalIdle GoalIdleWithPet GoalInBasket GoalInsanity GoalInvestigateSprite GoalJumpThroughHoop GoalLickNoses GoalLonely GoalLookAroundAtToys GoalLookAtLover GoalLoveEyes GoalLureMouse GoalMarkTerritory GoalMate GoalMetascript GoalMothering GoalMotheringGroom GoalMountSprite GoalNaughty GoalNesting GoalNewbornWriggle GoalNipAtPet GoalNudged GoalNurse GoalPainted GoalPause GoalPlayFetch GoalPlayWithSprite GoalPostMating GoalPropUsed GoalPushWithNose GoalPutToBed GoalReactToSound GoalReactToYesNo GoalRideOnSprite GoalRollOnGround GoalRunAround GoalRunAwayFlirt GoalRunAwayFromSprite GoalSSBringProp GoalSSIdle GoalScarePet GoalSharpenClawsOnSprite GoalShowOff GoalSinkDrink GoalSleep GoalSleepTogether GoalSleepWalk GoalSniffPet GoalSniffSprite GoalSnubSprite GoalSpraySprite GoalSprayed GoalStalkAttackSprite GoalStealToy GoalSuckleSprite GoalSunYourself GoalSwitchSprite GoalTossSpriteWithPet GoalTrainTricks GoalTugOnSprite GoalVoiceBringSprite GoalWatchClouds GoalWatchObject GoalWrestlePet,15-23,60 63 66 71 75 79 84 88 90
+100,Behavior,?,5,1275,50,48,1041,1,32,10,10,,,21,83
+101,Behavior,?,309,108225,4362,3960,4687,217,9829,139,34,DoorMatch Plan VoicePhraseHistory VoicePhraseToken,PlanActNeglected PlanAdoptionKitFaceoff PlanAffectionToCursor PlanAmbushPet PlanBattEyes PlanBeOnLedge PlanBounceOffShelf PlanBringSpriteToSprite PlanBringToyInShame PlanCaptureSprite PlanCarryPet PlanCatFight PlanCatMoment PlanCatNap PlanChaseFlirt PlanChaseSprite PlanChewOnSprite PlanCircleTogether PlanClimbWall PlanComfortPet PlanDefendMe PlanDefendToy PlanDig PlanDropZone PlanEatCapturedSprite PlanEatDrinkFromBowl PlanEmotional PlanEnterPetDoor PlanExploreOceanWaves PlanFierceInfant PlanFollowSprite PlanGetFaceToFace PlanGivingGifts PlanGoToOpenArea PlanGoToOpenFullscreenArea PlanGoToSprite PlanGroomCapturedSprite PlanGuardSprites PlanHairball PlanHideBehindSprite PlanHoardSprites PlanInBasket PlanInsanity PlanInvestigateSprite PlanJumpThroughHoop PlanJumpToCeiling PlanLeanOnLedge PlanLonely PlanLookAroundAtToys PlanLookAtLover PlanLureMouse PlanMaltoscript PlanMarkTerritory PlanMate PlanMetascript PlanMothering PlanMountSprite PlanNewbornCrawl PlanNipAtPet PlanNudged PlanNurse PlanPainted PlanPickUpSprite PlanPlayFetch PlanPlayWithCapturedSprite PlanPostMating PlanPotatoBug PlanPushWithNose PlanPutToBed PlanReactToSound PlanRideOnSprite PlanRollOnGround PlanRunAround PlanRunAwayFlirt PlanRunAwayFromSprite PlanSSBringProp PlanSSIdle PlanScarePet PlanSharpenClawsOnSprite PlanSinkDrink PlanSleepOnSprite PlanSleepTogether PlanSleepWalk PlanSnagHangFromSprite PlanSniffPet PlanSniffSprite PlanSnubSprite PlanSnubSpriteFinicky PlanSpraySprite PlanSprayed PlanStalkAttackSprite PlanStealToy PlanSuckleSprite PlanSunYourself PlanSwatSprite PlanSwitchSprite PlanTossSpriteWithPet PlanTugOnSprite PlanWantAttention PlanWatchClouds PlanWrestlePet,23-32,91 95 99 103 107 112-113 117 123 127
+102,Behavior,?,3,77,5,5,38,2,39,3,3,,,15,58
+103,Behavior,?,4,2248,78,78,1036,0,0,5,5,,,15,59
+104,Behavior,?,56,24722,955,883,1965,27,2590,29,18,Plan,PlanNaughtyHideAllToys PlanNaughtyMakeAMess PlanNaughtyMetascript PlanTrickBounceOnSprite PlanTrickFetchSprite PlanTrickPerformLeftOrRight PlanTrickPerformMetascript PlanTrickPreWait PlanTrickSlideOnWall PlanTrickToyBalance,19-20,76 80
+105,Behavior,?,0,0,0,0,0,0,0,0,0,,,1,4
+106,Behavior,?,6,1262,54,52,533,2,2,9,8,RelationshipType,,15,59
+107,Behavior,?,20,4770,181,149,2598,16,660,15,11,,StateCatJumpToCeiling StatePainted StatePotatoBug StateSprayed,15,59
+108,Behavior,?,9,4087,159,152,2587,2,101,13,12,,SocialAwareness,12,46
+109,Behavior,?,13,1424,77,68,323,6,134,3,2,,StochasticsManager,12,46
+110,Behavior,?,10,2190,79,68,1227,8,330,10,8,,StateSucklingOnBack StateSucklingStand,12,46
+111,Behavior,?,12,4808,189,173,3064,8,330,13,11,,StateMayEndSwatting StateSwatting,14,55
+112,Behavior,?,11,5130,188,186,2178,2,2,19,18,TrickMemoryType,,14,55
+113,Behavior,?,34,7335,274,225,2157,24,990,20,14,,StateStealToyAttempt StateTugEnd StateTuggee StateTugger StateTuggingToSnagging StateUserTugToyTugging,13,49
+114,Behavior,?,10,721,33,31,128,1,42,1,1,,,22,86
+115,Petz,Utility.cpp,67,18124,718,687,1732,7,641,45,44,AssociationMatrix,,29-30,114 118
+116,Behavior,?,19,3342,133,109,883,12,495,11,8,,StateWrestleSwitch StateWrestlee StateWrestler,12,46
+117,Petz,AlpoSprite.cpp,145,25622,1085,1013,10085,78,1179,25,25,,AlpoSprite,8-10,30 34 38
+118,Petz,Area.cpp,134,15280,727,633,1182,66,1379,46,40,AreaLocationData Sprite_Foot Sprite_Hole SurfaceMap,Area DownloadArea TransitionArea,25-26,100 104
+119,Petz,Area_Fullscreen.cpp,12,1195,47,47,285,0,0,7,5,,Area_Fullscreen Area_Transitory,11,43
+120,Petz,Area_Playpen.cpp,16,1429,58,48,212,7,439,6,5,,Area_Playpen,11,43
+121,Petz,Area_ScreenSaver.cpp,30,5112,216,193,719,18,362,20,18,Area_Transitory,Area_ScreenSaver,11,43
+122,Petz,BannerAble.cpp,1,163,7,7,163,0,0,3,3,,BannerAble,11,43
+123,Petz,BannerSprite.cpp,19,4302,179,172,838,7,111,14,14,,BannerSprite,10,39
+124,Petz,CharacterSprite.cpp,101,16757,764,655,1034,33,2180,28,25,BaskMatch ChrzMatch,CharacterSprite CharacterVoiceFocus,11-12,44 47
+125,Petz,CommentInfo.cpp,25,2035,112,98,152,7,516,4,3,,CommentInfo DiaryInfo TextInfo,11,43
+126,Petz,CursorSprite.cpp,16,2418,101,94,1344,8,282,14,14,,CursorSprite,10,39
+127,Petz,CustomDictionary.cpp,51,10785,542,489,955,26,2378,11,7,VoiceRecWordToken,CustomDictionary DictionaryConceptToken DictionaryWordToken,16,64
+128,Petz,DownloadInfo.cpp,24,3374,161,151,476,6,163,10,9,PetzFindStruct,DownloadInfo UserAreaFindFiles,10,39
+129,Petz,DramaManager.cpp,19,2258,113,99,351,7,506,6,4,,DramaManager DramaVariableToken,17,67
+130,Petz,Genome.cpp,82,16288,733,558,4947,40,4047,15,9,GoalDescriptor SpriteDescriptor,Allele BehaviorChromosome Chromosome DataValue Genome LooksChromosome SpriteChromosome,29-30,115 119
+131,Petz,Host.cpp,38,9310,407,398,1340,10,399,20,18,ToyzMatch,AlpoInfo Host,9,35
+132,Petz,Import.cpp,29,16103,618,613,2880,3,63,34,30,AssociationMatrix PetSavedColorInfo RampInfo,PetzFindFiles,29-30,116 120
+133,Petz,Ledge.cpp,6,529,30,24,173,3,213,4,4,,Ledge,11,43
+134,Petz,LnzInfo.cpp,38,8202,364,333,1225,15,1232,23,20,Chromosome XLibraryListLarge XTLibraryListPtr,LnzInfo,31,124
+135,Petz,LoadInfo.cpp,7,890,43,43,276,1,56,4,3,,LoadInfo LoadInfo_V2,17,67
+136,Petz,Match.cpp,24,5149,241,223,678,8,506,12,9,,AdjMatch GUIDMatch LiveMatch ManyMatch Match MaxiMatch,8,31
+137,Petz,MouseSprite.cpp,67,6977,301,244,1230,42,942,26,22,SliderWindow XBrain,GlobalMouseStateMachine MouseSprite,18,72
+138,Petz,Oberon.cpp,54,10928,518,464,1895,25,1011,35,28,Area_Crib Area_Fullscreen Area_Playpen Area_ScreenSaver Area_Transitory Sprite_Case Sprite_Hart,Oberon,17,68
+139,Petz,PetSprite.cpp,92,16274,656,542,5381,74,2275,57,41,ActivitiesType CharacterDebugManager DramaManager EventList EventToken LocomoteType RecentFlagsType SliderWindow SocialAwareness StochasticsManager VoicePhraseHistory WatchWindow,CatSprite DogSprite GlobalPetStateMachine PetSprite PetzInternals,23-24,92 96
+140,Petz,?,36,8593,366,331,3844,18,692,21,17,,StateAfterPetting StateMayEndPetting StatePetting StateUpsetPetting,14,56
+141,Petz,PetzIconsAndText.cpp,22,3051,140,135,862,4,103,10,8,,PetzExtraDownloadInfo PetzIcons PetzText,8,31
+142,Petz,PetzInfo.cpp,83,20033,820,745,2440,39,1540,38,30,AssociationMatrix BehaviorDescriptor GoalDescriptor HistoryType PetSavedColorInfo SpriteDescriptor XBrain,PetzInfo PetzInfoPOD PetzInfoPODandThumb chksum_streambuf,32-33,128 131
+143,Petz,SliderWindow.cpp,11,1652,75,72,339,3,135,6,4,,SliderWindow WatchWindow,17,67
+144,Petz,Sprite_Adpt.cpp,27,7368,297,283,1028,9,203,33,33,,Sprite_Adpt,13,50
+145,Petz,Sprite_Cabn.cpp,22,5615,225,205,1338,11,449,19,17,ToyzMatch,Sprite_Cabn,10,40
+146,Petz,Sprite_Case.cpp,36,13389,528,484,1523,15,1979,31,28,DownloadArea ToyzMatch,Sprite_Case,27,108
+147,Petz,Sprite_CClo.cpp,35,8383,344,311,1484,22,1048,22,19,ClotMatch DLLName,Sprite_CClo,9,36
+148,Petz,Sprite_Door.cpp,14,3344,123,115,689,6,358,14,14,,Sprite_Door,18,72
+149,Petz,Sprite_Foot.cpp,8,703,30,20,359,6,274,6,5,,Sprite_Foot,11,43
+150,Petz,Sprite_Hart.cpp,13,3189,120,110,800,7,357,13,12,,Sprite_Hart,13,50
+151,Petz,Sprite_Prop.cpp,25,5235,235,204,1425,17,1425,13,12,,Sprite_Prop,8,32
+152,Petz,Sprite_TClo.cpp,17,7328,275,107,1484,15,5653,23,20,DLLName ToyzMatch,Sprite_TClo,10,40
+153,Petz,Sprite_Util.cpp,7,318,19,13,169,6,242,5,5,,Sprite_Util,10,39
+154,Petz,SurfaceMap.cpp,11,1889,87,87,304,0,0,5,4,,SurfaceMap,8,31
+155,Petz,ToySprite.cpp,52,9655,386,356,1142,20,929,24,23,,AlignToyPoints ToySprite ToySprite3D,13,51
+156,Petz,VeterinaryInfo.cpp,53,7238,350,297,472,23,1413,9,7,,AncestryInfo BiorhythmInfo VeterinaryHistory VeterinaryInfo,4,16
+157,Petz,VoicePhrase.cpp,12,5930,208,208,4884,1,27,21,15,CustomDictionary DictionaryConceptToken DramaManager TrickMemoryType,VoicePhraseHistory VoicePhraseToken,17,67
+158,Petz,VoiceRecWordToken.cpp,6,261,17,16,85,1,12,1,0,,VoiceRecWordToken,17,67
+159,Petz,Xmain.cpp,40,7183,322,274,1594,22,738,32,24,CharacterVoiceFocus LiveMatch MouseSprite Sprite_Case XPolyRegionQuerry,PetModule Thunk_WMTimerClient Thunk_XPolyRegionQuerry,34,135
+160,Toyz,Sprite_Ball.cpp,6,981,36,25,566,4,203,6,5,,Sprite_Ball,34,136
+161,Toyz,Sprite_Bask.cpp,22,2729,118,68,665,11,683,12,11,,Sprite_Bask,34,136
+162,Toyz,Sprite_Balloon.cpp,15,1684,66,46,335,6,435,12,9,BalloonInterface BalloonMachineInterface,Sprite_Balloon,34,136
+163,Toyz,Sprite_Bone.cpp,9,574,26,10,216,7,400,3,2,,Sprite_Bone,34,136
+164,Toyz,Sprite_Bowl.cpp,21,2107,78,52,349,8,237,8,7,,Sprite_Bowl,34,136
+165,Toyz,Sprite_Brus.cpp,7,863,38,26,446,6,417,10,9,,Sprite_Brus,34,136
+166,Toyz,Sprite_Bttl.cpp,8,581,25,13,236,6,442,6,5,,Sprite_Bttl,34,136
+167,Toyz,Sprite_Chew.cpp,6,467,19,8,206,5,409,6,5,,Sprite_Chew,34,136
+168,Toyz,Sprite_Cloc.cpp,13,2756,117,99,821,4,302,12,11,,Sprite_Cloc,34,136
+169,Toyz,Sprite_Clot.cpp,26,2760,135,99,463,18,863,14,10,ClothingInfo,Clot Sprite_Clot_Flat Sprite_Clot_More,39,146
+170,Toyz,Sprite_Crab.cpp,10,3395,121,101,2136,5,538,12,11,,Sprite_Crab,39,146
+171,Toyz,Sprite_Crpt.cpp,20,3231,134,119,499,7,892,17,15,CFloatCarpet,Sprite_Crpt,39,146
+172,Toyz,Sprite_Danc.cpp,27,3705,158,134,1620,16,656,14,11,Sprite_Spra,Sprite_Danc Sprite_PPom,33,132
+173,Toyz,Sprite_Dirt.cpp,11,663,33,24,219,7,267,8,8,,Sprite_Dirt,39,146
+174,Toyz,Sprite_FBug.cpp,15,3645,127,110,996,7,859,10,9,,Sprite_FBug,33,132
+175,Toyz,Sprite_Food.cpp,13,936,41,11,197,12,852,6,4,,Sprite_Crum Sprite_Food,34,136
+176,Toyz,Sprite_Fthr.cpp,7,781,34,22,265,5,463,5,4,,Sprite_Fthr,39,146
+177,Toyz,Sprite_Hole.cpp,15,2251,94,57,537,8,909,13,12,,Sprite_Hole,39,146
+178,Toyz,Sprite_Hoop.cpp,8,620,30,20,212,6,437,5,4,,Sprite_Hoop,33,132
+179,Toyz,Sprite_HotC.cpp,14,882,38,23,243,10,498,7,5,SpriteDrinkable,Sprite_HotC,33,132
+180,Toyz,Sprite_Lair.cpp,11,1341,61,47,474,8,625,10,9,,Sprite_Lair,33,132
+181,Toyz,Sprite_Milk.cpp,10,533,25,12,228,8,413,5,4,,Sprite_Milk,33,132
+182,Toyz,Sprite_PCan.cpp,36,5874,247,202,788,18,2437,22,19,ChrzMatch,Sprite_PBru Sprite_PCan,13,52
+183,Toyz,Sprite_Pict.cpp,16,3719,149,142,624,5,139,15,14,,Sprite_Pict,13,52
+184,Toyz,Sprite_Pill.cpp,8,834,34,19,195,7,639,7,6,,Sprite_Pill,33,132
+185,Toyz,Sprite_Post.cpp,6,526,21,5,186,6,526,5,4,,Sprite_Post,34,136
+186,Toyz,Sprite_Pres.cpp,35,4576,190,169,638,22,2756,15,13,,Sprite_PLid Sprite_Pres,12,48
+187,Toyz,Sprite_SBox.cpp,33,3875,148,122,804,18,1399,13,11,,Sprite_SBox Sprite_Seed,12,48
+188,Toyz,Sprite_Shel.cpp,5,409,16,1,206,5,409,5,4,,Sprite_Shel,34,136
+189,Toyz,Sprite_Spra.cpp,16,2802,106,79,1399,12,888,12,10,,Sprite_Mist Sprite_Spra,33,132
+190,Toyz,Sprite_Stic.cpp,13,752,36,15,223,13,752,5,4,,Sprite_Stic,13,52
+191,Toyz,Sprite_Stol.cpp,11,1988,81,72,444,5,434,12,11,,Sprite_Stol,13,52
+192,Toyz,Sprite_TBox.cpp,17,1765,75,19,433,17,1765,11,9,,Sprite_TBox Sprite_Trea,13,52
+193,Toyz,Sprite_Toss.cpp,8,2150,80,73,1223,4,203,8,7,,Sprite_Toss,12,48
+194,Toyz,Sprite_Tugs.cpp,14,645,31,22,302,14,645,5,4,,Sprite_Tugs,12,48
+195,Toyz,Sprite_WCan.cpp,7,1945,72,64,1451,5,417,10,8,DxSHandle,Sprite_WCan,12,48
+196,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+197,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+198,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+199,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+200,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+201,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+202,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+203,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+204,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+205,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+206,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+207,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+208,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+209,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+210,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+211,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+212,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+213,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+214,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+215,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+216,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+217,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+218,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+219,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4
+220,Toyz?,?,0,0,0,0,0,0,0,0,0,,,1,4

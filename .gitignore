@@ -1,0 +1,15 @@
+# the game and the compiler, your own copies: copyrighted, never commit them
+/orig/
+/toolchain/
+
+# what the tools make from them, for the same reason
+/build/
+*.exe
+*.dll
+*.obj
+*.lib
+*.pdb
+*.iso
+*.zip
+
+__pycache__/

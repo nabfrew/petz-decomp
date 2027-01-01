@@ -1,0 +1,975 @@
+class,objects,list
+_EXCEPTION_POINTERS,0,
+_iobuf,5,7 11 66 73 132
+_RTL_CRITICAL_SECTION,1,2
+_stat,1,7
+ActionInfo,1,56
+ActivitiesType,1,139
+AddClothingInfo,2,1 134
+AddClothingInfo::ExtraInfo,1,1
+AdjMatch,13,75 83 86 91-92 94 99 104 115 124 136 157 182
+AdoptFonts,2,71 73
+AffinityDescriptor,6,93 97 99 101 103 106
+AlignToyPoints,1,155
+AllCommentInfo,1,73
+Allele,9,83 89 92 97 99 101 115 130 134
+AlpoInfo,1,131
+AlpoSprite,98,54 71 73 75 78-79 82-86 88-92 94 96-101 103-104 106 108 110-113 115-121 123-124 126 131 134 136-140 142 144-153 155 157 159-195
+AncestryInfo,9,73-74 93 115 132 134 139 142 156
+Area,46,57 71-73 79 85-86 92-94 99 104 115 117-121 124 131 137-139 144-148 150-152 159-161 168-169 171 177 182-184 186-187 189 191-192
+Area_Crib,1,138
+Area_Fullscreen,2,119 138
+Area_Playpen,2,120 138
+Area_ScreenSaver,3,71 121 138
+Area_Transitory,4,71 119 121 138
+AreaLocationData,2,118 120
+AssociationKey,1,97
+AssociationMatrix,4,97 115 132 142
+AxisRotate,1,50
+backing_store_struct,2,29-30
+BallAdd,2,1 49
+BallAddRef,1,49
+BallAddRef_ballSize,1,49
+BallAddRef_fuzz,1,49
+BallAddRef_outlineColor,1,49
+BallAttachInfo,2,1 49
+BallFrame,4,36 56-57 59
+BallFrameEx,15,1 35-36 38 41 56 76 94 113 137 139 155 181 190 194
+BallMods,2,35-36
+BallMove,2,49 59
+BalloonInterface,1,162
+BalloonMachineInterface,1,162
+BallProject,1,59
+BallState,24,1 36 49-50 56-57 59 75-76 78 86 89 94 113 115 124 137 139-140 155 181-182 190 194
+BallState::StackedInfo,1,36
+Banner,16,85-86 89 94 99 101 104 112 117-118 123 126 147 152 155 166
+BannerAble,17,85-86 89 94 99 101 104 112 117-118 122-123 126 147 152 155 166
+BannerSprite,13,85-86 89 94 99 101 104 112 118 122-123 126 138
+BaskMatch,1,124
+BehaviorChromosome,2,97 130
+BehaviorDescriptor,2,97 142
+BehaviorToken,16,78 85-86 88-90 97-101 104 112 115 139 157
+BiorhythmInfo,1,156
+bitread_working_state,2,15 21
+box,1,32
+CachedEntry,3,1 3 49
+CalcPixelOffset,1,43
+CatSprite,1,139
+CDataFile,20,52 54 67 71 73 115 117-118 120 131 138 143 145-147 152 168 171 182-183
+CDlgGlobals,21,7 54 61 69-71 73-74 86 101 118-119 121 132 142 144-146 172 177 186
+CDxSound,2,2 61
+CDxSound::CSoundInfo,1,2
+CDxSound::StreamingBufferInfo,1,2
+CDxSound::StreamingSoundInfo,1,2
+CDxSoundFX,2,2 61
+CFloatCarpet,1,171
+CharacterDebugManager,2,80 139
+CharacterSprite,34,75-76 78-88 91-93 96 99-102 104 107 110-111 113 115-116 124 137 139-140 143 157
+CharacterVoiceFocus,3,124 157 159
+chksum_ostream,1,142
+chksum_streambuf,1,142
+Chromosome,4,97 115 130 134
+ChrzMatch,2,124 182
+CircleRenderBlock,3,36 43 49
+Clot,1,169
+Clothing,7,1 36 49 51 134 139 169
+ClothingAdjustment,2,1 49
+ClothingAdjustment::CAPoint,1,1
+ClothingInfo,2,1 169
+ClothingSpec,4,1 49 134 139
+ClotMatch,1,147
+CMouseTrap,7,54 71 76 86 95 113 140
+CommentInfo,5,73 125 132 139 142
+CShlGlobals,94,1 6-7 34 36 39 42 44 52 54-57 61 64 66-67 69-76 78-79 81-82 85-86 89-94 98-99 101 104 106-108 110-113 115-121 123-124 126-129 131-132 137-148 150 152 154-155 157 159 161 168 170-171 174 177 182-183 186-187 191-193
+CSSvGlobals,18,7 54 61 69-71 73 121 131-132 139 142 144 159 168 171 182-183
+CursorSprite,47,73 75-76 78 83 85-86 89-90 92-94 99-101 104 107-108 110-113 117-119 124 126 137-140 147 150 152 155 157 159 164-165 168-169 182-184 189 193 195
+CustomDictionary,5,71 73 127 157 159
+CWave,2,2 4
+CXRGBColor,2,44 66
+"CXTRect<int,long>",1,71
+d_derived_tbl,2,15 21
+DataValue,9,83 89 91-92 97 99 101 124 130
+DebugInfo,0,
+DebugStackInfo,0,
+DiaryInfo,2,73 125
+DictionaryConceptToken,2,127 157
+DictionaryWordToken,2,127 157
+DirSpyTask,7,71 73-74 115 132 142 144
+DLLName,2,147 152
+DogSprite,1,139
+DoorMatch,2,86 101
+DownloadArea,4,118 120 138 146
+DownloadInfo,20,42 54 72-74 115 118 124 127-128 132 134-135 138 141-142 144 147 152 159
+DownloadInfo::_Match,5,42 115 128 141-142
+DownloadInfo::_MatchByClassID,1,128
+DownloadInfo::_MatchByDLL,1,42
+DownloadInfo::_MatchByName,4,115 128 141-142
+DramaManager,3,129 139 157
+DramaVariableToken,2,129 139
+"DualArray2D<long,20000>",1,56
+"DualArray<struct ActionInfo,100000>",1,56
+DxSHandle,7,2 57 61 117-118 126 195
+EmotionManager,2,84 139
+EmotionToken,6,84-86 98 112 137
+Euler,1,50
+EventList,3,85 115 139
+EventToken,3,85 91 139
+Exceptf,3,2 4 61
+EyelidInfo,1,49
+filebuf,0,
+Filmstrip,44,40 42 44 64 68 115 117-118 123 144-152 155 160-162 164-168 170-172 174 176-177 179-180 182-187 189 193 195
+Filmstrip::Data,1,44
+Filmstrip::StInfoLocker,1,44
+FindFiles,5,54 74 128 132 142
+FlatClothingInfo,2,1 134
+FlatClothingInfo::BallDrawInfo,1,1
+FlatClothingInfo::LineDrawInfo,1,1
+Fudger,26,45 56-57 75-76 78-79 82 86 91-92 94 96 101 107 110 113 115-116 118 124 137 139 155 159 173
+FurColor,2,51 59
+Genome,5,115 130 132 139 142
+GlobalMouseStateMachine,1,137
+GlobalPetStateMachine,1,139
+Goal,11,80 85 87-90 97 99-100 112 115
+GoalActNeglected,2,87 99
+GoalAdoptionKitFaceoff,2,87 99
+GoalAdultAndChildTogether,2,87 99
+GoalAffectionToCursor,2,87 99
+GoalBattEyes,2,87 99
+GoalBeOnLedge,2,87 99
+GoalBondWithBuddy,2,87 99
+GoalBringSpriteToSprite,2,87 99
+GoalBringToyInShame,2,87 99
+GoalBurySprite,2,87 99
+GoalCarryPet,2,87 99
+GoalCatFight,2,87 99
+GoalCatNap,2,87 99
+GoalChaseFlirt,2,87 99
+GoalChaseSprite,2,87 99
+GoalChewOnSprite,2,87 99
+GoalCircleTogether,2,87 99
+GoalClimbWall,2,87 99
+GoalClothed,2,87 99
+GoalComfortPet,2,87 99
+GoalDealWithEnemy,2,87 99
+GoalDefendMe,2,87 99
+GoalDefendToy,2,87 99
+GoalDescriptor,6,97 115 130 132 139 142
+GoalDigUpSprite,2,87 99
+GoalEat,2,87 99
+GoalEmotional,2,87 99
+GoalEnterPetDoor,2,87 99
+GoalExploreOceanWaves,2,87 99
+GoalFierceInfant,2,87 99
+GoalFollowSprite,2,87 99
+GoalGiveGiftSolo,2,87 99
+GoalGivingGiftsTogether,2,87 99
+GoalGoToOpenFullscreenArea,2,87 99
+GoalGoToSprite,2,87 99
+GoalGravityGame,2,87 99
+GoalGreetNewSpecies,2,87 99
+GoalGreetPet,2,87 99
+GoalGreetUser,2,87 99
+GoalGroom,2,87 99
+GoalGroomCapturedSprite,2,87 99
+GoalGroomOther,2,87 99
+GoalHairball,2,87 99
+GoalHistoryToken,1,88
+GoalHoardSprites,2,87 99
+GoalHostPassThrough,2,87 99
+GoalIdle,2,87 99
+GoalIdleWithPet,2,87 99
+GoalInBasket,2,87 99
+GoalInsanity,2,87 99
+GoalInvestigateSprite,2,87 99
+GoalJumpThroughHoop,2,87 99
+GoalKey,1,97
+GoalLickNoses,2,87 99
+GoalLonely,2,87 99
+GoalLookAroundAtToys,2,87 99
+GoalLookAtLover,2,87 99
+GoalLoveEyes,2,87 99
+GoalLureMouse,2,87 99
+GoalManager,9,78 86 88-90 98-99 112 139
+GoalMarkTerritory,2,87 99
+GoalMate,2,87 99
+GoalMetascript,2,87 99
+GoalMothering,2,87 99
+GoalMotheringGroom,2,87 99
+GoalMountSprite,2,87 99
+GoalNaughty,2,87 99
+GoalNesting,2,87 99
+GoalNewbornWriggle,2,87 99
+GoalNipAtPet,2,87 99
+GoalNudged,2,87 99
+GoalNurse,2,87 99
+GoalPainted,2,87 99
+GoalPause,2,87 99
+GoalPlayFetch,2,87 99
+GoalPlayWithSprite,2,87 99
+GoalPostMating,2,87 99
+GoalPropUsed,2,87 99
+GoalPushWithNose,2,87 99
+GoalPutToBed,2,87 99
+GoalReactToSound,2,87 99
+GoalReactToYesNo,2,87 99
+GoalRequestToken,1,88
+GoalRideOnSprite,2,87 99
+GoalRollOnGround,2,87 99
+GoalRunAround,2,87 99
+GoalRunAwayFlirt,2,87 99
+GoalRunAwayFromSprite,2,87 99
+GoalScarePet,2,87 99
+GoalSharpenClawsOnSprite,2,87 99
+GoalShowOff,2,87 99
+GoalSinkDrink,2,87 99
+GoalSleep,2,87 99
+GoalSleepTogether,2,87 99
+GoalSleepWalk,2,87 99
+GoalSniffPet,2,87 99
+GoalSniffSprite,2,87 99
+GoalSnubSprite,2,87 99
+GoalSprayed,2,87 99
+GoalSpraySprite,2,87 99
+GoalSSBringProp,2,87 99
+GoalSSIdle,2,87 99
+GoalStalkAttackSprite,2,87 99
+GoalStealToy,2,87 99
+GoalSuckleSprite,2,87 99
+GoalSunYourself,2,87 99
+GoalSwitchSprite,2,87 99
+GoalToken,21,75 78 85-92 97-101 112 115 137 139-140 157
+GoalTossSpriteWithPet,2,87 99
+GoalTrainTricks,2,87 99
+GoalTugOnSprite,2,87 99
+GoalVoiceBringSprite,2,87 99
+GoalWatchClouds,2,87 99
+GoalWatchObject,2,87 99
+GoalWrestlePet,2,87 99
+GUIDMatch,1,136
+HBITMAP__,10,5-6 40 72-73 118 138 141 144 146
+HBRUSH__,2,6 73
+HDC__,5,5-6 71-73
+HeadTrackParams,1,36
+HFONT__,2,6 73
+HINSTANCE__,22,1 5 7 42 48 54 67 71-73 118 123 127 132 134 141 144 155 162 169-170 174
+HistoryType,1,142
+HMENU__,4,54 71-73
+Host,60,57 73 75 79 83 85-86 89 91-94 99 101 104 108 111 115 117-118 121 124 126 131-132 137-139 144-148 150-152 155 159-161 164-165 168-172 177 179-180 182-187 189 191-192 195
+HPALETTE__,9,5-6 34 40 71-73 118 144
+HRGN__,1,6
+HRSRC__,1,7
+HWND__,16,2 61 67 69-73 118-121 132 138 143 146
+IDirectSound,1,2
+IDirectSoundBuffer,1,2
+ifstream,2,40 142
+InteractionToken,21,78 84-86 88-92 97-102 104 112 115 139-140 157
+ios,0,
+istream,19,1 3 7 36-37 46 49 67 73 97 125 128 130 132 134-135 142 156 159
+istrstream,2,1 49
+JHUFF_TBL,2,8 18
+jpeg_common_struct,6,8-9 18 24 29-30
+jpeg_component_info,6,14 23 25-28
+jpeg_decompress_struct,23,9-23 25-28 31-32 40 44
+jpeg_error_mgr,3,24 40 44
+JQUANT_TBL,2,8 18
+jvirt_barray_control,1,29
+jvirt_sarray_control,1,29
+LabelType,1,109
+Ledge,11,75 88 91 101 115 117-118 133 146 159 191
+LineRenderBlock,2,36 43
+Linez,21,1 35-36 38 41 46 49 51 56-57 59 75 107 115 130 134 137 139-140 155 169
+Linez::SOneInt,1,49
+Linez::SOneIntSet,1,49
+Linez::SOneStr,1,49
+Linez::SOneStrSet,1,49
+Linez::STwoInt,1,49
+Linez::STwoIntSet,1,49
+LinezCache,6,1 3 46 49 59-60
+LinezDict,5,1 3 46 49 60
+LinezInfo,3,1 49 59
+LinezLookup,2,49 59
+LiveMatch,2,136 159
+LnzInfo,5,115 130 134 139 142
+LnzInfo::Internals,1,134
+LnzInfo::Internals::BreedInfo,1,134
+LnzInfo::Internals::BreedStuff,1,134
+LoadInfo,29,42 73-74 115 117-118 123 126 128 132 134-135 137 139 141-142 144-153 173 177 180
+LoadInfo_V2,1,135
+LocomoteType,1,139
+LooksChromosome,1,130
+ManyMatch,13,75 83 86 91-92 94 99 104 115 124 136 157 182
+Match,48,54 71 73 75 83 86 91-92 94 99 101 104 108 115 117-118 121 124 126 131-132 136 138 142 144-148 152 155 159 161 165 168-171 177 180 182-183 186-187 189 191-192 195
+MaxiMatch,1,136
+MiceMatch,5,73 108 115 118 138
+MouseSprite,5,73 90 94 137 159
+myistrstream,5,1 3 46 49 132
+mystring,13,7 44 67 72-74 115 118 128 134 138 141 159
+Oberon,73,54 57 71-76 78-79 82-83 85-86 89 91-94 97 99 101 104 107-108 111 115 117-121 123-124 126 131-132 134 137-139 142 144-153 155 159 161-162 165 168-171 173-174 177 180 182-183 186-187 189 191 193 195
+ofstream,2,40 142
+One2OneDescriptor,1,97
+ostream,17,1 7 36-37 46 49 60 67 73 97 125 130 134-135 142 156 159
+ostrstream,1,49
+P2AttitudeType,2,97 142
+PaintBallInfo,4,1 36 49 59
+PaintBallSpec,2,46 59
+Personality,17,83 85 88-89 91-93 97 99 101 103 106 112 115 124 137 139
+PetModule,2,71 159
+PetSavedColorInfo,4,36 115 132 142
+PetSprite,51,73 75-76 78-79 81-86 89-93 96 98-104 106-108 110-118 124 127 129-130 132 134 139-140 142 144 146 155 157 159 179
+PetzApp,17,70-73 115 118-121 132 138-139 142 144 146 182-183
+PetzApp::CommandList,9,70-71 115 138-139 144 146 182-183
+PetzExtraDownloadInfo,1,141
+PetzExtraDownloadInfo::ExtraInfo,1,141
+PetzFindFiles,1,132
+PetzFindStruct,1,128
+PetzIcons,6,54 71 73 141 144 146
+PetzInfo,27,54 69 71 73-74 78 82 85 89-90 92-93 99 101 112 115 117 127 130 132 134 139 142 144 146 156 159
+PetzInfoPOD,32,42 83-86 88 90 97-98 110 112-113 115 117-118 123-124 128 131 135-137 139 141-142 145 147 152 168 171 182-183
+PetzInfoPODandThumb,2,139 142
+PetzInternals,20,75 78 83 85-86 89-93 98 100 103 108 111-112 115 139 157 159
+PetzMatch,19,54 71 73 86 94 108 117-118 124 126 132 138 142 144 146 155 159 165 169
+PetzText,4,54 71 73 141
+"pfarray<bool,512>",3,36 49 132
+"pfarray<class ClothingSpec,17>",2,1 134
+"pfarray<class mystring,2>",1,141
+"pfarray<class pfvector<char,char const *>,8>",1,43
+"pfarray<class pfvector<int,char const *>,8>",1,43
+"pfarray<class pfvector<short,char const *>,8>",1,43
+"pfarray<class TextureInfo,512>",1,49
+"pfarray<class XSkeleton *,4>",2,59-60
+"pfarray<enum EBodyArea,512>",1,49
+"pfarray<int,15>",2,59 132
+"pfarray<int,25>",1,134
+"pfarray<int,512>",2,36 49
+"pfarray<short,9>",1,73
+"pfarray<short,512>",1,36
+"pfarray<struct BallMove,512>",1,49
+"pfarray<struct BallProject,512>",1,49
+"pfarray<struct TerritoryMarking,2>",1,124
+"pfarray<struct XSpeciesInfo::BodyAreaInfo,21>",1,49
+"pfarray<unsigned char,256>",3,34 43-44
+"pfarray<unsigned char,8385>",1,43
+"pfvector<bool,char const *>",5,46 49 59 147 152
+"pfvector<char *,char const *>",5,69 73 80 109 127
+"pfvector<char const *,char const *>",1,3
+"pfvector<char,char const *>",1,43
+"pfvector<class AddClothingInfo,char const *>",3,1 59 134
+"pfvector<class Allele,char const *>",2,130 134
+"pfvector<class AlpoSprite *,char const *>",46,54 64 71 73 75 80 83 86 91-92 94 99 108 115 117-118 121 124 126 131 134 136 138 142 144-148 159 161 165 168-171 177 180 182-183 186-187 189 191-192 195
+"pfvector<class Area *,char const *>",1,138
+"pfvector<class BiorhythmInfo *,char const *>",1,156
+"pfvector<class CachedEntry,char const *>",3,1 3 49
+"pfvector<class Chromosome *,char const *>",2,115 130
+"pfvector<class ClothingInfo *,char const *>",2,1 169
+"pfvector<class ClothingSpec,char const *>",1,1
+"pfvector<class CommentInfo *,char const *>",1,142
+"pfvector<class DataValue,char const *>",1,97
+"pfvector<class DictionaryConceptToken,char const *>",1,127
+"pfvector<class DictionaryWordToken,char const *>",1,127
+"pfvector<class DramaVariableToken,char const *>",1,129
+"pfvector<class EmotionToken,char const *>",1,84
+"pfvector<class EventToken,char const *>",2,85 139
+"pfvector<class Filmstrip *,char const *>",2,147 152
+"pfvector<class Filmstrip::Data *,char const *>",1,44
+"pfvector<class FlatClothingInfo,char const *>",3,1 59 134
+"pfvector<class Goal *,char const *>",8,80 87-88 97 99-100 112 115
+"pfvector<class GoalHistoryToken,char const *>",1,88
+"pfvector<class GoalKey,char const *>",1,97
+"pfvector<class GoalRequestToken,char const *>",1,88
+"pfvector<class GoalToken,char const *>",1,88
+"pfvector<class Ledge *,char const *>",1,118
+"pfvector<class Linez,char const *>",2,51 134
+"pfvector<class LnzInfo::Internals::BreedInfo,char const *>",1,134
+"pfvector<class LoadInfo,char const *>",9,42 74 115 128 132 142 144 147 152
+"pfvector<class Match *,char const *>",1,136
+"pfvector<class MouseSprite *,char const *>",1,73
+"pfvector<class mystring,char const *>",1,72
+"pfvector<class One2OneDescriptor,char const *>",1,97
+"pfvector<class PaintBallInfo,char const *>",3,1 49 59
+"pfvector<class PaintBallSpec,char const *>",1,59
+"pfvector<class PetSprite *,char const *>",6,73 86 94 108 155 159
+"pfvector<class Plan *,char const *>",1,87
+"pfvector<class ShellRequest,char const *>",1,71
+"pfvector<class Sprite_Door *,char const *>",2,86 101
+"pfvector<class SpriteKey,char const *>",1,97
+"pfvector<class State *,char const *>",1,87
+"pfvector<class TaggedCommentInfo,char const *>",1,73
+"pfvector<class TextureLookup,char const *>",3,1 36 49
+"pfvector<class VeterinaryInfo *,char const *>",1,156
+"pfvector<class VoiceRecWordToken,char const *>",1,127
+"pfvector<class XBrain,char const *>",3,137 139 142
+"pfvector<class XFurInfo::PBInfo,char const *>",1,46
+"pfvector<class XLibraryList *,char const *>",1,48
+"pfvector<class XMemory,char const *>",2,1 3
+"pfvector<class XPointRot3_16,char const *>",3,36 38 41
+"pfvector<class XRegion,char const *>",1,118
+"pfvector<class XSex::AddLookup,char const *>",1,59
+"pfvector<class XSex::ParentLine,char const *>",1,59
+"pfvector<class XSkeleton::Node *,char const *>",1,60
+"pfvector<class XTimestamp,char const *>",2,97 156
+"pfvector<class XTSmartPtr<class AlpoSprite *>,char const *>",16,75 79 86 101 104 108 115 118 124 131 136 138-139 144 146 152
+"pfvector<class XTSmartPtr<class Area *>,char const *>",1,138
+"pfvector<class XTSmartPtr<class CharacterSprite *>,char const *>",2,86 124
+"pfvector<class XTSmartPtr<class Ledge *>,char const *>",2,101 118
+"pfvector<class XTSmartPtr<class MouseSprite *>,char const *>",4,90 94 137 159
+"pfvector<class XTSmartPtr<class PetSprite *>,char const *>",1,124
+"pfvector<class XTSmartPtr<class PetzInfo *>,char const *>",5,74 115 132 142 144
+"pfvector<class XTSmartPtr<class Sprite_Prop *>,char const *>",1,151
+"pfvector<class XTSmartPtr<class XSprite *>,char const *>",1,36
+"pfvector<class XTSmartPtr<class XTexture::XTiled *>,char const *>",1,68
+"pfvector<enum EAdj,char const *>",11,75 83 86 91-92 94 99 104 115 124 157
+"pfvector<enum ETest,char const *>",11,75 83 86 91-92 94 99 104 115 124 157
+"pfvector<enum ETrait,char const *>",4,46 49 51 59
+"pfvector<int,char const *>",27,1 3 36 43 46 49 51 59-60 75 83 86 91-92 94 97 99 104 115 124 132 147 152 156-157 159 182
+"pfvector<long,char const *>",7,55-56 62 64 118 129 142
+"pfvector<short,char const *>",2,43 134
+"pfvector<struct ActionInfo,char const *>",1,56
+"pfvector<struct AddClothingInfo::ExtraInfo,char const *>",1,1
+"pfvector<struct AlpoInfo,char const *>",1,131
+"pfvector<struct BallAdd,char const *>",2,1 49
+"pfvector<struct Banner,char const *>",2,122-123
+"pfvector<struct DLLName,char const *>",2,147 152
+"pfvector<struct FlatClothingInfo::BallDrawInfo,char const *>",1,1
+"pfvector<struct FlatClothingInfo::LineDrawInfo,char const *>",1,1
+"pfvector<struct HINSTANCE__ *,char const *>",5,48 54 71 138 159
+"pfvector<struct HistoryType,char const *>",1,142
+"pfvector<struct LinezInfo,char const *>",2,1 49
+"pfvector<struct PetzExtraDownloadInfo::ExtraInfo,char const *>",1,141
+"pfvector<struct PetzFindStruct,char const *>",1,128
+"pfvector<struct Vertex4List::VertexInfo,char const *>",1,43
+"pfvector<struct XFurInfo::BallFurInfo,char const *>",3,46 49 59
+"pfvector<struct XFurInfo::MarkingGroup,char const *>",3,46 49 59
+"pfvector<struct XTPoint<int>,char const *>",2,145-146
+"pfvector<struct XTRect<int,long>,char const *>",9,55 62 64 117-118 145-147 152
+"pfvector<unsigned char,char const *>",1,43
+"pfvector<unsigned long,char const *>",1,64
+pfvector_base<bool>,8,1 36 46 49 59 134 147 152
+pfvector_base<char *>,5,69 71 80 109 127
+pfvector_base<char const *>,2,1 3
+pfvector_base<char>,1,43
+pfvector_base<class AddClothingInfo>,4,1 49 59 134
+pfvector_base<class Allele>,3,115 130 134
+pfvector_base<class AlpoSprite *>,27,54 64 73 82 85-86 91 94 97 99 101 104 115 117-118 124 131 134 136 138-139 142 145-146 159 171 182
+pfvector_base<class BiorhythmInfo *>,1,156
+pfvector_base<class CachedEntry>,3,1 3 49
+pfvector_base<class Chromosome *>,3,115 130 134
+pfvector_base<class ClothingSpec>,1,1
+pfvector_base<class CommentInfo *>,1,142
+pfvector_base<class DataValue>,1,97
+pfvector_base<class DictionaryConceptToken>,2,127 159
+pfvector_base<class DictionaryWordToken>,2,127 157
+pfvector_base<class DramaVariableToken>,2,129 139
+pfvector_base<class EmotionToken>,2,84 98
+pfvector_base<class EventToken>,3,85 115 139
+pfvector_base<class Filmstrip *>,2,147 152
+pfvector_base<class FlatClothingInfo>,4,1 49 59 134
+pfvector_base<class Goal *>,8,80 87-88 97 99-100 112 115
+pfvector_base<class GoalHistoryToken>,1,88
+pfvector_base<class GoalKey>,1,97
+pfvector_base<class GoalRequestToken>,1,88
+pfvector_base<class GoalToken>,5,85 88 90 115 139
+pfvector_base<class Ledge *>,1,118
+pfvector_base<class Linez>,3,51 59 134
+pfvector_base<class LinezLookup>,2,49 59
+pfvector_base<class LnzInfo::Internals::BreedInfo>,1,134
+pfvector_base<class LoadInfo>,20,42 69 71-74 115 117 124 127-128 132 138-139 142 144 146-147 152 159
+pfvector_base<class Match *>,1,136
+pfvector_base<class MouseSprite *>,1,73
+pfvector_base<class mystring>,1,72
+pfvector_base<class One2OneDescriptor>,1,97
+pfvector_base<class PaintBallInfo>,3,1 49 59
+pfvector_base<class PaintBallSpec>,1,59
+pfvector_base<class PetSprite *>,3,73 86 159
+pfvector_base<class Plan *>,1,87
+pfvector_base<class ShellRequest>,1,71
+pfvector_base<class Sprite_Door *>,1,86
+pfvector_base<class Sprite_Lair *>,1,118
+pfvector_base<class SpriteKey>,1,97
+pfvector_base<class State *>,1,87
+pfvector_base<class TaggedCommentInfo>,1,73
+pfvector_base<class TextureLookup>,4,1 36 49 59
+pfvector_base<class TReverseIndex<8> >,2,49 59
+pfvector_base<class VeterinaryInfo *>,1,156
+pfvector_base<class VoicePhraseToken>,2,139 157
+pfvector_base<class VoiceRecWordToken>,1,127
+pfvector_base<class XBrain>,13,78 83 85 89-90 94 112 115 137 139 142-143 156
+pfvector_base<class XFurInfo::PBInfo>,2,46 59
+pfvector_base<class XLibraryList *>,1,48
+pfvector_base<class XMemory *>,1,68
+pfvector_base<class XMemory>,2,1 3
+pfvector_base<class XPointRot3_16>,3,36 38 41
+pfvector_base<class XRegion>,1,118
+pfvector_base<class XSex::AddLookup>,1,59
+pfvector_base<class XSex::ParentLine>,1,59
+pfvector_base<class XSkeleton::Node *>,1,60
+pfvector_base<class XTimestamp>,2,97 156
+pfvector_base<class XTSmartPtr<class AlpoSprite *> >,13,75 79 101 108 115 118 124 131 133 136 139 144 146
+pfvector_base<class XTSmartPtr<class Area *> >,1,138
+pfvector_base<class XTSmartPtr<class CharacterSprite *> >,3,86 90 124
+pfvector_base<class XTSmartPtr<class Ledge *> >,2,101 118
+pfvector_base<class XTSmartPtr<class MouseSprite *> >,4,90 94 137 159
+pfvector_base<class XTSmartPtr<class PetSprite *> >,1,124
+pfvector_base<class XTSmartPtr<class PetzInfo *> >,10,54 73-74 115 132 139 142 144 146 159
+pfvector_base<class XTSmartPtr<class Sprite_Prop *> >,1,151
+pfvector_base<class XTSmartPtr<class XSprite *> >,1,36
+pfvector_base<class XTSmartPtr<class XTexture::XTiled *> >,1,68
+pfvector_base<enum EAdj>,12,75 83 91-92 94 99 104 115 124 136 157 182
+pfvector_base<enum ETest>,12,75 83 91-92 94 99 104 115 124 136 157 182
+pfvector_base<enum ETrait>,3,46 51 59
+pfvector_base<int>,32,1 3 36 38 41 43 46 49 51 56-57 59-60 75 83 86 91-92 94 97 99 104 115 124 132 136 147 152 156-157 159 182
+pfvector_base<long>,9,55-56 62 64 112 118 129 139 142
+pfvector_base<short>,5,36 43 134 147 152
+pfvector_base<struct ActionInfo>,3,56-57 114
+pfvector_base<struct AddClothingInfo::ExtraInfo>,1,1
+pfvector_base<struct AlpoInfo>,1,131
+pfvector_base<struct BallAdd>,2,1 49
+pfvector_base<struct BallMove>,2,49 59
+pfvector_base<struct Banner>,14,85-86 89 94 99 101 104 112 117-118 123 126 155 166
+pfvector_base<struct DLLName>,2,147 152
+pfvector_base<struct FlatClothingInfo::BallDrawInfo>,1,1
+pfvector_base<struct FlatClothingInfo::LineDrawInfo>,1,1
+pfvector_base<struct HINSTANCE__ *>,5,7 48 54 71 138
+pfvector_base<struct HistoryType>,2,93 142
+pfvector_base<struct LabelType *>,1,109
+pfvector_base<struct LinezInfo>,3,1 49 59
+pfvector_base<struct PetzExtraDownloadInfo::ExtraInfo>,1,141
+pfvector_base<struct PetzFindStruct>,4,72-73 128 138
+pfvector_base<struct Vertex4List::VertexInfo>,1,43
+pfvector_base<struct WhiskerInfo>,2,49 59
+pfvector_base<struct XFurInfo::AreaInfo>,1,46
+pfvector_base<struct XFurInfo::BallFurInfo>,2,46 59
+pfvector_base<struct XFurInfo::MarkingGroup>,2,46 59
+pfvector_base<struct XSpeciesInfo::BodyAreaInfo>,1,60
+pfvector_base<struct XTPoint<int> >,2,145-146
+"pfvector_base<struct XTRect<int,long> >",14,55-56 62 64 115 117-118 145-148 152 161 186
+pfvector_base<unsigned long>,1,64
+pfvector_safe<class Area *>,1,138
+pfvector_safe<class Sprite_Lair *>,1,118
+pfvector_safe<class WMTimerClient *>,1,71
+pfvector_safe<class XTSmartPtr<class Area *> >,1,138
+pfvector_safe<class XTSmartPtr<class PetzInfo *> >,10,54 73-74 115 132 139 142 144 146 159
+pfvector_safe<class XTSmartPtr<class Sprite_Prop *> >,1,151
+pfvector_unsafe<class AddClothingInfo>,1,1
+pfvector_unsafe<class AlpoSprite *>,1,131
+pfvector_unsafe<class BiorhythmInfo *>,1,156
+pfvector_unsafe<class Filmstrip::Data *>,1,44
+pfvector_unsafe<class FlatClothingInfo>,1,1
+pfvector_unsafe<class GoalKey>,1,97
+pfvector_unsafe<class LoadInfo>,13,69 71 73-74 115 117 127 132 139 142 144 146 159
+pfvector_unsafe<class SpriteKey>,1,97
+pfvector_unsafe<class VoicePhraseToken>,1,139
+pfvector_unsafe<class XTimestamp>,2,97 156
+pfvector_unsafe<int>,2,97 156
+pfvector_unsafe<long>,2,64 118
+"pfvector_unsafe<struct XTRect<int,long> >",2,56 64
+Plan,4,87-88 101 104
+PlanActNeglected,2,87 101
+PlanAdoptionKitFaceoff,2,87 101
+PlanAffectionToCursor,2,87 101
+PlanAmbushPet,2,87 101
+PlanBattEyes,2,87 101
+PlanBeOnLedge,2,87 101
+PlanBounceOffShelf,2,87 101
+PlanBringSpriteToSprite,2,87 101
+PlanBringToyInShame,2,87 101
+PlanCaptureSprite,2,87 101
+PlanCarryPet,2,87 101
+PlanCatFight,2,87 101
+PlanCatMoment,2,87 101
+PlanCatNap,2,87 101
+PlanChaseFlirt,2,87 101
+PlanChaseSprite,2,87 101
+PlanChewOnSprite,2,87 101
+PlanCircleTogether,2,87 101
+PlanClimbWall,2,87 101
+PlanComfortPet,2,87 101
+PlanDefendMe,2,87 101
+PlanDefendToy,2,87 101
+PlanDig,2,87 101
+PlanDropZone,2,87 101
+PlanEatCapturedSprite,2,87 101
+PlanEatDrinkFromBowl,2,87 101
+PlanEmotional,2,87 101
+PlanEnterPetDoor,2,87 101
+PlanExploreOceanWaves,2,87 101
+PlanFierceInfant,2,87 101
+PlanFollowSprite,2,87 101
+PlanGetFaceToFace,2,87 101
+PlanGivingGifts,2,87 101
+PlanGoToOpenArea,2,87 101
+PlanGoToOpenFullscreenArea,2,87 101
+PlanGoToSprite,2,87 101
+PlanGroomCapturedSprite,2,87 101
+PlanGuardSprites,2,87 101
+PlanHairball,2,87 101
+PlanHideBehindSprite,2,87 101
+PlanHoardSprites,2,87 101
+PlanInBasket,2,87 101
+PlanInsanity,2,87 101
+PlanInvestigateSprite,2,87 101
+PlanJumpThroughHoop,2,87 101
+PlanJumpToCeiling,2,87 101
+PlanLeanOnLedge,2,87 101
+PlanLonely,2,87 101
+PlanLookAroundAtToys,2,87 101
+PlanLookAtLover,2,87 101
+PlanLureMouse,2,87 101
+PlanMaltoscript,2,87 101
+PlanMarkTerritory,2,87 101
+PlanMate,2,87 101
+PlanMetascript,2,87 101
+PlanMothering,2,87 101
+PlanMountSprite,2,87 101
+PlanNaughtyHideAllToys,2,87 104
+PlanNaughtyMakeAMess,2,87 104
+PlanNaughtyMetascript,2,87 104
+PlanNewbornCrawl,2,87 101
+PlanNipAtPet,2,87 101
+PlanNudged,2,87 101
+PlanNurse,2,87 101
+PlanPainted,2,87 101
+PlanPickUpSprite,2,87 101
+PlanPlayFetch,2,87 101
+PlanPlayWithCapturedSprite,2,87 101
+PlanPostMating,2,87 101
+PlanPotatoBug,2,87 101
+PlanPushWithNose,2,87 101
+PlanPutToBed,2,87 101
+PlanReactToSound,2,87 101
+PlanRideOnSprite,2,87 101
+PlanRollOnGround,2,87 101
+PlanRunAround,2,87 101
+PlanRunAwayFlirt,2,87 101
+PlanRunAwayFromSprite,2,87 101
+PlanScarePet,2,87 101
+PlanSharpenClawsOnSprite,2,87 101
+PlanSinkDrink,2,87 101
+PlanSleepOnSprite,2,87 101
+PlanSleepTogether,2,87 101
+PlanSleepWalk,2,87 101
+PlanSnagHangFromSprite,2,87 101
+PlanSniffPet,2,87 101
+PlanSniffSprite,2,87 101
+PlanSnubSprite,2,87 101
+PlanSnubSpriteFinicky,2,87 101
+PlanSprayed,2,87 101
+PlanSpraySprite,2,87 101
+PlanSSBringProp,2,87 101
+PlanSSIdle,2,87 101
+PlanStalkAttackSprite,2,87 101
+PlanStealToy,2,87 101
+PlanSuckleSprite,2,87 101
+PlanSunYourself,2,87 101
+PlanSwatSprite,2,87 101
+PlanSwitchSprite,2,87 101
+PlanToken,22,78 85-92 97-102 104 112 115 137 139-140 157
+PlanTossSpriteWithPet,2,87 101
+PlanTrickBounceOnSprite,2,87 104
+PlanTrickFetchSprite,2,87 104
+PlanTrickPerformLeftOrRight,2,87 104
+PlanTrickPerformMetascript,2,87 104
+PlanTrickPreWait,2,87 104
+PlanTrickSlideOnWall,2,87 104
+PlanTrickToyBalance,2,87 104
+PlanTugOnSprite,2,87 101
+PlanVariablesType,12,85-86 88-90 98-99 101 104 112 115 157
+PlanWantAttention,2,87 101
+PlanWatchClouds,2,87 101
+PlanWrestlePet,2,87 101
+RampInfo,1,132
+RecentFlagsType,1,139
+RelationshipRange,1,99
+RelationshipType,1,106
+RenderBlock,2,36 49
+RotateParams,1,36
+SBehaviorRegistry,11,80 87-88 97 99-100 102 112 115 139 159
+ScriptSprite,37,1 56-57 62 73 75-76 78 81-83 86 88-89 91-92 94 96 100-101 103 111 113-117 124 137 139-140 155 169 173 181 190 194
+ShellRequest,9,70-71 115 138-139 144 146 182-183
+SliderWindow,3,137 139 143
+SocialAwareness,2,108 139
+SOldDLLEntry,2,1 42
+Sprite_Adpt,6,71 74 115 138 144 159
+Sprite_Ball,1,160
+Sprite_Balloon,1,162
+Sprite_Bask,1,161
+Sprite_Bone,1,163
+Sprite_Bowl,2,83 164
+Sprite_Brus,1,165
+Sprite_Bttl,1,166
+Sprite_Cabn,1,145
+Sprite_Case,6,92 115 124 138 146 159
+Sprite_CClo,4,71 74 147 155
+Sprite_Chew,1,167
+Sprite_Cloc,1,168
+Sprite_Clot_Flat,1,169
+Sprite_Clot_More,1,169
+Sprite_Crab,1,170
+Sprite_Crpt,1,171
+Sprite_Crum,1,175
+Sprite_Danc,1,172
+Sprite_Dirt,5,86 92 118 139 173
+Sprite_Door,6,86 101 124 144 146 148
+Sprite_FBug,1,174
+Sprite_Food,1,175
+Sprite_Foot,2,118 149
+Sprite_Fthr,1,176
+Sprite_Hart,4,93 118 138 150
+Sprite_Hole,4,86 92 118 177
+Sprite_Hoop,1,178
+Sprite_HotC,1,179
+Sprite_Lair,2,118 180
+Sprite_Milk,1,181
+Sprite_Mist,1,189
+Sprite_PBru,1,182
+Sprite_PCan,1,182
+Sprite_Pict,2,71 183
+Sprite_Pill,1,184
+Sprite_PLid,1,186
+Sprite_Post,1,185
+Sprite_PPom,1,172
+Sprite_Pres,1,186
+Sprite_Prop,1,151
+Sprite_SBox,1,187
+Sprite_Seed,1,187
+Sprite_Shel,1,188
+Sprite_Spra,1,189
+Sprite_Stic,1,190
+Sprite_Stol,1,191
+Sprite_TBox,1,192
+Sprite_TClo,8,71 74 152 155 161 184-186
+Sprite_Toss,1,193
+Sprite_Trea,1,192
+Sprite_Tugs,1,194
+Sprite_Util,32,73 78 83 85-86 88-92 97-101 104 106-108 112 115 119 126 137-140 145 153 157 159 162
+Sprite_WCan,1,195
+SpriteChromosome,2,97 130
+SpriteDescriptor,6,97 115 130 132 139 142
+SpriteDrinkable,2,83 179
+SpriteIdentifier,1,97
+SpriteKey,1,97
+Stack,27,39 44 56-57 63 117 148-151 160-162 164-165 167 170-172 174 179 182 184 186-187 189 193
+State,18,76 78-79 81-83 86-87 91-93 96 107 110-111 113 116 140
+StateAfterPetting,2,87 140
+StateBeOnLedge,2,87 91
+StateBlendDock,2,82 87
+StateBounceContactDock,2,82 87
+StateBounceDock,2,82 87
+StateBounceToRotation,2,82 87
+StateCarryPetDock,2,82 87
+StateCatFightee,2,79 87
+StateCatFightEnd,2,79 87
+StateCatFighter,2,79 87
+StateCatJumpToCeiling,2,87 107
+StateCatMoment,2,86-87
+StateCatStalking,2,76 87
+StateConceive,2,87 93
+StateContactee,2,81 87
+StateCrawlAlongCeiling,2,87 91
+StateCrawlUpEdge,2,87 91
+StateDropped,2,86-87
+StateDroppedInBasket,2,78 87
+StateDroppedOntoLedge,2,87 91
+StateDropSprite,2,82 87
+StateEatCapturedSprite,2,83 87
+StateEatDrinkFromBowl,2,83 87
+StateEatFromHand,2,83 87
+StateEndPeekFromBasket,2,78 87
+StateEnterPetDoor,2,86-87
+StateExitPetDoor,2,86-87
+StateFailSafeState,2,86-87
+StateGimmeSpace,2,86-87
+StateHeld,2,86-87
+StateJumpIntoBasket,2,78 87
+StateJumpOnAndRideSprite,2,82 87
+StateJumpOutOfBasket,2,78 87
+StateJumpToEdge,2,87 91
+StateJumpToLedge,2,87 91
+StateLeanOnLedge,2,82 87
+StateLocomote,2,87 92
+StateLookAroundAtToys,2,86-87
+StateMachine,8,65 89 94 108 115 137 139-140
+StateMaltoscript,2,86-87
+StateMayEndPetting,2,87 140
+StateMayEndSwatting,2,87 111
+StateMetascript,2,86-87
+StateMounter,2,81 87
+StateNewbornCrawl,2,87 92
+StateNippee,2,87 96
+StateNipper,2,87 96
+StateNipToWrestle,2,87 96
+StatePainted,2,87 107
+StatePeekFromBasket,2,78 87
+StatePerformLocomote,2,87 92
+StatePetting,2,87 140
+StatePickUpSprite,2,82 87
+StatePotatoBug,2,87 107
+StatePouncing,2,76 87
+StatePreExitPetDoor,2,86-87
+StatePrepareForJump,2,87 91
+StatePreStalking,2,76 87
+StateRegrabSprite,2,82 87
+StateSkidorJumpDock,2,82 87
+StateSleepWalk,2,87 92
+StateSnagHanging,2,76 87
+StateSnagPouncing,2,76 87
+StateSniffer,2,81 87
+StateSpinOnAFoot,2,87 92
+StateSprayed,2,87 107
+StateStealToyAttempt,2,87 113
+StateSucklingOnBack,2,87 110
+StateSucklingStand,2,87 110
+StateSwatting,2,87 111
+StateThrowSprite,2,82 87
+StateTossee,2,81 87
+StateTosseeCatch,2,81 87
+StateTosser,2,81 87
+StateTripAndSkid,2,87 92
+StateTugEnd,2,87 113
+StateTuggee,2,87 113
+StateTugger,2,87 113
+StateTuggingToSnagging,2,87 113
+StateUpsetPetting,2,87 140
+StateUserTugToyTugging,2,87 113
+StateWaitBehindPetDoor,2,86-87
+StateWaitBelowHorizon,2,87 92
+StateWrestlee,2,87 116
+StateWrestler,2,87 116
+StateWrestleSwitch,2,87 116
+StObjectHolder<class AdoptFonts>,1,73
+StochasticsManager,2,109 139
+streambuf,0,
+strstreambuf,0,
+StSaveCurrentDirectory,1,54
+StSaveValue<int>,1,49
+StSetRandSeed,1,59
+StTakeOffClothes,1,36
+SurfaceMap,2,118 154
+tagBIGBITMAPHEADER,9,5-6 34 40 43-44 51 66 72
+tagBITMAPFILEHEADER,2,44 183
+tagBITMAPINFO,1,6
+tagBITMAPINFOHEADER,5,5 40 44 73 183
+tagENUMLOGFONTEXA,1,73
+TaggedCommentInfo,1,73
+tagNEWTEXTMETRICEXA,1,73
+tagPAINTSTRUCT,1,73
+tagPOINT,3,6 72-73
+tagRECT,4,54 71-73
+TerritoryMarking,0,
+TextInfo,6,73 125 132 139 142 144
+TextureInfo,2,49 59
+TextureLookup,4,1 36 49 59
+Thunk_WMTimerClient,1,159
+Thunk_XPolyRegionQuerry,1,159
+ToySprite,39,86 92 101 124 131 139 147 152 155 160-162 164-172 174-179 182-189 191-193 195
+ToySprite3D,7,155 163 169 173 181 190 194
+ToyzMatch,4,131 145-146 152
+TransitionArea,1,118
+TravelDiary,1,73
+TReverseIndex<8>,2,49 59
+TrickMemoryType,2,112 157
+type_info,0,
+UserAreaFindFiles,5,72-74 128 138
+VerbInfo,2,56-57
+Vertex4List,1,43
+Vertex4List::VertexInfo,1,43
+VeterinaryHistory,10,83 85 89-90 101 112 115 132 142 156
+VeterinaryInfo,1,156
+VoicePhraseHistory,4,85 101 139 157
+VoicePhraseToken,4,85 101 139 157
+VoiceRec,11,69 71 73-74 85 115 124 127 142 144 159
+VoiceRecWordToken,3,73 127 158
+WarnErr,15,7 44 61 69-71 73 86 118 121 132 142 144 146 183
+WatchWindow,4,84 88 139 143
+WhiskerInfo,2,49 59
+WhiskerRenderBlock,2,36 43
+WinMenu,5,71-74 138
+WMTimerClient,0,
+XAbstractDraw,24,5-6 34 40 43-44 51 64 66 68 72 117 123 144 146-148 150 152 155 161 164 183 186
+XApex,30,3 6-7 24 36 40 42 44 54 56 59 65-66 68 70-73 115 118-119 123 128 132 134 138 141 146 159 183
+XBallGroup,1,36
+XBallGroupMaster,1,36
+XBallz,28,1 35-36 49-51 56-57 59 73 76 86 89 94 110 113 115 132 134 137 139-140 155 169 181-182 190 194
+XBallzData,13,1 35-36 38 41 49 56-57 59 137 140 155 159
+XBallzDataBase,13,1 35-36 38 41 49 56-57 59 137 140 155 159
+XBallzQuick,2,36 59
+XBrain,3,37 137 142
+XCursor,17,39 71 83 86 94 111 113 117 121 126 132 137 140 147-148 152 159
+XCustomRemaping,1,68
+XDib,5,40 73 139 142 146
+XDLink,105,1 36 42 48-49 54 56-57 59 62 68 71 73-75 78 83-86 88-92 94 96-101 104 106 108 112-113 115 117-121 123-124 126-127 131-133 136-140 142 144-153 155 157 159-195
+XDownload,39,1 42 44 56 61 74 86 92 101 115 117-118 124 128 130-132 134 137-139 142 144-152 155 159 162 169-170 174 177 180
+XDownloadBase,10,76 78-79 81-83 86-88 92
+XDrawPort,42,6 34 36 40 43-44 49 51 54 56 62 64 66 71-73 117-119 121 123 126 132 137 139 144-148 150 152 154-155 159 161 164 168 172 177 183 186
+XFurInfo,4,46 49 51 59
+XFurInfo::AreaInfo,2,46 59
+XFurInfo::BallFurInfo,1,46
+XFurInfo::MarkingGroup,2,46 59
+XFurInfo::PBInfo,1,46
+XGUID,14,47 74 93 97 99 101 103 106 115 118 132 135 142 144
+XIntRotation,2,36 50
+XLibraryList,47,1 3 7 34 36 40 42-44 48-49 51 56 59 61 65 68 71 87 117-118 122-123 127 130 134 137-138 144-152 154-155 159 162 169-170 174 177 180 183
+XLibraryListLarge,2,48 134
+XLibraryListSmall,6,1 42 48 123 127 144
+XMemory,24,1 3 7 34-36 38 40-44 49 56 61 65 67-68 118 122-123 127 144 154
+XPhenotype,6,46 51 59 130 134 139
+XPhenotype::AncestorList,2,59 134
+XPointRot3_16,4,36 38 41 50
+XPolyRegionQuerry,2,55 159
+XRefCountSmartObject,5,36 49 56 59 68
+XRegion,7,55-56 62 64 71 117-118
+XRGBColor_tag,4,6 43 66 132
+XRotation,1,50
+XSecure,3,54 58 73
+XSex,1,59
+XSex::AddLookup,1,59
+XSex::ParentLine,1,59
+XSkeleton,2,59-60
+XSkeleton::Node,1,60
+XSkeleton::STreeInfo,1,60
+XSmartObject,84,36 54 56 59 62 68 71 73 75 83 86 91-92 94 97 99 101 104 108 115 117-118 120-121 123-124 126 131-133 136-139 142 144-153 155 157 159-195
+XSound,24,56-57 61-62 71 86 113 115 117-118 121 126 137 144-148 152 155 162 170 174 195
+XSound::XSoundManager,1,61
+XSoundFX,5,57 61 117-118 126
+XSpeciesInfo,11,1 35-36 38 41 49 51 56 59-60 134
+XSpeciesInfo::BodyAreaInfo,1,60
+XSpeciesInfo::Tag,7,1 35-36 38 41 59-60
+XSprite,17,36 56 62 64 117-118 124 139 145 147 151-152 161 172-173 180 186
+XStage,9,62 64 71 73 118-119 121 138 159
+XSystem,8,7 52 71 73 132 134 142 150
+"XTColorRamps<10,14,10,1,2>",5,36 46 49 51 59
+XTexture,4,1 36 49 68
+XTexture::XTiled,1,68
+XTextureSpec,2,36 68
+XTimestamp,5,66 88 97 125 156
+XTLibraryListPtr<class XLibraryListLarge>,1,134
+XTPoint<double>,1,117
+XTPoint<int>,70,1 6 36 39 43 49 56 62 66 71 75-76 82 86 88-94 98 101 107 111 113 115 117-118 123-124 126 131 137-140 144-150 152 154-155 159 161-162 164 168-173 177-179 181-183 186-187 189-190 192-194
+"XTRect<int,long>",89,1 6 34 36 39-40 43-44 49 54-57 62 64 68 71-73 75-76 79 81 86 89 91-94 99 101 104 107-108 111 113 115-121 123-124 126 131 133 137-140 144-152 154-155 159 161-162 164-165 168-172 174 177 180-184 186-187 189-195
+XTRefCountSmartPtr<class XBallz *>,1,56
+XTRefCountSmartPtr<class XBallzDataBase *>,2,36 49
+XTRefCountSmartPtr<class XTexture::XTiled *>,1,68
+XTRefCountSmartPtr<struct XPhenotype::AncestorList *>,2,59 134
+"XTSize<int,long>",3,43-44 183
+XTSmartPtr<class AlpoSprite *>,54,75 78 82-86 88-92 94 96-101 104 106 108 110-113 115-117 124 126 131 136-140 144-148 150 152 157 161 172 178 182 184-186 189 193
+XTSmartPtr<class Area *>,52,57 71-73 75-76 82-83 85-86 89 91-94 99 101 107-108 115 117-121 124 126 132 134 138-139 144 146-147 151-152 155 159 162 165 168-171 174 182-183 187 189 191 193 195
+XTSmartPtr<class CharacterSprite *>,15,78 85-86 90 92 101 104 107-108 115 124 137 139-140 157
+XTSmartPtr<class Host *>,32,85-86 89 93 99 104 117-118 124 131 137-139 145-148 151-152 160-161 164 168 171-172 177 182-184 186-187 192
+XTSmartPtr<class Ledge *>,19,75 78 85-86 88-92 97-101 112 115 118 139-140
+XTSmartPtr<class MouseSprite *>,3,90 137 159
+XTSmartPtr<class PetSprite *>,11,75 85-86 90 92 100 103 124 139 144 146
+XTSmartPtr<class PetzInfo *>,20,73-75 78 83 85 89-90 93 98 112 115 130 132 134 139 142 144 146 159
+XTSmartPtr<class ScriptSprite *>,18,56-57 75 86 94 96 101 113 117 124 137 139 155 164-165 172 184 195
+XTSmartPtr<class Sprite_Adpt *>,10,71 74 89 115 118 124 138-139 144 159
+XTSmartPtr<class Sprite_Case *>,36,71 79 86 89 91-92 94 99 101 104 111 115 117-118 121 124 137-140 146 155 159 161 169 171-172 177 182 184-187 189 192 195
+XTSmartPtr<class Sprite_Dirt *>,1,139
+XTSmartPtr<class Sprite_Pict *>,2,71 73
+XTSmartPtr<class Sprite_Prop *>,1,151
+XTSmartPtr<class Sprite_Util *>,8,82 90-91 94 98 115 137 139
+XTSmartPtr<class XBallz *>,17,1 56-57 76 89 94 113 115 134 137 139-140 155 169 181 190 194
+XTSmartPtr<class XBallzDataBase *>,2,36 49
+XTSmartPtr<class XSprite *>,6,36 56-57 89 108 137
+XTSmartPtr<class XTexture::XTiled *>,1,68
+XTSmartPtr<struct XPhenotype::AncestorList *>,3,51 59 134
+"XTVector3<double,double>",1,50
+"XTVector3<int,long>",3,36 57 59
+"XTVector3<long,long>",5,35-36 49-50 59

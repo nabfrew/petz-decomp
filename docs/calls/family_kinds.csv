@@ -1,0 +1,46 @@
+level,kind,families,functions,recorded,bytes,saves
+equal,"goal, plan or state",12,323,323,32893,30221
+equal,template,64,484,484,26743,21611
+equal,constructor,17,344,344,14262,11559
+equal,destructor,15,354,354,8479,7123
+equal,toy or prop,22,51,51,10119,5419
+equal,other,33,89,89,7513,4609
+equal,very short,50,364,364,1770,1309
+equal,TOTAL,213,2009,2009,101779,81851
+masked,"goal, plan or state",12,323,323,32893,30221
+masked,template,68,512,484,27858,22524
+masked,deleting destructor,30,609,0,16492,15745
+masked,constructor,20,450,447,17486,14718
+masked,destructor,20,424,362,13960,12366
+masked,toy or prop,22,51,51,10119,5419
+masked,other,33,89,89,7513,4609
+masked,very short,49,358,358,1740,1284
+masked,TOTAL,254,2816,2114,128061,106886
+shape,"goal, plan or state",16,355,355,35336,32747
+shape,template,66,621,582,32538,27055
+shape,constructor,32,666,663,26661,22754
+shape,deleting destructor,7,650,0,17663,17395
+shape,destructor,22,440,372,16314,14017
+shape,other,73,202,200,20228,12337
+shape,toy or prop,38,92,92,15234,8513
+shape,very short,52,504,504,3413,2747
+shape,jpeg library,4,8,8,442,221
+shape,TOTAL,310,3538,2776,167829,137786
+kin,"goal, plan or state",36,421,421,67842,51760
+kin,template,82,580,535,47145,37491
+kin,constructor,35,717,714,39950,33128
+kin,deleting destructor,5,483,0,15512,15285
+kin,toy or prop,47,119,119,26624,14780
+kin,destructor,22,206,141,17819,14054
+kin,other,36,92,90,11800,6505
+kin,TOTAL,263,2618,2020,226692,173003
+joined,"goal, plan or state",38,425,425,67954,51816
+joined,template,83,717,677,48450,38844
+joined,constructor,40,738,734,40564,33629
+joined,deleting destructor,6,653,0,17804,17566
+joined,destructor,25,455,380,20151,16358
+joined,other,92,246,244,27022,15651
+joined,toy or prop,48,125,125,27838,15542
+joined,very short,52,504,504,3413,2747
+joined,jpeg library,4,8,8,442,221
+joined,TOTAL,388,3871,3097,253638,192374

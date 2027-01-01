@@ -1,0 +1,203 @@
+obj,file,function,kind,bytes_alone,bytes,calls_written,calls,result
+8,jcomapi,jpeg_abort,GLOBAL,56,56,0,0,not called in its own file
+8,jcomapi,jpeg_destroy,GLOBAL,31,31,0,0,not called in its own file
+8,jcomapi,jpeg_alloc_quant_table,GLOBAL,28,28,0,0,not called in its own file
+8,jcomapi,jpeg_alloc_huff_table,GLOBAL,28,28,0,0,not called in its own file
+9,jdapimin,jpeg_CreateDecompress,GLOBAL,216,216,0,0,not called in its own file
+9,jdapimin,jpeg_destroy_decompress,GLOBAL,12,12,0,0,not called in its own file
+9,jdapimin,jpeg_abort_decompress,GLOBAL,12,12,0,0,not called in its own file
+9,jdapimin,default_decompress_parms,LOCAL,407,,1,0,"all in place, no body"
+9,jdapimin,jpeg_read_header,GLOBAL,112,112,0,0,not called in its own file
+9,jdapimin,jpeg_consume_input,GLOBAL,187,611,1,1,all calls
+9,jdapimin,jpeg_input_complete,GLOBAL,69,69,0,0,not called in its own file
+9,jdapimin,jpeg_has_multiple_scans,GLOBAL,69,69,0,0,not called in its own file
+9,jdapimin,jpeg_finish_decompress,GLOBAL,186,186,0,0,not called in its own file
+10,jdapistd,jpeg_start_decompress,GLOBAL,222,222,0,0,not called in its own file
+10,jdapistd,output_pass_setup,LOCAL,194,194,2,3,all calls
+10,jdapistd,jpeg_read_scanlines,GLOBAL,151,151,0,0,not called in its own file
+10,jdapistd,jpeg_read_raw_data,GLOBAL,179,179,0,0,not called in its own file
+10,jdapistd,jpeg_start_output,GLOBAL,99,99,0,0,not called in its own file
+10,jdapistd,jpeg_finish_output,GLOBAL,147,147,0,0,not called in its own file
+11,jdatasrc,init_source,METHODDEF,12,12,0,0,not called in its own file
+11,jdatasrc,fill_input_buffer,METHODDEF,116,116,1,1,all calls
+11,jdatasrc,skip_input_data,METHODDEF,61,61,0,0,not called in its own file
+11,jdatasrc,term_source,METHODDEF,1,1,0,0,not called in its own file
+11,jdatasrc,jpeg_stdio_src,GLOBAL,108,108,0,0,not called in its own file
+12,jdcoefct,start_iMCU_row,LOCAL,81,,3,0,"all in place, no body"
+12,jdcoefct,start_input_pass,METHODDEF,22,92,0,0,not called in its own file
+12,jdcoefct,start_output_pass,METHODDEF,79,393,0,0,not called in its own file
+12,jdcoefct,decompress_onepass,METHODDEF,581,645,0,0,not called in its own file
+12,jdcoefct,dummy_consume_data,METHODDEF,3,3,0,0,not called in its own file
+12,jdcoefct,consume_data,METHODDEF,533,615,0,0,not called in its own file
+12,jdcoefct,decompress_data,METHODDEF,431,431,0,0,not called in its own file
+12,jdcoefct,smoothing_ok,LOCAL,288,,1,0,"all in place, no body"
+12,jdcoefct,decompress_smooth_data,METHODDEF,1649,1649,0,0,not called in its own file
+12,jdcoefct,jinit_d_coef_controller,GLOBAL,263,263,0,0,not called in its own file
+13,jdcolor,build_ycc_rgb_table,LOCAL,188,188,2,2,all calls
+13,jdcolor,ycc_rgb_convert,METHODDEF,304,304,0,0,not called in its own file
+13,jdcolor,null_convert,METHODDEF,135,135,0,0,not called in its own file
+13,jdcolor,grayscale_convert,METHODDEF,41,41,0,0,not called in its own file
+13,jdcolor,gray_rgb_convert,METHODDEF,98,98,0,0,not called in its own file
+13,jdcolor,ycck_cmyk_convert,METHODDEF,356,356,0,0,not called in its own file
+13,jdcolor,start_pass_dcolor,METHODDEF,1,1,0,0,not called in its own file
+13,jdcolor,jinit_color_deconverter,GLOBAL,460,460,0,0,not called in its own file
+14,jddctmgr,start_pass,METHODDEF,568,568,0,0,not called in its own file
+14,jddctmgr,jinit_inverse_dct,GLOBAL,121,121,0,0,not called in its own file
+15,jdhuff,start_pass_huff_decoder,METHODDEF,325,325,0,0,not called in its own file
+15,jdhuff,jpeg_make_d_derived_tbl,GLOBAL,725,725,2,2,all calls
+15,jdhuff,jpeg_fill_bit_buffer,GLOBAL,284,284,0,8,not called in its own file
+15,jdhuff,jpeg_huff_decode,GLOBAL,232,232,0,3,not called in its own file
+15,jdhuff,process_restart,LOCAL,128,,1,0,"all in place, no body"
+15,jdhuff,decode_mcu,METHODDEF,1088,1173,0,0,not called in its own file
+15,jdhuff,jinit_huff_decoder,GLOBAL,63,63,0,0,not called in its own file
+16,jdinput,initial_setup,LOCAL,492,,1,0,"all in place, no body"
+16,jdinput,per_scan_setup,LOCAL,421,421,1,1,all calls
+16,jdinput,latch_quant_tables,LOCAL,172,,1,0,"all in place, no body"
+16,jdinput,start_input_pass,METHODDEF,57,629,1,0,all in place
+16,jdinput,finish_input_pass,METHODDEF,17,17,0,0,not called in its own file
+16,jdinput,consume_markers,METHODDEF,190,943,0,0,not called in its own file
+16,jdinput,reset_input_controller,METHODDEF,59,59,0,0,not called in its own file
+16,jdinput,jinit_input_controller,GLOBAL,65,65,0,0,not called in its own file
+17,jdmainct,alloc_funny_pointers,LOCAL,173,,1,0,"all in place, no body"
+17,jdmainct,make_funny_pointers,LOCAL,326,,1,0,"all in place, no body"
+17,jdmainct,set_wraparound_pointers,LOCAL,270,,1,0,"all in place, no body"
+17,jdmainct,set_bottom_pointers,LOCAL,153,,1,0,"all in place, no body"
+17,jdmainct,start_pass_main,METHODDEF,118,452,0,0,not called in its own file
+17,jdmainct,process_data_simple_main,METHODDEF,110,110,0,0,not called in its own file
+17,jdmainct,process_data_context_main,METHODDEF,319,750,0,0,not called in its own file
+17,jdmainct,process_data_crank_post,METHODDEF,39,39,0,0,not called in its own file
+17,jdmainct,jinit_d_main_controller,GLOBAL,205,376,0,0,not called in its own file
+18,jdmarker,get_soi,LOCAL,177,,1,0,"all in place, no body"
+18,jdmarker,get_sof,LOCAL,798,798,4,1,"calls, joined by the compiler"
+18,jdmarker,get_sos,LOCAL,783,783,1,1,all calls
+18,jdmarker,get_dac,LOCAL,,,,,not compiled (option off)
+18,jdmarker,get_dht,LOCAL,866,866,1,1,all calls
+18,jdmarker,get_dqt,LOCAL,645,645,1,1,all calls
+18,jdmarker,get_dri,LOCAL,237,,1,0,"all in place, no body"
+18,jdmarker,examine_app0,LOCAL,651,651,2,2,all calls
+18,jdmarker,examine_app14,LOCAL,222,222,2,2,all calls
+18,jdmarker,get_interesting_appn,METHODDEF,312,312,0,0,not called in its own file
+18,jdmarker,save_marker,METHODDEF,647,647,0,0,not called in its own file
+18,jdmarker,skip_variable,METHODDEF,158,158,1,1,all calls
+18,jdmarker,next_marker,LOCAL,268,268,3,3,all calls
+18,jdmarker,first_marker,LOCAL,155,,1,0,"all in place, no body"
+18,jdmarker,read_markers,METHODDEF,834,1330,0,0,not called in its own file
+18,jdmarker,read_restart_marker,METHODDEF,136,136,0,0,not called in its own file
+18,jdmarker,jpeg_resync_to_restart,GLOBAL,246,246,0,0,not called in its own file
+18,jdmarker,reset_marker_reader,METHODDEF,43,43,1,0,all in place
+18,jdmarker,jinit_marker_reader,GLOBAL,110,132,0,0,not called in its own file
+18,jdmarker,jpeg_save_markers,GLOBAL,212,212,0,0,not called in its own file
+18,jdmarker,jpeg_set_marker_processor,GLOBAL,79,79,0,0,not called in its own file
+19,jdmaster,use_merged_upsample,LOCAL,131,131,2,2,all calls
+19,jdmaster,jpeg_calc_output_dimensions,GLOBAL,544,544,1,1,all calls
+19,jdmaster,prepare_range_limit_table,LOCAL,121,,1,0,"all in place, no body"
+19,jdmaster,master_selection,LOCAL,476,,1,0,"all in place, no body"
+19,jdmaster,prepare_for_output_pass,METHODDEF,339,339,0,0,not called in its own file
+19,jdmaster,finish_output_pass,METHODDEF,40,40,0,0,not called in its own file
+19,jdmaster,jpeg_new_colormap,GLOBAL,111,111,0,0,not called in its own file
+19,jdmaster,jinit_master_decompress,GLOBAL,49,651,0,0,not called in its own file
+20,jdmerge,build_ycc_rgb_table,LOCAL,188,,1,0,"all in place, no body"
+20,jdmerge,start_pass_merged_upsample,METHODDEF,21,21,0,0,not called in its own file
+20,jdmerge,merged_2v_upsample,METHODDEF,201,201,0,0,not called in its own file
+20,jdmerge,merged_1v_upsample,METHODDEF,58,58,0,0,not called in its own file
+20,jdmerge,h2v1_merged_upsample,METHODDEF,341,341,0,0,not called in its own file
+20,jdmerge,h2v2_merged_upsample,METHODDEF,528,528,0,0,not called in its own file
+20,jdmerge,jinit_merged_upsampler,GLOBAL,133,292,0,0,not called in its own file
+21,jdphuff,start_pass_phuff_decoder,METHODDEF,627,627,0,0,not called in its own file
+21,jdphuff,process_restart,LOCAL,135,,4,0,"all in place, no body"
+21,jdphuff,decode_mcu_DC_first,METHODDEF,550,658,0,0,not called in its own file
+21,jdphuff,decode_mcu_AC_first,METHODDEF,605,710,0,0,not called in its own file
+21,jdphuff,decode_mcu_DC_refine,METHODDEF,243,334,0,0,not called in its own file
+21,jdphuff,decode_mcu_AC_refine,METHODDEF,1103,1186,0,0,not called in its own file
+21,jdphuff,jinit_phuff_decoder,GLOBAL,110,110,0,0,not called in its own file
+22,jdpostct,start_pass_dpost,METHODDEF,249,249,0,0,not called in its own file
+22,jdpostct,post_process_1pass,METHODDEF,123,123,0,0,not called in its own file
+22,jdpostct,post_process_prepass,METHODDEF,163,163,0,0,not called in its own file
+22,jdpostct,post_process_2pass,METHODDEF,166,166,0,0,not called in its own file
+22,jdpostct,jinit_d_post_controller,GLOBAL,143,143,0,0,not called in its own file
+23,jdsample,start_pass_upsample,METHODDEF,26,26,0,0,not called in its own file
+23,jdsample,sep_upsample,METHODDEF,247,247,0,0,not called in its own file
+23,jdsample,fullsize_upsample,METHODDEF,11,11,0,0,not called in its own file
+23,jdsample,noop_upsample,METHODDEF,11,11,0,0,not called in its own file
+23,jdsample,int_upsample,METHODDEF,276,276,0,0,not called in its own file
+23,jdsample,h2v1_upsample,METHODDEF,92,92,0,0,not called in its own file
+23,jdsample,h2v2_upsample,METHODDEF,133,133,0,0,not called in its own file
+23,jdsample,h2v1_fancy_upsample,METHODDEF,193,193,0,0,not called in its own file
+23,jdsample,h2v2_fancy_upsample,METHODDEF,338,338,0,0,not called in its own file
+23,jdsample,jinit_upsampler,GLOBAL,507,507,0,0,not called in its own file
+24,jerror,error_exit,METHODDEF,75,75,0,0,not called in its own file
+24,jerror,output_message,METHODDEF,38,38,0,0,not called in its own file
+24,jerror,emit_message,METHODDEF,58,58,0,0,not called in its own file
+24,jerror,format_message,METHODDEF,167,167,0,0,not called in its own file
+24,jerror,reset_error_mgr,METHODDEF,17,17,0,0,not called in its own file
+24,jerror,jpeg_std_error,GLOBAL,76,76,0,0,not called in its own file
+25,jidctflt,jpeg_idct_float,GLOBAL,1076,1076,0,0,not called in its own file
+26,jidctfst,jpeg_idct_ifast,GLOBAL,1202,1202,0,0,not called in its own file
+27,jidctint,jpeg_idct_islow,GLOBAL,1519,1519,0,0,not called in its own file
+28,jidctred,jpeg_idct_4x4,GLOBAL,942,942,0,0,not called in its own file
+28,jidctred,jpeg_idct_2x2,GLOBAL,547,547,0,0,not called in its own file
+28,jidctred,jpeg_idct_1x1,GLOBAL,62,62,0,0,not called in its own file
+29,jmemmgr,print_mem_stats,LOCAL,,,,,not compiled (option off)
+29,jmemmgr,out_of_memory,LOCAL,29,,4,0,"all in place, no body"
+29,jmemmgr,alloc_small,METHODDEF,303,333,4,4,all calls
+29,jmemmgr,alloc_large,METHODDEF,161,188,2,2,all calls
+29,jmemmgr,alloc_sarray,METHODDEF,168,168,1,1,all calls
+29,jmemmgr,alloc_barray,METHODDEF,176,176,1,1,all calls
+29,jmemmgr,request_virt_sarray,METHODDEF,104,104,0,0,not called in its own file
+29,jmemmgr,request_virt_barray,METHODDEF,104,104,0,0,not called in its own file
+29,jmemmgr,realize_virt_arrays,METHODDEF,379,379,0,0,not called in its own file
+29,jmemmgr,do_sarray_io,LOCAL,154,154,2,2,all calls
+29,jmemmgr,do_barray_io,LOCAL,159,159,2,2,all calls
+29,jmemmgr,access_virt_sarray,METHODDEF,321,321,0,0,not called in its own file
+29,jmemmgr,access_virt_barray,METHODDEF,332,332,0,0,not called in its own file
+29,jmemmgr,free_pool,METHODDEF,252,252,1,1,all calls
+29,jmemmgr,self_destruct,METHODDEF,55,55,0,0,not called in its own file
+29,jmemmgr,jinit_memory_mgr,GLOBAL,317,317,0,0,not called in its own file
+30,jmemnobs,jpeg_get_small,GLOBAL,15,15,0,0,not called in its own file
+30,jmemnobs,jpeg_free_small,GLOBAL,13,13,0,0,not called in its own file
+30,jmemnobs,jpeg_get_large,GLOBAL,15,15,0,0,not called in its own file
+30,jmemnobs,jpeg_free_large,GLOBAL,13,13,0,0,not called in its own file
+30,jmemnobs,jpeg_mem_available,GLOBAL,5,5,0,0,not called in its own file
+30,jmemnobs,jpeg_open_backing_store,GLOBAL,20,20,0,0,not called in its own file
+30,jmemnobs,jpeg_mem_init,GLOBAL,3,3,0,0,not called in its own file
+30,jmemnobs,jpeg_mem_term,GLOBAL,1,1,0,0,not called in its own file
+31,jquant1,select_ncolors,LOCAL,231,231,1,1,all calls
+31,jquant1,output_value,LOCAL,30,,1,0,"all in place, no body"
+31,jquant1,largest_input_value,LOCAL,28,,2,0,"all in place, no body"
+31,jquant1,create_colormap,LOCAL,350,,1,0,"all in place, no body"
+31,jquant1,create_colorindex,LOCAL,317,337,2,2,all calls
+31,jquant1,make_odither_array,LOCAL,102,,1,0,"all in place, no body"
+31,jquant1,create_odither_tables,LOCAL,88,,1,0,"all in place, no body"
+31,jquant1,color_quantize,METHODDEF,187,187,0,0,not called in its own file
+31,jquant1,color_quantize3,METHODDEF,178,178,0,0,not called in its own file
+31,jquant1,quantize_ord_dither,METHODDEF,292,292,0,0,not called in its own file
+31,jquant1,quantize3_ord_dither,METHODDEF,294,294,0,0,not called in its own file
+31,jquant1,quantize_fs_dither,METHODDEF,452,452,0,0,not called in its own file
+31,jquant1,alloc_fs_workspace,LOCAL,64,,2,0,"all in place, no body"
+31,jquant1,start_pass_1_quant,METHODDEF,236,499,0,0,not called in its own file
+31,jquant1,finish_pass_1_quant,METHODDEF,1,1,0,0,not called in its own file
+31,jquant1,new_color_map_1_quant,METHODDEF,20,20,0,0,not called in its own file
+31,jquant1,jinit_1pass_quantizer,GLOBAL,154,572,0,0,not called in its own file
+32,jquant2,prescan_quantize,METHODDEF,119,119,0,0,not called in its own file
+32,jquant2,find_biggest_color_pop,LOCAL,52,,1,0,"all in place, no body"
+32,jquant2,find_biggest_volume,LOCAL,43,,1,0,"all in place, no body"
+32,jquant2,update_box,LOCAL,1091,1091,3,3,all calls
+32,jquant2,median_cut,LOCAL,312,,1,0,"all in place, no body"
+32,jquant2,compute_color,LOCAL,397,397,1,1,all calls
+32,jquant2,select_colors,LOCAL,134,,1,0,"all in place, no body"
+32,jquant2,find_nearby_colors,LOCAL,495,,1,0,"all in place, no body"
+32,jquant2,find_best_colors,LOCAL,347,347,1,1,all calls
+32,jquant2,fill_inverse_cmap,LOCAL,282,767,2,2,all calls
+32,jquant2,pass2_no_dither,METHODDEF,200,200,0,0,not called in its own file
+32,jquant2,pass2_fs_dither,METHODDEF,730,730,0,0,not called in its own file
+32,jquant2,init_error_limit,LOCAL,152,152,2,2,all calls
+32,jquant2,finish_pass1,METHODDEF,36,539,0,0,not called in its own file
+32,jquant2,finish_pass2,METHODDEF,1,1,0,0,not called in its own file
+32,jquant2,start_pass_2_quant,METHODDEF,281,281,0,0,not called in its own file
+32,jquant2,new_color_map_2_quant,METHODDEF,15,15,0,0,not called in its own file
+32,jquant2,jinit_2pass_quantizer,GLOBAL,299,299,0,0,not called in its own file
+33,jutils,jdiv_round_up,GLOBAL,16,16,0,0,not called in its own file
+33,jutils,jround_up,GLOBAL,24,24,0,0,not called in its own file
+33,jutils,jcopy_sample_rows,GLOBAL,70,70,0,0,not called in its own file
+33,jutils,jcopy_block_row,GLOBAL,34,34,0,0,not called in its own file
+33,jutils,jzero_far,GLOBAL,27,27,0,0,not called in its own file

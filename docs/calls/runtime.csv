@@ -1,0 +1,15 @@
+addr,size,used_by,name
+0x00584F50,11,0,??0type_info@@AAE@ABV0@@Z
+0x00584F5B,28,0,??_Gtype_info@@UAEPAXI@Z
+0x00584F77,5,0,??4type_info@@AAEAAV0@ABV0@@Z
+0x00584FB0,47,19,__chkstk
+0x00584FF2,44,1,__onexit
+0x0058501E,18,38,_atexit
+0x00585030,130,10,??_L@YGXPAXIHP6EX0@Z1@Z
+0x005850B2,128,16,??_M@YGXPAXIHP6EX0@Z@Z
+0x00585132,94,2,?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z
+0x00585190,22,1,?ArrayUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z
+0x005852C6,350,0,_WinMainCRTStartup
+0x0058545A,18,1,__setdefaultprecision
+0x00585472,3,1,__matherr
+0x00585475,1,1,__setargv

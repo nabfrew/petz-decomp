@@ -1,0 +1,362 @@
+file,group,text,records,record_bytes,any,lines,without_relocs,proven_rule,proven_searched,open
+catz4/Area/Adoption Center.env,.env,7389,37,4368,22,146,8,37,0,0
+catz4/Area/Arabia.env,.env,7203,34,4944,15,147,11,34,0,0
+catz4/Area/ArabiaTrn.env,.env,2344,9,768,0,16,0,9,0,0
+catz4/Area/Back Yard.env,.env,13522,50,9904,31,314,14,50,0,0
+catz4/Area/Beach.env,.env,16051,60,11760,36,386,16,60,0,0
+catz4/Area/Clothes Closet.env,.env,4517,11,1696,1,38,1,11,0,0
+catz4/Area/Editor.env,.env,110395,311,97088,124,3602,84,311,0,0
+catz4/Area/Family Room.env,.env,14898,64,10912,36,363,15,64,0,0
+catz4/Area/Gypsy Circus.env,.env,18979,76,14400,28,442,21,76,0,0
+catz4/Area/Gypsy CircusTrn.env,.env,2344,9,768,0,16,0,9,0,0
+catz4/Area/Kitchen.env,.env,12246,35,8512,9,268,8,35,0,0
+catz4/Area/Snow Scene.env,.env,24434,97,18976,38,648,22,97,0,0
+catz4/Area/Snow SceneTrn.env,.env,2344,9,768,0,16,0,9,0,0
+catz4/Area/South Seas Island.env,.env,12579,64,8656,39,300,15,64,0,0
+catz4/Area/South Seas IslandTrn.env,.env,2344,9,768,0,16,0,9,0,0
+catz4/Area/Toy Closet.env,.env,5008,13,2144,3,50,2,13,0,0
+catz4/Area/Wild West.env,.env,19027,70,13968,18,437,16,70,0,0
+catz4/Area/Wild WestTrn.env,.env,2344,9,768,0,16,0,9,0,0
+catz4/Catz 4 Rez.dll,.dll,446,2,32,0,3,1,2,0,0
+catz4/Catz 4 Snd.dll,.dll,446,2,32,0,3,1,2,0,0
+catz4/Catz/Alley Cat.cat,.cat,6236,12,1360,0,61,0,11,1,0
+catz4/Catz/B+W Shorthair.cat,.cat,5955,12,1088,0,47,1,11,1,0
+catz4/Catz/Bunny.cat,.cat,8355,30,3088,6,113,7,29,1,0
+catz4/Catz/Calico.cat,.cat,6117,12,1232,1,42,2,11,1,0
+catz4/Catz/Chinchilla Persian.cat,.cat,6286,14,1392,1,54,3,13,1,0
+catz4/Catz/Maine Coon.cat,.cat,5700,11,896,1,37,1,10,1,0
+catz4/Catz/Orange Shorthair.cat,.cat,6286,12,1392,0,57,1,11,1,0
+catz4/Catz/Persian.cat,.cat,6302,12,1408,0,57,1,11,1,0
+catz4/Catz/Russian Blue.cat,.cat,5630,12,832,0,32,1,11,1,0
+catz4/Catz/Siamese.cat,.cat,6261,12,1376,0,54,1,11,1,0
+catz4/Catz/Tabby.cat,.cat,5688,13,896,1,36,2,12,1,0
+catz4/Clothes/Admiral Hat SouthHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Admiral Shirt SouthHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Ameoba Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Antennae.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Antlers.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Argyle Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Arrow Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Black Cap.clo,.clo,3283,9,832,2,23,2,9,0,0
+catz4/Clothes/Black Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Blue Baseball Cap.clo,.clo,3283,9,832,2,23,2,9,0,0
+catz4/Clothes/Blue Mittens.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Blue Ski Goggles.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Blue Socks.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Blue Vest.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Bowler Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Buckskin Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Bunny Ears.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Bunny Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Camping Socks.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Chainmail Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Chaps.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Circus Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Circus Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Clown Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Clown Nose.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Clown Pants CircHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Clown Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Clown Shirt.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Clown Sweater CircHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Clown Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Cotton Socks.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Cowboy Boots WestHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Cowboy Hat WestHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Cowboy Vest WestHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Coyboy Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Crown.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Daredevil Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Daredevil Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Daredevil Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Dark Ski Goggles.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Denim Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Desert Camouflage Cap.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Desert Camouflage Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Devil Horns.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Duck PJ Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Earmuffs SnowHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Easter Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Easter Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Elephant Ears.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Elephant Nose.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Elephant Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Elephant Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Epaulets Left SouthHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Epaulets Right SouthHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Explorer Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Explorer Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Eye Patch.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Feather Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Fedora Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Fez.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Flower Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Flower Shirt.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Flowered Kerchief.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Funky Glasses.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Giraffe Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Giraffe Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Giraffe Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Glasses SnowHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Glasses.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Golf Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Golf Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Gray Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Green Mittens.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Grey Beret.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Halo.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Hat SnowHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Hawaiian Shirt.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Heart Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Jones Hat ArabHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Jones Knife ArabHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Jones Pants ArabHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Jones Shirt ArabHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Jughead Hat CircHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Jungle Camouflage Cap.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Jungle Camouflage Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Knight Helmet.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Knit Cap.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Leather Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Leopard Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Lion Mane.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Lion Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Lion Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Maroon Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Mate Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Mexican Shirt WestHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Mohawk.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Mustache WestHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Orange Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Orange Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Outlaw Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Party Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Pilgrim Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Pilgrim Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Pink Bow.clo,.clo,3283,9,832,2,23,2,9,0,0
+catz4/Clothes/Pink Socks.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Pink Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Pirate Hat SouthHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Pirate Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Pirate Shirt SouthHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Pirate Shirt.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Plaid Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Plaid Socks.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Plaid Sweater.clo,.clo,3260,7,768,0,21,0,7,0,0
+catz4/Clothes/Princess Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Princess Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Princess Shirt.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Red Kerchief.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Red Mittens.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Red Ski Goggles.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Red Socks.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Red Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Red Vest.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Red Winter Socks.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Reindeer Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/RingMaster Hat CircHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/RingMaster Sweater CircHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Ripped Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Santa Beard.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Santa Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Santa Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Scout Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sheriff Badge.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sheriff Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sheriff Vest.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Sherrif Star WestHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sombrero WestHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sorcerer Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sorcerer Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Sorcerer Shirt.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Sox Dark CircHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sox Dark SnowHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sox Preppy SnowHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sphinx Beard ArabHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sphinx Hat ArabHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sphinx Pants ArabHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Spur Left WestHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Spur Right WestHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sunglasses.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sweater Pink SnowHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Sweater Plaid SnowHost.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Tan Rib Mittens.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Tie Dye Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Tiger Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Tiger Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Top Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Turban.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Uncle Sam Beard.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Uncle Sam Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Viking Helmet.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Wedding Veil.clo,.clo,3299,11,864,4,25,4,11,0,0
+catz4/Clothes/White Fedora.clo,.clo,3283,9,832,2,23,2,9,0,0
+catz4/Clothes/White Socks.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Witch Hat.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Wrap Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Yellow Ski Goggles.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Zebra Mane.clo,.clo,3251,7,800,0,21,0,7,0,0
+catz4/Clothes/Zebra Pants.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Clothes/Zebra Sweater.clo,.clo,3292,7,800,0,21,0,7,0,0
+catz4/Petz 4 Rez.dll,.dll,446,2,32,0,3,1,2,0,0
+catz4/Petz 4 Snd.dll,.dll,446,2,32,0,3,1,2,0,0
+catz4/Petz 4.exe,Petz 4.exe,1659610,6040,1494992,1933,61425,1375,6013,27,0
+catz4/Publisher.exe,Publisher.exe,380650,1606,170612,360,7924,176,1604,0,2
+catz4/Toyz/Arrowhead.toy,.toy,3347,9,880,0,19,0,9,0,0
+catz4/Toyz/Art Deco Clock.toy,.toy,3368,10,1072,0,31,0,10,0,0
+catz4/Toyz/Auto-Rolling Ball.toy,.toy,11154,43,8224,28,300,17,43,0,0
+catz4/Toyz/Beach Ball.toy,.toy,4403,11,1904,0,70,0,10,1,0
+catz4/Toyz/Beetle.toy,.toy,2764,8,544,1,13,1,8,0,0
+catz4/Toyz/Blue Balloon.toy,.toy,3480,12,1200,0,37,2,12,0,0
+catz4/Toyz/Blue Butterfly.toy,.toy,2764,8,544,1,13,1,8,0,0
+catz4/Toyz/Blue Carpet.toy,.toy,2866,8,640,1,16,1,8,0,0
+catz4/Toyz/Blue Feather.toy,.toy,2812,7,592,0,14,0,7,0,0
+catz4/Toyz/Blue Picture Frame.toy,.toy,2970,8,720,0,21,0,8,0,0
+catz4/Toyz/Blue Tasselled Pillow.toy,.toy,3715,9,1136,0,32,0,9,0,0
+catz4/Toyz/Brown Message Bottle.toy,.toy,3219,9,800,0,23,0,9,0,0
+catz4/Toyz/Brown Picture Frame.toy,.toy,2970,8,720,0,21,0,8,0,0
+catz4/Toyz/Brown Water Bowl.toy,.toy,3363,8,912,0,27,0,8,0,0
+catz4/Toyz/Bug Barn.toy,.toy,3587,9,1120,0,29,0,9,0,0
+catz4/Toyz/Burlap Scratching Post.toy,.toy,3219,8,800,0,23,0,8,0,0
+catz4/Toyz/Candy Hearts.toy,.toy,4627,12,1728,1,60,0,12,0,0
+catz4/Toyz/Carnation Seeds.toy,.toy,4563,11,1584,1,51,0,11,0,0
+catz4/Toyz/Carrot Seeds.toy,.toy,8066,23,5040,8,200,4,23,0,0
+catz4/Toyz/Catnip Plant.toy,.toy,3683,11,1232,0,47,1,11,0,0
+catz4/Toyz/Catz Plush.toy,.toy,13090,48,9152,23,308,9,48,0,0
+catz4/Toyz/Cheese.toy,.toy,4323,10,1456,1,42,0,10,0,0
+catz4/Toyz/Chewy Sneaker.toy,.toy,3315,8,896,0,27,0,8,0,0
+catz4/Toyz/Circus Cannon.toy,.toy,6283,22,3680,1,121,0,22,0,0
+catz4/Toyz/Clear Message Bottle.toy,.toy,3219,9,800,0,23,0,9,0,0
+catz4/Toyz/Coal Bag.toy,.toy,8226,31,5216,8,195,5,31,0,0
+catz4/Toyz/Coconut.toy,.toy,3075,8,656,0,17,0,8,0,0
+catz4/Toyz/Confetti Ball.toy,.toy,5349,19,2880,3,104,3,19,0,0
+catz4/Toyz/Cotton Candy Treat Box.toy,.toy,4755,12,1808,2,56,0,12,0,0
+catz4/Toyz/Cuckoo Clock.toy,.toy,3960,12,1632,0,66,0,12,0,0
+catz4/Toyz/Daisy Seeds.toy,.toy,4563,11,1584,1,49,0,11,0,0
+catz4/Toyz/Desert Tortoise.toy,.toy,7026,25,4336,8,184,4,25,0,0
+catz4/Toyz/Diamond.toy,.toy,3283,9,864,0,28,0,9,0,0
+catz4/Toyz/Dogz Plush.toy,.toy,12114,41,8304,20,269,8,41,0,0
+catz4/Toyz/DoubloonA.toy,.toy,3251,9,832,0,31,0,9,0,0
+catz4/Toyz/DoubloonB.toy,.toy,3251,9,832,0,31,0,9,0,0
+catz4/Toyz/DoubloonC.toy,.toy,3251,9,832,0,31,0,9,0,0
+catz4/Toyz/Driftwood.toy,.toy,3348,8,1008,0,32,0,8,0,0
+catz4/Toyz/Emerald.toy,.toy,3283,9,864,0,28,0,9,0,0
+catz4/Toyz/Fish Bone.toy,.toy,3080,7,752,0,21,0,7,0,0
+catz4/Toyz/Fish Food.toy,.toy,5074,19,2480,7,113,3,19,0,0
+catz4/Toyz/Fish Treat Box.toy,.toy,4387,11,1504,1,46,0,11,0,0
+catz4/Toyz/Flea Circus.toy,.toy,3619,9,1136,0,27,0,9,0,0
+catz4/Toyz/Flea Spray Bottle.toy,.toy,4227,11,1360,1,46,0,11,0,0
+catz4/Toyz/Flowers.toy,.toy,13554,60,10032,40,373,15,60,0,0
+catz4/Toyz/Flute.toy,.toy,5490,18,2816,7,98,3,18,0,0
+catz4/Toyz/Fossil.toy,.toy,3315,9,848,0,19,0,9,0,0
+catz4/Toyz/Genie Lamp.toy,.toy,7459,34,4656,19,179,8,34,0,0
+catz4/Toyz/Gold Hoop.toy,.toy,3235,8,768,0,16,0,8,0,0
+catz4/Toyz/Goldfish Bowl.toy,.toy,10347,36,7344,2,239,3,36,0,0
+catz4/Toyz/Green Balloon.toy,.toy,3384,10,1088,0,31,0,10,0,0
+catz4/Toyz/Green Carpet.toy,.toy,2866,8,640,1,16,1,8,0,0
+catz4/Toyz/Green Cat Food Bowl.toy,.toy,3363,8,912,0,30,0,8,0,0
+catz4/Toyz/Green Message Bottle.toy,.toy,3219,9,800,0,23,0,9,0,0
+catz4/Toyz/Green Picture Frame.toy,.toy,2970,8,720,0,21,0,8,0,0
+catz4/Toyz/Green Shell.toy,.toy,3075,8,656,0,17,0,8,0,0
+catz4/Toyz/Hair Ball.toy,.toy,3395,8,976,0,30,0,8,0,0
+catz4/Toyz/Healthy Treat Box.toy,.toy,4387,11,1504,1,46,0,11,0,0
+catz4/Toyz/Hearts Mug.toy,.toy,3331,8,896,0,26,0,8,0,0
+catz4/Toyz/Hermit Crab.toy,.toy,3107,9,688,1,19,1,9,0,0
+catz4/Toyz/Jack O'Lantern.toy,.toy,8786,27,5456,16,151,8,27,0,0
+catz4/Toyz/Jingle Ball.toy,.toy,3331,8,912,0,28,0,8,0,0
+catz4/Toyz/Leprechaun.toy,.toy,3251,8,832,0,24,0,8,0,0
+catz4/Toyz/Longhorn Skull.toy,.toy,3315,9,848,0,19,0,9,0,0
+catz4/Toyz/Love Potion Bottle.toy,.toy,7346,26,4272,15,172,7,26,0,0
+catz4/Toyz/Marble Vase.toy,.toy,5857,21,3232,4,133,5,21,0,0
+catz4/Toyz/Medicine Bottle.toy,.toy,5058,18,2464,7,107,3,18,0,0
+catz4/Toyz/Milk Bottle.toy,.toy,3310,8,976,0,31,0,8,0,0
+catz4/Toyz/Mosquito.toy,.toy,2812,8,592,0,15,0,8,0,0
+catz4/Toyz/Music Box.toy,.toy,17426,63,13568,29,461,13,63,0,0
+catz4/Toyz/Olive Treat Dish.toy,.toy,4899,13,1952,2,64,0,13,0,0
+catz4/Toyz/Paint Can.toy,.toy,5062,13,2368,1,77,0,13,0,0
+catz4/Toyz/Parrot Plush.toy,.toy,12146,41,8336,20,263,8,41,0,0
+catz4/Toyz/Perfume Spray Bottle.toy,.toy,4211,11,1344,1,44,0,11,0,0
+catz4/Toyz/Pirate Flag.toy,.toy,5350,16,2832,0,120,0,16,0,0
+catz4/Toyz/Pirate Skull.toy,.toy,3107,8,688,0,19,0,8,0,0
+catz4/Toyz/Plate of Leftovers.toy,.toy,3363,8,912,0,30,0,8,0,0
+catz4/Toyz/Popcorn Treat Box.toy,.toy,4931,13,1984,2,65,0,13,0,0
+catz4/Toyz/Propeller Plane.toy,.toy,10853,24,5536,0,167,1,24,0,0
+catz4/Toyz/Purple Feather.toy,.toy,2812,7,592,0,14,0,7,0,0
+catz4/Toyz/Purple Shell.toy,.toy,3075,8,656,0,17,0,8,0,0
+catz4/Toyz/Rattlesnake Tail.toy,.toy,3427,9,960,0,24,0,9,0,0
+catz4/Toyz/Red And Yellow Circus Ball.toy,.toy,3219,8,800,0,22,0,8,0,0
+catz4/Toyz/Red Balloon.toy,.toy,3384,10,1088,0,31,0,10,0,0
+catz4/Toyz/Red Boomerang.toy,.toy,5331,13,2832,0,111,0,13,0,0
+catz4/Toyz/Red Butterfly.toy,.toy,2764,8,544,1,13,1,8,0,0
+catz4/Toyz/Red Cat Food Bowl.toy,.toy,3363,8,912,0,30,0,8,0,0
+catz4/Toyz/Red Feather.toy,.toy,2812,7,592,0,14,0,7,0,0
+catz4/Toyz/Red Picture Frame.toy,.toy,2970,8,720,0,21,0,8,0,0
+catz4/Toyz/Red Pillow.toy,.toy,3699,8,1104,0,30,0,8,0,0
+catz4/Toyz/Red Round Pillow.toy,.toy,3715,9,1136,0,32,0,9,0,0
+catz4/Toyz/Red Shell.toy,.toy,3075,8,656,0,17,0,8,0,0
+catz4/Toyz/Red Toy Car.toy,.toy,12770,37,10144,18,391,7,36,1,0
+catz4/Toyz/Rose Seeds.toy,.toy,4563,11,1584,1,49,0,11,0,0
+catz4/Toyz/Ruby.toy,.toy,3283,9,864,0,28,0,9,0,0
+catz4/Toyz/Sapphire.toy,.toy,3283,9,864,0,28,0,9,0,0
+catz4/Toyz/Satin Pillow.toy,.toy,3699,8,1104,0,30,0,8,0,0
+catz4/Toyz/ScarabA.toy,.toy,3123,8,704,0,22,0,8,0,0
+catz4/Toyz/ScarabB.toy,.toy,3123,8,704,0,22,0,8,0,0
+catz4/Toyz/School Clock.toy,.toy,3368,10,1072,0,31,0,10,0,0
+catz4/Toyz/Short Stool.toy,.toy,3283,9,816,0,18,1,9,0,0
+catz4/Toyz/Silver Hoop.toy,.toy,3235,8,768,0,16,0,8,0,0
+catz4/Toyz/Sled.toy,.toy,13570,60,10192,32,393,9,60,0,0
+catz4/Toyz/Snake Basket.toy,.toy,3571,12,1088,1,38,1,12,0,0
+catz4/Toyz/Snowballz.toy,.toy,9890,44,6720,18,271,9,44,0,0
+catz4/Toyz/Soccer Ball.toy,.toy,3411,8,992,0,29,0,8,0,0
+catz4/Toyz/Stars Mug.toy,.toy,3299,8,864,0,26,0,8,0,0
+catz4/Toyz/Striped Circus Ball.toy,.toy,3219,8,800,0,22,0,8,0,0
+catz4/Toyz/Striped Mug.toy,.toy,3299,8,864,0,26,0,8,0,0
+catz4/Toyz/Surprise.toy,.toy,10658,42,6896,15,262,10,42,0,0
+catz4/Toyz/Tall Stool.toy,.toy,3283,9,816,0,18,1,9,0,0
+catz4/Toyz/Tennis Ball.toy,.toy,3315,8,896,0,28,0,8,0,0
+catz4/Toyz/Treasure Chest.toy,.toy,6116,22,3488,1,111,0,22,0,0
+catz4/Toyz/Tug Toy.toy,.toy,3150,8,816,0,27,0,8,0,0
+catz4/Toyz/Tulip Seeds.toy,.toy,4563,11,1584,1,49,0,11,0,0
+catz4/Toyz/Tumbleweedz.toy,.toy,4648,12,2016,0,74,0,12,0,0
+catz4/Toyz/Violet Seeds.toy,.toy,4563,11,1584,1,51,0,11,0,0
+catz4/Toyz/Water Spray Bottle.toy,.toy,4195,11,1328,1,45,0,11,0,0
+catz4/Toyz/Watering Can.toy,.toy,3299,8,880,0,27,0,8,0,0
+catz4/Toyz/White Pillow.toy,.toy,3699,8,1104,0,30,0,8,0,0
+catz4/Toyz/White Shell.toy,.toy,3155,8,736,0,20,0,8,0,0
+catz4/Toyz/Wicker Basket.toy,.toy,3171,8,736,0,25,1,8,0,0
+catz4/Toyz/Wood Cat Brush.toy,.toy,3283,8,864,0,25,0,8,0,0
+catz4/Toyz/Wool Scratching Post.toy,.toy,3219,8,800,0,23,0,8,0,0
+catz4/Toyz/Xmas Light Box.toy,.toy,12642,52,9040,29,316,13,52,0,0
+catz4/Toyz/Xmas Ornament Box.toy,.toy,10818,45,7296,23,246,7,45,0,0
+catz4/Toyz/Xmas Tree.toy,.toy,12114,48,9488,25,366,10,48,0,0
+catz4/Toyz/Yarn Ball.toy,.toy,5731,12,3248,0,102,1,12,0,0
+catz4/Toyz/Yellow Cat Dancer.toy,.toy,4547,12,1600,1,53,0,12,0,0
+catz4/Toyz/Yellow Picture Frame.toy,.toy,2970,8,720,0,21,0,8,0,0
+dogz4/Dogz 4 Rez.dll,.dll,446,2,32,0,3,1,2,0,0
+dogz4/Dogz 4 Snd.dll,.dll,446,2,32,0,3,1,2,0,0
+dogz4/Dogz/Bulldog.dog,.dog,5939,13,1088,0,46,1,12,1,0
+dogz4/Dogz/Chihuahua.dog,.dog,5875,11,1008,0,38,0,10,1,0
+dogz4/Dogz/Dachshund.dog,.dog,5630,12,832,1,32,1,11,1,0
+dogz4/Dogz/Dalmatian.dog,.dog,5636,11,832,1,33,1,10,1,0
+dogz4/Dogz/Great Dane.dog,.dog,5652,11,848,1,34,1,10,1,0
+dogz4/Dogz/Labrador.dog,.dog,5630,12,832,1,32,2,11,1,0
+dogz4/Dogz/Mutt.dog,.dog,5732,12,928,1,35,1,11,1,0
+dogz4/Dogz/Pig.dog,.dog,23555,85,16784,32,560,17,84,1,0
+dogz4/Dogz/Poodle.dog,.dog,6471,12,1568,0,74,1,11,1,0
+dogz4/Dogz/Scottie.dog,.dog,5556,10,752,1,26,1,9,1,0
+dogz4/Dogz/Sheepdog.dog,.dog,5726,12,928,1,39,1,11,0,1
+dogz4/Toyz/Beef Treat Box.toy,.toy,4387,11,1504,1,46,0,11,0,0
+dogz4/Toyz/Blue Dog Brush.toy,.toy,3283,8,864,0,25,0,8,0,0
+dogz4/Toyz/Blue Dog Food Bowl.toy,.toy,3363,8,912,0,30,0,8,0,0
+dogz4/Toyz/Blue Pillow.toy,.toy,3699,8,1104,0,30,0,8,0,0
+dogz4/Toyz/Bone Treat Box.toy,.toy,4387,11,1504,1,46,0,11,0,0
+dogz4/Toyz/Bone.toy,.toy,3176,8,848,0,27,0,8,0,0
+dogz4/Toyz/Chicken Treat Box.toy,.toy,4387,11,1504,1,46,0,11,0,0
+dogz4/Toyz/Gray Dog Food Bowl.toy,.toy,3363,8,912,0,30,0,8,0,0
+dogz4/Toyz/Green Flying Disk.toy,.toy,3379,8,944,0,30,0,8,0,0
+dogz4/Toyz/Rubber Duo Ball.toy,.toy,3427,8,1008,0,35,0,8,0,0
+dogz4/Toyz/Rubber Star Ball.toy,.toy,3427,8,1008,0,35,0,8,0,0
+dogz4/Toyz/Stick.toy,.toy,3348,8,1008,0,32,0,8,0,0
+dogz4/Toyz/White Water Bowl.toy,.toy,3363,8,912,0,27,0,8,0,0
+dogz4/Toyz/Wool Chew Doll.toy,.toy,3251,8,832,0,24,0,8,0,0
+dogz4/Toyz/Yellow Flying Disk.toy,.toy,3379,8,944,0,30,0,8,0,0

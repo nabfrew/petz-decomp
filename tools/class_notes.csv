@@ -1,0 +1,1582 @@
+class,offset,said,file,how
+AdjMatch,0x369a,"""Sink""",goalledge.md,near the name
+Allele,0x0012,the bool kind,labels.csv,label of Allele::Allele_Bool
+Allele,0x5a75c,as before,genetics.md,near the name
+AlpoInfo,0x3698,sid,labels.csv,label of AlpoInfo::CopyAlpoInfo
+AlpoInfo,0x369a,name,labels.csv,label of AlpoInfo::CopyAlpoInfo
+AlpoInfo,0x389a,path,labels.csv,label of AlpoInfo::CopyAlpoInfo
+AlpoInfo,0x39a0,class index,labels.csv,label of AlpoInfo::CopyAlpoInfo
+AlpoSprite,0x000c,and the pointer at,goalmanager.md,near the name
+AlpoSprite,0x000c,s_UserGrab 0x6431F8,labels.csv,label of AlpoSprite::s_UserGrab_ptr
+AlpoSprite,0x000c,the sprite at,labels.csv,label of AlpoSprite::s_UserStop
+AlpoSprite,0x000c,s_UserStop 0x643208,labels.csv,label of AlpoSprite::s_UserStop_ptr
+AlpoSprite,0x002d,pushes event 0xB only with,quit.md,near the name
+AlpoSprite,0x004c,"g_PetSpriteList 0x00643B0C every live AlpoSprite), g_Case_ptr 0x00643E2C (the carrying",shell.md,near the name
+AlpoSprite,0x00e4,Stacked sprites,ballzemu.md,near the name
+AlpoSprite,0x0104,cache,genetics.md,near the name
+AlpoSprite,0x02cc,"double dist, double angle",labels.csv,label of AlpoSprite::SmoothPolarOffset
+AlpoSprite,0x3665,returns,labels.csv,label of AlpoSprite::GetClipable
+AlpoSprite,0x3665,if GetClipable,labels.csv,label of AlpoSprite::SetDrawPoint
+AlpoSprite,0x3665,only when GetClipable,labels.csv,label of AlpoSprite::ClipToPlaypen
+AlpoSprite,0x3666,"+0x3694 = 1, +0x3BA0 (bounced) = 0",labels.csv,label of AlpoSprite::RunAlways
+AlpoSprite,0x3674,1 from the AlpoSprite ctor,leftovers.md,near the name
+AlpoSprite,0x3694,1 (re-arms one filmstrip advance),areas.md,near the name
+AlpoSprite,0x3694,"1, +0x3BA0 (bounced) = 0",labels.csv,label of AlpoSprite::RunAlways
+AlpoSprite,0x3696,"the breed's RCDATA id), Linez::GetRandSeed (cache +0x104), 100, 1, 0)",genetics.md,text
+AlpoSprite,0x3696,the LoadInfo id,labels.csv,label of AlpoSprite::DoInitDownload
+AlpoSprite,0x3696,GetClassID,labels.csv,label of AlpoSprite::SetLoadInfo
+AlpoSprite,0x3698,the AlpoSprite whose session id,scp.md,near the name
+AlpoSprite,0x3698,with id,spritesearch.md,near the name
+AlpoSprite,0x3698,"so +0x389A = LoadInfo+0x202, the DLL path; +0x369A the name",labels.csv,label of AlpoSprite::DoInitDownload
+AlpoSprite,0x3698,"1, +0x3696 = the LoadInfo id",labels.csv,label of AlpoSprite::DoInitDownload
+AlpoSprite,0x3698,copies LoadInfo unless it is,labels.csv,label of AlpoSprite::SetLoadInfo
+AlpoSprite,0x369a,name,labels.csv,label of AlpoSprite::InitAlpoSprite
+AlpoSprite,0x389a,"LoadInfo+0x202, copied by",clz.md,text
+AlpoSprite,0x389a,"LoadInfo+0x202, the DLL path",labels.csv,label of AlpoSprite::DoInitDownload
+AlpoSprite,0x3ac8,GetAdjValue 0x00520730 reads,spritesearch.md,near the name
+AlpoSprite,0x3b7c,0 from the AlpoSprite ctor,pet_sprite.md,near the name
+AlpoSprite,0x3ba0,bounced,labels.csv,label of AlpoSprite::RunAlways
+AlpoSprite,0x3ba4,"count +0x3BA8, at most 8",labels.csv,label of AlpoSprite::RunAlways
+AlpoSprite,0x3ba8,count,labels.csv,label of AlpoSprite::RunAlways
+AlpoSprite,0x3bb4,AlpoSprite fields,alignreq.md,near the name
+AlpoSprite,0x3bd0,moved,labels.csv,label of AlpoSprite::ClipToPlaypen_moved
+AlpoSprite,0x3bd8,"hypot, +0x3BE0 = atan2(y,x) ((0,0) -> 0",labels.csv,label of AlpoSprite::SetVelocity
+AlpoSprite,0x3be0,"atan2(y,x) ((0,0) -> 0",labels.csv,label of AlpoSprite::SetVelocity
+AlpoSprite,0x3be0,"radians, given 256ths of a turn",labels.csv,label of AlpoSprite::SpurtFromShelf
+AlpoSprite,0x3be8,sub-pixel remainders in doubles,labels.csv,label of AlpoSprite::SmoothPolarOffset
+AlpoSprite,0x3be8,fractions accumulate in doubles,labels_anim_beach.csv,label of AlpoSprite::SmoothPolarOffset
+AlpoSprite,0x3c70,0 (no AlpoSprite part),grab.md,near the name
+AlpoSprite,0x3c88,GetEatOffset,goalsolo.md,near the name
+AncestryInfo,0x000c,breed,shell.md,near the name
+AncestryInfo,0x0010,and adopter,shell.md,near the name
+AncestryInfo,0x0018,not,family.md,near the name
+AncestryInfo,0x001c,GUID 16,shell.md,near the name
+AncestryInfo,0x002c,generations,petdialogs.md,text
+AncestryInfo,0x0030,both AncestryInfo,genetics.md,near the name
+AncestryInfo,0x0030,"purebred, +0x2C = 1",labels.csv,label of AncestryInfo::AncestryInfo
+AncestryInfo,0x0031,"female, +0x30 = purebred, +0x2C = 1",labels.csv,label of AncestryInfo::AncestryInfo
+AncestryInfo,0x5bba4,at,shell.md,near the name
+Area,0x000c,LoadToyz,areas.md,near the name
+Area,0x000c,at,shell.md,near the name
+Area,0x0018,"2000, owner +0x2C NULL",areas.md,near the name
+Area,0x0029,else those with,goalledge.md,near the name
+Area,0x002c,owner,areas.md,near the name
+Area,0x00ec,call,formats.md,near the name
+Area,0x010c,Area,toys_B.md,near the name
+Area,0x0110,Area vslot,sceneleft.md,near the name
+Area,0x0360,frame,shell.md,near the name
+Area,0x065c,The Area ctor 0x00526C00 points,areas.md,near the name
+Area,0x0668,Area,goalsocial.md,near the name
+Area,0x0690,tick,shell.md,near the name
+Area,0x08cc,No Area DLL writes the,areas.md,near the name
+Area,0x090c,pc(25),shell.md,near the name
+Area,0x0910,tick + 0x690,shell.md,near the name
+Area,0x092c,the Kitchen hum flag,sceneleft.md,near the name
+Area,0x353c,but the shelves',grab.md,near the name
+Area,0x3667,"1), so with the cursor on it it claims s_UserStop (dynamic_cast<Area> of its",petcase.md,near the name
+Area,0x3669,GetPhysical,areas.md,near the name
+Area,0x3b68,an Area (RTTI dynamic cast),pet_sprite.md,near the name
+Area,0x3b68,The host,grab.md,near the name
+Area,0x3b68,host,hartdirt.md,near the name
+Area,0x3c70,plain pointer to its mist,orig_bugs.md,near the name
+Area,0x4ba4,"in 256ths of a turn but goes to fcos / fsin (0x10005780, 0x1000578E) as radians, so the pet slides in an ...",orig_bugs.md,near the name
+Area_ScreenSaver,0x0694,the password box is up,labels.csv,label of Area_ScreenSaver::HandleScreenSaverMessage_paint
+Area_ScreenSaver,0x0698,GetCursorPos against,labels.csv,label of Area_ScreenSaver::HandleScreenSaverMessage_move
+Area_ScreenSaver,0x069c,2 pixels or more end the saver,labels.csv,label of Area_ScreenSaver::HandleScreenSaverMessage_move
+AssociationKey,0x000c,sprite keys,shell.md,near the name
+AssociationKey,0x0010,GUID 16,shell.md,near the name
+AssociationKey,0x0020,u16 class,shell.md,near the name
+AssociationMatrix,0x000c,sprite keys,emotions.md,near the name
+AssociationMatrix,0x0010,class word,emotions.md,near the name
+AssociationMatrix,0x0010,its descriptor,labels.csv,label of AssociationMatrix::GetAffinity
+AssociationMatrix,0x0010,index or -1,labels.csv,label of AssociationMatrix::LookUpGoalKey
+AssociationMatrix,0x0010,class id word,labels.csv,label of AssociationMatrix::GetAssociation_Sprite
+AssociationMatrix,0x0016,goal's byte,emotions.md,near the name
+AssociationMatrix,0x0018,goal keys,labels.csv,label of AssociationMatrix::AssociationMatrix
+AssociationMatrix,0x0018,x10 or,labels.csv,label of AssociationMatrix::GetAffinity
+AssociationMatrix,0x0020,class word,labels.csv,label of AssociationMatrix::AssociationMatrix
+AssociationMatrix,0x0020,x18 by byte,labels.csv,label of AssociationMatrix::GetAffinity
+AssociationMatrix,0x0024,values,shell.md,near the name
+AssociationMatrix,0x0024,mean of its values,labels.csv,label of AssociationMatrix::GetAssociation_Sprite
+AssociationMatrix,0x0030,timestamps,shell.md,near the name
+AssociationMatrix,0x0030,stamps,labels.csv,label of AssociationMatrix::AssociationMatrix
+AssociationMatrix,0x0030,max timestamp,labels.csv,label of AssociationMatrix::GetAssociation_Sprite
+AssociationMatrix,0x003c,affinities,emotions.md,near the name
+AssociationMatrix,0x003c,AssociationMatrix,goalsocial.md,near the name
+AssociationMatrix,0x003c,GUID in the affinity table,labels.csv,label of AssociationMatrix::GetAffinity
+AssociationMatrix,0x003c,table,labels_social.csv,label of AssociationMatrix::GetAffinity
+AssociationMatrix,0x0040,count,labels.csv,label of AssociationMatrix::GetAffinity
+AssociationMatrix,0x0054,not the token's plan sp1,emotions.md,near the name
+AssociationMatrix,0x3696,toy its,emotions.md,near the name
+AssociationMatrix,0x3698,session id,emotions.md,near the name
+AssociationMatrix,0x39b8,GUID,labels_personality.csv,label of AssociationMatrix::ReinforceAssociation
+AssociationMatrix,0x3e50,newest first,emotions.md,near the name
+BallAddRef,0x0018,x005992CC,lnz.md,near the name
+BallAddRef,0x0024,vtables 0x005992D4,lnz.md,near the name
+BallAddRef,0xe7d4,outlineColor,lnz.md,near the name
+BallAddRef,0x1ca70,fuzz,lnz.md,near the name
+BallAddRef,0x1d270,sizeDiff,lnz.md,near the name
+BallFrameEx,0x000c,sprite list helper (0x00430540),ballz_geometry.md,table
+BallFrameEx,0x0010,"copy of the BallState (0x134 bytes) used as the cache key. Inside it, +0x114..+0x128 = int bbox / minz / ...",ballz_geometry.md,table
+BallFrameEx,0x004c,step 9 writes,ballz_geometry.md,near the name
+BallFrameEx,0x00e8,cur,pet_sprite.md,near the name
+BallFrameEx,0x00e8,"the pet clip: the door states, DoBasketClipping",pet_sprite.md,near the name
+BallFrameEx,0x00e8,the same,pet_sprite.md,near the name
+BallFrameEx,0x0100,next,pet_sprite.md,near the name
+BallFrameEx,0x012c,int: zRange = maxZ − minZ (0x0042C58C). Divisor of the Z shade; 0 disables shading,render.md,table
+BallFrameEx,0x0144,s16 radius[512],ballz_geometry.md,table
+BallFrameEx,0x0144,s16[512]: per-ball radius r. The circle rect is centre ± r (0x0042EBE4); r ≤ 0 means not drawn,render.md,table
+BallFrameEx,0x0544,"pfvector<XPointRot3_16> {ptr, count, cap}: per-ball x, y, z in screen units relative to the sprite origin, ...",ballz_geometry.md,table
+BallFrameEx,0x0544,"ptr → 10-byte records: s16 x, y, z; s8 r6, r7, r8, r9. z: larger = farther. r6..r8 are per-ball rotation ...",render.md,table
+BallFrameEx,0x7b2c,advance the round-robin index,ballz_geometry.md,near the name
+BallState,0x0000,frame number,ballz_geometry.md,table
+BallState,0x0004,"whisker tick: AdvanceToNextBallState(true) 0x00459210 increments it (the VM, once per script frame), ...",ballz_geometry.md,table
+BallState,0x0004,the tick,ballz_geometry.md,near the name
+BallState,0x0004,BallState,ballz_geometry.md,near the name
+BallState,0x0004,whisker tick: the number of AdvanceToNextBallState(true) 0x00459210 calls (one per script frame) since ...,render.md,table
+BallState,0x0004,the whisker tick: AdvanceToNextBallState(true) 0x00459210 increments it (the,formats.md,text
+BallState,0x000c,at,labels.csv,label of BallState::BallState
+BallState,0x0014,pet scale = [Default Scales] 1 (Linez+0x118FC) + fudger 0xED0,ballz_geometry.md,table
+BallState,0x0018,"BallMods. +0x1C = front-leg extend (fudger 0x1828 ""Front Leg Extend""), +0x20 = hind-leg extend (no fudger ...",ballz_geometry.md,table
+BallState,0x003c,ball scale = [Default Scales] 2 (Linez+0x11900) + fudger 0xE18,ballz_geometry.md,table
+BallState,0x0040,"rotation: Y axis (fudger 0x1E0 ""rotation"")",ballz_geometry.md,table
+BallState,0x0044,tilt: X axis (0x350),ballz_geometry.md,table
+BallState,0x0048,roll: Z axis (0x298),ballz_geometry.md,table
+BallState,0x004c,"after-tilt: X axis, second pass. Computed by CalcAfterTilt unless the +0x50 byte is set",ballz_geometry.md,table
+BallState,0x0050,byte: after-tilt is fixed (set by MoveFrameRect 0x0042A290),ballz_geometry.md,table
+BallState,0x0054,HeadTrackParams,render.md,table
+BallState,0x0070,BallState,brain.md,near the name
+BallState,0x0078,eye circle rect grow (DisplayBallzFrame). Never non-zero: every store in the exe writes 0 (ResetEyes ...,ballz_geometry.md,table
+BallState,0x0078,eye radius grow: always 0 (every store writes 0; dead),render.md,table
+BallState,0x0088,"look mode: 0 iris follows the frame, 1 frame + look offset, 2 centred",render.md,table
+BallState,0x008c,blend-from frame,ballz_geometry.md,table
+BallState,0x0090,"blend weight of the current frame, 0..100. 0 = no blend",ballz_geometry.md,table
+BallState,0x00a0,xE4 pointer and sets,ballz_geometry.md,near the name
+BallState,0x00a0,−2 after Clear (sprite-ball index used by MoveFrameRect),ballz_geometry.md,table
+BallState,0x00b0,x78 and,ballz_geometry.md,near the name
+BallState,0x00b4,int diffA[5],ballz_geometry.md,table
+BallState,0x00c8,int diffB[5],ballz_geometry.md,table
+BallState,0x00dc,byte noRotate[5],ballz_geometry.md,table
+BallState,0x00e4,keeps the,ballz_geometry.md,near the name
+BallState,0x00e4,"pointer to the state's own stacked-sprite table (0x1C bytes, new'd by the ctor 0x00426850: a ...",ballz_geometry.md,table
+BallState,0x00e4,"SetStackedSprite 0x0042A080, XSprite::DrawStacked 0x00468690, AlpoSprite::Draw, Sprite_Bowl::Draw, ...",emulation.md,text
+BallState,0x00e4,the state's stacked-sprite table (0x1C bytes: pfvector<XTSmartPtr<XSprite>> per ball + one ...,render.md,table
+BallState,0x00e4,the state's own stacked-sprite table (0x1C bytes: a pfvector of,formats.md,text
+BallState,0x00e4,"new(0x1C) stacked-sprite table {pfvector<XTSmartPtr<XSprite>>, XTSmartPtr<XSprite> at +0xC}",labels.csv,label of BallState::BallState
+BallState,0x00e4,keeps its own,labels.csv,label of BallState::operator=
+BallState,0x00e8,"bool clip; +0xEC.. clip data, +0x100 clip z threshold (stacked sprites, render)",ballz_geometry.md,table
+BallState,0x00e8,clip enable,render.md,table
+BallState,0x00e8,BallState,ballzemu.md,near the name
+BallState,0x0100,"the reference z (MoveFrameRect 0x0042A4DF moves it by the pivot ball's z change), +0xEC a fixed bias the ...",render.md,near the name
+BallState,0x0104,BallState,pet_sprite.md,near the name
+BallState,0x0140,"XSprite::GetDrawRect vslot 0x28, AlpoSprite::SetDrawRect vslot 0x2C",pet_sprite.md,near the name
+BallState,0x3084,the previous one,pet_sprite.md,near the name
+BallState,0x3084,BallState,live6.md,near the name
+BallState,0x30dc,BallState at,lnz.md,near the name
+BallState,0x30dc,frame,lnz.md,near the name
+BallState,0x30f0,petScale,lnz.md,near the name
+BallState,0x311c,rotation,lnz.md,near the name
+BallState,0x3120,tilt,lnz.md,near the name
+BallState,0x3124,roll,lnz.md,near the name
+BallState,0x3130,head rotation,lnz.md,near the name
+BallState,0x3134,head tilt,lnz.md,near the name
+BallState,0x3138,head cock,lnz.md,near the name
+BallState,0x314c,eyelid height,lnz.md,near the name
+BallState,0x31b8,is the BallState being built,pet_sprite.md,near the name
+BallState,0x31b8,x3084 and,live6.md,near the name
+BallState,0x326c,the write to,petdoor.md,near the name
+BallState,0x3e9c,60 + rand % 200,brain.md,near the name
+BannerAble,0x0208,1 once taken,labels.csv,label of BannerAble::s_BEvent
+BannerAble,0x3650,its banner event,shell.md,near the name
+BannerSprite,0x0208,ints from,labels.csv,label of BannerSprite::AddBannerDataToBArray
+BannerSprite,0x3eb0,arg,labels.csv,label of BannerSprite::SetBannerTimer
+BannerSprite,0x3eb8,the largest of 12,labels.csv,label of BannerSprite::GetNewPointSize
+BehaviorToken,0x0028,adds,goalmanager.md,near the name
+BehaviorToken,0x0034,then,goalmanager.md,near the name
+BehaviorToken,0x0038,and,goalmanager.md,near the name
+CDlgGlobals,0x0173,x174 overwrites,shell.md,near the name
+CDlgGlobals,0x0174,and,shell.md,near the name
+CMouseTrap,0x0028,active,leftovers.md,near the name
+CMouseTrap,0x02cc,"CMouseTrap, the force feedback mouse",leftovers.md,near the name
+CShlGlobals,0x0348,nor behind the door into,labels.csv,label of CShlGlobals::SavePetsLeftOut
+CShlGlobals,0x0368,"always 210, §11 Q3",shell.md,near the name
+CShlGlobals,0x3698,ids,labels.csv,label of CShlGlobals::SavePetsLeftOut
+CWave,0x0120,data bytes 1000 / sample rate,orig_bugs.md,text
+CatSprite,0x0000,only slots,petsensors.md,near the name
+CatSprite,0x4be0,"0x0059EF50, 3 slots",brain.md,near the name
+CharacterSprite,0x3667,GetGrabable,labels.csv,label of CharacterSprite::AttachSprite
+CharacterSprite,0x4b34,PushUAction,goalevent.md,near the name
+CircleRenderBlock,0x0000,"mode: 0 software; 1 GDI XFillSystemCircle(rect, +4, +8) 0x00414670; 2 GDI (−1, 0xF4); else nothing",render.md,table
+CircleRenderBlock,0x0004,fill colour,render.md,table
+CircleRenderBlock,0x0008,outline colour (clip circles: < 0 → fill colour),render.md,table
+CircleRenderBlock,0x000c,fuzz; clamped 0..7 and written back by XFillCircleEx,render.md,table
+CircleRenderBlock,0x0010,XTexture or 0,render.md,table
+CircleRenderBlock,0x0014,int add (GetTextureOffset),render.md,table
+CircleRenderBlock,0x0018,byte: add only to texels < 10,render.md,table
+CircleRenderBlock,0x001c,type (§6.4),render.md,table
+CircleRenderBlock,0x0030,"int texture scroll (x, y) in 1/128 of (d+fuzz)",render.md,table
+CircleRenderBlock,0x0034,angle (rotated circle),render.md,table
+CircleRenderBlock,0x0038,cut = rows kept + 1,render.md,table
+CircleRenderBlock,0x003c,"CircleRenderBlock clip circle (iris in eye, paint ball in ball)",render.md,table
+Clot,0x0014,then cat list,labels.csv,label of Clot::InitClot
+Clot,0x142c,ClothingInfo list by species,labels_closet.csv,label of Clot::DropOnPet
+Clothing,0x0010,scale,lnz.md,near the name
+Clothing,0x3218,x00404FA0,lnz.md,near the name
+Clothing,0x4b74,x00405940 on the pet's Clothing,closet.md,near the name
+CommentInfo,0x000c,plus s32,shell.md,near the name
+CommentInfo,0x000c,the time it is made (0x00532BE0),family.md,text
+CommentInfo,0x5bbb0,data,shell.md,near the name
+CommentInfo,0x5bbb4,count,shell.md,near the name
+CommentInfo,0x5bbb8,cap,shell.md,near the name
+CursorSprite,0x0140,size rect,labels.csv,label of CursorSprite::SetDrawPointForSpriteOnly
+CursorSprite,0x02da,else no button,labels.csv,label of CursorSprite::RunUpdate
+CursorSprite,0x3c68,count,labels.csv,label of CursorSprite::HandleCursorWiggling
+CursorSprite,0x3c70,count +0x3C68,labels.csv,label of CursorSprite::HandleCursorWiggling
+CursorSprite,0x3cc4,frames the cursor stayed still (event 0x31 every 140x3C / 140x12C),labels.csv,label of CursorSprite::HandleCursorWiggling
+CursorSprite,0x3cc8,"0 / GetCurrentGesture, PushStoredAction(0x13/0x11/0x12/0x14), sound, banner",labels.csv,label of CursorSprite::HandleCursorWiggling
+CursorSprite,0x3cc8,1 once the cursor stack is empty,labels.csv,label of CursorSprite::HandleCursorWiggling
+CursorSprite,0x3ccc,"FindBouncyBallishPropNearSprite, +0x3CC8 = 0 / GetCurrentGesture, PushStoredAction(0x13/0x11/0x12/0x14), ...",labels.csv,label of CursorSprite::HandleCursorWiggling
+DiaryInfo,0x000c,TextInfo at,labels.csv,label of DiaryInfo::DiaryInfo
+DiaryInfo,0x0018,prev,labels.csv,label of DiaryInfo::DiaryInfo
+DiaryInfo,0x001c,x18 next,labels.csv,label of DiaryInfo::DiaryInfo
+DownloadArea,0x0128,PlaySoundIndex,labels.csv,label of DownloadArea::PlaySoundIndexMaybe
+DownloadArea,0x0128,vslot,labels_anim_circus.csv,label of DownloadArea::PlaySoundIndexMaybe
+DownloadArea,0x012c,PlaySoundIndex (+0x128) only when g_ShlGlobals+0x381 (ambient sounds on),labels.csv,label of DownloadArea::PlaySoundIndexMaybe
+DownloadArea,0x012c,plays (vslot +0x128) only when g_ShlGlobals+0x381 (ambient sounds option),labels_anim_circus.csv,label of DownloadArea::PlaySoundIndexMaybe
+DownloadArea,0x0130,"folder, dog breed/lnz/bevent/key/flag, cat ...",labels.csv,label of DownloadArea::CreateHostCharacter
+DownloadArea,0x0278,dog if,labels.csv,label of DownloadArea::CreateHostCharacter
+DownloadArea,0x08cc,ctor 0x00528800,formats.md,text
+DownloadArea,0x08cc,table,toys_C.md,near the name
+DramaManager,0x3ea4,flag and,voice.md,near the name
+EmotionManager,0x0028,first dispatch sets,petsensors.md,near the name
+EmotionManager,0x3d58,pet,brain.md,near the name
+EmotionManager,0x4b80,"GetAnyOffEdgePoint(this), the target sprite (vslot 0x38)",petsensors.md,near the name
+EmotionManager,0x4b9a,"1, AddGoal(GoToSprite 0x23",petsensors.md,near the name
+EventList,0x4b4c,"data, +0x4B50",petsensors.md,near the name
+EventToken,0x0014,raw at,petsensors.md,near the name
+EyelidInfo,0x35c0,EyelidInfo,lnz.md,near the name
+EyelidInfo,0x35c0,GetATwoIntLine,lnz.md,near the name
+EyelidInfo,0x35c0,FixColor,lnz.md,near the name
+EyelidInfo,0x35c0,"the new colour, or the LNZ copy +0x35C4 when it is < 0) when their group equals it, so painting that group ...",lnz.md,near the name
+EyelidInfo,0x35c4,copy to,lnz.md,near the name
+EyelidInfo,0x35c4,or the LNZ copy,lnz.md,near the name
+EyelidInfo,0x35c8,The second value,lnz.md,near the name
+Filmstrip,0x0018,"0, +0x1A = -1, delay 0",areas.md,near the name
+Filmstrip,0x001a,"1, delay 0",areas.md,near the name
+FindFiles,0x0368,"210, FindFiles order",standins_audit.md,near the name
+Fudger,0x0000,"fudge mode: 0 linear, 1 angle (diff by MinDiffAngle, value normalised), 2 angle (plain diff, normalised): 0",fudger.md,table
+Fudger,0x0004,byte now: the next InternalUpdate returns target once: 0,fudger.md,table
+Fudger,0x0008,"state: 0 idle, 1 suspended, 2 aim, 3 drift, 4 align, 5 decay, 6 swing, 7 swing (bool set): 0",fudger.md,table
+Fudger,0x000c,saved state (Suspend / Resume): 0,fudger.md,table
+Fudger,0x0010,target: 0,fudger.md,table
+Fudger,0x001c,"prev value (set by InternalUpdate, never read here): 0",fudger.md,table
+Fudger,0x001c,joined the ledge's,goalledge.md,near the name
+Fudger,0x0020,value: 0,fudger.md,table
+Fudger,0x0024,never written (uninitialised),fudger.md,table
+Fudger,0x0028,double vel: 0,fudger.md,table
+Fudger,0x0030,default target (0x7FFFFFFF = none): 0x7FFFFFFF,fudger.md,table
+Fudger,0x0034,byte aim_off: Aim passes the input through: 0,fudger.md,table
+Fudger,0x0068,steps (accel = maxvel / steps): 0,fudger.md,table
+Fudger,0x006c,stop_steps: 1,fudger.md,table
+Fudger,0x0070,byte has_defaults (written only): 0,fudger.md,table
+Fudger,0x0074,drift (drift / decay offset): 0,fudger.md,table
+Fudger,0x0098,decay (int decel per tick): 0,fudger.md,table
+Fudger,0x009c,swing_prev (previous swing target): 0,fudger.md,table
+Fudger,0x00a0,double swing_vel: 0,fudger.md,table
+Fudger,0x00a8,swing_len: 0x93,fudger.md,table
+Fudger,0x00b0,double swing_damp: 0.2 (0x00599180),fudger.md,table
+Fudger,0x01e0,Fudger,brain.md,near the name
+Fudger,0x01e0,the fudgers themselves are at,scp.md,near the name
+Fudger,0x01e0,aims the rotation Fudger,locomote.md,near the name
+Fudger,0x0214,"1, force",goalexec.md,near the name
+Fudger,0x0298,Fudger,toys_C.md,near the name
+Fudger,0x02a0,"0, Fudger +0x1E0 drift 0, +0x214 = 1, force",goalexec.md,near the name
+Fudger,0x0358,"+0x2A0 = 0, Fudger +0x1E0 drift 0, +0x214 = 1, force",goalexec.md,near the name
+Fudger,0x04c0,Fudger,goalexec.md,near the name
+Fudger,0x0578,head-tilt Fudger,brain.md,near the name
+Fudger,0x20c8,Fudger,goalledge.md,near the name
+Fudger,0x3c80,when,goalsocial.md,near the name
+Fudger,0x3c88,"rot, +0x3D81 = 1",goalledge.md,near the name
+Fudger,0x3c88,else the rotation script,goalsocial.md,near the name
+Fudger,0x3cb8,"MapFromUBall(0x19), +0x3C88 = rot, +0x3D81 = 1",goalledge.md,near the name
+Fudger,0x4954,"1, Fudger +0x4C0 lower limit 0",goalexec.md,near the name
+Fudger,0x4954,"PickFrom4(0x69, 0x14B, 0x14B, 0x14B) if -1, Fudger aim rate 100, targetSprite(token of",goalexec.md,near the name
+Fudger,0x4b34,PushUAction,goalexec.md,near the name
+Fudger,0x4b34,when,goalsocial.md,near the name
+Fudger,0x4b9c,x1E0 SetFudgerNow,goalledge.md,near the name
+GUIDMatch,0x3698,sprite id,spritesearch.md,near the name
+Genome,0x000c,vector,shell.md,near the name
+Genome,0x35c4,the eyelid colour,genetics.md,near the name
+Genome,0xdfd4,then the ball's base colour,genetics.md,near the name
+Genome,0xe7d4,the right iris's outline colour,genetics.md,near the name
+Genome,0x118d8,body extension,genetics.md,near the name
+Genome,0x118e4,leg extension,genetics.md,near the name
+Genome,0x118fc,pet scale,genetics.md,near the name
+Genome,0x5bb8c,the zygote as a Genome,goallove.md,near the name
+GlobalPetStateMachine,0x3d4c,at,brain.md,near the name
+Goal,0x0014,holds,goalmanager.md,near the name
+Goal,0x0015,Goal byte,brain.md,near the name
+Goal,0x0015,no pause after it,goalmanager.md,near the name
+Goal,0x0015,has Goal byte,goalmanager.md,near the name
+Goal,0x0016,the constructor's bool,goalmanager.md,near the name
+Goal,0x0016,save when pushed down,goalmanager.md,near the name
+Goal,0x0016,the original reads byte,goalmanager.md,near the name
+Goal,0x0017,non-interruptible,goalmanager.md,near the name
+Goal,0x0018,"1 (bytes 0,0,1,0,1,0,0,0",mbox.md,near the name
+Goal,0x0019,and Goal byte,goalfilters.md,near the name
+Goal,0x0020,i for the built-in goals,brain.md,text
+Goal,0x0020,GetRegistryIndex 0x004B9F40,goalmanager.md,text
+Goal,0x0028,Goal::Goal 0x004B8520's first argument,emotions.md,near the name
+Goal,0x0034,Goal status,brain.md,near the name
+Goal,0x0139,0 each call,goalsocial.md,near the name
+GoalComfortPet,0x0019,constructor also sets the bytes,filters.md,near the name
+GoalComfortPet,0x0019,also sets the bytes,labels.csv,label of GoalComfortPet::GoalComfortPet(copy)
+GoalComfortPet,0x001b,x19 and,filters.md,near the name
+GoalDefendToy,0x0138,"1, plan 0x15",labels.csv,label of GoalDefendToy::Execute
+GoalEat,0x0134,only once,goalsolo.md,near the name
+GoalEat,0x4920,"read with getattr, None = never (the original's 0 is 1970",goalsolo.md,near the name
+GoalGoToSprite,0x0138,not set,locomote.md,near the name
+GoalHostPassThrough,0x4b9a,GoToSprite 0x23 off edge,labels.csv,label of GoalHostPassThrough::Execute
+GoalIdle,0x0016,"0, +0x19 = 1, +0x1B = 1, so its Filter only",brain.md,near the name
+GoalIdle,0x0019,"1, +0x1B = 1, so its Filter only",brain.md,near the name
+GoalIdle,0x001b,"1, so its Filter only",brain.md,near the name
+GoalKey,0x0018,goal keys,shell.md,near the name
+GoalLonely,0x3e08,mode 1 plan 0x1E FollowSprite,labels.csv,label of GoalLonely::Execute
+GoalManager,0x0000,vtable 0x0059BE24,goalmanager.md,table
+GoalManager,0x0010,pet: InitGoalManager 0x004B8C40,goalmanager.md,table
+GoalManager,0x0014,GoalManager,carry.md,near the name
+GoalManager,0x0014,the GoalManager's slot 0,goalsolo2.md,near the name
+GoalManager,0x0020,0 (brain off) and NewState(0xE) StatePreExitPetDoor,brain.md,text
+GoalManager,0x0020,"1, an active InBasket at priority 100 deleted, AddGoal(InBasket, 100, basket)",basket.md,text
+GoalManager,0x0020,"1 (a byte write), an active BeOnLedge at priority 100 is",goalledge.md,text
+GoalManager,0x0020,byte: goal processing: 0 at construction; SetGoalProcessing,goalmanager.md,table
+GoalManager,0x0024,"GoalToken: saved copy of a pushed-down running goal: AddGoal, if the Goal's byte +0x16 is set",goalmanager.md,table
+GoalManager,0x0034,0) and,dead_goals.md,near the name
+GoalManager,0x0044,runs this plan id,goalexec.md,near the name
+GoalManager,0x0138,no,goalmisc.md,near the name
+GoalManager,0x0139,1 (no +0x138),goalmisc.md,near the name
+GoalManager,0x0164,at,brain.md,near the name
+GoalManager,0x0164,time_t: at construction and when +0x24 is written,goalmanager.md,table
+GoalManager,0x3d54,pet,brain.md,near the name
+GoalManager,0x3d54,the pet's at,goalmanager.md,near the name
+GoalManager,0x3ea8,it also stores the event,goalevent.md,near the name
+GoalNudged,0x0138,"1, plan 0x3E",labels.csv,label of GoalNudged::Execute
+GoalPainted,0x0138,"1, plan 0x40",labels.csv,label of GoalPainted::Execute
+GoalScarePet,0x0138,"1, plan 0x4E, plan a28 = a28",labels.csv,label of GoalScarePet::Execute
+GoalSinkDrink,0x0138,"1, DetachSprites(-1, 0x29A), plan 5 (sp1 empty, a28 0)",labels.csv,label of GoalSinkDrink::Execute
+GoalSleep,0x016c,"dog, trait 1 >= 70, crand(100) < 30",goalsolo2.md,text
+GoalSleep,0x4904,needs,goalsolo.md,near the name
+GoalSleepWalk,0x0134,GoalSleepWalk mode 1's loop counts,goalsolo2.md,near the name
+GoalSwitchSprite,0x003c,1 in a container / 3 held (+0x330C) / 2,labels.csv,label of GoalSwitchSprite::Execute
+GoalSwitchSprite,0x330c,held,labels.csv,label of GoalSwitchSprite::Execute
+GoalToken,0x0004,goal: 1: 1 = empty slot,goalmanager.md,table
+GoalToken,0x0034,"status: 0: 0 new, 1 run, 2 interrupted, 3 plan ok, 4 plan failed, 5 done",goalmanager.md,table
+GoalToken,0x0038,priority: 0,goalmanager.md,table
+GoalToken,0x003c,f3C: 0: copied and reset; no reader found,goalmanager.md,table
+GoalToken,0x0040,pt: PlanToken,goalmanager.md,table
+GoalToken,0x0044,sp2's active GoalToken,goalsolo2.md,near the name
+GoalToken,0x0054,also matches the plan sprites,goalmanager.md,near the name
+GoalToken,0x0134,f134: 0: repeat counter,goalmanager.md,table
+GoalToken,0x0138,"f138: 0: byte: replace in place (AddGoal, SetGoalProcessing)",goalmanager.md,table
+GoalToken,0x0139,"f139: 0): byte: never copied by operator=/CopyGoal, never reset by Initialize. It belongs to the slot, not ...",goalmanager.md,table
+GoalToken,0x013c,f13C: 0: FilterGoal counter,goalmanager.md,table
+GoalToken,0x4904,word,brain.md,near the name
+GoalToken,0x4904,FindPetByDependentID 0x0049F6F0,brain.md,near the name
+GoalTugOnSprite,0x0138,plan 0x6B,labels.csv,label of GoalTugOnSprite::Execute
+Host,0x0020,"Host::InitFillToyz(name, int, XTPoint &)",areas.md,near the name
+Host,0x002d,Host 0x0053CB20 with,quit.md,near the name
+Host,0x010a,shutdown or,labels.csv,label of Host::~Host
+Host,0x0110,CountMatch over the direct children,labels.csv,label of Host::GetHostSize_Match
+Host,0x0130,vslot,areas.md,near the name
+Host,0x0134,area vslot,areas.md,near the name
+Host,0x02e0,DLL calls its Launch vslot,areas.md,near the name
+Host,0x0848,"instance data ""%s %d's Burn""",areas.md,near the name
+Host,0x090c,the smart pointer,areas.md,near the name
+Host,0x32fc,GetControlSprite,spritesearch.md,near the name
+Host,0x3320,SetControlSprite 0x00459DB0's,goalevent.md,near the name
+Host,0x3430,Check the ctor's store at,areas.md,near the name
+Host,0x3430,The case's Host,shell.md,near the name
+Host,0x3430,x0054A610 into the pet's Host,goalevent.md,near the name
+Host,0x3430,"vars['held_slot'], NULL holes kept as Host::RemAlpo",goalexec.md,text
+Host,0x3438,recursive into hosting sprites,labels.csv,label of Host::GetHostSize_Match
+Host,0x366a,the ToyzMatch children GetSaveable,labels.csv,label of Host::SaveToyz
+Host,0x3670,Toy,shell.md,near the name
+Host,0x3674,Toy,shell.md,near the name
+Host,0x3b68,the Host the sprite is in,spritesearch.md,near the name
+Host,0x3b8c,target,labels.csv,label of Host::FixZFixes
+Host,0x3b90,"jump table 0x0053E99C, unsigned",labels.csv,label of Host::FixZFixes
+Host,0x3bd8,≥ 30 (decomp),shell.md,near the name
+Host,0x3be0,rand() % 6) - 3 [1 draw],toys_E.md,near the name
+Host,0x3be8,fractions carried in the doubles,areas.md,near the name
+Host,0x3c68,With the case open,shell.md,near the name
+Host,0x3cd0,"clear the countdowns and lists, then",shell.md,near the name
+Host,0x3d44,the cursor is in ToyzA,shell.md,near the name
+Host,0x3e14,LNZ seed,areas.md,near the name
+Host,0x3e18,"1, so",areas.md,near the name
+Host,0x3e8c,"another pet in ? PickFrom2(2, 3) : 1)",basket.md,near the name
+Host,0x4b78,"dog 6 / 3, cat 3 / 1 by lip / inside",basket.md,near the name
+Host,0x4b9a,GoToSprite to GetAnyOffEdgePoint 0x0051E640 with,areas.md,near the name
+InteractionToken,0x0004,id (-1),goalmanager.md,table
+InteractionToken,0x0008,"XTSmartPtr sp1, pointer at +0x14",goalmanager.md,table
+InteractionToken,0x0018,"XTSmartPtr sp2, pointer at +0x24",goalmanager.md,table
+InteractionToken,0x0130,into the sprite's list at,goalmanager.md,near the name
+Ledge,0x0028,"f28: the ctor's first bool. Read by PlanPickUpSprite / PlanCaptureSprite (dogs: step 9, lean on the ...",goalledge.md,table
+Ledge,0x0028,md calls Ledge,goalledge.md,near the name
+Ledge,0x0029,"f29: the ctor's second bool = SetPetsAllowed 0x00543120. GetLedgeList(.., .., false) keeps only these",goalledge.md,table
+Ledge,0x002c,that every Ledge's pet count,goalledge.md,near the name
+Ledge,0x002c,"f2C: pets standing on it: StateBeOnLedge enter ++, exit",goalledge.md,table
+Ledge,0x00ac,"sp1's draw rect, sp1's Ledge (+0x3678) NULL -> fail, +0xBC = TryToTargetAnEdge6(8, 0",goalexec.md,near the name
+Ledge,0x00bc,"TryToTargetAnEdge6(8, 0",goalexec.md,near the name
+Ledge,0x00c4,slot,areas.md,near the name
+Ledge,0x00cc,ptr,goalmanager.md,near the name
+Ledge,0x0650,x00527530 appends to,goalledge.md,near the name
+Ledge,0x0654,count,goalledge.md,near the name
+Ledge,0x0658,capacity,goalledge.md,near the name
+Ledge,0x3430,host,goalledge.md,near the name
+Ledge,0x3678,sp1's Ledge,goalexec.md,near the name
+Ledge,0x3678,A sprite's own Ledge,goalexec.md,near the name
+Ledge,0x3678,not added to the area,goalledge.md,near the name
+Ledge,0x3678,"the case, else a toy's",goalledge.md,near the name
+Ledge,0x3678,Ledge,goalledge.md,near the name
+Ledge,0x367c,their,orig_bugs.md,near the name
+Ledge,0x367c,stays readable for a dangling,goalledge.md,near the name
+Ledge,0x367c,"a pet's f367C, a toy's vars['s367C'])",goalledge.md,near the name
+Ledge,0x3c18,The case's GetAddH,petcase.md,near the name
+Ledge,0x3c78,"1), else both off screen (+0x3C78: call 0x005814D0, clear)",goalledge.md,near the name
+Ledge,0x3c78,"call 0x005814D0, clear)",goalledge.md,near the name
+Ledge,0x496c,already on,goalledge.md,near the name
+LineRenderBlock,0x000c,fuzz,render.md,table
+LineRenderBlock,0x0010,XTexture,render.md,table
+LineRenderBlock,0x0010,then,render.md,near the name
+LineRenderBlock,0x0014,tex add,render.md,table
+LineRenderBlock,0x0018,tex flag,render.md,table
+LineRenderBlock,0x0034,right,render.md,table
+LineRenderBlock,0x0038,outline mode,render.md,table
+Linez,0x000c,startThick,lnz.md,near the name
+Linez,0x000c,RemoveXtraBallz lowers only the count,clothes.md,near the name
+Linez,0x0010,x3210 table entry,ballz_geometry.md,near the name
+Linez,0x0010,endThick,lnz.md,near the name
+Linez,0x0014,color,lnz.md,near the name
+Linez,0x0018,leftColor,lnz.md,near the name
+Linez,0x001c,rightColor,lnz.md,near the name
+Linez,0x0020,"A, but A == -2 → (left == -1 && right == -1) ? -1 : 0",lnz.md,near the name
+Linez,0x0024,B == -1) ? (DrawLinezBeforeBallz == 0) : (B != 0),lnz.md,near the name
+Linez,0x0025,byte,render.md,near the name
+Linez,0x003c,"the working Linez's [Default Scales], the pet's child and adult LNZ mixed for its age (notes/growth",pet_sprite.md,near the name
+Linez,0x0074,body area,labels.csv,label of Linez::SetExtraFuzz
+Linez,0x0090,+0x8C [OB-180],labels.csv,label of Linez::Copy
+Linez,0x0880,both eyes and,render.md,near the name
+Linez,0x089d,Linez,formats.md,near the name
+Linez,0x089e,hasChin / hasJaw (ParseKeyBalls 0x00466450 / 0x00466476),formats.md,near the name
+Linez,0x08a0,eye0,render.md,near the name
+Linez,0x08a4,eye 1,render.md,near the name
+Linez,0x08a4,eye1,render.md,near the name
+Linez,0x3214,NULL,ballzemu.md,text
+Linez,0x35cc,sets the sprite's own Linez,toy3d.md,near the name
+Linez,0x37cc,counts,lnz.md,near the name
+Linez,0x37d4,counts +0x37CC/+0x37D0,lnz.md,near the name
+Linez,0x87d4,per-ball lists at,lnz.md,near the name
+Linez,0x87f9,byte +0x25 of a per-ball line list,render.md,near the name
+Linez,0x9218,per-ball size deltas,pets3.md,near the name
+Linez,0x15108,addBallSizeBaseUsed,ballz_geometry.md,text
+Linez,0x1b268,set: for each [Project Ball] entry with A or B ≥ numBallz: B = A + (B − A)·pct/100 (s16),ballz_geometry.md,text
+Linez,0x1da70,else,labels.csv,label of Linez::SetExtraFuzz
+Linez,0x3c4e8,x1E274 and,shell.md,near the name
+LinezCache,0x0194,the sequential counter,lnz.md,near the name
+LinezCache,0x0198,the per-file random list,lnz.md,near the name
+LnzInfo,0x004c,her LnzInfo +0x5A75C,newborn.md,near the name
+LnzInfo,0x004c,LoadPetzInfo 0x0051BA2E puts it in,oldpets.md,near the name
+LnzInfo,0x0d04,from LnzInfo::Load and Mate,labels.csv,text
+LnzInfo,0x0d08,then a vector at,shell.md,near the name
+LnzInfo,0x0d0c,count,shell.md,near the name
+LnzInfo,0x0d10,cap,shell.md,near the name
+LnzInfo,0x1414,LnzInfo,shell.md,near the name
+LnzInfo,0x3218,IsValid 0x004662E0 and,shell.md,near the name
+LnzInfo,0x3e14,0 (0x0051A973) and ReallyLoadLinezFile draws one (0x0044B198),oldpets.md,near the name
+LnzInfo,0x1e274,StreamOutCache,shell.md,near the name
+LnzInfo,0x1e274,else the LnzInfo's,genetics.md,near the name
+LnzInfo,0x3c4e8,StreamOutCache,shell.md,near the name
+LnzInfo,0x5a75c,LnzInfo,family.md,near the name
+LnzInfo,0x5a75c,her LnzInfo,newborn.md,near the name
+LnzInfo,0x5a75c,"rand()>>2)+1, 0x005447C0 phenotype, breed vslots 0x474 / 0x478 (no-ops), DoLnzMate, purebred, ...",labels.csv,label of LnzInfo::Mate
+LnzInfo,0x5a75c,"rand()>>2)+1, breed vslots 0x474 / 0x478, DoLnzMate (not ported)",labels_love.csv,label of LnzInfo::Mate
+LnzInfo,0x5bb9c,The LnzInfo,genetics.md,near the name
+LnzInfo,0x5bb9c,her,newborn.md,near the name
+LoadInfo,0x0000,"s16: session id (-1; adopted pets 3000+, GetNewSessionID 0x00526690)",shell.md,table
+LoadInfo,0x0002,char[0x100]: pet name (replaced at load by the file name),shell.md,table
+LoadInfo,0x001c,"made by Mate, 0x0051C4B5",newborn.md,near the name
+LoadInfo,0x0102,breed[0x100],shell.md,table
+LoadInfo,0x0102,char[0x100]: breed name,shell.md,table
+LoadInfo,0x0104,breed,oldpets.md,near the name
+LoadInfo,0x0202,DLL path[0x104],shell.md,table
+LoadInfo,0x0202,"char[0x104]: breed file path, ConstructDNameFromBName 0x00545770: \Resource\Catz\ or \Dogz\ + breed + ...",shell.md,table
+LoadInfo,0x0202,DownloadInfo::FindDownloadedFile 0x00537110's,clothes.md,text
+LoadInfo,0x0204,path,oldpets.md,near the name
+LoadInfo,0x0306,2: padding (written as-is),shell.md,table
+LoadInfo,0x0308,DLL entry,shell.md,table
+LoadInfo,0x0308,s32: DLL index (-1),shell.md,table
+LoadInfo,0x030c,1 in every LoadInfo (its ctor; nothing sets it); the breed of a saved pet is known by the DLL path,shell.md,table
+LoadInfo,0x030c,s32: always -1,shell.md,table
+LoadInfo,0x030c,"1 instead of the breed id, and with it the checksum",retime.md,text
+LoadInfo,0x0310,"1 dog, 0 cat, flags +0x314), but the version +0x318 is 0x4D3 and no GUID follows",oldpets.md,near the name
+LoadInfo,0x0310,x00553D90 asks the LoadInfo's type,orig_bugs.md,near the name
+LoadInfo,0x0310,1 = dog,shell.md,table
+LoadInfo,0x0310,"s32: ELoadType (0 cat, 1 dog; compared with g_ShlGlobals+0x278)",shell.md,table
+LoadInfo,0x0310,"asked at 0x00553F36, before the failed read counts",oldpets.md,near the name
+LoadInfo,0x0314,whose LoadInfo flag byte,areas.md,near the name
+LoadInfo,0x0314,flags,oldpets.md,near the name
+LoadInfo,0x0314,"flags: bit 0; bit 3 = value 8 (→ PetzInfo+0x5BBA1 at adoption; the sort key, §5.4); 0xC00 = import pending",shell.md,table
+LoadInfo,0x0314,u32: flags (FixUpVersionIIPetz clears 0xC00),shell.md,table
+LoadInfo,0x0314,LoadInfo,shell.md,near the name
+LoadInfo,0x0314,toy whose LoadInfo flags byte,voice.md,near the name
+LoadInfo,0x0318,0x4D3 and no GUID follows,oldpets.md,near the name
+LoadInfo,0x0318,version 0x0ACB0002,shell.md,table
+LoadInfo,0x0318,only when,shell.md,near the name
+LoadInfo,0x0318,"0x0ACB0002, and the",shell.md,near the name
+LoadInfo,0x0318,"u32: version: 0x0ACB0002 (Petz 4), 0x4D3 (Petz II)",shell.md,table
+LoadInfo,0x0318,0x0ACB0002 in 22 pets of players),version_4_2.md,text
+LoadInfo,0x031c,"0, streams LoadInfo into the checksum stream, and stores that result at",shell.md,near the name
+LoadInfo,0x031c,LoadAPet repeats both sums,shell.md,near the name
+LoadInfo,0x031c,u16: LoadInfo checksum,shell.md,table
+LoadInfo,0x031c,recomputes the LoadInfo sum,shell.md,near the name
+LoadInfo,0x031e,u16: PetzInfo checksum,shell.md,table
+LoadInfo,0x031e,its byte sum is,shell.md,near the name
+LoadInfo,0x0320,XGUID create (VERIFIED: UuidCreate,shell.md,text
+LoadInfo,0x0320,GUID[16],shell.md,table
+LoadInfo,0x0320,16: GUID (version 0x0ACB0002 only),shell.md,table
+LoadInfo,0x0320,LoadInfo,newborn.md,near the name
+LoadInfo,0x0320,"the baby ancestry's GUID, +0 = -1, the name",newborn.md,near the name
+LoadInfo,0x0320,the GUID,pets3.md,text
+LoadInfo,0x0330,the breed display text,shell.md,text
+LoadInfo,0x0330,display text[0x100],shell.md,table
+LoadInfo,0x0330,"char[0x100]: not saved: at load, the breed display name from DownloadInfo::s_DownloadedPetz 0x00643808 ...",shell.md,table
+LoadInfo,0x0d08,the library list,genetics.md,near the name
+LoadInfo,0x3696,by its class id,behave.md,near the name
+LoadInfo,0x3696,its,emotions.md,near the name
+LoadInfo,0x3696,the breed's class id to,pets3.md,near the name
+LoadInfo,0x3698,x00520FD0 copies the LoadInfo to,clothes.md,near the name
+LoadInfo,0x369a,the live pet's own copy,orig_bugs.md,near the name
+LoadInfo,0x369a,the live pet's own,birth.md,near the name
+LoadInfo,0x369a,the pet's own,live2.md,near the name
+LoadInfo,0x389a,InitClot's dll,clothes.md,near the name
+LoadInfo,0x39ac,has its LoadInfo's flags at,petsession.md,near the name
+LoadInfo,0x39b8,A pet's GUID,goalsocial.md,near the name
+LoadInfo,0x39b8,to,pets3.md,near the name
+LoadInfo,0x5bba1,"1, no-save cleared",shell.md,near the name
+Match,0x3b98,its index (GetIsBefore,architecture_exe.md,near the name
+MiceMatch,0x3d64,those without,pet2.md,near the name
+MouseSprite,0x3d64,roach),mice.md,near the name
+Oberon,0x0030,area left by the last RunTransitions (Area_Transitory copies it to +0x690),labels.csv,text
+Oberon,0x0034,"area table, 16-byte smart ptrs, Area at +0xC",labels.csv,text
+Oberon,0x0038,number of areas in the table,labels.csv,text
+Oberon,0x0050,count,labels.csv,label of Oberon::FixShouldIBeDeleted_scan
+Oberon,0x0058,the list XStage::DrawSprites 0x00469830 draws (z order after Host::FixZOrder),labels_mainloop.csv,text
+Oberon,0x0494,"0, shell request 9 (the Go To popup)",labels.csv,label of Oberon::PickArea
+Oberon,0x3698,its g_PetSpriteList partner,labels.csv,label of Oberon::FixShouldIBeDeleted_scan
+Oberon,0x4904,the,ghidra_bounds.md,near the name
+Oberon,0x4904,with,labels.csv,label of Oberon::FixShouldIBeDeleted_scan
+Oberon,0x4904,for a pet with,labels_born.csv,label of Oberon::FixShouldIBeDeleted_scan
+PaintBallInfo,0x0020,the cached radius,ballzemu.md,text
+PaintBallInfo,0x0024,size,labels.csv,label of PaintBallInfo::Update
+PaintBallInfo,0x0028,offset,labels.csv,label of PaintBallInfo::Update
+PaintBallInfo,0x0038,which is,ballzemu.md,near the name
+PaintBallInfo,0x003c,It lives in the PaintBallInfo,ballzemu.md,near the name
+PaintBallInfo,0x0044,front,labels.csv,label of PaintBallInfo::CalcBounds
+PaintBallInfo,0x006c,"{0,0,size+1,size+1}, r +0x20, offset +0x28 only if diam != +0x1C",labels.csv,label of PaintBallInfo::Update
+Personality,0x000c,the AssociationMatrix sprite keys,labels.csv,label of Personality::DoIKnowOfSprite
+Personality,0x0010,count,labels.csv,label of Personality::DoIKnowOfSprite
+Personality,0x0010,x20 else,labels.csv,label of Personality::GetAffinity
+Personality,0x0018,temp,labels.csv,label of Personality::GetAffinity
+Personality,0x0020,key word,labels.csv,label of Personality::DoIKnowOfSprite
+Personality,0x0020,if flag,labels.csv,label of Personality::GetAffinity
+Personality,0x0274,EventPet 1 with shl,labels.csv,label of Personality::ForgetAboutSprite
+Personality,0x3698,the pet's own class word,labels.csv,label of Personality::ReinforceAssociation
+Personality,0x3698,Empty or the pet itself,labels_personality.csv,label of Personality::ReinforceAssociation
+Personality,0x39b8,a pet by GUID,labels.csv,label of Personality::DoIKnowOfSprite
+Personality,0x4bdc,Personality,petsensors.md,near the name
+PetModule,0x001c,and frame past,labels.csv,label of PetModule::DoDrawFrame_Voice
+PetModule,0x0274,adoption,labels.csv,label of PetModule::GetRandomPetToComeOut
+PetModule,0x0368,14 on a first run,shell.md,near the name
+PetModule,0x39ac,not saved,labels.csv,label of PetModule::CheckForPetToComeOut_saverCopy
+PetSprite,0x0000,dtor,petsensors.md,near the name
+PetSprite,0x000c,x5BB7C records,spritesearch.md,near the name
+PetSprite,0x0014,Goal,labels.csv,label of PetSprite::IsPetInAnAlignmentGoal
+PetSprite,0x0016,goal -1 or Goal byte,labels.csv,label of PetSprite::LearnByReinforcement
+PetSprite,0x0018,GetIsDogz,petsensors.md,near the name
+PetSprite,0x001c,Front Leg Extend,fudger.md,near the name
+PetSprite,0x0020,hind leg,fudger.md,near the name
+PetSprite,0x0024,else days since,labels.csv,label of PetSprite::GetFreeLoveMode
+PetSprite,0x0030,UAction,labels.csv,label of PetSprite::DoBasketAnimation
+PetSprite,0x004c,Linez::GetRandSeed,labels.csv,label of PetSprite::LoadPetzInfo
+PetSprite,0x004c,her LnzInfo+0x5A75C,labels_born.csv,label of PetSprite::DeliverOffspring
+PetSprite,0x004c,"GetRandSeed, +0x5BC00 = its PetzInfo",labels_born.csv,label of PetSprite::DeliverOffspring
+PetSprite,0x0054,the token's plan sp1,labels.csv,label of PetSprite::LearnByReinforcement
+PetSprite,0x0060,lEyelid tilt,fudger.md,near the name
+PetSprite,0x0064,rEyelid tilt,fudger.md,near the name
+PetSprite,0x006c,eye sizes,fudger.md,near the name
+PetSprite,0x0070,rEyelid height,fudger.md,near the name
+PetSprite,0x0074,lEyelid height,fudger.md,near the name
+PetSprite,0x00e8,The pet clip,pet_sprite.md,near the name
+PetSprite,0x0140,DisplayBallzFrame at,labels.csv,label of PetSprite::Draw
+PetSprite,0x0202,path,shell.md,near the name
+PetSprite,0x0274,shl,labels.csv,label of PetSprite::EventPet
+PetSprite,0x0274,or dogPlus when,labels.csv,label of PetSprite::GetRandomNewTrickForThisGesture
+PetSprite,0x0308,entry,shell.md,near the name
+PetSprite,0x0444,reg,mice.md,near the name
+PetSprite,0x0578,Fudgers,labels.csv,label of PetSprite::EndUserTugToyTugging
+PetSprite,0x09bc,"QueryPerformanceCounter when 0), ~PetSprite's save tail",shell.md,near the name
+PetSprite,0x09c0,LoadChangedColors,labels.csv,label of PetSprite::LoadPetzInfo
+PetSprite,0x0ed0,on,labels.csv,label of PetSprite::UpdateLinezFileStuff
+PetSprite,0x1f80,banner BEvent,labels.csv,label of PetSprite::LearnByReinforcement
+PetSprite,0x31f8,angle to the clamped point,labels.csv,label of PetSprite::IfOffscreenThenAnimateOnscreen
+PetSprite,0x32a0,PetSprite,pet_sprite.md,near the name
+PetSprite,0x330c,not the cursor and its,labels.csv,label of PetSprite::TugOfWarWithSprite1
+PetSprite,0x330c,it),labels.csv,label of PetSprite::EndUserTugToyTugging
+PetSprite,0x3310,the attached sprite's ball,emotions.md,text
+PetSprite,0x3384,then,labels.csv,label of PetSprite::StopAnySocialDiversion
+PetSprite,0x3698,the s_AdoptedPetLoadInfo index by,labels.csv,label of PetSprite::GetMyAdoptedPetIndex
+PetSprite,0x39b8,a pet by GUID,spritesearch.md,near the name
+PetSprite,0x3b90,pet z-fix to g_Case,labels.csv,label of PetSprite::HandleCaseZSort
+PetSprite,0x3c94,"a, +0x4B34 = ua, +0x3C98 = flag, ResetStack(0, 5), NewState(0x47)",labels.csv,label of PetSprite::BeContactedBySprite4
+PetSprite,0x3c98,"flag, ResetStack(0, 5), NewState(0x47)",labels.csv,label of PetSprite::BeContactedBySprite4
+PetSprite,0x3ca8,"0, +0x3CAC = (+0x330C is it)",labels.csv,label of PetSprite::EndUserTugToyTugging
+PetSprite,0x3cac,+0x330C is it),labels.csv,label of PetSprite::EndUserTugToyTugging
+PetSprite,0x3cbc,"adj 5 == 100, +0x3CBC >= 0",labels.csv,label of PetSprite::TuggeeDraw
+PetSprite,0x3ccc,walk to the partner's nose,labels.csv,label of PetSprite::GetNipperAction
+PetSprite,0x3d0c,and brain state,labels.csv,label of PetSprite::Draw
+PetSprite,0x3dec,always,labels.csv,label of PetSprite::HandleCaseZSort
+PetSprite,0x3e08,within 2,labels.csv,label of PetSprite::GetCloseToy
+PetSprite,0x3e18,byte,labels.csv,label of PetSprite::AmIHostChar
+PetSprite,0x3e50,the,labels.csv,label of PetSprite::HandleDisciplined
+PetSprite,0x3e88,1 -> UAction +0x30 ? 0x127 : 0x25F,labels.csv,label of PetSprite::DoBasketAnimation
+PetSprite,0x3ea8,"the event, +0x3ED0 = time(NULL), true",labels.csv,label of PetSprite::HandleOnLedge
+PetSprite,0x3ed0,within 5 s of,labels.csv,label of PetSprite::HandleOnLedge
+PetSprite,0x3ed0,"time(NULL), true",labels.csv,label of PetSprite::HandleOnLedge
+PetSprite,0x3ed0,s after,labels.csv,label of PetSprite::DispatchEmotions
+PetSprite,0x48d0,target,labels.csv,label of PetSprite::StopAnySocialDiversion
+PetSprite,0x4904,or either,labels.csv,label of PetSprite::AreEitherOfUsParents
+PetSprite,0x4906,a pet with,pets3.md,near the name
+PetSprite,0x4908,"GetHaulToPoint, SetDrawPoint(L - 500, rand2(GetHorizonAt(L, T), B)), +0x492C = 0xE",labels.csv,label of PetSprite::SwitchToNewEnvironment
+PetSprite,0x4910,the carried pet sets its,labels.csv,label of PetSprite::SetPetIAmCarrying
+PetSprite,0x4917,none and,labels.csv,label of PetSprite::HandleVoiceRecognition
+PetSprite,0x4918,x3E50 discipline history,labels.csv,label of PetSprite::HandleDisciplined
+PetSprite,0x491c,skipped while,labels.csv,label of PetSprite::Draw
+PetSprite,0x492c,0xE,labels.csv,label of PetSprite::SwitchToNewEnvironment
+PetSprite,0x4930,unless,labels.csv,label of PetSprite::SetHandBorderPoint
+PetSprite,0x4930,or,labels.csv,label of PetSprite::SetHandBorderPoint
+PetSprite,0x4970,"+0x4970 = 0, +0x3CBC = -1",labels.csv,label of PetSprite::CleanUpAfterTugging
+PetSprite,0x4970,"0, +0x3CBC = -1",labels.csv,label of PetSprite::CleanUpAfterTugging
+PetSprite,0x4b20,"sp, +0x3C94 = a, +0x4B34 = ua, +0x3C98 = flag, ResetStack(0, 5), NewState(0x47)",labels.csv,label of PetSprite::BeContactedBySprite4
+PetSprite,0x4b20,"sp, ResetStack(0, 5), NewState(0x42)",labels.csv,label of PetSprite::BePaintedBySprite1
+PetSprite,0x4b20,"sp, +0x4B34 = ua, ResetStack(0, 5), NewState(0x15)",labels.csv,label of PetSprite::BounceContactDockToSprite2
+PetSprite,0x4b20,"sp, +0x4B30 = holder, ResetStack(0,5), NewState(0x13)",labels.csv,label of PetSprite::BounceDockToSpriteHeldBySprite2
+PetSprite,0x4b20,"sp, ResetStack(0, 5), NewState(0x16)",labels.csv,label of PetSprite::CarryPetDockToPet1
+PetSprite,0x4b20,"sp, +0x4B7C = 0, ResetStack(0,5), NewState(flag ? 0x52 : 0x53)",labels.csv,label of PetSprite::CatFight2
+PetSprite,0x4b20,"sp, ResetStack(0, 5), NewState(0x32)",labels.csv,label of PetSprite::JumpToCeiling1
+PetSprite,0x4b20,"sp, ResetStack(0, 5), NewState(0x45)",labels.csv,label of PetSprite::MountSprite1
+PetSprite,0x4b20,"sp, +0x4B7C = 0, ResetStack(0, 5), NewState(flag ? 0x4C : 0x4D)",labels.csv,label of PetSprite::NipAtPet2
+PetSprite,0x4b20,"sp, NewState(0x39)",labels.csv,label of PetSprite::StealToyFromSprite1
+PetSprite,0x4b20,"sp, ResetStack(0, 5), NewState(0x43)",labels.csv,label of PetSprite::SuckleSprite1
+PetSprite,0x4b20,sp,labels.csv,label of PetSprite::TugOfWarWithSprite1
+PetSprite,0x4b20,"sp, ResetStack(0,5), NewState(0x3D StateUserTugToyTugging) (tools/goalpet2",labels.csv,label of PetSprite::UserTugSprite1
+PetSprite,0x4b20,"sp, +0x4B7C = 0, ResetStack(0, 5), NewState(flag ? 0x49 : 0x4A)",labels.csv,label of PetSprite::WrestlePet2
+PetSprite,0x4b20,"sp, ResetStack(0,5), NewState(0x3D StateUserTugToyTugging)",labels_dock.csv,label of PetSprite::UserTugSprite1
+PetSprite,0x4b30,"holder, ResetStack(0,5), NewState(0x13)",labels.csv,label of PetSprite::BounceDockToSpriteHeldBySprite2
+PetSprite,0x4b30,"sp, +0x4B34 = ua, ResetStack(0, 5), NewState(0x48)",labels.csv,label of PetSprite::Conceive2
+PetSprite,0x4b30,"sp, +0x4B98 = flag, ResetStack(0, 5), NewState(2)",labels.csv,label of PetSprite::PlayMaltoUAction4
+PetSprite,0x4b34,"ua, +0x3C98 = flag, ResetStack(0, 5), NewState(0x47)",labels.csv,label of PetSprite::BeContactedBySprite4
+PetSprite,0x4b34,"ua, ResetStack(0, 5), NewState(0x15)",labels.csv,label of PetSprite::BounceContactDockToSprite2
+PetSprite,0x4b34,"ua, ResetStack(0, 5), NewState(0x48)",labels.csv,label of PetSprite::Conceive2
+PetSprite,0x4b34,tugger,labels.csv,label of PetSprite::TuggeeDraw
+PetSprite,0x4b7c,"0, ResetStack(0,5), NewState(flag ? 0x52 : 0x53)",labels.csv,label of PetSprite::CatFight2
+PetSprite,0x4b7c,"0, ResetStack(0, 5), NewState(flag ? 0x4C : 0x4D)",labels.csv,label of PetSprite::NipAtPet2
+PetSprite,0x4b7c,"0, ResetStack(0, 5), NewState(flag ? 0x49 : 0x4A)",labels.csv,label of PetSprite::WrestlePet2
+PetSprite,0x4b98,"flag, ResetStack(0, 5), NewState(2)",labels.csv,label of PetSprite::PlayMaltoUAction4
+PetSprite,0x4b98,master,labels.csv,label of PetSprite::MapCatFighterMasterToSlave
+PetSprite,0x4b9a,master,labels.csv,label of PetSprite::MapNipperMasterToSlave
+PetSprite,0x5bb88,"her +0x5BB8C, ancestry, LnzInfo, +0x4C = her LnzInfo+0x5A75C",labels_born.csv,label of PetSprite::DeliverOffspring
+PetSprite,0x5bb8c,the newborn from,labels.csv,label of PetSprite::DeliverOffspring
+PetSprite,0x5bb8c,mother,labels.csv,label of PetSprite::Mate
+PetSprite,0x5bb8c,her,labels_born.csv,label of PetSprite::DeliverOffspring
+PetSprite,0x5bb94,whole days since,labels.csv,label of PetSprite::IsOffspringDue
+PetSprite,0x5bb98,tools/breeding.py,labels.csv,label of PetSprite::Mate
+PetSprite,0x5bb98,her,labels_born.csv,label of PetSprite::DeliverOffspring
+PetSprite,0x5bba0,"pc(female %), +0x5BBA1 = 0 (clobbers Bunny/Pig's 0x448), LNZ force-female/male",labels.csv,label of PetSprite::InitNewPetSprite
+PetSprite,0x5bba0,her +0x5BB98,labels_born.csv,label of PetSprite::DeliverOffspring
+PetSprite,0x5bba1,neutered,labels.csv,label of PetSprite::AmIFertile
+PetSprite,0x5bba1,"0 (clobbers Bunny/Pig's 0x448), LNZ force-female/male",labels.csv,label of PetSprite::InitNewPetSprite
+PetSprite,0x5bbc0,GetCourtshipRate minutes since,labels.csv,label of PetSprite::ModifyCourtshipStage
+PetSprite,0x5bbc4,"now, temporary (2, 2 / 1 / 1 (parents) / 0) or ResetAffinity both ways",labels.csv,label of PetSprite::ModifyCourtshipStage
+PetSprite,0x5bbd0,x5BBCC,labels.csv,label of PetSprite::AmILoyalToSomeoneElse
+PetSprite,0x5bc00,its PetzInfo,labels_born.csv,label of PetSprite::DeliverOffspring
+PetzApp,0x0010,"0, throw on",labels.csv,label of PetzApp::DoDrawFrame_rethrow
+PetzApp,0x0010,1 while PetzApp::DoDrawFrame 0x004728D0 runs PetModule::DoDrawFrame,labels.csv,text
+PetzApp,0x0028,only with,petcase.md,near the name
+PetzApp,0x0028,with,labels.csv,label of PetzApp::PrepareDrawFrame
+PetzApp,0x002c,and the PetzApp button latches,live.md,near the name
+PetzApp,0x002c,1 (and SetCapture),petcase.md,text
+PetzApp,0x002c,left button down: WM_LBUTTONDOWN/UP in DoWndProc 0x00472D90,labels.csv,text
+PetzApp,0x002d,right,labels.csv,label of PetzApp::PrepareDrawFrame
+PetzApp,0x002e,double click,labels.csv,label of PetzApp::PrepareDrawFrame
+PetzApp,0x002e,param clears,labels.csv,label of PetzApp::PrepareDrawFrame
+PetzApp,0x002f,else all 0,labels.csv,label of PetzApp::PrepareDrawFrame
+PetzApp,0x0058,"WS_POPUP ' FOO' window at -100,-100 80x80, shown when no area window",labels.csv,text
+PetzApp,0x005c,LoadAccelerators(125),labels.csv,text
+PetzApp,0x0274,x28 or,petcase.md,near the name
+PetzApp,0x02d0,"+0x2D (right), +0x2EE = +0x2E (double click), +0x2E4 = +0x2F (else all 0)",labels.csv,label of PetzApp::PrepareDrawFrame
+PetzApp,0x02da,x2C into,areas.md,near the name
+PetzApp,0x02da,"PetzApp+0x2C (left button down: WM_LBUTTONDOWN/UP in DoWndProc 0x00472D90), +0x2D0 = +0x2D (right), +0x2EE ...",labels.csv,label of PetzApp::PrepareDrawFrame
+PetzApp,0x02da,So,labels.csv,label of PetzApp::PrepareDrawFrame
+PetzApp,0x02db,released,labels.csv,label of PetzApp::PrepareDrawFrame
+PetzApp,0x02e4,+0x2F (else all 0),labels.csv,label of PetzApp::PrepareDrawFrame
+PetzApp,0x02ee,"+0x2E (double click), +0x2E4 = +0x2F (else all 0)",labels.csv,label of PetzApp::PrepareDrawFrame
+PetzApp,0x02f8,cursor,labels.csv,label of PetzApp::PrepareDrawFrame
+PetzApp,0x04d8,and,labels.csv,label of PetzApp::PrepareDrawFrame
+PetzInfo,0x0008,"the ""stubborn"" count, rand2(1, 3) at creation",tricks.md,text
+PetzInfo,0x000c,at,shell.md,near the name
+PetzInfo,0x000c,both ways from rel,goalsocial.md,near the name
+PetzInfo,0x0010,time_t,shell.md,near the name
+PetzInfo,0x0010,time(NULL)),shell.md,near the name
+PetzInfo,0x0014,"the discipline step to biorhythm 7, +0x18 the play step",shell.md,near the name
+PetzInfo,0x001c,"with a BannerAble event 0x10/0x11 via PickFrom2, a draw only on this path",brain.md,text
+PetzInfo,0x001c,neglect threshold for biorhythm 7,shell.md,table
+PetzInfo,0x001c,0 and +0x28 is,shell.md,text
+PetzInfo,0x001c,a threshold for biorhythm 7,goalmanager.md,text
+PetzInfo,0x001c,the door reads,petsession.md,near the name
+PetzInfo,0x0020,not in a,toys_I.md,near the name
+PetzInfo,0x0028,runaway threshold,shell.md,table
+PetzInfo,0x0028,x1C is 0 and,shell.md,near the name
+PetzInfo,0x002b,not,petsensors.md,near the name
+PetzInfo,0x002b,and not,petsensors.md,near the name
+PetzInfo,0x0030,+0x44 = now,petsensors.md,text
+PetzInfo,0x0030,PetzInfo,retime.md,near the name
+PetzInfo,0x0040,time(NULL),emotions.md,text
+PetzInfo,0x0044,"time() at 0x0056EDDD (VERIFIED), ported in petcase",shell.md,text
+PetzInfo,0x0044,time()),petcase.md,text
+PetzInfo,0x0044,now,petsensors.md,near the name
+PetzInfo,0x0044,"now before they are made (0x0056EE0D), and",petsession.md,text
+PetzInfo,0x0044,days have passed since,retime.md,near the name
+PetzInfo,0x0044,"now, as after the user played with it (make_lnz_pet, both twins)",retime.md,near the name
+PetzInfo,0x0048,time(),shell.md,text
+PetzInfo,0x0048,"time, ids 3000",shell.md,text
+PetzInfo,0x0048,time(NULL),shell.md,text
+PetzInfo,0x004c,the adopted PetzInfo's,shell.md,near the name
+PetzInfo,0x004c,"Linez::GetRandSeed (the seed of step 5, no draw), then",shell.md,text
+PetzInfo,0x004c,LNZ rand seed,shell.md,table
+PetzInfo,0x004c,notes/pets3.md §6,genetics.md,text
+PetzInfo,0x004c,Linez::GetRandSeed,newborn.md,near the name
+PetzInfo,0x0274,Fresh block unless,petsensors.md,near the name
+PetzInfo,0x09b0,"9 biorhythm XBrain objects (0x2C each; index 7 is at +0x134, index 8 age at +0x160)",shell.md,table
+PetzInfo,0x09b0,pet's biorhythms ARE its PetzInfo's,shell.md,near the name
+PetzInfo,0x09bc,QueryPerformanceCounter low dword,shell.md,text
+PetzInfo,0x09bc,QueryPerformanceCounter id,shell.md,table
+PetzInfo,0x09bc,"QPC, the ancestry time",shell.md,near the name
+PetzInfo,0x09bc,QueryPerformanceCounter,birth.md,text
+PetzInfo,0x09c0,changed colours,shell.md,table
+PetzInfo,0x1404,headshot XDib,shell.md,table
+PetzInfo,0x1404,and the dependent's,shell.md,text
+PetzInfo,0x1404,entry['thumb'] / entry.thumb,shellbits.md,text
+PetzInfo,0x1408,through,shell.md,near the name
+PetzInfo,0x1414,"LnzInfo (forceToFemale +0x4648, forceToMale +0x464C)",shell.md,table
+PetzInfo,0x31f4,PetzInfo+0x12D14,petsensors.md,near the name
+PetzInfo,0x3228,eyelids,locomote.md,near the name
+PetzInfo,0x3e14,a new pet or a host: 0,shell.md,near the name
+PetzInfo,0x3f38,vslot 0x2AC,locomote.md,near the name
+PetzInfo,0x4648,Linez +0x3234) → 1,shell.md,text
+PetzInfo,0x4912,only with,brain.md,near the name
+PetzInfo,0x4912,and not locked,petcase.md,near the name
+PetzInfo,0x12d10,the LNZ's [Default Scales] first value (xb,hand.md,text
+PetzInfo,0x5bb78,VeterinaryHistory,shell.md,table
+PetzInfo,0x5bb7c,AssociationMatrix,shell.md,table
+PetzInfo,0x5bb7c,"+0x24 data, +0x28 count) += 1",petsensors.md,text
+PetzInfo,0x5bb7c,"sprite keys +0xC/+0x10 (0x24 each: IntVector of value indices + SpriteIdentifier GUID, class word +0x20), ...",labels.csv,text
+PetzInfo,0x5bb88,Genome,shell.md,table
+PetzInfo,0x5bb88,"her +0x5BB8C, ancestry +0x5BBA4 = her",newborn.md,near the name
+PetzInfo,0x5bb8c,set (pregnant / dependant),shell.md,text
+PetzInfo,0x5bb8c,pregnant,filters.md,text
+PetzInfo,0x5bb8c,TBD fields,locomote.md,text
+PetzInfo,0x5bb8c,Pregnant,newborn.md,near the name
+PetzInfo,0x5bb8c,her,newborn.md,near the name
+PetzInfo,0x5bba0,female,shell.md,text
+PetzInfo,0x5bba0,"result == 7), which is copied into the ancestry record",shell.md,text
+PetzInfo,0x5bba0,sex,goalsocial.md,near the name
+PetzInfo,0x5bba1,"0 after the breed's vslot 0x448 set it to 1, so Bunny's and Pig's flag (no breeding) is lost",orig_bugs.md,text
+PetzInfo,0x5bba1,"1, in memory only until the next save",shell.md,text
+PetzInfo,0x5bba1,x5BBA0 and neutered,goalsocial.md,near the name
+PetzInfo,0x5bba1,Already done,petdialogs.md,near the name
+PetzInfo,0x5bba2,"dependent flag: set at birth (DeliverOffspring), cleared at grow-up and at adoption",shell.md,table
+PetzInfo,0x5bba2,"0, +0x9BC = QPC, the ancestry time",shell.md,text
+PetzInfo,0x5bba2,SaveAdoptedPets skips,newborn.md,near the name
+PetzInfo,0x5bba2,"the dependent flag: set at the birth, cleared when grown up (not ""cleared",newborn.md,near the name
+PetzInfo,0x5bba4,"AncestryInfo (+0x18 adoption time, +0x1C GUID)",shell.md,table
+PetzInfo,0x5bba4,her,newborn.md,near the name
+PetzInfo,0x5bba8,TextInfo (adopter),shell.md,table
+PetzInfo,0x5bbac,CommentInfo,shell.md,table
+PetzInfo,0x5bbbc,"rand2(100000, 999999)",shell.md,table
+PetzInfo,0x5bbbc,and of PetzInfo,shell.md,near the name
+PetzInfo,0x5bbbc,x5BBDC and,goalsocial.md,near the name
+PetzInfo,0x5bbbc,"divisor 1, 10, 20, 30 ...: bug",labels.csv,text
+PetzInfo,0x5bbbc,number,labels.csv,label of PetzInfo::LoadAV2Pet
+PetzInfo,0x5bbc4,courtship time_t values,shell.md,near the name
+PetzInfo,0x5bbcc,at,shell.md,near the name
+PetzInfo,0x5bbcc,"touched only by PetzInfo's ctor, dtor and streams: always empty, so",pets3.md,near the name
+PetzInfo,0x5bbcc,"+0x5BBD0 count, 0x18 each",labels.csv,text
+PetzInfo,0x5bbdc,PetzInfo's,goalsocial.md,near the name
+PetzInfo,0x5bbf0,0x0054DDC5,livingpet.md,text
+PetzInfo,0x5bbf4,PetzInfo and links an XTSmartPtr,shell.md,near the name
+PetzInfo,0x5bbf4,her,newborn.md,near the name
+PetzInfo,0x5bc00,the dependent (baby) PetzInfo,shell.md,table
+PetzInfo,0x5bc00,the carried dependent,shell.md,text
+PetzInfo,0x5bc00,has-dependent,shell.md,near the name
+PetzInfo,0x5bc00,a pointer against an id,birth.md,near the name
+PetzInfo,0x5bc00,XTSmartPtr,newborn.md,near the name
+PetzInfo,0x5bc04,every pet with,labels.csv,label of PetzInfo::FixUpVersionIIPetz
+PetzInfoPOD,0x000f,u32 0xF,shell.md,near the name
+PetzInfoPOD,0x0018,GotPlayedWith 0x004BD910 does b7.Decrement(+0x18),shell.md,table
+PetzInfoPOD,0x001c,rand2(…),shell.md,table
+PetzInfoPOD,0x001c,neglect limit (b7 >= it),shell.md,table
+PetzInfoPOD,0x0028,"rand2(…, 0x50)",shell.md,table
+PetzInfoPOD,0x0028,runaway limit,shell.md,table
+PetzInfoPOD,0x0030,last played,shell.md,table
+PetzInfoPOD,0x0048,last save time_t,shell.md,table
+PetzInfoPOD,0x0050,InitTrickMemory fills,shell.md,near the name
+PetzInternals,0x3ed9,rand()>>2)%100<5 (a draw),labels.csv,label of PetzInternals::Init
+PetzMatch,0x3320,or,toys_C.md,near the name
+PetzMatch,0x3e18,Leave out pets with,orig_bugs.md,near the name
+Plan,0x0028,args,brain.md,near the name
+Plan,0x0028,token,brain.md,near the name
+Plan,0x0029,also the,goalledge.md,near the name
+Plan,0x0068,Plan a28,dead_goals.md,near the name
+Plan,0x006d,crand,goalexec.md,near the name
+Plan,0x006e,"1, SetupGoToStep(8)",goalledge.md,near the name
+Plan,0x00bc,"e, 0 -> fail",goalledge.md,near the name
+Plan,0x0134,repeat while,brain.md,near the name
+Plan,0x3678,its,goalledge.md,near the name
+Plan,0x3b8c,"sp1, +0x3B90 = 3 (-1 NULL)",goalledge.md,near the name
+Plan,0x3b90,3 (-1 NULL),goalledge.md,near the name
+Plan,0x3ccc,target,brain.md,near the name
+Plan,0x3d74,crand,goalexec.md,near the name
+Plan,0x3d74,crand(100) < 50,goalledge.md,near the name
+Plan,0x3d78,1 else,goalledge.md,near the name
+Plan,0x3de8,is the walk's look-at point,goalledge.md,near the name
+Plan,0x4b20,sprites,brain.md,near the name
+Plan,0x4b34,UAction at,brain.md,near the name
+Plan,0x4b98,flag,brain.md,near the name
+PlanAffectionToCursor,0x0070,cursor location in,goalexec.md,near the name
+PlanAffectionToCursor,0x3c88,"clamp(own rotation, -0x40, 0x40)",goalexec.md,near the name
+PlanAffectionToCursor,0x3cb8,"MapFromUBall(10), +0x3C88 = clamp(own rotation, -0x40, 0x40)",goalexec.md,near the name
+PlanAffectionToCursor,0x3d6c,"0x40, LocomoteToSprite1(sp2)",goalexec.md,near the name
+PlanAmbushPet,0x0139,0): mode 0 PlanAmbushPet (as,goalsocial.md,near the name
+PlanAmbushPet,0x3d74,"ticks14 == 0 and crand(100) < 50), 2",labels.csv,label of PlanAmbushPet::Execute
+PlanBringSpriteToSprite,0x3d60,"+0x3E08 / 2, LocomoteToSprite1(sp2)",goalexec.md,near the name
+PlanBringToyInShame,0x3d60,walk to the cursor,labels.csv,label of PlanBringToyInShame::Execute
+PlanCaptureSprite,0x0028,its,goalexec.md,near the name
+PlanCaptureSprite,0x00c0,the,goalexec.md,near the name
+PlanCaptureSprite,0x367c,sp1 on a ledge,goalexec.md,near the name
+PlanCaptureSprite,0x3d64,"100 / +0x3D68 = -100, BounceDock with ball",goalexec.md,near the name
+PlanCaptureSprite,0x3d68,"100, BounceDock with ball",goalexec.md,near the name
+PlanCaptureSprite,0x3d70,"2, +0x3D74 = draw < 10, LocomoteToSprite1(sp1)",goalexec.md,near the name
+PlanCaptureSprite,0x3d74,"draw < 10, LocomoteToSprite1(sp1)",goalexec.md,near the name
+PlanCarryPet,0x0058,resets the dock tries,orig_bugs.md,near the name
+PlanCarryPet,0x0058,retry counter,labels.csv,label of PlanCarryPet::Execute
+PlanCatFight,0x499c,1 at,goalsocial.md,near the name
+PlanCatMoment,0x0030,its first call with arg,brain.md,near the name
+PlanCatNap,0x3d74,crand(100) < 10,goalsolo2.md,near the name
+PlanChewOnSprite,0x0050,heading,goalexec.md,near the name
+PlanChewOnSprite,0x0050,"rand2(+0x50 - 0x20, +0x50 +",goalexec.md,near the name
+PlanChewOnSprite,0x0050,rand2,goalexec.md,near the name
+PlanChewOnSprite,0x0050,BounceToRotation1,goalexec.md,near the name
+PlanChewOnSprite,0x005c,MapFromUBall(0x14),goalexec.md,near the name
+PlanChewOnSprite,0x00b0,else,goalexec.md,near the name
+PlanChewOnSprite,0x00b4,"0 (the chew UAction), +0x58 = 0",goalexec.md,near the name
+PlanChewOnSprite,0x00b4,"0xA0, +0x5C =",goalexec.md,near the name
+PlanChewOnSprite,0x00b4,0xA1 + (crand(100) < (sp1 adj 7 == 0xC ? 90,goalexec.md,near the name
+PlanChewOnSprite,0x00b4,PlayUAction4,goalexec.md,near the name
+PlanChewOnSprite,0x3310,held there,goalexec.md,near the name
+PlanChewOnSprite,0x3cc8,"+0x5C, PickUpSprite4(sp1, +0xB0, NULL, 0)",goalexec.md,near the name
+PlanChewOnSprite,0x3cc8,"MapFromUBall(3), PickUpSprite4(sp1, 0x5A, NULL, 0)",goalexec.md,near the name
+PlanChewOnSprite,0x3d74,"crand(100) < 25, LocomoteToPoint2(rand2(L, R), rand2(T, B)) with y drawn first",goalexec.md,near the name
+PlanCircleTogether,0x0058,rounds,labels.csv,label of PlanCircleTogether::Execute
+PlanCircleTogether,0x3d84,into,orig_bugs.md,near the name
+PlanDefendMe,0x3698,the mother,labels.csv,label of PlanDefendMe::Execute
+PlanDefendToy,0x330c,sp2,labels.csv,label of PlanDefendToy::Execute
+PlanEatDrinkFromBowl,0x004c,"0, ResetDockingVariables0",goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x004c,"0, EatDrinkFromBowl1(sp1) (0x0048E8E0: +0x4B20 = sp1, ResetStack(0, 5)",goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x004c,"0x48, PlayUAction4(GetPetBiorhythm2(self, 1) <= 95 ? 0x19E : 0x200, 1",goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x004c,"0x24, PlayUAction4(0x210, 0, sp1, holder, 1)",goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x006c,byte,goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x006c,"1, step 0 (dock failed: walk again with",goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x3b8c,"sp1, +0x3B90 = 3 (+0x3C88 stays -999)",goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x3b8c,"sp1, +0x3B90 = 1 (-1 for NULL)",goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x3b90,3 (+0x3C88 stays -999),goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x3b90,1 (-1 for NULL),goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x3c74,"0x49, +0x3CB8 = MapFromUBall(10), LookForward, EyeTrackSprite1(sp1), r = own",goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x3c88,else,goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x3cb8,"MapFromUBall(10), LookForward, EyeTrackSprite1(sp1), r = own",goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x3d6c,"0x40, +0x3D74 = draw < 10, +0x3D78 =",goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x3d74,"draw < 10, +0x3D78 =",goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x3da8,"1, +0x3D6C = 0x40, +0x3D74 = draw < 10, +0x3D78 =",goalsolo.md,near the name
+PlanEatDrinkFromBowl,0x4b20,"sp1, ResetStack(0, 5)",goalsolo.md,near the name
+PlanFollowSprite,0x0050,"rand2(10, 20)",goalexec.md,near the name
+PlanFollowSprite,0x0078,same step,goalexec.md,near the name
+PlanFollowSprite,0x3d74,else,goalexec.md,near the name
+PlanFollowSprite,0x4948,first miss,goalexec.md,near the name
+PlanGivingGifts,0x0058,whose own,orig_bugs.md,near the name
+PlanGivingGifts,0x0058,that gift,orig_bugs.md,near the name
+PlanGivingGifts,0x0058,reads the gift list at,tricks.md,near the name
+PlanGroomCapturedSprite,0x0195,LookAt,labels.csv,label of PlanGroomCapturedSprite::Execute
+PlanHairball,0x004c,"0, PlayUAction4(0x19A, 0, sp1, sp2, 1)",goalsolo.md,near the name
+PlanHairball,0x004c,"0, UAction 0x19B",goalsolo.md,near the name
+PlanHairball,0x004c,"0x14, UAction 0x194",goalsolo.md,near the name
+PlanHairball,0x3d64,"0x40, +0x3D68 = 0x40, +0x3D74 = draw <",goalsolo.md,near the name
+PlanHairball,0x3d68,"0x40, +0x3D74 = draw <",goalsolo.md,near the name
+PlanHairball,0x3d74,draw <,goalsolo.md,near the name
+PlanHideBehindSprite,0x3b70,PlanHideBehindSprite sets,goalevent.md,near the name
+PlanMarkTerritory,0x0064,so with,goalexec.md,near the name
+PlanMarkTerritory,0x3d74,"draw < 25, LookForward, LocomoteToPoint2(spot)",goalexec.md,near the name
+PlanMarkTerritory,0x3d75,"0, +0x3D74 = draw < 25, LookForward, LocomoteToPoint2(spot)",goalexec.md,near the name
+PlanMarkTerritory,0x3d75,"0, +0x3D7C = -1 (never arrives: the",goalexec.md,near the name
+PlanMarkTerritory,0x3d7c,1 (never arrives: the,goalexec.md,near the name
+PlanMarkTerritory,0x3d88,"4, +0x3D75 = 0, +0x3D7C = -1 (never arrives: the",goalexec.md,near the name
+PlanMate,0x4ba0,"a28, Conceive2(0x1D8, sp2)",labels.csv,label of PlanMate::Execute
+PlanNaughtyMakeAMess,0x3d74,crand(100)<20,labels.csv,label of PlanNaughtyMakeAMess::Execute
+PlanNaughtyMetascript,0x0050,BounceToRotation1,labels.csv,label of PlanNaughtyMetascript::Execute
+PlanNipAtPet,0x3b90,pet's z-fix on the partner,goalsocial.md,near the name
+PlanNipAtPet,0x4990,"1, a28 0 -> step 0x28",labels.csv,label of PlanNipAtPet::Execute
+PlanNurse,0x3b90,3 missing,plans.md,near the name
+PlanPickUpSprite,0x004c,"0), PickUpSprite4(sp1, 0x4C, NULL, a2c",goalexec.md,near the name
+PlanPickUpSprite,0x0058,"0, step 6)",goalexec.md,near the name
+PlanPickUpSprite,0x006c,"1, step 0",goalexec.md,near the name
+PlanPickUpSprite,0x00c0,plan ledge,goalexec.md,near the name
+PlanPickUpSprite,0x302c,IsThisADogLieDownNeutral,goalexec.md,near the name
+PlanPickUpSprite,0x3c74,"0x4A, BounceDockToSprite2(sp1, -1)",goalexec.md,near the name
+PlanPickUpSprite,0x3c7c,"1, BlendDockToSprite1(sp1)",goalexec.md,near the name
+PlanPickUpSprite,0x3c88,"0x80, BounceDockToSprite2(+0x4AF0, -1)",goalexec.md,near the name
+PlanPickUpSprite,0x3cb8,"MapFromUBall(6), +0x3C88 = 0x80, BounceDockToSprite2(+0x4AF0, -1)",goalexec.md,near the name
+PlanPickUpSprite,0x3cc4,"a28, the a2c rule (a2c == 1 and sp1 a",goalexec.md,near the name
+PlanPickUpSprite,0x3d64,"100, +0x3D68 = -100, +0x3DDC = sp1, LocomoteToSprite1(+0x4AF0)",goalexec.md,near the name
+PlanPickUpSprite,0x3d68,"100, +0x3DDC = sp1, LocomoteToSprite1(+0x4AF0)",goalexec.md,near the name
+PlanPickUpSprite,0x3d70,"2, LocomoteToSprite1(sp1)",goalexec.md,near the name
+PlanPickUpSprite,0x3d74,"crand(100) < 10, asleep -> +0x3D84 =",goalexec.md,near the name
+PlanPickUpSprite,0x3d78,"1, +0x3D70 = 2, LocomoteToSprite1(sp1)",goalexec.md,near the name
+PlanPickUpSprite,0x3d88,"1, +0x3DA8 = 1, (not CanISnagHang and sp1 held -> +0x3D6C = 0x20), +0x6C",goalexec.md,near the name
+PlanPickUpSprite,0x3da8,"1, (not CanISnagHang and sp1 held -> +0x3D6C = 0x20), +0x6C",goalexec.md,near the name
+PlanPickUpSprite,0x3ddc,"sp1, LocomoteToSprite1(+0x4AF0)",goalexec.md,near the name
+PlanPickUpSprite,0x3e08,sp1 held and within 2,goalexec.md,near the name
+PlanPickUpSprite,0x4af0,LocomoteToSprite1,goalexec.md,near the name
+PlanPickUpSprite,0x4af0,BounceDockToSprite2,goalexec.md,near the name
+PlanPlayFetch,0x003c,ticks / 14,goalexec.md,near the name
+PlanPlayFetch,0x0058,"0, reset, step 7",goalexec.md,near the name
+PlanPlayFetch,0x0058,else,goalexec.md,near the name
+PlanPlayFetch,0x006d,crand < 20 and a dog (one draw,goalexec.md,near the name
+PlanPlayFetch,0x006d,"0, step 5",goalexec.md,near the name
+PlanPlayFetch,0x0070,sp1's location,goalexec.md,near the name
+PlanPlayFetch,0x0080,"sp1's location, +0x88 = sp2's, step 8",goalexec.md,near the name
+PlanPlayFetch,0x0088,"sp2's, step 8",goalexec.md,near the name
+PlanPlayFetch,0x0088,sp2 not at,goalexec.md,near the name
+PlanPlayFetch,0x3c74,"0x4A, BounceDockToSprite2(sp1, -1)",goalexec.md,near the name
+PlanPlayFetch,0x3ccc,"GetAndrewFuturePoint(7, draw-point log 0, log 1)",goalexec.md,near the name
+PlanPlayFetch,0x3d75,"0, LocomoteToPoint2",goalexec.md,near the name
+PlanPlayFetch,0x3d76,"1, +0x3DDC = sp2",goalexec.md,near the name
+PlanPlayFetch,0x3d76,"1, +0x3D75 = 0, LocomoteToPoint2",goalexec.md,near the name
+PlanPlayFetch,0x3d77,"1, +0x3D7C = -1, CanIPounce (always true) -> +0x3D88 = 2 (the",goalexec.md,near the name
+PlanPlayFetch,0x3d7c,"1, CanIPounce (always true) -> +0x3D88 = 2 (the",goalexec.md,near the name
+PlanPlayFetch,0x3d88,2 (the,goalexec.md,near the name
+PlanPlayFetch,0x3ddc,sp2,goalexec.md,near the name
+PlanPlayFetch,0x3e08,sp1 moved more than,goalexec.md,near the name
+PlanPlayWithCapturedSprite,0x3cc8,MapFromUBall(0x14),goalexec.md,near the name
+PlanPushWithNose,0x0058,g_EmptySprite and,goalexec.md,near the name
+PlanPushWithNose,0x20c8,SetFudgerNow,goalexec.md,near the name
+PlanPushWithNose,0x3cb8,"MapFromUBall(0x18), SetHeadTracking(1, sp1, 1, 0x9C4, 0), BounceDockToSprite2(+0x4AF0",goalexec.md,near the name
+PlanPushWithNose,0x3e08,farther than,goalexec.md,near the name
+PlanPushWithNose,0x4af0,BounceDockToSprite2,goalexec.md,near the name
+PlanPushWithNose,0x4b9a,"1, LookForward",goalexec.md,near the name
+PlanRollOnGround,0x004c,"0, UAction 0x1AA",goalsolo.md,near the name
+PlanRollOnGround,0x0070,"rand2(L, R), +0x74 = rand2(T, B)",goalsolo.md,near the name
+PlanRollOnGround,0x0074,"rand2(T, B)",goalsolo.md,near the name
+PlanRunAround,0x004c,"0, ResetLocomoteVariables0, +0x3D76",goalsolo.md,near the name
+PlanRunAround,0x0070,"PickFrom2(L, R), SetupGoToStep(4) (return)",goalsolo.md,near the name
+PlanRunAround,0x0070,"+0x70 == L ? R : L), +0x74 = PickFrom2(T, B)",goalsolo.md,near the name
+PlanRunAround,0x0074,"PickFrom2(T, B)",goalsolo.md,near the name
+PlanRunAround,0x3d60,"2 x +0x3E08, +0x3D70 = 2, +0x70 = (+0x70 == L ? R : L), +0x74 = PickFrom2(T, B)",goalsolo.md,near the name
+PlanRunAround,0x3d70,"2, +0x70 = (+0x70 == L ? R : L), +0x74 = PickFrom2(T, B)",goalsolo.md,near the name
+PlanRunAround,0x4af0,LookAtSprite1,goalsolo.md,near the name
+PlanRunAround,0x4b88,"the screen rect, +0x4AF0 vslot 0x38 at (L + (R - L) / 2, B +",goalsolo.md,near the name
+PlanRunAwayFlirt,0x0058,x19 repeats,labels.csv,label of PlanRunAwayFlirt::Execute
+PlanSharpenClawsOnSprite,0x00a0,else,goalexec.md,near the name
+PlanSharpenClawsOnSprite,0x3b8c,"sp1, +0x3B90 = 3, x = (sp1 adj 2 == 0x17 ? loc",goalexec.md,near the name
+PlanSharpenClawsOnSprite,0x3b90,"3, x = (sp1 adj 2 == 0x17 ? loc",goalexec.md,near the name
+PlanSharpenClawsOnSprite,0x3c88,"rot, BounceDockToSprite2(+0x4AF0, -1)",goalexec.md,near the name
+PlanSharpenClawsOnSprite,0x3cb8,MapFromUBall(4),goalexec.md,near the name
+PlanSharpenClawsOnSprite,0x3d68,"window, +0x3D74 = crand(100) < 50, +0x3DDC = sp1, LocomoteToPoint2",goalexec.md,near the name
+PlanSharpenClawsOnSprite,0x3d74,"crand(100) < 50, +0x3DDC = sp1, LocomoteToPoint2",goalexec.md,near the name
+PlanSharpenClawsOnSprite,0x3ddc,"sp1, LocomoteToPoint2",goalexec.md,near the name
+PlanSharpenClawsOnSprite,0x4af0,"target its GetDrawPoint + (0, 0x32), window (100, -100) (facing away)",goalexec.md,near the name
+PlanSharpenClawsOnSprite,0x4af0,BounceDockToSprite2,goalexec.md,near the name
+PlanSleepOnSprite,0x004c,"0, +0x3B8C = sp1 (XTSmartPtr +0x3B80), +0x3B90",goalsolo.md,near the name
+PlanSleepOnSprite,0x004c,"0, UAction 0x1B9",goalsolo.md,near the name
+PlanSleepOnSprite,0x004c,"0, UAction a28",goalsolo.md,near the name
+PlanSleepOnSprite,0x20c8,SetFudgerNow,goalsolo.md,near the name
+PlanSleepOnSprite,0x3b80,XTSmartPtr,goalsolo.md,near the name
+PlanSleepOnSprite,0x3b8c,"sp1 (XTSmartPtr +0x3B80), +0x3B90",goalsolo.md,near the name
+PlanSleepOnSprite,0x3b90,"1, ResetStack(2, 5), SupressNextAutoTransition, UAction 0x1FE",goalsolo.md,near the name
+PlanSleepOnSprite,0x3c88,"own GetSpriteRotation1, BounceDockToSprite2(sp1, -1)",goalsolo.md,near the name
+PlanSleepOnSprite,0x3cb8,MapFromUBall(0x1B),goalsolo.md,near the name
+PlanSnagHangFromSprite,0x3d60,"2 x +0x3E08, dog: +0x3D6C = 0x20, +0x3D74 = crand(100) < 50",goalexec.md,near the name
+PlanSnagHangFromSprite,0x3d6c,"0x20, +0x3D74 = crand(100) < 50",goalexec.md,near the name
+PlanSnagHangFromSprite,0x3d74,crand(100) < 50,goalexec.md,near the name
+PlanSniffSprite,0x3d6c,"0x20, +0x3D88 = 5, +0x3D75 = 0, +0x3D70 = 2, LocomoteToSprite1(sp1)",goalexec.md,near the name
+PlanSniffSprite,0x3d70,"2, LocomoteToSprite1(sp1)",goalexec.md,near the name
+PlanSniffSprite,0x3d75,"0, +0x3D70 = 2, LocomoteToSprite1(sp1)",goalexec.md,near the name
+PlanSniffSprite,0x3d75,"0, +0x3D7C = -1, +0x3D78 = 1, LookForward",goalexec.md,near the name
+PlanSniffSprite,0x3d78,"1, LookForward",goalexec.md,near the name
+PlanSniffSprite,0x3d7c,"1, +0x3D78 = 1, LookForward",goalexec.md,near the name
+PlanSniffSprite,0x3d88,"5, +0x3D75 = 0, +0x3D70 = 2, LocomoteToSprite1(sp1)",goalexec.md,near the name
+PlanSniffSprite,0x3d88,"4, +0x3D75 = 0, +0x3D7C = -1, +0x3D78 = 1, LookForward",goalexec.md,near the name
+PlanSniffSprite,0x4af0,or,goalexec.md,near the name
+PlanSnubSprite,0x06e8,fudgers,goalsolo.md,near the name
+PlanSnubSprite,0x3d60,"+0x3E08 / 2, LocomoteToSprite1(sp1)",goalsolo.md,near the name
+PlanSnubSprite,0x3d6c,"0x20, +0x3D60 = +0x3E08 / 2, LocomoteToSprite1(sp1)",goalsolo.md,near the name
+PlanSnubSprite,0x3d76,"1, +0x3D84 = 7, +0x3DE8 = sp1",goalsolo.md,near the name
+PlanSnubSprite,0x3d84,"7, +0x3DE8 = sp1",goalsolo.md,near the name
+PlanSnubSprite,0x3de8,sp1,goalsolo.md,near the name
+PlanSnubSpriteFinicky,0x4920,0 from InitPetSprite,goalsolo.md,near the name
+PlanSpraySprite,0x3c88,"rand2(0x20, 0x40)), DropSprite2(0x4E) (the bottle sprays as let go)",labels.csv,label of PlanSpraySprite::Execute
+PlanStalkAttackSprite,0x3310,AmIAttachedToSprite1 and,goalexec.md,near the name
+PlanStalkAttackSprite,0x3cc8,"MapFromUBall(3), PickUpSprite4(sp1, 0x5A, NULL, 0)",goalexec.md,near the name
+PlanStalkAttackSprite,0x3cc8,MapFromUBall(0x14),goalexec.md,near the name
+PlanStalkAttackSprite,0x3d74,"crand < 50, LocomoteToPoint2, PushUAction(0x61), and on into 0",goalexec.md,near the name
+PlanStalkAttackSprite,0x3d74,"crand < 25, walk to (rand2 x, rand2 y) of the screen",goalexec.md,near the name
+PlanStalkAttackSprite,0x3d78,"1, +0x3D74 = crand < 25, walk to (rand2 x, rand2 y) of the screen",goalexec.md,near the name
+PlanStalkAttackSprite,0x3d98,this pet,goalexec.md,near the name
+PlanStalkAttackSprite,0x3ddc,"sp1, +0x3D64/68 = -0x60/0x60",goalexec.md,near the name
+PlanSunYourself,0x004c,"0, UAction 0x1A8",goalsolo.md,near the name
+PlanSunYourself,0x0070,"rand2(L, R), +0x74 =",goalsolo.md,near the name
+PlanSunYourself,0x3d64,"0x40, +0x3D68 = 0x40, LocomoteToPoint2",goalsolo.md,near the name
+PlanSunYourself,0x3d68,"0x40, LocomoteToPoint2",goalsolo.md,near the name
+PlanSwatSprite,0x0050,"rand2(20, 30)",goalexec.md,near the name
+PlanSwatSprite,0x0050,"rand2(10, crand < 50 ? 15 : 30)",goalexec.md,near the name
+PlanSwatSprite,0x006c,"0, +0x3D70 = 2, LocomoteToSprite1",goalexec.md,near the name
+PlanSwatSprite,0x006c,"1, step 0",goalexec.md,near the name
+PlanSwatSprite,0x3d6c,"cone, +0x3D60 = +0x3E08 / 2",goalexec.md,near the name
+PlanSwatSprite,0x3d70,"2, LocomoteToSprite1",goalexec.md,near the name
+PlanSwatSprite,0x3d78,"+0x6C, +0x6C = 0, +0x3D70 = 2, LocomoteToSprite1",goalexec.md,near the name
+PlanSwatSprite,0x3e08,container and farther than,goalexec.md,near the name
+PlanSwitchSprite,0x0018,The toy kind,dock.md,near the name
+PlanSwitchSprite,0x0018,"rand()>>2)%100 >= 50 ? 4 : 0x1D (one start-up draw, RegisterDefaultPlans 0x004B030B)",labels.csv,label of PlanSwitchSprite::PlanSwitchSprite
+PlanSwitchSprite,0x330c,held by this pet,carry.md,near the name
+PlanSwitchSprite,0x3d88,"7, 50 %) and 13",dock.md,near the name
+PlanSwitchSprite,0x3e0c,y clamped by,labels.csv,label of PlanSwitchSprite::GetEdgePoint
+PlanSwitchSprite,0x3ea4,+0x3D75 && !+0x3EF8,locomote.md,near the name
+PlanToken,0x003c,into,brain.md,near the name
+PlanToken,0x003c,ticks14,goalmanager.md,near the name
+PlanToken,0x0044,ticks,goalmanager.md,near the name
+PlanToken,0x0048,step_ticks,goalmanager.md,near the name
+PlanToken,0x004c,"GoalToken +0x8C) if set, plan",brain.md,text
+PlanTrickBounceOnSprite,0x004c,goto,tricks.md,near the name
+PlanWantAttention,0x3c88,0x40 if own rotation in,goalexec.md,near the name
+PlanWantAttention,0x3cb8,"MapFromUBall(0x11), +0x3C88 = -0x40 if own rotation in",goalexec.md,near the name
+PlanWantAttention,0x3d6c,"0x40, LocomoteToSprite1",goalexec.md,near the name
+PlanWatchClouds,0x004c,"0, LookForward, UAction 0x1A9",goalsolo.md,near the name
+PlanWatchClouds,0x0074,g_CurrentArea vslot 0x6C GetHorizonAt(&+0x70) + 0x1E,goalsolo.md,near the name
+PlanWrestlePet,0x4989,for,goalsocial.md,near the name
+PlanWrestlePet,0x4990,nipping,goalsocial.md,near the name
+RenderBlock,0x004c,has its own CRB at,render.md,near the name
+SBehaviorRegistry,0x000c,x10 class short and,mbox.md,near the name
+SBehaviorRegistry,0x0010,RegisterPlan uses,mbox.md,near the name
+SBehaviorRegistry,0x0010,RegisterState uses,mbox.md,near the name
+SBehaviorRegistry,0x0024,RegisterGoal uses,mbox.md,near the name
+SBehaviorRegistry,0x0028,x24 fourcc and,mbox.md,near the name
+ScriptSprite,0x001a,downloaded,mbox.md,near the name
+ScriptSprite,0x004c,a second X pass like,ballz_geometry.md,near the name
+ScriptSprite,0x00b0,"the 4th sRotatePoint angle, a second X pass like +0x4C",ballz_geometry.md,near the name
+ScriptSprite,0x0140,CloneCopy,labels.csv,label of ScriptSprite::CloneCopy
+ScriptSprite,0x017c,deleted,mbox.md,near the name
+ScriptSprite,0x017c,_GetRealData == +0x17C,mbox.md,near the name
+ScriptSprite,0x017c,frames not in,labels.csv,label of ScriptSprite::PopScript_actionDone_RemoveDownloaded
+ScriptSprite,0x01cc,xBA9 dwords,labels.csv,label of ScriptSprite::CloneCopy
+ScriptSprite,0x01e0,stride 0xB8,fudger.md,text
+ScriptSprite,0x2d5c,"2, stack cap 1000, 1 main / 0 layer",hartdirt.md,near the name
+ScriptSprite,0x2d5c,only when,labels.csv,label of ScriptSprite::UpdateFudgers
+ScriptSprite,0x3080,on the sprite's new XBallz,labels.csv,label of ScriptSprite::InitScriptSprite_callInitBallz
+ScriptSprite,0x31b8,next BallState,labels_toy3d.csv,label of ScriptSprite::GetHoldPoint
+ScriptSprite,0x330c,a held pet,labels.csv,label of ScriptSprite::UpdateShiftSprite
+ScriptSprite,0x3310,"free ball, +0x3314",labels.csv,label of ScriptSprite::SetControlSprite
+ScriptSprite,0x3310,on the holder's +0x3310 ball (tools/goalexec,labels.csv,label of ScriptSprite::UpdateShiftSprite
+ScriptSprite,0x3310,x3310 is on the holder's,labels.csv,label of ScriptSprite::UpdateShiftSprite
+ScriptSprite,0x3310,GetBallPoint,labels_hold.csv,label of ScriptSprite::UpdateShiftSprite
+ScriptSprite,0x3310,on the holder's +0x3310 ball (tools/goalinfant,labels_infant.csv,label of ScriptSprite::UpdateShiftSprite
+ScriptSprite,0x3320,"pet, +0x3310 = free ball, +0x3314",labels.csv,label of ScriptSprite::SetControlSprite
+ScriptSprite,0x3320,clears,labels.csv,label of ScriptSprite::EndControlSprite
+ScriptSprite,0x33b0,PushCatAction's known-action test uses,mbox.md,near the name
+ScriptSprite,0x3ce8,active goal is not,mbox.md,near the name
+SliderWindow,0x3d50,SliderWindow,brain.md,near the name
+SocialAwareness,0x3f3c,SocialAwareness,petsensors.md,near the name
+SpriteChromosome,0x000c,and set B,emotions.md,near the name
+SpriteDrinkable,0x3e39,then byte,goalsolo.md,near the name
+SpriteIdentifier,0x0018,goal keys,emotions.md,near the name
+SpriteIdentifier,0x0020,GUID and class word,emotions.md,near the name
+SpriteIdentifier,0x39b8,GUID,emotions.md,near the name
+Sprite_Adpt,0x0274,so,shell.md,near the name
+Sprite_Adpt,0x3cec,the Sprite_Adpt slots,shell.md,near the name
+Sprite_Bask,0x0028,top,labels.csv,label of Sprite_Bask::FixRects
+Sprite_Bask,0x0037,inside rect top,labels.csv,label of Sprite_Bask::FixRects
+Sprite_Bask,0x365c,for a baskable,labels.csv,label of Sprite_Bask::GetDropTest
+Sprite_Bowl,0x3c84,then always timer,goalsolo.md,near the name
+Sprite_Bowl,0x3c84,"0x380 + (rand>>2)%0x70 (1 rand), bite 3",labels.csv,label of Sprite_Bowl::Sprite_Bowl
+Sprite_Bowl,0x3c8c,byte,goalsolo.md,near the name
+Sprite_Bowl,0x4b20,EyeTrackSprite1,goalsolo.md,near the name
+Sprite_Brus,0x3320,cursor or,labels.csv,label of Sprite_Brus::RunUpdate
+Sprite_Bttl,0x3c70,the bottle's,banner.md,near the name
+Sprite_Cabn,0x010c,2 open,labels.csv,label of Sprite_Cabn::RunClicks
+Sprite_Case,0x3670,container passes,labels.csv,label of Sprite_Case::MoveAlpoInside
+Sprite_Case,0x3d0c,the slot's XTSmartPtr,labels.csv,label of Sprite_Case::LoadPetz_SetSlot
+Sprite_Case,0x3d44,point or cursor in ToyzA,labels.csv,label of Sprite_Case::GetDropTest
+Sprite_Cloc,0x3660,"1, +0x366C = 5, face",toys_C.md,near the name
+Sprite_Cloc,0x3669,"0, +0x365C/D/E, +0x3660 = 1, +0x366C = 5, face",toys_C.md,near the name
+Sprite_Cloc,0x366c,"5, face",toys_C.md,near the name
+Sprite_Clot_More,0x3080,own XBallz,labels.csv,label of Sprite_Clot_More::InitToy
+Sprite_Danc,0x3cb0,of the angle,labels.csv,label of Sprite_Danc::RunUpdate
+Sprite_Door,0x0274,The playscenes run with,shell.md,near the name
+Sprite_FBug,0x3c8c,1 (disturbed: a landed bug takes off at its next group),labels.csv,label of Sprite_FBug::SetUsed
+Sprite_Fthr,0x3667,comment != Blown,labels.csv,label of Sprite_Fthr::RunUpdate
+Sprite_Hart,0x001a,tl - bounds,labels.csv,label of Sprite_Hart::FixRects
+Sprite_Hart,0x3c2c,flm,labels.csv,label of Sprite_Hart::InitHart
+Sprite_Hart,0x3c68,button rect,labels.csv,label of Sprite_Hart::Sprite_Hart
+Sprite_Hart,0x3c78,state,labels.csv,label of Sprite_Hart::Sprite_Hart
+Sprite_Hart,0x3c7c,press,labels.csv,label of Sprite_Hart::Sprite_Hart
+Sprite_Hart,0x3c7c,no caller found,labels.csv,label of Sprite_Hart::GetButtIndex
+Sprite_Hart,0x3c80,out,labels.csv,label of Sprite_Hart::Sprite_Hart
+Sprite_Hart,0x3c84,countdown,labels.csv,label of Sprite_Hart::RunUpdate
+Sprite_Hole,0x010c,then Host EOpen,labels.csv,label of Sprite_Hole::RunAlways
+Sprite_Hole,0x365e,GetHoleable,labels.csv,label of Sprite_Hole::GetDropTest
+Sprite_Hole,0x3667,+0x3669 = 0 (not physical),labels.csv,label of Sprite_Hole::Sprite_Hole
+Sprite_Hole,0x3669,0 (not physical),labels.csv,label of Sprite_Hole::Sprite_Hole
+Sprite_Hole,0x3c70,half-open,labels.csv,label of Sprite_Hole::GetDropTest
+Sprite_Hole,0x3c70,draw rect,labels.csv,label of Sprite_Hole::FixRects
+Sprite_Hole,0x3c80,CommentCount(HoleA)-6 = 20,labels.csv,label of Sprite_Hole::InitHole
+Sprite_Hole,0x3c80,adj8,labels.csv,label of Sprite_Hole::Dig
+Sprite_Hoop,0x3667,group != DroppedA,labels.csv,label of Sprite_Hoop::RunUpdate
+Sprite_PBru,0x3c40,grabbed,labels.csv,label of Sprite_PBru::RunUpdate
+Sprite_PBru,0x3c70,"UsedA count, UsedA when grabbed, foley 8",labels.csv,label of Sprite_PBru::Paint
+Sprite_PCan,0x0494,"0, +0x498 = this",labels.csv,label of Sprite_PCan::RunClicksClicked
+Sprite_PCan,0x0498,this,labels.csv,label of Sprite_PCan::RunClicksClicked
+Sprite_PCan,0x3c80,"0xE, UsedA when grabbed, foley 8",labels.csv,label of Sprite_PCan::Paint
+Sprite_Pict,0x001c,The bound,grab.md,near the name
+Sprite_Pict,0x002c,NULL for every area (its own,grab.md,near the name
+Sprite_Pict,0x365d,"1, +0x366C = 5, picture rect +0x3C70 = 0, file",toys_C.md,near the name
+Sprite_Pict,0x3669,"0: HangingA, z -50000",labels.csv,label of Sprite_Pict::InitToyExtraCode
+Sprite_Pict,0x366c,"5, picture rect +0x3C70 = 0, file",toys_C.md,near the name
+Sprite_Pict,0x3b70,"50000, the re-sort byte +0x3B7C = 1",grab.md,near the name
+Sprite_Pict,0x3b7c,the re-sort byte,grab.md,near the name
+Sprite_Pict,0x3bd8,speed,grab.md,near the name
+Sprite_Pict,0x3c70,"0, file",toys_C.md,near the name
+Sprite_Pict,0x3c70,sized to the picture rect,labels.csv,label of Sprite_Pict::CreateScaled
+Sprite_Pict,0x3c80,PictFile into,labels.csv,label of Sprite_Pict::InitToyExtraCode
+Sprite_Pict,0x3eb0,the,labels.csv,label of Sprite_Pict::CreateScaled
+Sprite_Pict,0x3eb0,then the,labels.csv,label of Sprite_Pict::Draw
+Sprite_Pill,0x3320,or,grab.md,near the name
+Sprite_Prop,0x3667,clear byte,methods.md,near the name
+Sprite_Prop,0x3c68,groups,labels.csv,label of Sprite_Prop::InitProp
+Sprite_Prop,0x3c6c,timed,labels.csv,label of Sprite_Prop::InitProp
+Sprite_Prop,0x3c70,holdMin,labels.csv,label of Sprite_Prop::InitProp
+Sprite_Prop,0x3c74,holdRange,labels.csv,label of Sprite_Prop::InitProp
+Sprite_Prop,0x3c7c,hold,labels.csv,label of Sprite_Prop::RunUpdate
+Sprite_Prop,0x3c80,done,labels.csv,label of Sprite_Prop::RunUpdate
+Sprite_Seed,0x3c74,"r%3, timer +0x3C8C = r%0x380+0x70",labels.csv,label of Sprite_Seed::Sprite_Seed
+Sprite_Seed,0x3c8c,timer,labels.csv,label of Sprite_Seed::Sprite_Seed
+Sprite_Spra,0x3660,"1, +0x366C = 5 (tools/toybeh/_sprite_spra",labels.csv,label of Sprite_Spra::Sprite_Spra
+Sprite_Spra,0x366c,5 (tools/toybeh/_sprite_spra,labels.csv,label of Sprite_Spra::Sprite_Spra
+Sprite_Spra,0x3c70,"put in the area at the bottle's point + offset with UsedA, foley 1 when speed ≥ 30)",shell.md,near the name
+Sprite_Stol,0x365d,"1, +0x365C/E/+0x3660 = 0, +0x366A = 1, +0x366C = 5, ledges +0x3C70/+0x3C74 NULL, +0x3C78 = 0",labels.csv,label of Sprite_Stol::Sprite_Stol
+Sprite_Stol,0x366a,"1, +0x366C = 5, ledges +0x3C70/+0x3C74 NULL, +0x3C78 = 0",labels.csv,label of Sprite_Stol::Sprite_Stol
+Sprite_Stol,0x366c,"5, ledges +0x3C70/+0x3C74 NULL, +0x3C78 = 0",labels.csv,label of Sprite_Stol::Sprite_Stol
+Sprite_Stol,0x367c,one of the stool's ledges (or +0x3B8C = the stool): the cursor's is NULL from the ctor (0x005203C4) and ...,toylayer.md,near the name
+Sprite_Stol,0x3b8c,the stool): the cursor's is NULL from the ctor (0x005203C4) and only physics / pets write it: nothing,toylayer.md,near the name
+Sprite_Stol,0x3c70,ledges,labels.csv,label of Sprite_Stol::Sprite_Stol
+Sprite_Stol,0x3c70,new Ledge(pp,labels.csv,label of Sprite_Stol::AddInHostExtraCode
+Sprite_Stol,0x3c70,"Area::RemoveLedge + delete each, NULL",labels.csv,label of Sprite_Stol::RemInHostExtraCode
+Sprite_Stol,0x3c78,and,labels.csv,label of Sprite_Stol::RunUpdate
+Sprite_TClo,0x049c,"10, countdown 14, badge 0)",labels.csv,label of Sprite_TClo::RunClicks
+Sprite_TClo,0x3698,session id,labels.csv,label of Sprite_TClo::MoveAlpoInside
+Sprite_TClo,0x3cd0,"1, cols +0x3CF8 = 8, rows +0x3CFC = 5, 40 cell rects + countdowns +0x3D14 (tools/closet",labels.csv,label of Sprite_TClo::Sprite_TClo
+Sprite_TClo,0x3cd8,"ToysA bounds + delta, +0x3CE8 = same with bottom + 20",labels.csv,label of Sprite_TClo::FixRects
+Sprite_TClo,0x3ce8,SetDirty,labels.csv,label of Sprite_TClo::RunClicks
+Sprite_TClo,0x3ce8,same with bottom + 20,labels.csv,label of Sprite_TClo::FixRects
+Sprite_TClo,0x3ce8,clip,labels.csv,label of Sprite_TClo::Draw
+Sprite_TClo,0x3cf8,"8, rows +0x3CFC = 5, 40 cell rects + countdowns +0x3D14 (tools/closet",labels.csv,label of Sprite_TClo::Sprite_TClo
+Sprite_TClo,0x3cfc,"5, 40 cell rects + countdowns +0x3D14 (tools/closet",labels.csv,label of Sprite_TClo::Sprite_TClo
+Sprite_TClo,0x3d14,tools/closet.py,labels.csv,label of Sprite_TClo::Sprite_TClo
+Sprite_TClo,0x3d20,x3698 recorded in,labels.csv,label of Sprite_TClo::MoveAlpoInside
+Sprite_Toss,0x0850,"FoleySound(6,-1), PushEventToAllPetz(5, this, g_CursorSprite, 0)",labels.csv,label of Sprite_Toss::RunUpdate_Event5
+Sprite_Toss,0x3c85,push,labels.csv,label of Sprite_Toss::RunClicksDropped
+Sprite_WCan,0x3320,"a second grab flag, sprite +0x3320",grab.md,near the name
+Sprite_WCan,0x3320,sprite,grab.md,near the name
+Stack,0x005c,cursors at,scp.md,near the name
+Stack,0x0088,stack's,scp.md,near the name
+Stack,0x0090,Stack count,areas.md,near the name
+State,0x0114,KillTempAlpo,sceneleft.md,near the name
+State,0x3c74,the State id (its bump counter is +0x3C78),plush.md,near the name
+State,0x3c74,keep their bump counter at,plush.md,near the name
+State,0x3c78,its bump counter is,plush.md,near the name
+State,0x4b30,never reached (the plan passes NULL),plush.md,near the name
+StateBeOnLedge,0x3c68,open,goalledge.md,near the name
+StateBeOnLedge,0x3ccc,GetBallPoint(MapFromUBall(8)),goalledge.md,near the name
+StateBeOnLedge,0x4b34,with a held sprite and,goalledge.md,near the name
+StateBeOnLedge,0x4b99,"only set there: StateBeOnLedge's ""+0x4B99 and a cat -> 0x58A"" branch is dead too",goalledge.md,near the name
+StateBlendDock,0x306c,bit of,goalexec.md,near the name
+StateBlendDock,0x3d8c,walk found a blend align,goalexec.md,near the name
+StateBlendDock,0x4b20,GetSpriteLocation1,goalexec.md,near the name
+StateBlendDock,0x4b20,and IsSafeToAttachSprite,goalexec.md,near the name
+StateBlendDock,0x4b20,+0x3C7C -> step status 4,goalexec.md,near the name
+StateBlendDock,0x4b20,BlendDockToSprite1 0x0048E2E0,goalexec.md,near the name
+StateBounceContactDock,0x3c84,its ball,labels.csv,label of StateBounceContactDock::Execute
+StateBounceContactDock,0x3c88,else rotation script,labels.csv,label of StateBounceContactDock::Execute
+StateBounceContactDock,0x3ca0,"target location, +0x3CA8 = its ball +0x3C84",labels.csv,label of StateBounceContactDock::Execute
+StateBounceContactDock,0x3ca8,its ball +0x3C84,labels.csv,label of StateBounceContactDock::Execute
+StateBounceContactDock,0x4b34,PushUAction,labels.csv,label of StateBounceContactDock::Execute
+StateBounceContactDock,0x4b34,if,labels.csv,label of StateBounceContactDock::Execute
+StateBounceDock,0x3c74,MapFromUAction,goalexec.md,near the name
+StateBounceDock,0x3c78,the dock point within,dock.md,near the name
+StateBounceDock,0x3ccc,"GetBounceDockPoint(+0x4B20, +0x3C84) + (+0x3C8C, +0x3C90)",goalexec.md,near the name
+StateBounceDock,0x4b20,StateBounceDock's,emotions.md,near the name
+StateBounceDock,0x4b20,GetBounceDockPoint,goalexec.md,near the name
+StateBounceDock,0x4b20,and juxtaposition of self vs,goalexec.md,near the name
+StateBounceDock,0x4b20,else GetAngleBetweenSprites2,goalexec.md,near the name
+StateBounceDock,0x4b20,and,goalexec.md,near the name
+StateBounceDock,0x4b34,shl+0x30,goalexec.md,near the name
+StateBounceDock,0x4b34,PushUAction,goalexec.md,near the name
+StateBounceDock,0x4b80,puts ball 6 exactly on,dock.md,near the name
+StateBounceDock,0x4b80,with,dock.md,near the name
+StateBounceDock,0x4b80,ball 6 within 15 of,dock.md,near the name
+StateBounceDock,0x4b80,so ball 6 is at,goalexec.md,near the name
+StateBounceToRotation,0x31f8,end test is an exact,dock.md,near the name
+StateBounceToRotation,0x31f8,step status 3 if,goalexec.md,near the name
+StateBounceToRotation,0x31f8,StateBounceToRotation 0x00498650 compares,loops.md,near the name
+StateBounceToRotation,0x3cd4,"rot, ResetStack(0, 5), NewState(0x17)",goalexec.md,near the name
+StateBounceToRotation,0x3cd4,x31F8 with,loops.md,near the name
+StateBounceToRotation,0x4b34,"0x45 when shl+0x30 and (GetIsAdult or crand(100) >= 50), else 0x46 (no draw",goalexec.md,near the name
+StateCatJumpToCeiling,0x4b20,tools/goalevent.py,labels.csv,label of StateCatJumpToCeiling::Execute
+StateCatMoment,0x4b7c,"also StateCatMoment's ""done"" flag",brain.md,near the name
+StateCatStalking,0x31f8,"PtToPtAngle(me, target) + log 0x006238A0",goalexec.md,near the name
+StateCatStalking,0x3e08,trait 3 <= 20 and,goalexec.md,near the name
+StateCatStalking,0x4954,"1, 0xAF (diff < 0) / 0xAE + PetGetsTiredAndHungry(1, 1)",goalexec.md,near the name
+StateCatStalking,0x4954,cat action,goalexec.md,near the name
+StateCatStalking,0x4ae0,or of,goalexec.md,near the name
+StateConceive,0x491c,tick 7 hides both,labels.csv,label of StateConceive::Execute
+StateConceive,0x4ba0,the initiator,hartdirt.md,near the name
+StateConceive,0x4ba0,when,labels.csv,label of StateConceive::Execute
+StateContactee,0x3c94,"0x38, +0x4B34 = UAction 0x175, ResetStack(0, 5), NewState(0x47) StateContactee",dead_goals.md,near the name
+StateContactee,0x3c94,or state to become,labels.csv,label of StateContactee::Execute
+StateContactee,0x3c98,wait for the partner's plan,labels.csv,label of StateContactee::Execute
+StateContactee,0x4b34,"UAction 0x175, ResetStack(0, 5), NewState(0x47) StateContactee",dead_goals.md,near the name
+StateCrawlAlongCeiling,0x00d2,else to neutral,labels.csv,label of StateCrawlAlongCeiling::Execute
+StateCrawlAlongCeiling,0x495c,when,labels.csv,label of StateCrawlAlongCeiling::Execute
+StateCrawlUpEdge,0x4958,"cat crand(100) >= bio 0 ? 0x12F : 0x1D0, dog 0xC3",labels.csv,label of StateCrawlUpEdge::Execute
+StateDropSprite,0x0044,plan,goalexec.md,near the name
+StateDropSprite,0x3c74,ResetDockingVariables0 0x004902C0,goalexec.md,near the name
+StateDropSprite,0x3c78,"2, +0x4B30 = NULL)",goalexec.md,near the name
+StateDropSprite,0x3c84,ball,goalexec.md,near the name
+StateDropSprite,0x3c84,"MapFromUBall(0x11), +0x3C88 = -999, +0x3C8C = +0x3C90 = 0, +0x3CB8 =",goalexec.md,near the name
+StateDropSprite,0x3c88,"999, +0x3C8C = +0x3C90 = 0, +0x3CB8 =",goalexec.md,near the name
+StateDropSprite,0x3c8c,"+0x3C90 = 0, +0x3CB8 =",goalexec.md,near the name
+StateDropSprite,0x3c90,"0, +0x3CB8 =",goalexec.md,near the name
+StateDropSprite,0x3cc4,"0, +0x3CC8 =",goalexec.md,near the name
+StateDropSprite,0x3ef8,GetPetIAmCarrying,goalexec.md,near the name
+StateDropSprite,0x4b20,sp,goalexec.md,near the name
+StateDropSprite,0x4b20,"+0x4B30 = sp, ResetStack(0, 5), +0x3C84 = ball",goalexec.md,near the name
+StateDropSprite,0x4b20,"sp, ResetStack(0, 5), NewState 0x1F / 0x21)",goalexec.md,near the name
+StateDropSprite,0x4b30,"sp, ResetStack(0, 5), +0x3C84 = ball",goalexec.md,near the name
+StateDropSprite,0x4b30,NULL),goalexec.md,near the name
+StateDropSprite,0x4b34,PushUAction,goalexec.md,near the name
+StateDropped,0x2ac0,BEvent 19,dock.md,near the name
+StateDropped,0x3e08,when farther than 2,dock.md,near the name
+StateDropped,0x3e08,a newborn farther than,dock.md,near the name
+StateDropped,0x4904,a pet with a dependent,dock.md,near the name
+StateDropped,0x4906,from its mother,dock.md,near the name
+StateDropped,0x4910,dependent near the door with,dock.md,near the name
+StateDropped,0x4b80,the,dock.md,near the name
+StateDropped,0x4b98,1 when it has a dependent,dock.md,near the name
+StateDropped,0x4b9a,then UAction 0x1AD,dock.md,near the name
+StateDroppedInBasket,0x00d6,ForcePetInBasket,goalsolo2.md,near the name
+StateDroppedInBasket,0x03fd,StateDroppedInBasket,goalsolo2.md,near the name
+StateDroppedOntoLedge,0x001c,the pet joins the ledge's,hand.md,near the name
+StateEatCapturedSprite,0x330c,cue,goalsolo.md,near the name
+StateEatCapturedSprite,0x330c,IngestSprite,goalsolo.md,near the name
+StateEatCapturedSprite,0x3310,cue 2 and,goalsolo.md,near the name
+StateEatCapturedSprite,0x3ea4,"1, step status 3",goalsolo.md,near the name
+StateEatCapturedSprite,0x4b20,AttachSprite,goalsolo.md,near the name
+StateEatCapturedSprite,0x4b7c,"0, PushUAction(0x9F)",goalsolo.md,near the name
+StateEatCapturedSprite,0x4b7c,"1, IngestSprite(+0x330C), +0x3EA4 = 1, step status 3",goalsolo.md,near the name
+StateGimmeSpace,0x02d2,StateGimmeSpace,goalsolo2.md,near the name
+StateHeld,0x0040,target is the carrier's rotation,infant.md,near the name
+StateHeld,0x330c,the pet held,infant.md,near the name
+StateHeld,0x3310,"not its own MapFromUBall(3) 0xA7, else 0x75",infant.md,near the name
+StateHeld,0x3310,ball,infant.md,near the name
+StateHeld,0x3310,and the carrier's,newborn.md,near the name
+StateHeld,0x3ee8,carried,newborn.md,near the name
+StateHeld,0x3ef8,carrying a pet,infant.md,near the name
+StateHeld,0x3ef8,and its other baby branches,newborn.md,near the name
+StateHeld,0x4904,a mother,infant.md,near the name
+StateHeld,0x4906,by anyone but its mother,infant.md,near the name
+StateHeld,0x4906,FindPetById,infant.md,near the name
+StateHeld,0x4910,sets the baby's,infant.md,near the name
+StateHeld,0x4ba0,the second end on dropped,infant.md,near the name
+StateJumpOutOfBasket,0x3b8c,"basket, +0x3B90 = 3",labels.csv,label of StateJumpOutOfBasket::Execute
+StateJumpToEdge,0x495c,and,labels.csv,label of StateJumpToEdge::Execute
+StateJumpToEdge,0x4b88,the screen rect kept,labels.csv,label of StateJumpToEdge::Execute
+StateLeanOnLedge,0x4b20,cue 2 and IsSafeToAttachSprite,goalexec.md,near the name
+StateLeanOnLedge,0x4b20,overlaps GetSpriteDrawRect1,goalexec.md,near the name
+StateLeanOnLedge,0x4b20,status 3 if holding,goalexec.md,near the name
+StateLeanOnLedge,0x4b20,"sp, ResetStack(0, 5), NewState(0x1D)",goalexec.md,near the name
+StateLeanOnLedge,0x4b7c,"0, LookForward, PushDogAction(0x355)",goalexec.md,near the name
+StateLeanOnLedge,0x4b98,"0, PushDogAction(0x63E)",goalexec.md,near the name
+StateLocomote,0x3228,ResetEyelids if awake and eyelids,locomote.md,near the name
+StateLocomote,0x3ccc,walk to the point,livingpet2.md,near the name
+StateLocomote,0x3d90,"0x53 when it intercepts), LocomoteToSprite1(sp1)",goalexec.md,near the name
+StateMachine,0x000c,newest at,brain.md,near the name
+StateMachine,0x000c,"s, +0x34 = timeGetTime()/17, cur = s, +0x40 = 1",brain.md,near the name
+StateMachine,0x0034,"timeGetTime() / 17 when the state was entered (only on the normal path, see below) — wall clock, not frame ...",brain.md,table
+StateMachine,0x0034,"timeGetTime()/17, cur = s, +0x40 = 1",brain.md,near the name
+StateMachine,0x0034,StateMachine,brain.md,near the name
+StateMachine,0x0040,"""entering"" flag, +0x41 ""exiting"" flag",brain.md,table
+StateMachine,0x0040,Dispatch,brain.md,near the name
+StateMachine,0x0040,normal path,brain.md,near the name
+StateMachine,0x0040,"0, +0x41 = 1, next = s",brain.md,near the name
+StateMachine,0x0040,"1, history, cur = s",brain.md,near the name
+StateMachine,0x0041,"1, next = s, Dispatch(0, 1) (old state's exit), +0x41 = 0",brain.md,near the name
+StateMachine,0x0041,"0) (new state's enter, executed immediately), +0x40 = 0",brain.md,near the name
+StateMachine,0x0041,"1, next = s",brain.md,near the name
+StateMachine,0x0041,"0, +0x40 = 1, history, cur = s",brain.md,near the name
+StateMachine,0x0298,and,brain.md,near the name
+StateMachine,0x0350,+0x31FC,brain.md,near the name
+StateMachine,0x31fc,if,brain.md,near the name
+StateMachine,0x3200,or,brain.md,near the name
+StateMachine,0x3358,clear the smart pointer at,brain.md,near the name
+StateMachine,0x3d08,on,brain.md,near the name
+StateMachine,0x3d08,StateMachine,brain.md,near the name
+StateMayEndSwatting,0x494c,cat by,goalexec.md,near the name
+StateMayEndSwatting,0x494c,dog,goalexec.md,near the name
+StateMayEndSwatting,0x4b7c,not,goalexec.md,near the name
+StateMetascript,0x3b80,"g_Case, +0x3B90 = g_Case ? 0 : -1",goalmisc.md,near the name
+StateMetascript,0x3b90,g_Case ? 0 : -1,goalmisc.md,near the name
+StateMetascript,0x3ea4,"+0x4B98, PushUAction(+0x4B34)",brain.md,near the name
+StateMetascript,0x4ad0,No dirt yet,goalmisc.md,near the name
+StateMetascript,0x4ad0,the area's,goalmisc.md,near the name
+StateMetascript,0x4ad0,and,goalmisc.md,near the name
+StateMetascript,0x4b20,StateMetascript on,toylayer.md,near the name
+StateMetascript,0x4b30,the hole,goalmisc.md,near the name
+StateMetascript,0x4b34,PushUAction,brain.md,near the name
+StateMetascript,0x4b34,0 (StateMetascript pushes nothing on entry),brain.md,near the name
+StateMetascript,0x4b98,"flag, ResetStack(0, 5), +0x4B34 = 0 (StateMetascript pushes nothing on entry)",brain.md,near the name
+StateNewbornCrawl,0x3dc4,enter,infant.md,near the name
+StateNewbornCrawl,0x3dd8,sets,infant.md,near the name
+StateNewbornCrawl,0x4b9a,a script end with,infant.md,near the name
+StateNewbornCrawl,0x4b9a,1 (arrived),infant.md,near the name
+StateNewbornCrawl,0x4b9c,the window,infant.md,near the name
+StateNewbornCrawl,0x4b9c,side depends on the MOTHER's,infant.md,near the name
+StateNipToWrestle,0x4b99,"1, 0x4E StateNipToWrestle",goalsocial.md,near the name
+StateNipToWrestle,0x4b99,the grabber,goalsocial.md,near the name
+StateNipToWrestle,0x4b99,grabber,labels_face.csv,label of StateNipToWrestle::Execute
+StateNippee,0x4b9a,master,goalsocial.md,near the name
+StateNippee,0x4b9a,MapNipperMasterToSlave when the nipper's,labels.csv,label of StateNippee::Execute
+StateNipper,0x4b99,NipToWrestle,labels.csv,label of StateNipper::Execute
+StateNipper,0x4b9a,1 at the cue frame,labels.csv,label of StateNipper::Execute
+StatePainted,0x4916,UAction,labels.csv,label of StatePainted::Execute
+StatePainted,0x4916,"ResetStack(0,5) + 0x179",labels.csv,label of StatePainted::Execute
+StatePeekFromBasket,0x04d8,StatePeekFromBasket's jump-out test,basket.md,near the name
+StatePerformLocomote,0x3dd8,the gait distance is to,dock.md,near the name
+StatePerformLocomote,0x3dd8,no EyeTrackSprite1,methods.md,near the name
+StatePickUpSprite,0x3cc8,own ball,goalexec.md,near the name
+StatePickUpSprite,0x3ef8,x330C or,goalexec.md,near the name
+StatePickUpSprite,0x4904,word,goalexec.md,near the name
+StatePickUpSprite,0x4914,"1, IngestSprite",goalexec.md,near the name
+StatePickUpSprite,0x4b20,that is,goalexec.md,near the name
+StatePickUpSprite,0x4b20,GetIsDependent and,goalexec.md,near the name
+StatePickUpSprite,0x4b20,MoveAlpoToHere,goalexec.md,near the name
+StatePickUpSprite,0x4b20,IsSafeToAttachSprite,goalexec.md,near the name
+StatePickUpSprite,0x4b20,else AttachSprite,goalexec.md,near the name
+StatePickUpSprite,0x4b20,is,goalexec.md,near the name
+StatePickUpSprite,0x4b34,PushUAction,goalexec.md,near the name
+StatePickUpSprite,0x4b98,else,goalexec.md,near the name
+StatePickUpSprite,0x4b98,or,goalexec.md,near the name
+StatePouncing,0x31f8,its,mice.md,near the name
+StatePouncing,0x330c,"+0x4B20 (caught), else 4",goalexec.md,near the name
+StatePouncing,0x3e08,Farther than 3 x,goalexec.md,near the name
+StatePouncing,0x4b20,GetSpriteDrawPointLog,goalexec.md,near the name
+StatePouncing,0x4b20,IsSafeToAttachSprite,goalexec.md,near the name
+StatePouncing,0x4b20,caught,goalexec.md,near the name
+StatePreStalking,0x3e08,target nearer than 3 x,goalexec.md,near the name
+StateSkidorJumpDock,0x3cb8,alignBallToPtSetup,goalexec.md,near the name
+StateSkidorJumpDock,0x4b20,IsSafeToAttachSprite,goalexec.md,near the name
+StateSkidorJumpDock,0x4b20,AttachSprite,goalexec.md,near the name
+StateSkidorJumpDock,0x4b34,PushUAction,goalexec.md,near the name
+StateSkidorJumpDock,0x4b98,+0x4B34 == 0x39 and (crand < 10 or (t5 <,goalexec.md,near the name
+StateSkidorJumpDock,0x4b98,"crand < MapTraitToRange(5, 100, 0)",goalexec.md,near the name
+StateSkidorJumpDock,0x4b98,and not,goalexec.md,near the name
+StateSnagHanging,0x0214,"0, force feedback",goalexec.md,near the name
+StateSnagHanging,0x4b20,while IsSafeToAttachSprite,goalexec.md,near the name
+StateSnagHanging,0x4b20,"in no container, the mouse",goalexec.md,near the name
+StateSnagHanging,0x4b20,the cursor) / 4,goalexec.md,near the name
+StateSnagHanging,0x4b20,AttachSprite,goalexec.md,near the name
+StateSnagPouncing,0x4b20,IsSafeToAttachSprite,goalexec.md,near the name
+StateSpinOnAFoot,0x4ba4,0 (tries,goalexec.md,near the name
+StateSprayed,0x000c,numAddBallz,goalevent.md,near the name
+StateSprayed,0x0010,the pet was loaded with,events2.md,near the name
+StateStealToyAttempt,0x330c,the holder's,goalsocial.md,near the name
+StateStealToyAttempt,0x330c,holder's,labels.csv,label of StateStealToyAttempt::Execute
+StateStealToyAttempt,0x4ac0,the holder's +0x330C,goalsocial.md,near the name
+StateStealToyAttempt,0x4ac0,"holder's +0x330C, UAction 0xD6",labels.csv,label of StateStealToyAttempt::Execute
+StateSucklingStand,0x3ca8,"the pet, +0x3CAC =",infant.md,near the name
+StateSucklingStand,0x4a90,"the bottle, its +0x3CA8 = the pet, +0x3CAC =",infant.md,near the name
+StateSwatting,0x003c,the goal after a swat,goalexec.md,near the name
+StateSwatting,0x4944,else,goalexec.md,near the name
+StateSwatting,0x4944,the paw-7 one when,goalexec.md,near the name
+StateSwatting,0x4944,"crand(100) >= 50, else crand(100) < 20 and shl+0x30 ->",goalexec.md,near the name
+StateSwatting,0x4948,"1, crand(100) < 25 -> UAction 0x61, else crand(100) < 25 -> UAction 0x62",goalexec.md,near the name
+StateSwatting,0x494c,and when,goalexec.md,near the name
+StateSwatting,0x4950,when,goalexec.md,near the name
+StateSwatting,0x4950,1 + (crand(100) >= 50),goalexec.md,near the name
+StateSwatting,0x4b20,IsSpriteBeingHeldByCursor1,goalexec.md,near the name
+StateSwatting,0x4b20,GetTargetHeight,goalexec.md,near the name
+StateThrowSprite,0x4b34,PushUAction,goalexec.md,near the name
+StateTuggee,0x4b34,StateTuggee read the pet tugger's,carry.md,near the name
+StateTugger,0x4b34,crand(100)<50 ? 0xD5 : 1),labels.csv,label of StateTugger::Execute
+StateUserTugToyTugging,0x31c8,and its stretch,pet2.md,near the name
+StateUserTugToyTugging,0x31c8,and the stretch,labels.csv,label of StateUserTugToyTugging::Execute
+StateUserTugToyTugging,0x3c74,"its draw point, and its stretch +0x31C8 is",pet2.md,near the name
+StateUserTugToyTugging,0x4b34,0xCD,pet2.md,near the name
+StateWrestler,0x4b9c,"rand2(-1, 1)",labels.csv,label of StateWrestler::Execute
+SurfaceMap,0x0018,GetHorizonAt,areas.md,near the name
+SurfaceMap,0x001c,GetTheWallAt,areas.md,near the name
+TextInfo,0x5bc04,It sets,shell.md,near the name
+ToySprite,0x001a,away frame,labels.csv,label of ToySprite::MoreAwayFrameTo
+ToySprite,0x001a,frame,labels.csv,label of ToySprite::DrawAwayFrameTo
+ToySprite,0x049c,"10, the cell's",closet.md,near the name
+ToySprite,0x3320,"set, else RestingA (tools/toybeh/_toy",labels.csv,label of ToySprite::RemInHostExtraCode
+ToySprite,0x3c70,or the crumb's,ghidra_bounds.md,near the name
+ToySprite,0x3c78,speed > 1 ? (> 10 ? 2 : 1) : 0,grab.md,near the name
+ToySprite,0x3c7c,"max(trunc((PI + angle) 2 / PI), 3)",grab.md,near the name
+ToySprite3D,0x000c,the rect placed by bytes,labels.csv,label of ToySprite3D::AlignToPoints
+ToySprite3D,0x0140,rect,labels.csv,label of ToySprite3D::Draw
+ToySprite3D,0x0298,roll,labels.csv,label of ToySprite3D::RunUpdate
+ToySprite3D,0x0384,bytes,labels.csv,label of ToySprite3D::RunUpdate
+ToySprite3D,0x08cc,writes to,toys_C.md,near the name
+ToySprite3D,0x1f58,aim,labels_toy3d.csv,label of ToySprite3D::RunUpdateTugging
+ToySprite3D,0x31b8,nbs,labels.csv,label of ToySprite3D::Draw
+ToySprite3D,0x31c8,"0, roll = RoundHalfAway(atan2(dx, dy) 256 / 2pi)",labels.csv,label of ToySprite3D::AlignToPoints
+ToySprite3D,0x3364,"cursor, aim +0x1F58 0",labels_toy3d.csv,label of ToySprite3D::RunUpdateTugging
+ToySprite3D,0x3ba0,bounced,toys_C.md,near the name
+ToySprite3D,0x3bd8,speed,toys_C.md,near the name
+ToySprite3D,0x3c2c,the main filmstrip,toys_C.md,near the name
+ToySprite3D,0x3c70,between the toy's ball,labels.csv,label of ToySprite3D::GetToyDistFromPetMouth
+ToySprite3D,0x3ca8,a pet holds it and,labels_toy3d.csv,label of ToySprite3D::RunUpdateTugging
+TransitionArea,0x02db,up in the frame before,orig_bugs.md,near the name
+TransitionArea,0x3cbc,never sees the release and,orig_bugs.md,near the name
+TransitionArea,0x3cd0,"++, never taken back",orig_bugs.md,near the name
+VeterinaryHistory,0x000c,The vector is at,shell.md,near the name
+VeterinaryHistory,0x0010,count,shell.md,near the name
+VoicePhraseToken,0x000c,VoicePhraseToken,voice.md,near the name
+VoicePhraseToken,0x001c,the second list,voice.md,near the name
+VoicePhraseToken,0x03b2,id,petsensors.md,near the name
+VoicePhraseToken,0x369a,is the pet's own name,voice.md,near the name
+VoicePhraseToken,0x4b5c,front of the list at,voice.md,near the name
+VoicePhraseToken,0x4b5c,queued at,petsensors.md,near the name
+VoicePhraseToken,0x4b5c,Phrases,petsensors.md,near the name
+VoicePhraseToken,0x4b60,count,petsensors.md,near the name
+VoicePhraseToken,0x5bb8c,pets with a baby or,shell.md,near the name
+VoiceRec,0x000a,with,voice.md,near the name
+VoiceRec,0x000c,the phrase,voice.md,table
+VoiceRecWordToken,0x0010,the dictionary's,voice.md,near the name
+WarnErr,0x04dc,a popup tracking,shell.md,near the name
+WinMenu,0x006c,the,shell.md,near the name
+WinMenu,0x0494,the point and,shell.md,near the name
+XBallz,0x0008,numBallz,lnz.md,near the name
+XBallz,0x0010,BHD,ballzemu.md,near the name
+XBallz,0x0014,copies path to,labels.csv,label of XBallz::InitBallz
+XBallz,0x0050,first's rotation and fixed after-tilt,labels.csv,label of XBallz::MoveFrameRect
+XBallz,0x0074,area,labels.csv,label of XBallz::LoadTextures
+XBallz,0x0080,XBallz,live.md,near the name
+XBallz,0x00f0,the draw rect outside BallState,labels.csv,label of XBallz::Clip
+XBallz,0x0118,prefix,genetics.md,near the name
+XBallz,0x0118,BDT prefix to,labels.csv,label of XBallz::InitBallz
+XBallz,0x011c,texture 0 when it remaps,labels.csv,label of XBallz::LoadTextures
+XBallz,0x0120,x11C or,labels.csv,label of XBallz::LoadTextures
+XBallz,0x0130,GetCartesian cache slots invalidated,labels.csv,label of XBallz::ClothesAddBallzChanged
+XBallz,0x0130,BallFrameEx cache valid flags,labels.csv,label of XBallz::InvalidateCache
+XBallz,0x0150,BHD numBallz,lnz.md,text
+XBallz,0x0178,bhd is a second library,genetics.md,near the name
+XBallz,0x0184,"linez, LoadBallzHeader, InitBallSize, FirstTimeBallMods, InitAddedBallz, LoadTextures(0), the GetCartesian ...",labels.csv,label of XBallz::ReloadLinezFile
+XBallz,0x08b4,memText,lnz.md,near the name
+XBallz,0x08b8,libList,lnz.md,near the name
+XBallz,0x08dc,of its Linez texture index,labels.csv,label of XBallz::LoadTextures
+XBallz,0x10c4,not touch the group mask,growth.md,near the name
+XBallz,0x10dc,XTexture[ball],render.md,table
+XBallz,0x10dc,copied into,labels.csv,label of XBallz::LoadTextures
+XBallz,0x10e8,XBallz,ballzemu.md,near the name
+XBallz,0x3080,mother's XBallz,genetics.md,near the name
+XBallz,0x78e8,byte force full sort: 1,render.md,table
+XBallz,0x78e8,a full z sort,growth.md,near the name
+XBallz,0x78e9,byte individually recoloured,render.md,table
+XBallz,0x78e9,XBallz,ballzemu.md,near the name
+XBallz,0x78e9,painted,clothes.md,text
+XBallz,0x78e9,each ball flagged at,labels.csv,label of XBallz::LoadTextures
+XBallz,0x7aec,colour-group override,render.md,table
+XBallz,0x9014,byte drawn[512]: cleared per frame,render.md,table
+XBallz,0x9a18,base,labels.csv,label of XBallz::CalcAfterTilt
+XBallz,0x9a1c,the ctor's 6 (0x00429159,hartdirt.md,text
+XBallz,0x9a1c,ctor 0x00429150,petdoor.md,text
+XBallz,0x9a20,int order[512]: identity,render.md,table
+XBallz,0xa220,int zshade[512]: 0,render.md,table
+XBallz,0xaa20,int zlast[512]: 9999,render.md,table
+XBallz,0x1e274,adult,growth.md,near the name
+XBallz,0x3c4e8,child,growth.md,near the name
+XBallzData,0x0154,numFrames,labels.csv,label of XBallzData::_GetRealData
+XBallzData,0x0158,ring from this for firstFrame,labels.csv,label of XBallzData::_GetRealData
+XBallzDataBase,0x000c,base,labels.csv,label of XBallzDataBase::LoadAdditionalFrames
+XBallzDataBase,0x0118,GetFilenameWOExtension,labels.csv,label of XBallzDataBase::LoadAdditionalFrames
+XBallzDataBase,0x0178,deletes the old,labels.csv,label of XBallzDataBase::LoadBreedFrames
+XBallzDataBase,0x017c,"the old one deleted, LoadAdditionalFrames(name, libs)",labels.csv,label of XBallzDataBase::LoadDownloadedFrames
+XBallzDataBase,0x017c,as LoadBreedFrames for,labels_bunny.csv,label of XBallzDataBase::LoadDownloadedFrames
+XBallzDataBase,0x3080,on the pet's XBallz,labels.csv,label of XBallzDataBase::LoadBreedFrames
+XBallzQuick,0x0010,BHD,genetics.md,near the name
+XBallzQuick,0x0010,"XBallzData+0x160, the stand frame: cat 0, mouse 31",labels.csv,label of XBallzQuick::GetRawStandFrame
+XBallzQuick,0x0014,ctor 0x00428BD0 copies the path,genetics.md,near the name
+XBallzQuick,0x0026,BHD,genetics.md,near the name
+XBrain,0x0050,bytes,shell.md,near the name
+XBrain,0x09b0,XBrain at,shell.md,near the name
+XBrain,0x3f38,"sp, return",goalsolo.md,near the name
+XCursor,0x000f,No Pets in SSV,shell.md,near the name
+XCursor,0x0011,No XCursor,shell.md,near the name
+XCursor,0x0120,XCursor,live.md,near the name
+XCursor,0x0120,"0 from the start: InitCursorSprite runs with the mouse still at (0, 0) (nothing to see)",live.md,text
+XDLink,0x0054,token's sp at,dead_goals.md,near the name
+XFurInfo,0x008c,builds the kept XFurInfo with,orig_bugs.md,near the name
+XFurInfo,0x008c,spot factor,genetics.md,near the name
+XFurInfo,0x0090,Copy,orig_bugs.md,near the name
+XFurInfo,0x0090,+0x8C [OB-180],labels.csv,text
+XFurInfo,0x3214,the XFurInfo,genetics.md,near the name
+XRegion,0x0018,assigned an empty XRegion whose,areas.md,near the name
+XRegion,0x001c,XRegion,architecture_exe.md,near the name
+XRegion,0x017c,new region's bound,architecture_exe.md,near the name
+XRegion,0x3667,vars,grab.md,near the name
+XSex,0x0010,a 5th int,lnz.md,near the name
+XSex,0x0010,ball,lnz.md,near the name
+XSex,0x0074,srand,labels.csv,label of XSex::DoMixSpot
+XSex,0x15110,stride 0x38,genetics.md,near the name
+XSound,0x0018,"set (XSoundInit succeeded) and sound is on: g_ShlGlobals+0x380, or g_SSvGlobals+8 in the screen saver",sound.md,text
+XSpeciesInfo,0x0070,XSpeciesInfo,goalexec.md,near the name
+XSpeciesInfo,0x0070,the head sprite's mode-2 draw,labels.csv,text
+XSpeciesInfo,0x0070,"the base + added balls in head areas (8, 11, 12, 14-18, 20)",labels.csv,label of XSpeciesInfo::FixupBodyAreas
+XSprite,0x0136,XSprite byte,areas.md,near the name
+XSprite,0x0138,1 makes XStage redraw the toy every frame,toys_B.md,text
+XStage,0x000c,XStage,render.md,near the name
+XStage,0x0014,save,labels.csv,label of XStage::SetDirty
+XStage,0x0048,screen,labels.csv,label of XStage::SetDirty
+XStage,0x017c,rect u new region bound,labels.csv,label of XStage::Draw
+XTexture,0x0124,libList->Clone (vslot 8),labels.csv,label of XTexture::XTexture
+chksum_streambuf,0x0018,pbase,labels.csv,label of chksum_streambuf::SumPending
+chksum_streambuf,0x001c,pptr,labels.csv,label of chksum_streambuf::SumPending
+chksum_streambuf,0x004c,byte put area,labels.csv,label of chksum_streambuf::chksum_streambuf
+chksum_streambuf,0x024c,accumulator,labels.csv,label of chksum_streambuf::SumPending
+chksum_streambuf,0x024c,adds the put area to,labels.csv,label of chksum_streambuf::overflow

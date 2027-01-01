@@ -1,0 +1,295 @@
+order,header,name_is,classes,objects,objects_waiting,needs,ring,sizes,holds
+1,PfVector.h,guess,233,106,155,,,proven 213 unknown 20,"pfarray<bool,512>; pfarray<class ClothingSpec,17>; pfarray<class mystring,2>; pfarray<class pfvector<char,char const *>,8>; pfarray<class pfvector<int,char const *>,8>; pfarray<class pfvector<short,char const *>,8> ..."
+2,XDLink.h,guess,27,118,146,,,likely 5 proven 22,XDLink; XRefCountSmartObject; XSmartObject; XTRefCountSmartPtr<class XBallz *>; XTRefCountSmartPtr<class XBallzDataBase *>; XTRefCountSmartPtr<class XTexture::XTiled *> ...
+3,BallState.h,guess,2,24,132,XDLink.h,,likely 1 proven 1,BallState; BallState::StackedInfo
+4,xdownload.h,likely,1,39,126,,,likely 1,XDownload
+5,Wave.h,likely,1,2,123,,,likely 1,CWave
+6,DxSound.h,likely,4,2,122,Wave.h,,likely 1 unknown 3,CDxSound; CDxSound::CSoundInfo; CDxSound::StreamingBufferInfo; CDxSound::StreamingSoundInfo
+7,XSound.h,likely,2,24,121,DxSound.h xdownload.h,,likely 1 proven 1,XSound; XSound::XSoundManager
+8,XRegion.h,guess,1,7,120,PfVector.h,,likely 1,XRegion
+9,LoadInfo.h,likely,2,29,119,,,proven 1 unknown 1,LoadInfo; LoadInfo_V2
+10,XSprite.h,likely,1,17,119,XDLink.h XRegion.h XSound.h,,proven 1,XSprite
+11,DualArray2D.h,guess,1,1,117,PfVector.h,,likely 1,"DualArray2D<long,20000>"
+12,DualArray.h,guess,1,1,117,PfVector.h,,unknown 1,"DualArray<struct ActionInfo,100000>"
+13,ScriptSprite.h,guess,1,37,117,BallState.h DualArray2D.h DualArray.h PfVector.h XDLink.h XSprite.h,,proven 1,ScriptSprite
+14,BannerAble.h,likely,1,17,115,,,likely 1,BannerAble
+15,Host.h,likely,1,60,115,PfVector.h XDLink.h,,proven 1,Host
+16,AlpoSprite.h,likely,1,98,113,BannerAble.h Host.h LoadInfo.h PfVector.h ScriptSprite.h XDLink.h,,proven 1,AlpoSprite
+17,XPoint.h,guess,5,97,97,,,proven 3 unknown 2,"CXTRect<int,long>; XTPoint<double>; XTPoint<int>; XTRect<int,long>; XTSize<int,long>"
+18,CShlGlobals.h,guess,1,94,94,PfVector.h,,proven 1,CShlGlobals
+19,mystring.h,guess,1,13,77,,,proven 1,mystring
+20,Oberon.h,likely,1,73,73,PfVector.h XDLink.h,,unknown 1,Oberon
+21,XSpeciesInfo.h,guess,3,11,69,,,likely 1 unknown 2,XSpeciesInfo; XSpeciesInfo::BodyAreaInfo; XSpeciesInfo::Tag
+22,TextureInfo.h,guess,1,2,68,,,proven 1,TextureInfo
+23,XLinez.h,likely,7,21,68,BallState.h PfVector.h TextureInfo.h XDLink.h XSpeciesInfo.h,,proven 1 unknown 6,Linez; Linez::SOneInt; Linez::SOneIntSet; Linez::SOneStr; Linez::SOneStrSet; Linez::STwoInt ...
+24,XAbstractDraw.h,likely,1,24,67,,,proven 1,XAbstractDraw
+25,DebugInfo.h,guess,1,0,64,,,likely 1,DebugInfo
+26,XMemory.h,guess,1,24,62,,,proven 1,XMemory
+27,CharacterSprite.h,likely,1,34,57,AlpoSprite.h XDLink.h,,proven 1,CharacterSprite
+28,InteractionToken.h,guess,1,21,55,XDLink.h,,likely 1,InteractionToken
+29,XStateMachine.h,likely,1,8,54,,,likely 1,StateMachine
+30,LnzInfo.h,likely,4,5,52,PfVector.h XLinez.h,,proven 2 unknown 2,LnzInfo; LnzInfo::Internals; LnzInfo::Internals::BreedInfo; LnzInfo::Internals::BreedStuff
+31,PetzInfo.h,likely,3,52,52,LnzInfo.h PfVector.h XDLink.h,,likely 1 proven 1 unknown 1,PetzInfo; PetzInfoPOD; PetzInfoPODandThumb
+32,ActivitiesType.h,guess,1,1,51,XDLink.h,,unknown 1,ActivitiesType
+33,DramaManager.h,likely,1,3,51,,,likely 1,DramaManager
+34,EventList.h,guess,1,3,51,,,likely 1,EventList
+35,EventToken.h,guess,1,3,51,InteractionToken.h XDLink.h,,proven 1,EventToken
+36,LocomoteType.h,guess,1,1,51,XDLink.h,,unknown 1,LocomoteType
+37,RecentFlagsType.h,guess,1,1,51,XDLink.h,,unknown 1,RecentFlagsType
+38,SocialAwareness.h,guess,1,2,51,XDLink.h,,likely 1,SocialAwareness
+39,PetzInternals.h,guess,1,20,51,EventToken.h PfVector.h SocialAwareness.h XDLink.h,,likely 1,PetzInternals
+40,VoicePhrase.h,likely,2,4,51,,,proven 1 unknown 1,VoicePhraseHistory; VoicePhraseToken
+41,PetSprite.h,guess,1,51,51,ActivitiesType.h CharacterSprite.h DramaManager.h EventList.h LocomoteType.h PetzInternals.h RecentFlagsType.h VoicePhrase.h XDLink.h XStateMachine.h,,proven 1,PetSprite
+42,Match.h,likely,6,49,49,PfVector.h XDLink.h,,proven 5 unknown 1,AdjMatch; GUIDMatch; LiveMatch; ManyMatch; Match; MaxiMatch
+43,CursorSprite.h,likely,1,47,47,AlpoSprite.h,,proven 1,CursorSprite
+44,ToySprite.h,likely,2,44,47,AlpoSprite.h,,proven 2,ToySprite; ToySprite3D
+45,XLibraryList.h,likely,3,47,47,DebugInfo.h PfVector.h XDLink.h,,proven 3,XLibraryList; XLibraryListLarge; XLibraryListSmall
+46,Area.h,likely,3,46,46,BannerAble.h Host.h LoadInfo.h mystring.h PfVector.h XSound.h,,proven 3,Area; DownloadArea; TransitionArea
+47,Filmstrip.h,guess,3,44,45,mystring.h XAbstractDraw.h xdownload.h XMemory.h,,proven 2 unknown 1,Filmstrip; Filmstrip::Data; Filmstrip::StInfoLocker
+48,XDrawPort.h,guess,1,42,42,PfVector.h XAbstractDraw.h,,proven 1,XDrawPort
+49,Sprite_Util.h,likely,1,32,32,AlpoSprite.h,,proven 1,Sprite_Util
+50,XBallz.h,likely,4,31,31,PfVector.h XDLink.h,,likely 2 proven 2,XBallz; XBallzData; XBallzDataBase; XBallzQuick
+51,XApex.h,guess,1,30,30,,,unknown 1,XApex
+52,XDownloadBase.h,guess,1,10,30,,,likely 1,XDownloadBase
+53,DebugStackInfo.h,guess,1,0,27,DebugInfo.h,,likely 1,DebugStackInfo
+54,XStack.h,likely,1,27,27,DebugStackInfo.h,,proven 1,Stack
+55,XFudger.h,likely,1,26,26,,,likely 1,Fudger
+56,BehaviorToken.h,guess,1,16,23,InteractionToken.h,,likely 1,BehaviorToken
+57,PlanVariablesType.h,guess,1,12,23,XDLink.h,,likely 1,PlanVariablesType
+58,PlanToken.h,guess,1,22,23,BehaviorToken.h PlanVariablesType.h XDLink.h,,likely 1,PlanToken
+59,CDlgGlobals.h,guess,1,21,21,,,proven 1,CDlgGlobals
+60,GoalToken.h,guess,1,21,21,BehaviorToken.h PlanToken.h XDLink.h,,proven 1,GoalToken
+61,CDataFile.h,guess,1,20,20,,,unknown 1,CDataFile
+62,DownloadInfo.h,likely,5,20,20,,,likely 1 unknown 4,DownloadInfo; DownloadInfo::_Match; DownloadInfo::_MatchByClassID; DownloadInfo::_MatchByDLL; DownloadInfo::_MatchByName
+63,PetzMatch.h,guess,1,19,19,Match.h,,proven 1,PetzMatch
+64,CSSvGlobals.h,guess,1,18,18,,,unknown 1,CSSvGlobals
+65,State.h,guess,86,18,18,XDownloadBase.h,,proven 86,State; StateAfterPetting; StateBeOnLedge; StateBlendDock; StateBounceContactDock; StateBounceDock ...
+66,Personality.h,guess,1,17,17,XDLink.h,,proven 1,Personality
+67,PetzApp.h,guess,2,17,17,PfVector.h,,unknown 2,PetzApp; PetzApp::CommandList
+68,XCursor.h,likely,1,17,17,,,proven 1,XCursor
+69,Banner.h,guess,1,16,16,,,unknown 1,Banner
+70,BallFrameEx.h,guess,1,15,15,BallState.h PfVector.h,,unknown 1,BallFrameEx
+71,WarnErr.h,likely,1,15,15,,,unknown 1,WarnErr
+72,XGUID.h,likely,1,14,14,,,likely 1,XGUID
+73,BannerSprite.h,likely,1,13,13,AlpoSprite.h,,proven 1,BannerSprite
+74,Allele.h,guess,1,9,11,,,proven 1,Allele
+75,Goal.h,guess,110,11,11,XDownloadBase.h,,proven 110,Goal; GoalActNeglected; GoalAdoptionKitFaceoff; GoalAdultAndChildTogether; GoalAffectionToCursor; GoalBattEyes ...
+76,Ledge.h,likely,1,11,11,XDLink.h,,proven 1,Ledge
+77,SBehaviorRegistry.h,guess,1,11,11,,,unknown 1,SBehaviorRegistry
+78,VoiceRec.h,likely,1,11,11,PfVector.h,,proven 1,VoiceRec
+79,VeterinaryHistory.h,guess,1,10,10,PfVector.h,,proven 1,VeterinaryHistory
+80,AncestryInfo.h,guess,1,9,9,,,proven 1,AncestryInfo
+81,DataValue.h,guess,1,9,9,Allele.h,,proven 1,DataValue
+82,GoalManager.h,guess,1,9,9,GoalToken.h PfVector.h,,proven 1,GoalManager
+83,ShellRequest.h,guess,1,9,9,,,proven 1,ShellRequest
+84,XStage.h,likely,1,9,9,XRegion.h,,proven 1,XStage
+85,FindFiles.h,guess,1,5,8,,,unknown 1,FindFiles
+86,Sprite_TClo.h,likely,1,8,8,AlpoSprite.h PfVector.h,,proven 1,Sprite_TClo
+87,XSystem.h,guess,1,8,8,,,unknown 1,XSystem
+88,ClothingSpec.h,guess,1,4,7,,,proven 1,ClothingSpec
+89,Clothing.h,likely,9,7,7,ClothingSpec.h PfVector.h,,likely 1 proven 6 unknown 2,AddClothingInfo; AddClothingInfo::ExtraInfo; Clothing; ClothingAdjustment; ClothingAdjustment::CAPoint; ClothingInfo ...
+90,CMouseTrap.h,guess,1,7,7,,,proven 1,CMouseTrap
+91,DirSpyTask.h,likely,1,7,7,mystring.h,,unknown 1,DirSpyTask
+92,DxSHandle.h,guess,1,7,7,,,unknown 1,DxSHandle
+93,AffinityDescriptor.h,guess,1,6,6,,,unknown 1,AffinityDescriptor
+94,BehaviorDescriptor.h,guess,1,2,6,PfVector.h,,likely 1,BehaviorDescriptor
+95,EmotionToken.h,guess,1,6,6,InteractionToken.h,,proven 1,EmotionToken
+96,GoalDescriptor.h,guess,1,6,6,BehaviorDescriptor.h,,proven 1,GoalDescriptor
+97,LinezDict.h,guess,1,5,6,PfVector.h,,likely 1,LinezDict
+98,LinezCache.h,likely,1,6,6,LinezDict.h PfVector.h,,unknown 1,LinezCache
+99,PetzIconsAndText.h,likely,1,6,6,,,unknown 1,PetzIcons
+100,Sprite_Adpt.h,likely,1,6,6,AlpoSprite.h XDLink.h,,proven 1,Sprite_Adpt
+101,Sprite_Case.h,likely,1,6,6,AlpoSprite.h PfVector.h XDLink.h,,proven 1,Sprite_Case
+102,Sprite_Door.h,likely,1,6,6,AlpoSprite.h,,proven 1,Sprite_Door
+103,SpriteDescriptor.h,guess,1,6,6,BehaviorDescriptor.h,,proven 1,SpriteDescriptor
+104,TextInfo.h,guess,1,6,6,,,proven 1,TextInfo
+105,XPhenotype.h,likely,2,6,6,XDLink.h,,likely 1 proven 1,XPhenotype; XPhenotype::AncestorList
+106,XTVector3.h,guess,3,6,6,,,proven 2 unknown 1,"XTVector3<double,double>; XTVector3<int,long>; XTVector3<long,long>"
+107,CommentInfo.h,likely,1,5,5,TextInfo.h,,proven 1,CommentInfo
+108,CustomDictionary.h,likely,1,5,5,PfVector.h,,unknown 1,CustomDictionary
+109,Genome.h,likely,1,5,5,PfVector.h,,proven 1,Genome
+110,MiceMatch.h,guess,1,5,5,Match.h,,proven 1,MiceMatch
+111,MouseSprite.h,guess,1,5,5,CharacterSprite.h PfVector.h XDLink.h XStateMachine.h,,proven 1,MouseSprite
+112,myistrstream.h,guess,1,5,5,,,unknown 1,myistrstream
+113,Sprite_Dirt.h,likely,1,5,5,ToySprite.h,,proven 1,Sprite_Dirt
+114,UserAreaFindFiles.h,guess,1,5,5,FindFiles.h,,unknown 1,UserAreaFindFiles
+115,winmenu.h,likely,1,5,5,PfVector.h,,proven 1,WinMenu
+116,Xdib.h,likely,1,5,5,,,proven 1,XDib
+117,XSoundFX.h,guess,1,5,5,,,unknown 1,XSoundFX
+118,XTColorRamps.h,guess,1,5,5,,,unknown 1,"XTColorRamps<10,14,10,1,2>"
+119,XTimestamp.h,guess,1,5,5,,,proven 1,XTimestamp
+120,Area_Transitory.h,guess,1,4,4,Area.h XDLink.h,,proven 1,Area_Transitory
+121,AssociationMatrix.h,guess,1,4,4,PfVector.h XDLink.h,,proven 1,AssociationMatrix
+122,BallFrame.h,guess,1,4,4,,,unknown 1,BallFrame
+123,Chromosome.h,guess,1,4,4,PfVector.h,,likely 1,Chromosome
+124,PaintBallInfo.h,guess,1,4,4,,,proven 1,PaintBallInfo
+125,PetSavedColorInfo.h,guess,1,4,4,,,unknown 1,PetSavedColorInfo
+126,PetzText.h,guess,1,4,4,mystring.h,,unknown 1,PetzText
+127,Plan.h,guess,112,4,4,XDownloadBase.h,,proven 112,Plan; PlanActNeglected; PlanAdoptionKitFaceoff; PlanAffectionToCursor; PlanAmbushPet; PlanBattEyes ...
+128,Sprite_CClo.h,likely,1,4,4,AlpoSprite.h PfVector.h,,proven 1,Sprite_CClo
+129,Sprite_Hart.h,likely,1,4,4,AlpoSprite.h,,proven 1,Sprite_Hart
+130,Sprite_Hole.h,likely,1,4,4,ToySprite.h,,proven 1,Sprite_Hole
+131,TextureLookup.h,guess,1,4,4,,,proven 1,TextureLookup
+132,ToyzMatch.h,guess,1,4,4,Match.h,,proven 1,ToyzMatch
+133,WatchWindow.h,guess,1,4,4,,,proven 1,WatchWindow
+134,XFurInfo.h,likely,5,4,4,PfVector.h,,proven 4 unknown 1,XFurInfo; XFurInfo::AreaInfo; XFurInfo::BallFurInfo; XFurInfo::MarkingGroup; XFurInfo::PBInfo
+135,XPointRot3_16.h,guess,1,4,4,,,unknown 1,XPointRot3_16
+136,XRGBColor_tag.h,guess,1,4,4,,,proven 1,XRGBColor_tag
+137,Xtexture.h,likely,3,4,4,XAbstractDraw.h XDLink.h XMemory.h,,likely 1 proven 1 unknown 1,XTexture; XTexture::XTiled; XTextureSpec
+138,Area_ScreenSaver.h,likely,1,3,3,Area_Transitory.h,,proven 1,Area_ScreenSaver
+139,CachedEntry.h,guess,1,3,3,,,proven 1,CachedEntry
+140,CharacterVoiceFocus.h,guess,1,3,3,XDLink.h,,likely 1,CharacterVoiceFocus
+141,CircleRenderBlock.h,guess,1,3,3,,,unknown 1,CircleRenderBlock
+142,Exceptf.h,guess,1,3,3,,,unknown 1,Exceptf
+143,LinezInfo.h,guess,1,3,3,,,proven 1,LinezInfo
+144,SliderWindow.h,likely,1,3,3,,,proven 1,SliderWindow
+145,VoiceRecWordToken.h,likely,1,3,3,,,proven 1,VoiceRecWordToken
+146,XBrain.h,likely,1,3,3,,,proven 1,XBrain
+147,XSecure.h,likely,1,3,3,,,unknown 1,XSecure
+148,AdoptFonts.h,guess,1,2,2,,,unknown 1,AdoptFonts
+149,Area_Fullscreen.h,likely,1,2,2,Area_Transitory.h,,proven 1,Area_Fullscreen
+150,Area_Playpen.h,likely,1,2,2,Area.h,,proven 1,Area_Playpen
+151,AreaLocationData.h,guess,1,2,2,,,unknown 1,AreaLocationData
+152,BallAdd.h,guess,1,2,2,,,proven 1,BallAdd
+153,BallAttachInfo.h,guess,1,2,2,,,likely 1,BallAttachInfo
+154,BallMods.h,guess,1,2,2,,,unknown 1,BallMods
+155,BallMove.h,guess,1,2,2,,,unknown 1,BallMove
+156,BehaviorChromosome.h,guess,1,2,2,Chromosome.h,,proven 1,BehaviorChromosome
+157,CDxSoundFX.h,guess,1,2,2,,,unknown 1,CDxSoundFX
+158,CharacterDebugManager.h,guess,1,2,2,,,proven 1,CharacterDebugManager
+159,ChrzMatch.h,guess,1,2,2,Match.h,,proven 1,ChrzMatch
+160,CXRGBColor.h,guess,1,2,2,,,proven 1,CXRGBColor
+161,DiaryInfo.h,guess,1,2,2,TextInfo.h,,proven 1,DiaryInfo
+162,DictionaryConceptToken.h,guess,1,2,2,PfVector.h,,unknown 1,DictionaryConceptToken
+163,DictionaryWordToken.h,guess,1,2,2,PfVector.h,,proven 1,DictionaryWordToken
+164,DLLName.h,guess,1,2,2,,,unknown 1,DLLName
+165,DoorMatch.h,guess,1,2,2,Match.h,,proven 1,DoorMatch
+166,DramaVariableToken.h,guess,1,2,2,,,unknown 1,DramaVariableToken
+167,EmotionManager.h,guess,1,2,2,PfVector.h,,proven 1,EmotionManager
+168,FurColor.h,guess,1,2,2,,,unknown 1,FurColor
+169,LineRenderBlock.h,guess,1,2,2,,,unknown 1,LineRenderBlock
+170,LinezLookup.h,guess,1,2,2,,,unknown 1,LinezLookup
+171,P2AttitudeType.h,guess,1,2,2,,,unknown 1,P2AttitudeType
+172,PaintBallSpec.h,guess,1,2,2,,,unknown 1,PaintBallSpec
+173,PetModule.h,guess,1,2,2,,,proven 1,PetModule
+174,RenderBlock.h,guess,1,2,2,,,unknown 1,RenderBlock
+175,SOldDLLEntry.h,guess,1,2,2,,,unknown 1,SOldDLLEntry
+176,Sprite_Bowl.h,likely,1,2,2,ToySprite.h,,proven 1,Sprite_Bowl
+177,Sprite_Foot.h,likely,1,2,2,AlpoSprite.h,,proven 1,Sprite_Foot
+178,Sprite_Lair.h,likely,1,2,2,AlpoSprite.h,,proven 1,Sprite_Lair
+179,Sprite_Pict.h,likely,1,2,2,Filmstrip.h ToySprite.h,,proven 1,Sprite_Pict
+180,SpriteChromosome.h,guess,1,2,2,Chromosome.h,,proven 1,SpriteChromosome
+181,SpriteDrinkable.h,guess,1,2,2,,,likely 1,SpriteDrinkable
+182,StochasticsManager.h,guess,1,2,2,,,proven 1,StochasticsManager
+183,SurfaceMap.h,likely,1,2,2,,,proven 1,SurfaceMap
+184,TReverseIndex.h,guess,1,2,2,,,unknown 1,TReverseIndex<8>
+185,TrickMemoryType.h,guess,1,2,2,,,unknown 1,TrickMemoryType
+186,VerbInfo.h,guess,1,2,2,,,unknown 1,VerbInfo
+187,WhiskerInfo.h,guess,1,2,2,,,unknown 1,WhiskerInfo
+188,WhiskerRenderBlock.h,guess,1,2,2,,,unknown 1,WhiskerRenderBlock
+189,XIntRotation.h,guess,1,2,2,,,unknown 1,XIntRotation
+190,XPolyRegion.h,likely,1,2,2,,,proven 1,XPolyRegionQuerry
+191,XSkeleton.h,likely,3,2,2,PfVector.h,,proven 2 unknown 1,XSkeleton; XSkeleton::Node; XSkeleton::STreeInfo
+192,ActionInfo.h,guess,1,1,1,,,proven 1,ActionInfo
+193,AlignToyPoints.h,guess,1,1,1,,,unknown 1,AlignToyPoints
+194,AllCommentInfo.h,guess,1,1,1,,,unknown 1,AllCommentInfo
+195,AlpoInfo.h,guess,1,1,1,,,unknown 1,AlpoInfo
+196,Area_Crib.h,guess,1,1,1,Area.h,,proven 1,Area_Crib
+197,AssociationKey.h,guess,1,1,1,,,likely 1,AssociationKey
+198,AxisRotate.h,guess,1,1,1,,,unknown 1,AxisRotate
+199,BallAddRef.h,guess,1,1,1,,,unknown 1,BallAddRef
+200,BallAddRef_ballSize.h,guess,1,1,1,BallAddRef.h,,unknown 1,BallAddRef_ballSize
+201,BallAddRef_fuzz.h,guess,1,1,1,BallAddRef.h,,unknown 1,BallAddRef_fuzz
+202,BallAddRef_outlineColor.h,guess,1,1,1,BallAddRef.h,,unknown 1,BallAddRef_outlineColor
+203,BalloonInterface.h,guess,1,1,1,,,likely 1,BalloonInterface
+204,BalloonMachineInterface.h,guess,1,1,1,,,unknown 1,BalloonMachineInterface
+205,BallProject.h,guess,1,1,1,,,unknown 1,BallProject
+206,BaskMatch.h,guess,1,1,1,Match.h,,proven 1,BaskMatch
+207,BiorhythmInfo.h,guess,1,1,1,,,unknown 1,BiorhythmInfo
+208,CalcPixelOffset.h,guess,1,1,1,,,unknown 1,CalcPixelOffset
+209,CatSprite.h,guess,1,1,1,PetSprite.h,,proven 1,CatSprite
+210,CFloatCarpet.h,guess,1,1,1,,,likely 1,CFloatCarpet
+211,chksum_ostream.h,guess,1,1,1,,,unknown 1,chksum_ostream
+212,chksum_streambuf.h,guess,1,1,1,,,unknown 1,chksum_streambuf
+213,ClotMatch.h,guess,1,1,1,Match.h,,proven 1,ClotMatch
+214,DogSprite.h,guess,1,1,1,PetSprite.h,,proven 1,DogSprite
+215,Euler.h,guess,1,1,1,,,unknown 1,Euler
+216,EyelidInfo.h,guess,1,1,1,,,unknown 1,EyelidInfo
+217,GlobalMouseStateMachine.h,guess,1,1,1,XStateMachine.h,,proven 1,GlobalMouseStateMachine
+218,GlobalPetStateMachine.h,guess,1,1,1,XDLink.h XStateMachine.h,,proven 1,GlobalPetStateMachine
+219,GoalHistoryToken.h,guess,1,1,1,,,proven 1,GoalHistoryToken
+220,GoalKey.h,guess,1,1,1,AssociationKey.h,,unknown 1,GoalKey
+221,GoalRequestToken.h,guess,1,1,1,BehaviorToken.h,,unknown 1,GoalRequestToken
+222,HeadTrackParams.h,guess,1,1,1,,,unknown 1,HeadTrackParams
+223,HistoryType.h,guess,1,1,1,,,proven 1,HistoryType
+224,LabelType.h,guess,1,1,1,,,unknown 1,LabelType
+225,LooksChromosome.h,guess,1,1,1,Chromosome.h,,proven 1,LooksChromosome
+226,One2OneDescriptor.h,guess,1,1,1,,,proven 1,One2OneDescriptor
+227,PetzExtraDownloadInfo.h,guess,2,1,1,mystring.h PfVector.h,,unknown 2,PetzExtraDownloadInfo; PetzExtraDownloadInfo::ExtraInfo
+228,PetzFindFiles.h,guess,1,1,1,FindFiles.h,,unknown 1,PetzFindFiles
+229,PetzFindStruct.h,guess,1,1,1,,,unknown 1,PetzFindStruct
+230,RampInfo.h,guess,1,1,1,,,unknown 1,RampInfo
+231,RelationshipRange.h,guess,1,1,1,,,proven 1,RelationshipRange
+232,RelationshipType.h,guess,1,1,1,,,unknown 1,RelationshipType
+233,RotateParams.h,guess,1,1,1,,,unknown 1,RotateParams
+234,Sprite_Ball.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Ball
+235,Sprite_Balloon.h,likely,1,1,1,BalloonInterface.h ToySprite.h,,proven 1,Sprite_Balloon
+236,Sprite_Bask.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Bask
+237,Sprite_Bone.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Bone
+238,Sprite_Brus.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Brus
+239,Sprite_Bttl.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Bttl
+240,Sprite_Cabn.h,likely,1,1,1,AlpoSprite.h PfVector.h,,proven 1,Sprite_Cabn
+241,Sprite_Chew.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Chew
+242,Sprite_Cloc.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Cloc
+243,Sprite_Clot.h,likely,3,1,1,PfVector.h ToySprite.h,,likely 1 proven 2,Clot; Sprite_Clot_Flat; Sprite_Clot_More
+244,Sprite_Crab.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Crab
+245,Sprite_Crpt.h,likely,1,1,1,CFloatCarpet.h ToySprite.h,,proven 1,Sprite_Crpt
+246,Sprite_Crum.h,guess,1,1,1,ToySprite.h,,proven 1,Sprite_Crum
+247,Sprite_Danc.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Danc
+248,Sprite_FBug.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_FBug
+249,Sprite_Food.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Food
+250,Sprite_Fthr.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Fthr
+251,Sprite_Hoop.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Hoop
+252,Sprite_HotC.h,likely,1,1,1,SpriteDrinkable.h ToySprite.h,,proven 1,Sprite_HotC
+253,Sprite_Milk.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Milk
+254,Sprite_Mist.h,guess,1,1,1,ToySprite.h,,proven 1,Sprite_Mist
+255,Sprite_PBru.h,guess,1,1,1,ToySprite.h,,proven 1,Sprite_PBru
+256,Sprite_PCan.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_PCan
+257,Sprite_Pill.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Pill
+258,Sprite_PLid.h,guess,1,1,1,ToySprite.h,,proven 1,Sprite_PLid
+259,Sprite_Post.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Post
+260,Sprite_PPom.h,guess,1,1,1,ToySprite.h,,proven 1,Sprite_PPom
+261,Sprite_Pres.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Pres
+262,Sprite_Prop.h,likely,1,1,1,AlpoSprite.h PfVector.h,,proven 1,Sprite_Prop
+263,Sprite_SBox.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_SBox
+264,Sprite_Seed.h,guess,1,1,1,ToySprite.h,,proven 1,Sprite_Seed
+265,Sprite_Shel.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Shel
+266,Sprite_Spra.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Spra
+267,Sprite_Stic.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Stic
+268,Sprite_Stol.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Stol
+269,Sprite_TBox.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_TBox
+270,Sprite_Toss.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Toss
+271,Sprite_Trea.h,guess,1,1,1,ToySprite.h,,proven 1,Sprite_Trea
+272,Sprite_Tugs.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Tugs
+273,Sprite_WCan.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_WCan
+274,SpriteIdentifier.h,guess,1,1,1,,,unknown 1,SpriteIdentifier
+275,SpriteKey.h,guess,1,1,1,AssociationKey.h,,unknown 1,SpriteKey
+276,StObjectHolder.h,guess,1,1,1,,,unknown 1,StObjectHolder<class AdoptFonts>
+277,StSaveCurrentDirectory.h,guess,1,1,1,,,unknown 1,StSaveCurrentDirectory
+278,StSaveValue.h,guess,1,1,1,,,unknown 1,StSaveValue<int>
+279,StSetRandSeed.h,guess,1,1,1,,,unknown 1,StSetRandSeed
+280,StTakeOffClothes.h,guess,1,1,1,,,unknown 1,StTakeOffClothes
+281,TaggedCommentInfo.h,guess,1,1,1,CommentInfo.h,,proven 1,TaggedCommentInfo
+282,Thunk_XPolyRegionQuerry.h,guess,1,1,1,XPolyRegion.h,,proven 1,Thunk_XPolyRegionQuerry
+283,TravelDiary.h,guess,1,1,1,,,proven 1,TravelDiary
+284,Vertex4List.h,guess,2,1,1,,,unknown 2,Vertex4List; Vertex4List::VertexInfo
+285,VeterinaryInfo.h,likely,1,1,1,PfVector.h,,unknown 1,VeterinaryInfo
+286,WMTimerClient.h,guess,1,0,1,,,likely 1,WMTimerClient
+287,Thunk_WMTimerClient.h,guess,1,1,1,WMTimerClient.h,,proven 1,Thunk_WMTimerClient
+288,XBallGroup.h,guess,1,1,1,XDLink.h XMemory.h,,proven 1,XBallGroup
+289,XBallGroupMaster.h,guess,1,1,1,XBallGroup.h,,unknown 1,XBallGroupMaster
+290,XCustomRemaping.h,guess,1,1,1,,,unknown 1,XCustomRemaping
+291,XRotation.h,guess,1,1,1,,,likely 1,XRotation
+292,XSex.h,likely,3,1,1,PfVector.h XBallz.h XLinez.h XPhenotype.h,,proven 2 unknown 1,XSex; XSex::AddLookup; XSex::ParentLine
+293,XTLibraryListPtr.h,guess,1,1,1,,,unknown 1,XTLibraryListPtr<class XLibraryListLarge>
+294,TerritoryMarking.h,guess,1,0,0,,,unknown 1,TerritoryMarking

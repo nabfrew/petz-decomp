@@ -1,0 +1,536 @@
+class,order,base,offset,virtual,pointer_at,access,certainty
+AddClothingInfo,0,ClothingInfo,0x0,,,public,proven
+AdjMatch,0,ManyMatch,0x0,,,public,proven
+AllCommentInfo,0,"pfvector<class TaggedCommentInfo,char const *>",0x0,,,public,guess: base or first field
+AlpoSprite,0,ScriptSprite,0x0,,,public,proven
+AlpoSprite,1,Host,0x3430,,,public,proven
+AlpoSprite,2,BannerAble,0x364c,,,public,proven
+Area,0,Host,0x0,,,public,proven
+Area_Crib,0,Area,0x0,,,public,proven
+Area_Fullscreen,0,Area_Transitory,0x0,,,public,proven
+Area_Playpen,0,Area,0x0,,,public,proven
+Area_ScreenSaver,0,Area_Transitory,0x0,,,public,proven
+Area_Transitory,0,Area,0x0,,,public,proven
+AreaLocationData,0,"XTRect<int,long>",0x0,,,public,guess: base or first field
+AssociationMatrix,0,XSmartObject,0x0,,,public,proven
+BallAddRef_ballSize,0,BallAddRef,0x0,,,public,proven
+BallAddRef_fuzz,0,BallAddRef,0x0,,,public,proven
+BallAddRef_outlineColor,0,BallAddRef,0x0,,,public,proven
+BallState::StackedInfo,0,pfvector_base<class XTSmartPtr<class XSprite *> >,0x0,,,public,guess: base or first field
+BannerSprite,0,AlpoSprite,0x0,,,public,proven
+BaskMatch,0,Match,0x0,,,public,proven
+BehaviorChromosome,0,Chromosome,0x0,,,public,proven
+BehaviorToken,0,InteractionToken,0x0,,,public,proven
+CatSprite,0,PetSprite,0x0,,,public,proven
+CDxSound::CSoundInfo,0,CWave,0x0,,,public,guess: base or first field
+CDxSoundFX,0,CWave,0x0,,,public,guess: base or first field
+CharacterSprite,0,AlpoSprite,0x0,,,public,proven
+chksum_ostream,0,ostream,0x0,,,public,proven
+chksum_streambuf,0,streambuf,0x0,,,public,proven
+ChrzMatch,0,Match,0x0,,,public,proven
+Clothing,0,pfvector_unsafe<class FlatClothingInfo>,0x0,,,public,guess: base or first field
+ClothingInfo,0,ClothingSpec,0x4,,,public,proven
+ClotMatch,0,Match,0x0,,,public,proven
+CommentInfo,0,TextInfo,0x0,,,public,proven
+CursorSprite,0,AlpoSprite,0x0,,,public,proven
+CustomDictionary,0,"pfvector<class DictionaryConceptToken,char const *>",0x0,,,public,guess: base or first field
+DataValue,0,Allele,0x0,,,public,proven
+DebugStackInfo,0,DebugInfo,0x0,,,public,proven
+DiaryInfo,0,TextInfo,0x0,,,public,proven
+DogSprite,0,PetSprite,0x0,,,public,proven
+DoorMatch,0,Match,0x0,,,public,proven
+DownloadArea,0,Area,0x0,,,public,proven
+DownloadArea,1,XSound,0x684,,,public,proven
+DownloadArea,2,BannerAble,0x7b4,,,public,proven
+DownloadInfo,0,"pfvector<class LoadInfo,char const *>",0x0,,,public,guess: base or first field
+DownloadInfo::_MatchByClassID,0,DownloadInfo::_Match,0x0,,,public,proven
+DownloadInfo::_MatchByDLL,0,DownloadInfo::_Match,0x0,,,public,proven
+DownloadInfo::_MatchByName,0,DownloadInfo::_Match,0x0,,,public,proven
+"DualArray2D<long,20000>",0,"pfvector<long,char const *>",0x0,,,public,guess: base or first field
+"DualArray<struct ActionInfo,100000>",0,"pfvector<struct ActionInfo,char const *>",0x0,,,public,guess: base or first field
+EmotionToken,0,InteractionToken,0x0,,,public,proven
+EventList,0,"pfvector<class EventToken,char const *>",0x0,,,public,guess: base or first field
+EventToken,0,InteractionToken,0x0,,,public,proven
+Filmstrip,0,XDownload,0x0,,,public,proven
+Filmstrip,1,XAbstractDraw,0x8,,,public,proven
+Filmstrip::Data,0,XMemory,0x0,,,public,guess: base or first field
+FlatClothingInfo,0,ClothingInfo,0x0,,,public,proven
+Genome,0,"pfvector<class Chromosome *,char const *>",0x0,,,public,guess: base or first field
+GlobalMouseStateMachine,0,StateMachine,0x0,,,public,proven
+GlobalPetStateMachine,0,StateMachine,0x0,,,public,proven
+Goal,0,XDownloadBase,0x0,,,public,proven
+GoalActNeglected,0,Goal,0x0,,,public,proven
+GoalAdoptionKitFaceoff,0,Goal,0x0,,,public,proven
+GoalAdultAndChildTogether,0,Goal,0x0,,,public,proven
+GoalAffectionToCursor,0,Goal,0x0,,,public,proven
+GoalBattEyes,0,Goal,0x0,,,public,proven
+GoalBeOnLedge,0,Goal,0x0,,,public,proven
+GoalBondWithBuddy,0,Goal,0x0,,,public,proven
+GoalBringSpriteToSprite,0,Goal,0x0,,,public,proven
+GoalBringToyInShame,0,Goal,0x0,,,public,proven
+GoalBurySprite,0,Goal,0x0,,,public,proven
+GoalCarryPet,0,Goal,0x0,,,public,proven
+GoalCatFight,0,Goal,0x0,,,public,proven
+GoalCatNap,0,Goal,0x0,,,public,proven
+GoalChaseFlirt,0,Goal,0x0,,,public,proven
+GoalChaseSprite,0,Goal,0x0,,,public,proven
+GoalChewOnSprite,0,Goal,0x0,,,public,proven
+GoalCircleTogether,0,Goal,0x0,,,public,proven
+GoalClimbWall,0,Goal,0x0,,,public,proven
+GoalClothed,0,Goal,0x0,,,public,proven
+GoalComfortPet,0,Goal,0x0,,,public,proven
+GoalDealWithEnemy,0,Goal,0x0,,,public,proven
+GoalDefendMe,0,Goal,0x0,,,public,proven
+GoalDefendToy,0,Goal,0x0,,,public,proven
+GoalDescriptor,0,BehaviorDescriptor,0x0,,,public,proven
+GoalDigUpSprite,0,Goal,0x0,,,public,proven
+GoalEat,0,Goal,0x0,,,public,proven
+GoalEmotional,0,Goal,0x0,,,public,proven
+GoalEnterPetDoor,0,Goal,0x0,,,public,proven
+GoalExploreOceanWaves,0,Goal,0x0,,,public,proven
+GoalFierceInfant,0,Goal,0x0,,,public,proven
+GoalFollowSprite,0,Goal,0x0,,,public,proven
+GoalGiveGiftSolo,0,Goal,0x0,,,public,proven
+GoalGivingGiftsTogether,0,Goal,0x0,,,public,proven
+GoalGoToOpenFullscreenArea,0,Goal,0x0,,,public,proven
+GoalGoToSprite,0,Goal,0x0,,,public,proven
+GoalGravityGame,0,Goal,0x0,,,public,proven
+GoalGreetNewSpecies,0,Goal,0x0,,,public,proven
+GoalGreetPet,0,Goal,0x0,,,public,proven
+GoalGreetUser,0,Goal,0x0,,,public,proven
+GoalGroom,0,Goal,0x0,,,public,proven
+GoalGroomCapturedSprite,0,Goal,0x0,,,public,proven
+GoalGroomOther,0,Goal,0x0,,,public,proven
+GoalHairball,0,Goal,0x0,,,public,proven
+GoalHoardSprites,0,Goal,0x0,,,public,proven
+GoalHostPassThrough,0,Goal,0x0,,,public,proven
+GoalIdle,0,Goal,0x0,,,public,proven
+GoalIdleWithPet,0,Goal,0x0,,,public,proven
+GoalInBasket,0,Goal,0x0,,,public,proven
+GoalInsanity,0,Goal,0x0,,,public,proven
+GoalInvestigateSprite,0,Goal,0x0,,,public,proven
+GoalJumpThroughHoop,0,Goal,0x0,,,public,proven
+GoalKey,0,AssociationKey,0x0,,,public,proven
+GoalLickNoses,0,Goal,0x0,,,public,proven
+GoalLonely,0,Goal,0x0,,,public,proven
+GoalLookAroundAtToys,0,Goal,0x0,,,public,proven
+GoalLookAtLover,0,Goal,0x0,,,public,proven
+GoalLoveEyes,0,Goal,0x0,,,public,proven
+GoalLureMouse,0,Goal,0x0,,,public,proven
+GoalMarkTerritory,0,Goal,0x0,,,public,proven
+GoalMate,0,Goal,0x0,,,public,proven
+GoalMetascript,0,Goal,0x0,,,public,proven
+GoalMothering,0,Goal,0x0,,,public,proven
+GoalMotheringGroom,0,Goal,0x0,,,public,proven
+GoalMountSprite,0,Goal,0x0,,,public,proven
+GoalNaughty,0,Goal,0x0,,,public,proven
+GoalNesting,0,Goal,0x0,,,public,proven
+GoalNewbornWriggle,0,Goal,0x0,,,public,proven
+GoalNipAtPet,0,Goal,0x0,,,public,proven
+GoalNudged,0,Goal,0x0,,,public,proven
+GoalNurse,0,Goal,0x0,,,public,proven
+GoalPainted,0,Goal,0x0,,,public,proven
+GoalPause,0,Goal,0x0,,,public,proven
+GoalPlayFetch,0,Goal,0x0,,,public,proven
+GoalPlayWithSprite,0,Goal,0x0,,,public,proven
+GoalPostMating,0,Goal,0x0,,,public,proven
+GoalPropUsed,0,Goal,0x0,,,public,proven
+GoalPushWithNose,0,Goal,0x0,,,public,proven
+GoalPutToBed,0,Goal,0x0,,,public,proven
+GoalReactToSound,0,Goal,0x0,,,public,proven
+GoalReactToYesNo,0,Goal,0x0,,,public,proven
+GoalRequestToken,0,BehaviorToken,0x0,,,public,proven
+GoalRideOnSprite,0,Goal,0x0,,,public,proven
+GoalRollOnGround,0,Goal,0x0,,,public,proven
+GoalRunAround,0,Goal,0x0,,,public,proven
+GoalRunAwayFlirt,0,Goal,0x0,,,public,proven
+GoalRunAwayFromSprite,0,Goal,0x0,,,public,proven
+GoalScarePet,0,Goal,0x0,,,public,proven
+GoalSharpenClawsOnSprite,0,Goal,0x0,,,public,proven
+GoalShowOff,0,Goal,0x0,,,public,proven
+GoalSinkDrink,0,Goal,0x0,,,public,proven
+GoalSleep,0,Goal,0x0,,,public,proven
+GoalSleepTogether,0,Goal,0x0,,,public,proven
+GoalSleepWalk,0,Goal,0x0,,,public,proven
+GoalSniffPet,0,Goal,0x0,,,public,proven
+GoalSniffSprite,0,Goal,0x0,,,public,proven
+GoalSnubSprite,0,Goal,0x0,,,public,proven
+GoalSprayed,0,Goal,0x0,,,public,proven
+GoalSpraySprite,0,Goal,0x0,,,public,proven
+GoalSSBringProp,0,Goal,0x0,,,public,proven
+GoalSSIdle,0,Goal,0x0,,,public,proven
+GoalStalkAttackSprite,0,Goal,0x0,,,public,proven
+GoalStealToy,0,Goal,0x0,,,public,proven
+GoalSuckleSprite,0,Goal,0x0,,,public,proven
+GoalSunYourself,0,Goal,0x0,,,public,proven
+GoalSwitchSprite,0,Goal,0x0,,,public,proven
+GoalToken,0,BehaviorToken,0x0,,,public,proven
+GoalTossSpriteWithPet,0,Goal,0x0,,,public,proven
+GoalTrainTricks,0,Goal,0x0,,,public,proven
+GoalTugOnSprite,0,Goal,0x0,,,public,proven
+GoalVoiceBringSprite,0,Goal,0x0,,,public,proven
+GoalWatchClouds,0,Goal,0x0,,,public,proven
+GoalWatchObject,0,Goal,0x0,,,public,proven
+GoalWrestlePet,0,Goal,0x0,,,public,proven
+Host,0,XSmartObject,0x21c,virtual,0x4,public,proven
+ifstream,0,istream,0x0,,,public,guess: base or first field
+jpeg_decompress_struct,0,jpeg_common_struct,0x0,,,public,guess: base or first field
+Ledge,0,XSmartObject,0x0,,,public,proven
+Linez,0,XSpeciesInfo,0x0,,,public,proven
+LinezDict,0,"pfvector<class CachedEntry,char const *>",0x0,,,public,guess: base or first field
+LiveMatch,0,Match,0x0,,,public,proven
+LnzInfo,0,Linez,0x0,,,public,guess: base or first field
+LnzInfo::Internals::BreedStuff,0,"pfvector<class AlpoSprite *,char const *>",0x0,,,public,guess: base or first field
+LoadInfo,0,PetzInfo,0x0,,,public,guess: base or first field
+LooksChromosome,0,Chromosome,0x0,,,public,proven
+ManyMatch,0,Match,0x0,,,public,proven
+Match,0,XSmartObject,0x0,,,public,proven
+MaxiMatch,0,ManyMatch,0x0,,,public,proven
+MiceMatch,0,Match,0x0,,,public,proven
+MouseSprite,0,CharacterSprite,0x0,,,public,proven
+MouseSprite,1,StateMachine,0x3d08,,,public,proven
+myistrstream,0,istrstream,0x0,,,public,proven
+ofstream,0,ostream,0x0,,,public,guess: base or first field
+ostrstream,0,ostream,0x0,,,public,proven
+PetSprite,0,CharacterSprite,0x0,,,public,proven
+PetSprite,1,StateMachine,0x3d08,,,public,proven
+PetzApp,0,pfvector_safe<class WMTimerClient *>,0x0,,,public,guess: base or first field
+PetzApp::CommandList,0,pfvector_base<class ShellRequest>,0x0,,,public,guess: base or first field
+PetzExtraDownloadInfo,0,"pfvector<struct PetzExtraDownloadInfo::ExtraInfo,char const *>",0x0,,,public,guess: base or first field
+PetzFindFiles,0,FindFiles,0x0,,,public,proven
+PetzInfo,0,PetzInfoPODandThumb,0x0,,,public,proven
+PetzInfo,1,XSmartObject,0x1408,,,public,proven
+PetzInfoPODandThumb,0,PetzInfoPOD,0x0,,,public,proven
+PetzMatch,0,Match,0x0,,,public,proven
+PetzText,0,mystring,0x0,,,public,guess: base or first field
+"pfarray<class ClothingSpec,17>",0,pfvector_base<class ClothingSpec>,0x0,,,public,guess: base or first field
+"pfarray<class mystring,2>",0,mystring,0x0,,,public,guess: base or first field
+"pfarray<class pfvector<char,char const *>,8>",0,"pfvector<char,char const *>",0x0,,,public,guess: base or first field
+"pfarray<class pfvector<int,char const *>,8>",0,"pfvector<int,char const *>",0x0,,,public,guess: base or first field
+"pfarray<class pfvector<short,char const *>,8>",0,"pfvector<short,char const *>",0x0,,,public,guess: base or first field
+"pfarray<class TextureInfo,512>",0,TextureInfo,0x0,,,public,guess: base or first field
+Plan,0,XDownloadBase,0x0,,,public,proven
+PlanActNeglected,0,Plan,0x0,,,public,proven
+PlanAdoptionKitFaceoff,0,Plan,0x0,,,public,proven
+PlanAffectionToCursor,0,Plan,0x0,,,public,proven
+PlanAmbushPet,0,Plan,0x0,,,public,proven
+PlanBattEyes,0,Plan,0x0,,,public,proven
+PlanBeOnLedge,0,Plan,0x0,,,public,proven
+PlanBounceOffShelf,0,Plan,0x0,,,public,proven
+PlanBringSpriteToSprite,0,Plan,0x0,,,public,proven
+PlanBringToyInShame,0,Plan,0x0,,,public,proven
+PlanCaptureSprite,0,Plan,0x0,,,public,proven
+PlanCarryPet,0,Plan,0x0,,,public,proven
+PlanCatFight,0,Plan,0x0,,,public,proven
+PlanCatMoment,0,Plan,0x0,,,public,proven
+PlanCatNap,0,Plan,0x0,,,public,proven
+PlanChaseFlirt,0,Plan,0x0,,,public,proven
+PlanChaseSprite,0,Plan,0x0,,,public,proven
+PlanChewOnSprite,0,Plan,0x0,,,public,proven
+PlanCircleTogether,0,Plan,0x0,,,public,proven
+PlanClimbWall,0,Plan,0x0,,,public,proven
+PlanComfortPet,0,Plan,0x0,,,public,proven
+PlanDefendMe,0,Plan,0x0,,,public,proven
+PlanDefendToy,0,Plan,0x0,,,public,proven
+PlanDig,0,Plan,0x0,,,public,proven
+PlanDropZone,0,Plan,0x0,,,public,proven
+PlanEatCapturedSprite,0,Plan,0x0,,,public,proven
+PlanEatDrinkFromBowl,0,Plan,0x0,,,public,proven
+PlanEmotional,0,Plan,0x0,,,public,proven
+PlanEnterPetDoor,0,Plan,0x0,,,public,proven
+PlanExploreOceanWaves,0,Plan,0x0,,,public,proven
+PlanFierceInfant,0,Plan,0x0,,,public,proven
+PlanFollowSprite,0,Plan,0x0,,,public,proven
+PlanGetFaceToFace,0,Plan,0x0,,,public,proven
+PlanGivingGifts,0,Plan,0x0,,,public,proven
+PlanGoToOpenArea,0,Plan,0x0,,,public,proven
+PlanGoToOpenFullscreenArea,0,Plan,0x0,,,public,proven
+PlanGoToSprite,0,Plan,0x0,,,public,proven
+PlanGroomCapturedSprite,0,Plan,0x0,,,public,proven
+PlanGuardSprites,0,Plan,0x0,,,public,proven
+PlanHairball,0,Plan,0x0,,,public,proven
+PlanHideBehindSprite,0,Plan,0x0,,,public,proven
+PlanHoardSprites,0,Plan,0x0,,,public,proven
+PlanInBasket,0,Plan,0x0,,,public,proven
+PlanInsanity,0,Plan,0x0,,,public,proven
+PlanInvestigateSprite,0,Plan,0x0,,,public,proven
+PlanJumpThroughHoop,0,Plan,0x0,,,public,proven
+PlanJumpToCeiling,0,Plan,0x0,,,public,proven
+PlanLeanOnLedge,0,Plan,0x0,,,public,proven
+PlanLonely,0,Plan,0x0,,,public,proven
+PlanLookAroundAtToys,0,Plan,0x0,,,public,proven
+PlanLookAtLover,0,Plan,0x0,,,public,proven
+PlanLureMouse,0,Plan,0x0,,,public,proven
+PlanMaltoscript,0,Plan,0x0,,,public,proven
+PlanMarkTerritory,0,Plan,0x0,,,public,proven
+PlanMate,0,Plan,0x0,,,public,proven
+PlanMetascript,0,Plan,0x0,,,public,proven
+PlanMothering,0,Plan,0x0,,,public,proven
+PlanMountSprite,0,Plan,0x0,,,public,proven
+PlanNaughtyHideAllToys,0,Plan,0x0,,,public,proven
+PlanNaughtyMakeAMess,0,Plan,0x0,,,public,proven
+PlanNaughtyMetascript,0,Plan,0x0,,,public,proven
+PlanNewbornCrawl,0,Plan,0x0,,,public,proven
+PlanNipAtPet,0,Plan,0x0,,,public,proven
+PlanNudged,0,Plan,0x0,,,public,proven
+PlanNurse,0,Plan,0x0,,,public,proven
+PlanPainted,0,Plan,0x0,,,public,proven
+PlanPickUpSprite,0,Plan,0x0,,,public,proven
+PlanPlayFetch,0,Plan,0x0,,,public,proven
+PlanPlayWithCapturedSprite,0,Plan,0x0,,,public,proven
+PlanPostMating,0,Plan,0x0,,,public,proven
+PlanPotatoBug,0,Plan,0x0,,,public,proven
+PlanPushWithNose,0,Plan,0x0,,,public,proven
+PlanPutToBed,0,Plan,0x0,,,public,proven
+PlanReactToSound,0,Plan,0x0,,,public,proven
+PlanRideOnSprite,0,Plan,0x0,,,public,proven
+PlanRollOnGround,0,Plan,0x0,,,public,proven
+PlanRunAround,0,Plan,0x0,,,public,proven
+PlanRunAwayFlirt,0,Plan,0x0,,,public,proven
+PlanRunAwayFromSprite,0,Plan,0x0,,,public,proven
+PlanScarePet,0,Plan,0x0,,,public,proven
+PlanSharpenClawsOnSprite,0,Plan,0x0,,,public,proven
+PlanSinkDrink,0,Plan,0x0,,,public,proven
+PlanSleepOnSprite,0,Plan,0x0,,,public,proven
+PlanSleepTogether,0,Plan,0x0,,,public,proven
+PlanSleepWalk,0,Plan,0x0,,,public,proven
+PlanSnagHangFromSprite,0,Plan,0x0,,,public,proven
+PlanSniffPet,0,Plan,0x0,,,public,proven
+PlanSniffSprite,0,Plan,0x0,,,public,proven
+PlanSnubSprite,0,Plan,0x0,,,public,proven
+PlanSnubSpriteFinicky,0,Plan,0x0,,,public,proven
+PlanSprayed,0,Plan,0x0,,,public,proven
+PlanSpraySprite,0,Plan,0x0,,,public,proven
+PlanSSBringProp,0,Plan,0x0,,,public,proven
+PlanSSIdle,0,Plan,0x0,,,public,proven
+PlanStalkAttackSprite,0,Plan,0x0,,,public,proven
+PlanStealToy,0,Plan,0x0,,,public,proven
+PlanSuckleSprite,0,Plan,0x0,,,public,proven
+PlanSunYourself,0,Plan,0x0,,,public,proven
+PlanSwatSprite,0,Plan,0x0,,,public,proven
+PlanSwitchSprite,0,Plan,0x0,,,public,proven
+PlanToken,0,BehaviorToken,0x0,,,public,proven
+PlanTossSpriteWithPet,0,Plan,0x0,,,public,proven
+PlanTrickBounceOnSprite,0,Plan,0x0,,,public,proven
+PlanTrickFetchSprite,0,Plan,0x0,,,public,proven
+PlanTrickPerformLeftOrRight,0,Plan,0x0,,,public,proven
+PlanTrickPerformMetascript,0,Plan,0x0,,,public,proven
+PlanTrickPreWait,0,Plan,0x0,,,public,proven
+PlanTrickSlideOnWall,0,Plan,0x0,,,public,proven
+PlanTrickToyBalance,0,Plan,0x0,,,public,proven
+PlanTugOnSprite,0,Plan,0x0,,,public,proven
+PlanWantAttention,0,Plan,0x0,,,public,proven
+PlanWatchClouds,0,Plan,0x0,,,public,proven
+PlanWrestlePet,0,Plan,0x0,,,public,proven
+ScriptSprite,0,XSprite,0x0,,,public,proven
+Sprite_Adpt,0,AlpoSprite,0x0,,,public,proven
+Sprite_Ball,0,ToySprite,0x0,,,public,proven
+Sprite_Balloon,0,ToySprite,0x0,,,public,proven
+Sprite_Balloon,1,BalloonInterface,0x3c70,,,public,proven
+Sprite_Bask,0,ToySprite,0x0,,,public,proven
+Sprite_Bone,0,ToySprite3D,0x0,,,public,proven
+Sprite_Bowl,0,ToySprite,0x0,,,public,proven
+Sprite_Brus,0,ToySprite,0x0,,,public,proven
+Sprite_Bttl,0,ToySprite,0x0,,,public,proven
+Sprite_Cabn,0,AlpoSprite,0x0,,,public,proven
+Sprite_Case,0,AlpoSprite,0x0,,,public,proven
+Sprite_CClo,0,AlpoSprite,0x0,,,public,proven
+Sprite_Chew,0,ToySprite,0x0,,,public,proven
+Sprite_Cloc,0,ToySprite,0x0,,,public,proven
+Sprite_Clot_Flat,0,Clot,0x0,,,public,proven
+Sprite_Clot_Flat,1,ToySprite,0x20,,,public,proven
+Sprite_Clot_More,0,Clot,0x0,,,public,proven
+Sprite_Clot_More,1,ToySprite3D,0x20,,,public,proven
+Sprite_Crab,0,ToySprite,0x0,,,public,proven
+Sprite_Crpt,0,ToySprite,0x0,,,public,proven
+Sprite_Crpt,1,CFloatCarpet,0x3c70,,,public,proven
+Sprite_Crum,0,ToySprite,0x0,,,public,proven
+Sprite_Danc,0,ToySprite,0x0,,,public,proven
+Sprite_Dirt,0,ToySprite3D,0x0,,,public,proven
+Sprite_Door,0,AlpoSprite,0x0,,,public,proven
+Sprite_FBug,0,ToySprite,0x0,,,public,proven
+Sprite_Food,0,ToySprite,0x0,,,public,proven
+Sprite_Foot,0,AlpoSprite,0x0,,,public,proven
+Sprite_Fthr,0,ToySprite,0x0,,,public,proven
+Sprite_Hart,0,AlpoSprite,0x0,,,public,proven
+Sprite_Hole,0,ToySprite,0x0,,,public,proven
+Sprite_Hoop,0,ToySprite,0x0,,,public,proven
+Sprite_HotC,0,ToySprite,0x0,,,public,proven
+Sprite_HotC,1,SpriteDrinkable,0x3c70,,,public,proven
+Sprite_Lair,0,AlpoSprite,0x0,,,public,proven
+Sprite_Milk,0,ToySprite3D,0x0,,,public,proven
+Sprite_Mist,0,ToySprite,0x0,,,public,proven
+Sprite_PBru,0,ToySprite,0x0,,,public,proven
+Sprite_PCan,0,ToySprite,0x0,,,public,proven
+Sprite_Pict,0,ToySprite,0x0,,,public,proven
+Sprite_Pill,0,ToySprite,0x0,,,public,proven
+Sprite_PLid,0,ToySprite,0x0,,,public,proven
+Sprite_Post,0,ToySprite,0x0,,,public,proven
+Sprite_PPom,0,ToySprite,0x0,,,public,proven
+Sprite_Pres,0,ToySprite,0x0,,,public,proven
+Sprite_Prop,0,AlpoSprite,0x0,,,public,proven
+Sprite_SBox,0,ToySprite,0x0,,,public,proven
+Sprite_Seed,0,ToySprite,0x0,,,public,proven
+Sprite_Shel,0,ToySprite,0x0,,,public,proven
+Sprite_Spra,0,ToySprite,0x0,,,public,proven
+Sprite_Stic,0,ToySprite3D,0x0,,,public,proven
+Sprite_Stol,0,ToySprite,0x0,,,public,proven
+Sprite_TBox,0,ToySprite,0x0,,,public,proven
+Sprite_TClo,0,AlpoSprite,0x0,,,public,proven
+Sprite_Toss,0,ToySprite,0x0,,,public,proven
+Sprite_Trea,0,ToySprite,0x0,,,public,proven
+Sprite_Tugs,0,ToySprite3D,0x0,,,public,proven
+Sprite_Util,0,AlpoSprite,0x0,,,public,proven
+Sprite_WCan,0,ToySprite,0x0,,,public,proven
+SpriteChromosome,0,Chromosome,0x0,,,public,proven
+SpriteDescriptor,0,BehaviorDescriptor,0x0,,,public,proven
+SpriteKey,0,AssociationKey,0x0,,,public,proven
+Stack,0,DebugStackInfo,0x4,,,public,proven
+State,0,XDownloadBase,0x0,,,public,proven
+StateAfterPetting,0,State,0x0,,,public,proven
+StateBeOnLedge,0,State,0x0,,,public,proven
+StateBlendDock,0,State,0x0,,,public,proven
+StateBounceContactDock,0,State,0x0,,,public,proven
+StateBounceDock,0,State,0x0,,,public,proven
+StateBounceToRotation,0,State,0x0,,,public,proven
+StateCarryPetDock,0,State,0x0,,,public,proven
+StateCatFightee,0,State,0x0,,,public,proven
+StateCatFightEnd,0,State,0x0,,,public,proven
+StateCatFighter,0,State,0x0,,,public,proven
+StateCatJumpToCeiling,0,State,0x0,,,public,proven
+StateCatMoment,0,State,0x0,,,public,proven
+StateCatStalking,0,State,0x0,,,public,proven
+StateConceive,0,State,0x0,,,public,proven
+StateContactee,0,State,0x0,,,public,proven
+StateCrawlAlongCeiling,0,State,0x0,,,public,proven
+StateCrawlUpEdge,0,State,0x0,,,public,proven
+StateDropped,0,State,0x0,,,public,proven
+StateDroppedInBasket,0,State,0x0,,,public,proven
+StateDroppedOntoLedge,0,State,0x0,,,public,proven
+StateDropSprite,0,State,0x0,,,public,proven
+StateEatCapturedSprite,0,State,0x0,,,public,proven
+StateEatDrinkFromBowl,0,State,0x0,,,public,proven
+StateEatFromHand,0,State,0x0,,,public,proven
+StateEndPeekFromBasket,0,State,0x0,,,public,proven
+StateEnterPetDoor,0,State,0x0,,,public,proven
+StateExitPetDoor,0,State,0x0,,,public,proven
+StateFailSafeState,0,State,0x0,,,public,proven
+StateGimmeSpace,0,State,0x0,,,public,proven
+StateHeld,0,State,0x0,,,public,proven
+StateJumpIntoBasket,0,State,0x0,,,public,proven
+StateJumpOnAndRideSprite,0,State,0x0,,,public,proven
+StateJumpOutOfBasket,0,State,0x0,,,public,proven
+StateJumpToEdge,0,State,0x0,,,public,proven
+StateJumpToLedge,0,State,0x0,,,public,proven
+StateLeanOnLedge,0,State,0x0,,,public,proven
+StateLocomote,0,State,0x0,,,public,proven
+StateLookAroundAtToys,0,State,0x0,,,public,proven
+StateMaltoscript,0,State,0x0,,,public,proven
+StateMayEndPetting,0,State,0x0,,,public,proven
+StateMayEndSwatting,0,State,0x0,,,public,proven
+StateMetascript,0,State,0x0,,,public,proven
+StateMounter,0,State,0x0,,,public,proven
+StateNewbornCrawl,0,State,0x0,,,public,proven
+StateNippee,0,State,0x0,,,public,proven
+StateNipper,0,State,0x0,,,public,proven
+StateNipToWrestle,0,State,0x0,,,public,proven
+StatePainted,0,State,0x0,,,public,proven
+StatePeekFromBasket,0,State,0x0,,,public,proven
+StatePerformLocomote,0,State,0x0,,,public,proven
+StatePetting,0,State,0x0,,,public,proven
+StatePickUpSprite,0,State,0x0,,,public,proven
+StatePotatoBug,0,State,0x0,,,public,proven
+StatePouncing,0,State,0x0,,,public,proven
+StatePreExitPetDoor,0,State,0x0,,,public,proven
+StatePrepareForJump,0,State,0x0,,,public,proven
+StatePreStalking,0,State,0x0,,,public,proven
+StateRegrabSprite,0,State,0x0,,,public,proven
+StateSkidorJumpDock,0,State,0x0,,,public,proven
+StateSleepWalk,0,State,0x0,,,public,proven
+StateSnagHanging,0,State,0x0,,,public,proven
+StateSnagPouncing,0,State,0x0,,,public,proven
+StateSniffer,0,State,0x0,,,public,proven
+StateSpinOnAFoot,0,State,0x0,,,public,proven
+StateSprayed,0,State,0x0,,,public,proven
+StateStealToyAttempt,0,State,0x0,,,public,proven
+StateSucklingOnBack,0,State,0x0,,,public,proven
+StateSucklingStand,0,State,0x0,,,public,proven
+StateSwatting,0,State,0x0,,,public,proven
+StateThrowSprite,0,State,0x0,,,public,proven
+StateTossee,0,State,0x0,,,public,proven
+StateTosseeCatch,0,State,0x0,,,public,proven
+StateTosser,0,State,0x0,,,public,proven
+StateTripAndSkid,0,State,0x0,,,public,proven
+StateTugEnd,0,State,0x0,,,public,proven
+StateTuggee,0,State,0x0,,,public,proven
+StateTugger,0,State,0x0,,,public,proven
+StateTuggingToSnagging,0,State,0x0,,,public,proven
+StateUpsetPetting,0,State,0x0,,,public,proven
+StateUserTugToyTugging,0,State,0x0,,,public,proven
+StateWaitBehindPetDoor,0,State,0x0,,,public,proven
+StateWaitBelowHorizon,0,State,0x0,,,public,proven
+StateWrestlee,0,State,0x0,,,public,proven
+StateWrestler,0,State,0x0,,,public,proven
+StateWrestleSwitch,0,State,0x0,,,public,proven
+TaggedCommentInfo,0,CommentInfo,0x0,,,public,proven
+Thunk_WMTimerClient,0,WMTimerClient,0x0,,,public,proven
+Thunk_XPolyRegionQuerry,0,XPolyRegionQuerry,0x0,,,public,proven
+ToySprite,0,AlpoSprite,0x0,,,public,proven
+ToySprite3D,0,ToySprite,0x0,,,public,proven
+ToyzMatch,0,Match,0x0,,,public,proven
+TransitionArea,0,DownloadArea,0x0,,,public,proven
+UserAreaFindFiles,0,FindFiles,0x0,,,public,proven
+VeterinaryHistory,0,"pfvector<class VeterinaryInfo *,char const *>",0x0,,,public,guess: base or first field
+VoicePhraseHistory,0,pfvector_base<class VoicePhraseToken>,0x0,,,public,guess: base or first field
+XBallGroup,0,XMemory,0x0,,,public,proven
+XBallGroup,1,XDLink,0x20,,,public,proven
+XBallGroupMaster,0,XBallGroup,0x0,,,public,guess: base or first field
+XBallz,0,XBallzDataBase,0x0,,,public,proven
+XBallzData,0,XDLink,0x0,,,public,proven
+XBallzDataBase,0,XBallzData,0x0,,,public,proven
+XBallzDataBase,1,XRefCountSmartObject,0x168,,,public,proven
+XBallzQuick,0,XBallzDataBase,0x0,,,public,proven
+XDrawPort,0,XAbstractDraw,0x0,,,public,proven
+XIntRotation,0,"XTVector3<long,long>",0x0,,,public,guess: base or first field
+XLibraryListLarge,0,XLibraryList,0x0,,,public,proven
+XLibraryListSmall,0,XLibraryList,0x0,,,public,proven
+XLibraryListSmall,1,XDLink,0x4,,,public,proven
+XLibraryListSmall,2,DebugInfo,0x10,,,public,proven
+XPhenotype::AncestorList,0,XRefCountSmartObject,0x0,,,public,proven
+XRefCountSmartObject,0,XSmartObject,0x0,,,public,proven
+XRegion,0,"pfvector_unsafe<struct XTRect<int,long> >",0x0,,,public,guess: base or first field
+XSex,0,Linez,0x0,,,public,proven
+XSmartObject,0,XDLink,0x0,,,public,proven
+XSound,0,XDownload,0x0,,,public,proven
+XSound::XSoundManager,0,CDxSound,0x0,,,public,proven
+XSoundFX,0,XMemory,0x0,,,public,guess: base or first field
+XSprite,0,XSound,0x0,,,public,proven
+XSprite,1,XSmartObject,0x1cc,virtual,0x130,public,proven
+XTexture,0,XAbstractDraw,0x0,,,public,proven
+XTexture,1,XTextureSpec,0x4,,,public,proven
+XTexture::XTiled,0,XRefCountSmartObject,0x0,,,public,proven
+XTexture::XTiled,1,XTextureSpec,0x10,,,public,proven
+XTRefCountSmartPtr<class XBallz *>,0,XTSmartPtr<class XBallz *>,0x0,,,public,proven
+XTRefCountSmartPtr<class XBallzDataBase *>,0,XTSmartPtr<class XBallzDataBase *>,0x0,,,public,proven
+XTRefCountSmartPtr<class XTexture::XTiled *>,0,XTSmartPtr<class XTexture::XTiled *>,0x0,,,public,proven
+XTRefCountSmartPtr<struct XPhenotype::AncestorList *>,0,XTSmartPtr<struct XPhenotype::AncestorList *>,0x0,,,public,proven
+XTSmartPtr<class AlpoSprite *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class Area *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class CharacterSprite *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class Host *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class Ledge *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class MouseSprite *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class PetSprite *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class PetzInfo *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class ScriptSprite *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class Sprite_Adpt *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class Sprite_Case *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class Sprite_Dirt *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class Sprite_Pict *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class Sprite_Prop *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class Sprite_Util *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class XBallz *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class XBallzDataBase *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class XSprite *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<class XTexture::XTiled *>,0,XDLink,0x0,,,public,proven
+XTSmartPtr<struct XPhenotype::AncestorList *>,0,XDLink,0x0,,,public,proven

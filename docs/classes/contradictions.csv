@@ -1,0 +1,4 @@
+class,offset,about,machine_code,petz_re,file
+CharacterSprite,0x3d64,reaches beyond itself,"15636 bytes, but as a derived class: ?DetachSprites@CharacterSprite@@UAEXHH@Z ?EnterBackyard@CharacterSprite@@UAEXXZ ?ProjectPointGivenRotation@CharacterSprite@@UAE?AU?$XTPoint@H@@U2@H0_N@Z",,
+GoalSleep,0x16c,note beyond the end,the class has 44 bytes,"dog, trait 1 >= 70, crand(100) < 30",goalsolo2.md
+ScriptSprite,0x3b68,reaches beyond itself,"13372 bytes, but as a derived class: ?DoLocationClipping@ScriptSprite@@UAEXPAU?$XTRect@HJ@@@Z",,

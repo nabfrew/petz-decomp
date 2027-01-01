@@ -1,0 +1,111 @@
+// Pointers that become zero when the thing they point to dies: rings of links. Names of classes and
+// functions true, of fields guessed.
+#ifndef XDLINK_H
+#define XDLINK_H
+
+// A check that is switched off, as PFVECTOR_CHECK in PfVector.h: no code, 11 nodes for the inliner. Guessed: that
+// it is one, the name, what is checked. Proven: XDLink::Detach costs 90 or 91, has 5 lines and no local variable.
+#define XDLINK_DEBUG 0
+#define XDLINK_CHECK(condition) if (XDLINK_DEBUG && !(condition)) DebugBreak()
+
+class XDLink {
+public:
+	XDLink() { m_next = m_previous = this; }
+	XDLink(const XDLink &) { m_next = m_previous = this; }	// a copy is linked to nothing
+	virtual void Detach()
+	{
+		if (m_next == this) return;
+		XDLINK_CHECK(m_next);
+		m_next->m_previous = m_previous;
+		m_previous->m_next = m_next;
+		m_previous = this; m_next = this;
+	}
+	virtual void AttachTo(XDLink &other)
+	{
+		if (m_next != this) Detach();
+		m_next = other.m_next;
+		m_next->m_previous = this;
+		m_previous = &other;
+		other.m_next = this;
+	}
+	virtual ~XDLink() { if (IsLinked()) XDLink::Detach(); }
+
+	bool IsLinked() const { return m_next != this; }
+	XDLink *GetNext() const { return m_next; }
+	XDLink *GetPrevious() const { return m_previous; }
+	void SetNext(XDLink *p) { m_next = p; }
+	void SetPrevious(XDLink *p) { m_previous = p; }
+
+protected:
+	// guessed name
+	void Unlink()
+	{
+		if (m_next != this) {
+			m_next->m_previous = m_previous;
+			m_previous->m_next = m_next;
+			m_next = m_previous = this;
+		}
+	}
+
+	XDLink *m_next;		// 0x4
+	XDLink *m_previous;	// 0x8
+};
+
+class XSmartObject : public XDLink {
+public:
+	virtual ~XSmartObject()
+	{
+		while (m_next != this)
+			m_next->Detach();
+	}
+};
+
+template <class T> class XTSmartPtr : public XDLink {
+public:
+	XTSmartPtr() : m_pointer(0) {}
+	XTSmartPtr(T p) : m_pointer(0) { *this = p; }
+	XTSmartPtr(const XTSmartPtr &other) : m_pointer(0) { *this = other.m_pointer; }
+	virtual ~XTSmartPtr() {}
+	virtual void Detach()
+	{
+		Unlink();
+		_parentDied();
+		m_pointer = 0;
+	}
+	virtual void _parentDied() {}
+	// How dear this and XDLink::Detach are decides where the compiler takes them apart and where it calls
+	// them: see "The inliner" in docs/compiler_habits.md before changing a word here.
+	T operator=(T p)
+	{
+		T old = m_pointer;
+		if (p == old) return p;
+		if (IsLinked())
+			XDLink::Detach();
+		m_pointer = p;
+		if (p)
+			AttachTo(*p);
+		return p;
+	}
+	XTSmartPtr &operator=(const XTSmartPtr &other)
+	{
+		*this = other.m_pointer;
+		return *this;
+	}
+	bool operator==(T const p) const { return m_pointer == p; }
+	operator T() const { return m_pointer; }
+	T operator->() const { return m_pointer; }
+
+protected:
+	T m_pointer;		// 0xc
+};
+
+// Guessed name and form. Proven by ~PetzInfo, FixUpVersionIIPetz and ~PetSprite: the delete of a smart pointer stands
+// in an inline function of its own that tests it first. The pointer becomes zero by itself. Not a member: ~PetSprite
+// does not match then.
+template <class T> inline void DeleteObject(XTSmartPtr<T> &p)
+{
+	if (p)
+		delete p;
+}
+
+#endif
