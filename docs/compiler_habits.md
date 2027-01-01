@@ -76,6 +76,10 @@ Changes nothing: order of definition, number of functions in the file, `/Zi`, `/
 **A manipulator in a chain** (`in >> x >> commaOptional`): it stands inside the small `operator>>` and so gets only a share, while a plain call beside it has all that is left. So one is called and a dearer one next to it is in place. A long function with many of them shows by where they change over how many small inline calls are still to come. [P: `Linez::ReallyLoadLinezFile`, 41 places]
 **Each `[]` on a `pfarray` is such a small call**, so look for arrays behind the place before looking for accessors. [P: `MouseSprite::NewState`, `PetSprite::NewState` and `DoMouseDangling` match only with `m_fudgers` as `pfarray` and the assignment to `m_3358` in one more inline function; then not two calls more may stand in `NewState`.]
 
+**Counting missing small calls by place.** Put n empty inline calls at one place at a time (trial copies only) and score by the calls that differ, not by lines: fewer lines with the wrong calls mislead. The place where they help is where to look; in `StateBeOnLedge::Execute` it is between the block of `isLeaving` and the first list. [F]
+
+**The layout of a class from its compiler-made destructor needs a second witness.** Such a destructor hangs on the fields alone, so all layouts can be searched, but one that gives all bytes can still be wrong: of 178 for `ActivitiesType` one did, and the constructor of `PetSprite` refuted it. The second witness is the exception table: each member with a destructor has its own entry there, with its class and its place (`tools/disasm.py NAME`, "exception part"). Whether a destructor was written or made by the compiler is in `docs/map/functions.csv`: `record` or `made`. [P]
+
 **Plain arrays tried as `pfarray`, one at a time over all functions** (2027-01-01, matched and parked; "noise": only what turns with any further template in a header, `BehaviorChromosome()`, `start_pass_1_quant`, and some lines of `GoalRunAwayFromSprite::Filter`, `GoalHairball::Filter` and `DefineVocabulary`):
 
 | field | gained | lost | |

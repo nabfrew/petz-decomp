@@ -350,8 +350,8 @@ bool PetzInfo::SaveAPet(const char *file, const LoadInfo &loadInfo, PetzInfo &pe
 	bool isSaved = false;
 	XDib *picture = pet.m_picture, *youngPicture = picture;
 	pet.m_picture = 0;
-	info.m_version = VERSION_3;
 	try {
+		info.m_version = VERSION_3;
 		if (pet.m_5bbf4) {
 			youngPicture = pet.m_5bbf4->m_picture;
 			pet.m_5bbf4->m_picture = 0;
@@ -457,6 +457,10 @@ void PetzInfo::FixUpGuids(LoadInfo &info, PetzInfo *pet, long &time, pfvector<lo
 	}
 }
 
+// Guessed names and place. That asking for the watcher and calling it stand in functions is shown by LoadAdoptedPets,
+// where the exe calls Unlock itself.
+static inline void LockPets() { if (DirSpyTask::g_MonitorPetDir) DirSpyTask::g_MonitorPetDir->Lock(); }
+static inline void UnlockPets() { if (DirSpyTask::g_MonitorPetDir) DirSpyTask::g_MonitorPetDir->Unlock(true); }
 void PetzInfo::LoadAdoptedPets()
 {
 	FindFiles files;
@@ -472,16 +476,18 @@ void PetzInfo::LoadAdoptedPets()
 		PetzInfo *pet = new PetzInfo;
 		long time;
 		if (LoadAnAdoptedPet(path, info, *pet, &time, false)) {
-			int index = SessionIDtoIndex(info.m_id);
-			if (index < s_AdoptedPetLoadInfo.GetSize()) {
-				LARGE_INTEGER counter;
-				QueryPerformanceCounter(&counter);
-				if (time < times[index]) {
-					s_AdoptedPetLoadInfo[index].m_id = -1;
-					s_AdoptedPetPetzInfo[index]->m_9bc = counter.LowPart;
-				} else {
-					info.m_id = -1;
-					pet->m_9bc = counter.LowPart;
+			for (int j = 0; j < s_AdoptedPetLoadInfo.GetSize(); j++) {
+				if (info.m_id == s_AdoptedPetLoadInfo[j].m_id) {
+					LARGE_INTEGER counter;
+					QueryPerformanceCounter(&counter);
+					if (time < times[j]) {
+						s_AdoptedPetLoadInfo[j].m_id = -1;
+						s_AdoptedPetPetzInfo[j]->m_9bc = counter.LowPart;
+					} else {
+						info.m_id = -1;
+						pet->m_9bc = counter.LowPart;
+					}
+					break;
 				}
 			}
 			FixUpGuids(info, pet, time, times);
@@ -502,7 +508,7 @@ void PetzInfo::LoadAdoptedPets()
 				pet->m_5bbf4->m_isDependent = true;
 				FixUpGuids(young, pet->m_5bbf4, time, times);
 				s_AdoptedPetLoadInfo.Append(young);
-				s_AdoptedPetPetzInfo.AppendAllocate() = pet->m_5bbf4;
+				s_AdoptedPetPetzInfo.Append(pet->m_5bbf4);
 				times.Append(time);
 			}
 		}
@@ -511,11 +517,9 @@ void PetzInfo::LoadAdoptedPets()
 		if (s_AdoptedPetLoadInfo[i].m_id == -1) {
 			s_AdoptedPetLoadInfo[i].m_id = GetNewSessionID(3000);
 			if (!s_AdoptedPetPetzInfo[i]->m_isDependent && !s_AdoptedPetPetzInfo[i]->m_5bc04) {
-				if (DirSpyTask::g_MonitorPetDir)
-					DirSpyTask::g_MonitorPetDir->Lock();
+				LockPets();
 				SaveAnAdoptedPet(s_AdoptedPetLoadInfo[i], *s_AdoptedPetPetzInfo[i], true);
-				if (DirSpyTask::g_MonitorPetDir)
-					DirSpyTask::g_MonitorPetDir->Unlock(true);
+				UnlockPets();
 			}
 		}
 		if (DaysBetween(s_AdoptedPetPetzInfo[i]->m_0030, s_AdoptedPetPetzInfo[i]->m_0034) > 0

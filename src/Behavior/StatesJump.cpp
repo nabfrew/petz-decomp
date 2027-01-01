@@ -17,13 +17,6 @@
 #include "Ledge.h"
 #include "Sprite_Case.h"
 
-// guessed name: with its feet to where it can jump down
-static inline void AlignToJumpDown(PetSprite &pet, XTPoint<int> &p)
-{
-	if (pet.ComputeJumpDownPoint(p))
-		pet.PushScriptElements(VERB_ALIGN_FUDGE_BALL_TO_PT_SETUP, 0, pet.GetSpriteRotation1(&pet), VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)6), p.x, p.y, VERB_END);
-}
-
 StatePrepareForJump::StatePrepareForJump() : State(0x2b, 'DEF ')
 {
 }
@@ -327,7 +320,7 @@ void StateBeOnLedge::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 			active->m_38 = 100;
 		pet.m_4b98 = false;
 		pet.m_4b99 = false;
-		pet.m_4b9a = pet.m_activities.m_onLedge->m_bounds.right - pet.m_activities.m_onLedge->m_bounds.left < 50;
+		pet.m_4b9a = pet.m_activities.m_onLedge->GetRect().right - pet.m_activities.m_onLedge->GetRect().left < 50;
 		pet.m_4b7c = false;
 		pet.m_internals.m_009c = true;
 		pet.m_4b9c = pet.GetSpriteRotation1(&pet) > 0 ? 64 : -64;
@@ -340,10 +333,9 @@ void StateBeOnLedge::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 	}
 	if (isLeaving) {
 		pet.m_4bb0 = 0;
-		if (pet.m_otherLedge) {
+		if (pet.m_otherLedge)
 			pet.m_otherLedge->m_2c--;
-			pet.m_otherLedge = 0;
-		}
+		pet.m_otherLedge = 0;
 		pet.StopAnySocialDiversion();
 		return;
 	}
@@ -354,9 +346,10 @@ void StateBeOnLedge::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 	XTPoint<int> p;
 	if (pet.PopScript(&result))
 		return;
-	pet.GetDrawPoint();
-	const XTRect<int, long> &rect = pet.GetDrawRect();
-	int off = rect.bottom - pet.m_activities.m_onLedge->m_bounds.top - 20;
+	XTPoint<int> here = pet.GetDrawPoint();
+	int feet = pet.GetDrawRect().bottom;
+	int top = pet.m_activities.m_onLedge->GetRect().top;
+	int off = feet - top - 20;
 	if (!pet.m_4b98 && Abs(off) > 5) {
 		XTRect<int, long> r = pet.GetSpriteDrawRect1(&pet);
 		if (off < 20) {
@@ -391,9 +384,9 @@ void StateBeOnLedge::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 			isSitting = pet.GetNeutral() == pet.MapFromUNeutral((UNeutral)8);
 			XTPoint<int> ball = pet.GetBallPointAfterSimulation(pet.MapFromUBall((UBall)4), isSitting ? -1 : pet.MapFromUAction((UAction)0x44), pet.MapFromUAction((UAction)4), pet.GetSpriteRotation1(&pet), pet.m_4b80, -1);
 			if (pet.m_4b9c > 0)
-				isNear = ball.x > pet.m_activities.m_onLedge->m_bounds.left + 50;
+				isNear = ball.x > pet.m_activities.m_onLedge->GetRect().left + 50;
 			else
-				isNear = ball.x < pet.m_activities.m_onLedge->m_bounds.right - 50;
+				isNear = ball.x < pet.m_activities.m_onLedge->GetRect().right - 50;
 		}
 		if (isForSink) {
 			XTPoint<int> here = pet.GetSpriteLocation1(&pet);
@@ -458,7 +451,8 @@ void StateBeOnLedge::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 					pet.m_4ba0++;
 				break;
 			case 3:
-				AlignToJumpDown(pet, p);
+				if (pet.ComputeJumpDownPoint(p))
+					pet.PushScriptElements(VERB_ALIGN_FUDGE_BALL_TO_PT_SETUP, 0, pet.GetSpriteRotation1(&pet), VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)6), p.x, p.y, VERB_END);
 				pet.PushCatAction(0x149);
 				pet.m_4b98 = true;
 				break;
@@ -467,7 +461,8 @@ void StateBeOnLedge::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 			return;
 		} else if (isForSink && !pet.m_4bb0->GetActive()) {
 			pet.ResetStack((ResetType)0, 5);
-			AlignToJumpDown(pet, p);
+			if (pet.ComputeJumpDownPoint(p))
+				pet.PushScriptElements(VERB_ALIGN_FUDGE_BALL_TO_PT_SETUP, 0, pet.GetSpriteRotation1(&pet), VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)6), p.x, p.y, VERB_END);
 			pet.PushCatAction(0x149);
 			pet.m_4b98 = true;
 			pet.PopScript(&result);
@@ -476,7 +471,8 @@ void StateBeOnLedge::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 			pet.m_internals.m_009c = false;
 			switch (pet.m_4ba4) {
 			case 2:
-				AlignToJumpDown(pet, p);
+				if (pet.ComputeJumpDownPoint(p))
+					pet.PushScriptElements(VERB_ALIGN_FUDGE_BALL_TO_PT_SETUP, 0, pet.GetSpriteRotation1(&pet), VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)6), p.x, p.y, VERB_END);
 				pet.PushCatAction(0x149);
 				pet.m_4b98 = true;
 				break;
@@ -529,7 +525,8 @@ void StateBeOnLedge::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 				pet.m_4b99 = false;
 			}
 		} else {
-			AlignToJumpDown(pet, p);
+			if (pet.ComputeJumpDownPoint(p))
+				pet.PushScriptElements(VERB_ALIGN_FUDGE_BALL_TO_PT_SETUP, 0, pet.GetSpriteRotation1(&pet), VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)6), p.x, p.y, VERB_END);
 			if (pet.AmICatlike()) {
 				pet.PushCatAction(pet.m_4b9a ? 0x58a : 0x149);
 				pet.m_4b98 = true;
@@ -547,7 +544,8 @@ void StateBeOnLedge::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 		if (!pet.m_4b98) {
 			XTPoint<int> p;
 			pet.ResetStack((ResetType)0, 5);
-			AlignToJumpDown(pet, p);
+			if (pet.ComputeJumpDownPoint(p))
+				pet.PushScriptElements(VERB_ALIGN_FUDGE_BALL_TO_PT_SETUP, 0, pet.GetSpriteRotation1(&pet), VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)6), p.x, p.y, VERB_END);
 			pet.PushCatAction(0x149);
 		}
 		pet.m_4b98 = true;
@@ -558,7 +556,8 @@ void StateBeOnLedge::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 		pet.ResetStack((ResetType)2, 5);
 		XTPoint<int> p;
 		pet.PushUAction((UAction)0x1da);
-		AlignToJumpDown(pet, p);
+		if (pet.ComputeJumpDownPoint(p))
+			pet.PushScriptElements(VERB_ALIGN_FUDGE_BALL_TO_PT_SETUP, 0, pet.GetSpriteRotation1(&pet), VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)6), p.x, p.y, VERB_END);
 		if (pet.AmICatlike())
 			pet.PushCatAction(pet.m_4b9a ? 0x58a : 0x149);
 		else
@@ -573,14 +572,13 @@ void StateBeOnLedge::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 			pfvector<AlpoSprite *, const char *> toys(0);
 			GetAlpoList(toys, AdjMatch((EAdj)0, (ETest)0, 5), 0);
 			for (int i = 0; i < toys.GetSize() && !pet.m_4bb0; i++) {
-				AlpoSprite *toy = toys[i];
-				if (toy->GetActive() == true)
-					pet.m_4bb0 = toy;
+				if (toys[i]->GetActive() == true)
+					pet.m_4bb0 = toys[i];
 			}
 			if (pet.m_4bb0) {
 				dprintf(">>>>>>> looking at active sprite %s ", pet.m_4bb0->m_loadInfo.m_file);
 				pet.EyesNormal();
-				pet.LookAtSprite1(pet.m_4bb0);
+				pet.LookAtSprite1(XTSmartPtr<AlpoSprite *>(pet.m_4bb0));
 			}
 		}
 	}
