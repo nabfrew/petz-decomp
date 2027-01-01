@@ -22,10 +22,6 @@
 #include "Sprite_Dirt.h"
 #include "Ledge.h"
 
-// Until LocomoteType in PetSprite.h has it: a point, passed by value to ProjectPointGivenRotation. With two whole
-// numbers put together StatePerformLocomote::Execute gets further off. Name guessed.
-#define m_beside(P) (*(XTPoint<int> *)&(P).m_locomote.m_004c)
-
 // guessed: the pet behind a pointer that is known to be one
 #define Pet(P) ((PetSprite *)(AlpoSprite *)(P))
 
@@ -111,9 +107,9 @@ void StateLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 			pet.EyesSad();
 		if (pet.m_internals.m_carrying)
 			pet.EyeTrackSprite1(pet.m_locomote.m_goTo);
-		else if (pet.m_locomote.m_0028 != 4) {
+		else if (pet.m_locomote.m_gait != 4) {
 			if (PercentChance(75))
-				pet.SetHeadTracking(true, pet.m_locomote.m_goTo, (HeadTrackMode)(pet.IsSpriteInShelf1(pet.m_locomote.m_goTo) ? 1 : pet.m_locomote.m_0048), 2500, false);
+				pet.SetHeadTracking(true, pet.m_locomote.m_goTo, (HeadTrackMode)(pet.IsSpriteInShelf1(pet.m_locomote.m_goTo) ? 1 : pet.m_locomote.m_headTrack), 2500, false);
 			else
 				pet.LookAtUser();
 		}
@@ -159,7 +155,7 @@ void StatePerformLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isL
 		pet.m_3c6c = 10000;
 		pet.m_3c70 = 10000;
 		pet.m_4b78 = 0;
-		pet.m_locomote.m_0044 = pet.m_locomote.m_0028 != 1;
+		pet.m_locomote.m_0044 = pet.m_locomote.m_gait != 1;
 		pet.m_4b7c = false;
 		pet.m_internals.m_009c = pet.m_locomote.m_0015 && !pet.m_internals.m_carrying && !pet.AreWeAsleep();
 		pet.DoLocomoteHeadTracking(0);
@@ -173,10 +169,8 @@ void StatePerformLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isL
 	}
 	XTPoint<int> there = pet.GetSpriteLocation1(pet.m_locomote.m_goTo);
 	XTPoint<int> here = pet.GetSpriteLocation1(&pet);
-	pet.m_locomote.m_003c = pet.m_locomote.m_0034;
-	pet.m_locomote.m_0040 = pet.m_locomote.m_0038;
-	pet.m_locomote.m_0034 = here.x;
-	pet.m_locomote.m_0038 = here.y;
+	pet.m_locomote.m_before = pet.m_locomote.m_here;
+	pet.m_locomote.m_here = here;
 	XTPoint<int> place = there;
 	AlpoSprite *target;
 	if (!IsSaverOn() && !isSecond && !isThird) {
@@ -208,25 +202,25 @@ void StatePerformLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isL
 		target = pet.m_4ad4;
 		target->SetDrawPoint(place);
 	}
-	if ((pet.m_locomote.m_004c || pet.m_locomote.m_0050) && pet.IsThisAPet(pet.m_locomote.m_goTo)) {
+	if ((pet.m_locomote.m_beside.x || pet.m_locomote.m_beside.y) && pet.IsThisAPet(pet.m_locomote.m_goTo)) {
 		target = pet.m_4ad4;
-		XTPoint<int> beside = pet.ProjectPointGivenRotation(pet.GetSpriteLocation1(pet.m_locomote.m_goTo), pet.GetSpriteRotation1(pet.m_locomote.m_goTo), m_beside(pet), true);
+		XTPoint<int> beside = pet.ProjectPointGivenRotation(pet.GetSpriteLocation1(pet.m_locomote.m_goTo), pet.GetSpriteRotation1(pet.m_locomote.m_goTo), pet.m_locomote.m_beside, true);
 		target->SetDrawPoint(beside);
 	}
-	if (pet.m_locomote.m_0054 != pet.MapFromUBall((UBall)0) && pet.IsThisAPet(pet.m_locomote.m_goTo)) {
+	if (pet.m_locomote.m_ball != pet.MapFromUBall((UBall)0) && pet.IsThisAPet(pet.m_locomote.m_goTo)) {
 		target = pet.m_4ad4;
-		XTPoint<int> ball = pet.m_locomote.m_goTo->GetBallPoint(pet.m_locomote.m_0054);
+		XTPoint<int> ball = pet.m_locomote.m_goTo->GetBallPoint(pet.m_locomote.m_ball);
 		target->SetDrawPoint(ball);
 		pet.SetHeadTracking(true, pet.m_4ad4, (HeadTrackMode)1, 2500, false);
 	}
-	if (pet.m_locomote.m_0028 == 3 && pet.GetNeutral() == pet.MapFromUNeutral((UNeutral)5) && !pet.IsSpriteBeingHeldByCursor1(target) && target->GetSpeed() >= 5.0) {
+	if (pet.m_locomote.m_gait == 3 && pet.GetNeutral() == pet.MapFromUNeutral((UNeutral)5) && !pet.IsSpriteBeingHeldByCursor1(target) && target->GetSpeed() >= 5.0) {
 		XTPoint<int> future = pet.GetAndrewFuturePoint(pet.AmIDoglike() ? 10 : 12, pet.GetSpriteDrawPointLog(XTSmartPtr<AlpoSprite *>(target), 0), pet.GetSpriteDrawPointLog(XTSmartPtr<AlpoSprite *>(target), 1));
 		int angle = pet.PtToPtAngle(&here, &future);
 		if (angle == 0x7fff)
 			angle = 0;
 		angle = Abs(NormalizeAngleFunc(angle - pet.GetSpriteRotation1(&pet)));
 		if (g_ShlGlobals->m_screen.Contains(future) && angle < 90 && Distance(future, here) < pet.m_internals.m_0000 * 2) {
-			pet.m_locomote.m_0030 = 0x53;
+			pet.m_locomote.m_catchAction = (UAction)0x53;
 			pet.m_3ccc = future;
 		}
 	}
@@ -256,9 +250,9 @@ void StatePerformLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isL
 		return;
 	if (!pet.m_locomote.m_0044 && !pet.m_locomote.m_68 && pet.CheckForBlendAlign())
 		return;
-	if (pet.m_locomote.m_0024) {
-		if (PercentChance(10) || pet.m_locomote.m_0024 == 0x21)
-			pet.MapAndPlayPetSound((PetSoundType)pet.m_locomote.m_0024);
+	if (pet.m_locomote.m_sound) {
+		if (PercentChance(10) || pet.m_locomote.m_sound == 0x21)
+			pet.MapAndPlayPetSound(pet.m_locomote.m_sound);
 	} else if (PercentChance(3)) {
 		GoalToken *token = pet.m_goalManager->GetActiveGoalToken();
 		if (token->m_index == 0x67 && token->m_first && token->m_first->GetAdjValue((EAdj)11) >= 75 && token->m_first->GetAdjValue((EAdj)12) > 0)
@@ -267,7 +261,7 @@ void StatePerformLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isL
 			pet.MakeVocalSound(token->m_second);
 	}
 	if (result & 1) {
-		if (pet.m_locomote.m_64 == 0x13 || pet.m_locomote.m_64 == 0x14 || pet.m_locomote.m_64 == 0x15 || pet.m_locomote.m_64 == 0x35) {
+		if (pet.m_locomote.m_action == 0x13 || pet.m_locomote.m_action == 0x14 || pet.m_locomote.m_action == 0x15 || pet.m_locomote.m_action == 0x35) {
 			XTSmartPtr<CharacterSprite *> other;
 			if (pet.GetOtherSuitablePet(other, (EChrz)-1)) {
 				XTPoint<int> nose = pet.GetBallPoint(pet.MapFromUBall((UBall)15));
@@ -277,7 +271,7 @@ void StatePerformLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isL
 			}
 		}
 		bool isThere = pet.m_locomote.m_0019 ? pet.AmIOverlappingWithSprite1(pet.m_locomote.m_goTo) : true;
-		bool isSlow = pet.m_locomote.m_goTo->GetSpeed() <= pet.m_locomote.m_001c;
+		bool isSlow = pet.m_locomote.m_goTo->GetSpeed() <= pet.m_locomote.m_topSpeed;
 		const XTRect<int, long> &screen = g_ShlGlobals->m_screen;
 		if (!pet.GetSpriteDrawRect1(&pet).DoesIsect(screen) && !isSecond && !isThird) {
 			int angle = pet.PtToPtAngle(&here, &there);
@@ -289,7 +283,7 @@ void StatePerformLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isL
 			if (!pet.m_locomote.m_68 && pet.CheckForCustomLocomoteConditions())
 				return;
 			if ((pet.m_locomote.m_0044 || !pet.m_internals.m_001c || pet.m_locomote.m_68) && pet.IsLocomotionTargetReached(goal)
-				&& (area == pet.m_locomote.m_0010 || area == 1 || !pet.m_locomote.m_0010 || pet.m_locomote.m_68)
+				&& (area == pet.m_locomote.m_area || area == 1 || !pet.m_locomote.m_area || pet.m_locomote.m_68)
 				&& (!pet.m_locomote.m_0018 || pet.m_4b78)) {
 				if (isWalk && !pet.IsSpriteInShelf1(pet.m_locomote.m_goTo)) {
 					pet.NewState((PetState)8);
@@ -303,7 +297,7 @@ void StatePerformLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isL
 				}
 			}
 		}
-		pet.m_locomote.m_64 = 0;
+		pet.m_locomote.m_action = (UAction)0;
 		int neutral = pet.m_neutral;
 		bool isLayered = false;
 		bool isYoung = pet.GetTraitValue2(&pet, (BehaviorTrait)5) == 0 || pet.GetIsInfant();
@@ -311,70 +305,70 @@ void StatePerformLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isL
 		bool isLazy = distance < 500 && pet.GetTraitValue2(&pet, (BehaviorTrait)3) <= 20;
 		if (neutral == pet.MapFromUNeutral((UNeutral)11) && g_ShlGlobals->m_30
 			&& Abs(NormalizeAngleFunc(pet.GetSpriteRotation1(&pet) - pet.GetAngleBetweenSprites2(goal, &pet))) > 64)
-			pet.m_locomote.m_64 = 0x35;
+			pet.m_locomote.m_action = (UAction)0x35;
 		else if (PercentChance(pet.m_petzInfo->m_biorhythms[4].GetVal() / 4) && area == 1) {
 			DataValue liking;
 			pet.GetPersonality()->GetSpriteAttitude(38, liking);
 			if (liking.PickState() && PercentChance(50))
 				pet.HandleCatnipped(true);
 			else {
-				pet.m_locomote.m_64 = 0x12f;
+				pet.m_locomote.m_action = (UAction)0x12f;
 				if (pet.m_internals.m_0124)
 					pet.m_internals.m_0124->PlayFoleySound((EFoleySound)5, (EFlavor)-1);
 			}
 		} else if (pet.m_locomote.m_0016 || pet.m_locomote.m_0017 && goal->GetSpeed() >= 5.0) {
 			pet.m_fudgers[0].SetAimRate(800);
-			pet.m_locomote.m_64 = pet.GetPetBiorhythm2(&pet, (PetBiorhythm)8) > PetzInfo::GetAdultAge() && !isYoung ? 0x13 : 0x14;
-		} else if (area == 3 && !isSecond && !isThird && !pet.m_locomote.m_0016 && !pet.m_locomote.m_0017 && pet.m_locomote.m_0028 != 8) {
+			pet.m_locomote.m_action = (UAction)(pet.GetPetBiorhythm2(&pet, (PetBiorhythm)8) > PetzInfo::GetAdultAge() && !isYoung ? 0x13 : 0x14);
+		} else if (area == 3 && !isSecond && !isThird && !pet.m_locomote.m_0016 && !pet.m_locomote.m_0017 && pet.m_locomote.m_gait != 8) {
 			pet.m_fudgers[0].SetAimRate(600);
-			pet.m_locomote.m_64 = 0xc;
+			pet.m_locomote.m_action = (UAction)0xc;
 			isLayered = true;
 		} else if (pet.m_internals.m_carrying && !(pet.m_internals.m_dependentID == -1 && pet.m_goalManager->GetActiveGoalToken()->m_index == 26)
-			|| pet.m_locomote.m_0028 == 5 || pet.m_locomote.m_0028 == 6) {
+			|| pet.m_locomote.m_gait == 5 || pet.m_locomote.m_gait == 6) {
 			pet.m_fudgers[0].SetAimRate(100);
-			pet.m_locomote.m_64 = 6;
+			pet.m_locomote.m_action = (UAction)6;
 			isLayered = true;
-		} else if (pet.m_locomote.m_0028 == 4) {
+		} else if (pet.m_locomote.m_gait == 4) {
 			pet.m_fudgers[0].SetAimRate(100);
-			pet.m_locomote.m_64 = 8;
-		} else if (pet.m_locomote.m_0028 == 7) {
+			pet.m_locomote.m_action = (UAction)8;
+		} else if (pet.m_locomote.m_gait == 7) {
 			pet.m_fudgers[0].SetAimRate(100);
-			pet.m_locomote.m_64 = 0x1f;
-		} else if (pet.m_locomote.m_0028 == 8) {
+			pet.m_locomote.m_action = (UAction)0x1f;
+		} else if (pet.m_locomote.m_gait == 8) {
 			pet.m_fudgers[0].SetAimRate(800);
-			pet.m_locomote.m_64 = 0x15;
-		} else if (pet.m_locomote.m_0028 == 3) {
+			pet.m_locomote.m_action = (UAction)0x15;
+		} else if (pet.m_locomote.m_gait == 3) {
 			pet.m_fudgers[0].SetAimRate(600);
-			pet.m_locomote.m_64 = 0xc;
+			pet.m_locomote.m_action = (UAction)0xc;
 		} else if (!(pet.GetActiveGoal() && pet.GetActiveGoal()->IsBusy()) && IsPositive(pet, 5) && g_ShlGlobals->m_30
 			&& PercentChance((pet.GetPetBiorhythm2(&pet, (PetBiorhythm)5) - 50) / 2) && IsStanding(pet, neutral)
 			&& pet.GetOverallEmotionValue(6) <= 50 && area == 1 && !pet.m_internals.m_carrying) {
 			pet.InfectOthers(false);
-			pet.m_locomote.m_64 = 0x197;
+			pet.m_locomote.m_action = (UAction)0x197;
 		} else if (IsPositive(pet, 3) && g_ShlGlobals->m_30 && GetTargetBall(pet) != pet.MapFromUBall((UBall)3)
 			&& PercentChance((pet.GetPetBiorhythm2(&pet, (PetBiorhythm)3) - 50) / 2) && IsStanding(pet, neutral)
 			&& pet.GetOverallEmotionValue(6) <= 50 && area == 1 && !pet.m_internals.m_carrying) {
 			pet.InfectOthers(false);
-			pet.m_locomote.m_64 = 0x198;
+			pet.m_locomote.m_action = (UAction)0x198;
 		} else if ((pet.GetPetBiorhythm2(&pet, (PetBiorhythm)1) > 98 || pet.GetPetBiorhythm2(&pet, (PetBiorhythm)2) > 95) && PercentChance(3) && g_ShlGlobals->m_30 && area == 1)
-			pet.m_locomote.m_64 = 0x200;
+			pet.m_locomote.m_action = (UAction)0x200;
 		else if ((distance > 300 || pet.m_locomote.m_0017 && distance > 250) && !isFirst
 			&& pet.GetPetBiorhythm2(&pet, (PetBiorhythm)0) > pet.MapTraitToRange((BehaviorTrait)0, 40, 20) && pet.GetPetBiorhythm2(&pet, (PetBiorhythm)2) < 90) {
 			pet.m_fudgers[0].SetAimRate(800);
 			if (pet.GetPetBiorhythm2(&pet, (PetBiorhythm)8) >= PetzInfo::GetAdultAge() && !isYoung)
-				pet.m_locomote.m_64 = 0x13;
+				pet.m_locomote.m_action = (UAction)0x13;
 			else
-				pet.m_locomote.m_64 = 0x14;
+				pet.m_locomote.m_action = (UAction)0x14;
 		} else if (g_ShlGlobals->m_30 && PercentChance(10) && pet.GetOverallEmotionValue(6) > 50 && IsStanding(pet, neutral) && area == 1)
-			pet.m_locomote.m_64 = 0x1dc;
+			pet.m_locomote.m_action = (UAction)0x1dc;
 		else if (g_ShlGlobals->m_30 && pet.GetOverallEmotionValue(6) <= 50
 			&& (pet.GetPetBiorhythm2(&pet, (PetBiorhythm)0) < 10 || distance < 250 && pet.GetPetBiorhythm2(&pet, (PetBiorhythm)0) < 30 || isLazy)) {
 			if (pet.GetPetBiorhythm2(&pet, (PetBiorhythm)8) < PetzInfo::GetAdultAge() && PercentChance(10) && g_ShlGlobals->m_30) {
-				pet.m_locomote.m_64 = 0xb;
+				pet.m_locomote.m_action = (UAction)0xb;
 				isLayered = true;
 			} else {
 				pet.m_fudgers[0].SetAimRate(100);
-				pet.m_locomote.m_64 = 4;
+				pet.m_locomote.m_action = (UAction)4;
 				isLayered = true;
 				if (isLazy) {
 					pet.EyesSad();
@@ -386,20 +380,20 @@ void StatePerformLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isL
 		} else if (g_ShlGlobals->m_30 && (pet.GetPetBiorhythm2(&pet, (PetBiorhythm)2) > 90 || pet.m_petzInfo->m_5bb8c)) {
 			if (distance < 250) {
 				pet.m_fudgers[0].SetAimRate(100);
-				pet.m_locomote.m_64 = 9;
+				pet.m_locomote.m_action = (UAction)9;
 			} else {
 				pet.m_fudgers[0].SetAimRate(600);
-				pet.m_locomote.m_64 = 0xf;
+				pet.m_locomote.m_action = (UAction)0xf;
 			}
 		} else if (pet.GetPetBiorhythm2(&pet, (PetBiorhythm)8) < PetzInfo::GetAdultAge() && PercentChance(10) && g_ShlGlobals->m_30) {
-			pet.m_locomote.m_64 = 0x11;
+			pet.m_locomote.m_action = (UAction)0x11;
 			isLayered = true;
 		} else {
 			pet.m_fudgers[0].SetAimRate(600);
-			pet.m_locomote.m_64 = 0xc;
+			pet.m_locomote.m_action = (UAction)0xc;
 			isLayered = true;
 		}
-		if (pet.GetNeutral() == pet.MapFromUNeutral((UNeutral)1) && pet.m_locomote.m_64 == 0xc && pet.m_4b98) {
+		if (pet.GetNeutral() == pet.MapFromUNeutral((UNeutral)1) && pet.m_locomote.m_action == 0xc && pet.m_4b98) {
 			int angle = pet.GetAngleBetweenSprites2(goal, &pet);
 			int turn = NormalizeAngleFunc(pet.GetSpriteRotation1(&pet) - angle);
 			if (Abs(turn) > 20 && distance < pet.m_internals.m_0000 * 2) {
@@ -412,44 +406,44 @@ void StatePerformLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isL
 		pet.m_4b98 = true;
 		if (!(pet.GetActiveGoal() && pet.GetActiveGoal()->IsBusy()) && PercentChance((isYoung ? 25 : 10) - pet.GetPetBiorhythm2(&pet, (PetBiorhythm)8) / 12)
 			&& IsStanding(pet, neutral) && (!pet.AmICatlike() || g_ShlGlobals->m_30) && area == 1) {
-			if (pet.m_locomote.m_64 == 0x14 && pet.GetPetBiorhythm2(&pet, (PetBiorhythm)8) < 25)
-				pet.m_locomote.m_64 = PickFrom3(0x17, 0x18, 0x18);
-			else if (pet.m_locomote.m_64 == 0x13) {
+			if (pet.m_locomote.m_action == 0x14 && pet.GetPetBiorhythm2(&pet, (PetBiorhythm)8) < 25)
+				pet.m_locomote.m_action = (UAction)PickFrom3(0x17, 0x18, 0x18);
+			else if (pet.m_locomote.m_action == 0x13) {
 				pet.NewState((PetState)7);
 				return;
 			}
 		}
-		if (!(pet.GetActiveGoal() && pet.GetActiveGoal()->IsBusy()) && pet.IsShelfHere0() && isYoung && (pet.m_locomote.m_64 == 0x14 || pet.m_locomote.m_64 == 0x13)) {
+		if (!(pet.GetActiveGoal() && pet.GetActiveGoal()->IsBusy()) && pet.IsShelfHere0() && isYoung && (pet.m_locomote.m_action == 0x14 || pet.m_locomote.m_action == 0x13)) {
 			XTRect<int, long> box = g_Case->GetDrawRect();
 			box.Size(-20, -20);
 			XTPoint<int> ball = pet.GetBallPoint(pet.MapFromUBall((UBall)10));
 			if (box.Contains(ball) && Abs(pet.GetSpriteRotation1(&pet)) > 75 && IsStanding(pet, neutral)
 				&& (!pet.AmICatlike() || g_ShlGlobals->m_30) && PercentChance(25)) {
-				pet.m_locomote.m_64 = 0x3e;
+				pet.m_locomote.m_action = (UAction)0x3e;
 				pet.KnockRandomToyOffShelf();
 				isLayered = true;
 			}
 		}
-		if (!(pet.GetActiveGoal() && pet.GetActiveGoal()->IsBusy()) && pet.IsShelfHere0() && isYoung && pet.AmIDoglike() && (pet.m_locomote.m_64 == 0x14 || pet.m_locomote.m_64 == 0x13)) {
+		if (!(pet.GetActiveGoal() && pet.GetActiveGoal()->IsBusy()) && pet.IsShelfHere0() && isYoung && pet.AmIDoglike() && (pet.m_locomote.m_action == 0x14 || pet.m_locomote.m_action == 0x13)) {
 			XTRect<int, long> box = g_Case->GetDrawRect();
 			box.Size(-20, -20);
 			XTPoint<int> ball = pet.GetBallPoint(10);
 			if (box.Contains(ball) && Abs(pet.GetSpriteRotation1(&pet)) > 75 && IsStanding(pet, neutral)
 				&& (!pet.AmICatlike() || g_ShlGlobals->m_30) && PercentChance(60)) {
-				pet.m_locomote.m_64 = 0x3e;
+				pet.m_locomote.m_action = (UAction)0x3e;
 				pet.m_goalManager->AddGoal(GoalToken(58, 99, XTSmartPtr<AlpoSprite *>(g_Case), XTSmartPtr<AlpoSprite *>(g_EmptySprite), 0x1d0, 0, 0));
 				isLayered = true;
 			}
 		}
-		if (!(pet.GetActiveGoal() && pet.GetActiveGoal()->IsBusy()) && !isYoung && pet.m_locomote.m_64 == 0x14
+		if (!(pet.GetActiveGoal() && pet.GetActiveGoal()->IsBusy()) && !isYoung && pet.m_locomote.m_action == 0x14
 			&& pet.GetPetBiorhythm2(&pet, (PetBiorhythm)8) >= PetzInfo::GetJuvenileAge() && g_ShlGlobals->m_30 && pet.GetAdjValue((EAdj)1) == 1
 			&& PercentChance(pet.MapTraitToRange((BehaviorTrait)5, 0, 10)))
-			pet.m_locomote.m_64 = 0x19;
+			pet.m_locomote.m_action = (UAction)0x19;
 		pet.PushScriptElements(VERB_TARGET_SPRITE, goal->GetID(), pet.m_internals.m_0000, pet.m_internals.m_0004, 3, VERB_END);
-		if (pet.m_locomote.m_64) {
+		if (pet.m_locomote.m_action) {
 			if (isLayered && pet.m_locomote.m_0058 && g_ShlGlobals->m_30) {
-				if (pet.m_locomote.m_005c)
-					pet.StartLocomotionLayering((UAction)pet.m_locomote.m_005c);
+				if (pet.m_locomote.m_layer)
+					pet.StartLocomotionLayering(pet.m_locomote.m_layer);
 				else
 					pet.StartLocomotionLayering(pet.GetPostureLayerToDo());
 			} else
@@ -460,19 +454,19 @@ void StatePerformLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isL
 				if (pet.AreWeAsleep()) {
 					pet.EyesClosed();
 					pet.PushDogAction(distance >= pet.m_internals.m_0000 * 2 ? 0x54a : 0xbc);
-				} else if (pet.m_locomote.m_64 == 4 && PercentChance(60)) {
-					pet.m_locomote.m_64 = 0;
+				} else if (pet.m_locomote.m_action == 4 && PercentChance(60)) {
+					pet.m_locomote.m_action = (UAction)0;
 					pet.PushUAction((UAction)5);
-				} else if (pet.m_locomote.m_64 == 0xc && PercentChance(60)) {
-					pet.m_locomote.m_64 = 0;
+				} else if (pet.m_locomote.m_action == 0xc && PercentChance(60)) {
+					pet.m_locomote.m_action = (UAction)0;
 					pet.PushUAction((UAction)0xd);
 				} else
-					pet.PushUAction((UAction)pet.m_locomote.m_64);
+					pet.PushUAction(pet.m_locomote.m_action);
 			} else
-				pet.PushUAction((UAction)pet.m_locomote.m_64);
+				pet.PushUAction(pet.m_locomote.m_action);
 			pet.m_4b78++;
 		}
-		if (pet.m_locomote.m_64 == 0x13 || pet.m_locomote.m_64 == 0x14 || PercentChance(20))
+		if (pet.m_locomote.m_action == 0x13 || pet.m_locomote.m_action == 0x14 || PercentChance(20))
 			pet.PetGetsTiredAndHungry(1, 1);
 		pet.BumpAnyToys();
 		if (pet.PopScript(&result))
@@ -495,7 +489,7 @@ void StateNewbornCrawl::Execute(CharacterSprite &sprite, bool isNew, bool isLeav
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
 	int result;
 	if (isNew) {
-		pet.m_locomote.m_64 = 0;
+		pet.m_locomote.m_action = (UAction)0;
 		pet.m_4b9a = false;
 		pet.m_4ba4 = 0;
 		pet.m_internals.m_001c = 0;
@@ -510,20 +504,20 @@ void StateNewbornCrawl::Execute(CharacterSprite &sprite, bool isNew, bool isLeav
 			pet.m_4b9c -= 20;
 			pet.m_4ba0 += 20;
 			if (angle > pet.m_4b9c) {
-				pet.m_locomote.m_64 = 0x22;
+				pet.m_locomote.m_action = (UAction)0x22;
 				pet.m_4ba4 = -2;
 			} else if (angle < pet.m_4ba0) {
-				pet.m_locomote.m_64 = 0x21;
+				pet.m_locomote.m_action = (UAction)0x21;
 				pet.m_4ba4 = 2;
 			}
 		} else {
 			pet.m_4b9c += 20;
 			pet.m_4ba0 -= 20;
 			if (angle > pet.m_4ba0) {
-				pet.m_locomote.m_64 = 0x22;
+				pet.m_locomote.m_action = (UAction)0x22;
 				pet.m_4ba4 = -2;
 			} else if (angle < pet.m_4b9c) {
-				pet.m_locomote.m_64 = 0x21;
+				pet.m_locomote.m_action = (UAction)0x21;
 				pet.m_4ba4 = 2;
 			}
 		}
@@ -539,9 +533,9 @@ void StateNewbornCrawl::Execute(CharacterSprite &sprite, bool isNew, bool isLeav
 			here.y += way.y * -3;
 			pet.SetDrawPoint(here);
 		}
-		if (!pet.m_locomote.m_64)
-			pet.m_locomote.m_64 = PercentChance(50) ? 0x21 : 0x22;
-		pet.PushUAction((UAction)pet.m_locomote.m_64);
+		if (!pet.m_locomote.m_action)
+			pet.m_locomote.m_action = (UAction)(PercentChance(50) ? 0x21 : 0x22);
+		pet.PushUAction(pet.m_locomote.m_action);
 	}
 	if (isLeaving) {
 		pet.SetTargetSprite(0);
@@ -557,18 +551,18 @@ void StateNewbornCrawl::Execute(CharacterSprite &sprite, bool isNew, bool isLeav
 		int angle = pet.GetSpriteRotation1(&pet);
 		if (Pet(pet.m_second)->m_4b9c == -5) {
 			if (angle > pet.m_4b9c) {
-				pet.m_locomote.m_64 = 0x22;
+				pet.m_locomote.m_action = (UAction)0x22;
 				pet.m_4ba4 = -2;
 			} else if (angle < pet.m_4ba0) {
-				pet.m_locomote.m_64 = 0x21;
+				pet.m_locomote.m_action = (UAction)0x21;
 				pet.m_4ba4 = 2;
 			}
 		} else {
 			if (angle > pet.m_4ba0) {
-				pet.m_locomote.m_64 = 0x22;
+				pet.m_locomote.m_action = (UAction)0x22;
 				pet.m_4ba4 = -2;
 			} else if (angle < pet.m_4b9c) {
-				pet.m_locomote.m_64 = 0x21;
+				pet.m_locomote.m_action = (UAction)0x21;
 				pet.m_4ba4 = 2;
 			}
 		}
@@ -586,9 +580,9 @@ void StateNewbornCrawl::Execute(CharacterSprite &sprite, bool isNew, bool isLeav
 			here.y += way.y * -3;
 			pet.SetDrawPoint(here);
 		}
-		if (!pet.m_locomote.m_64)
-			pet.m_locomote.m_64 = PercentChance(50) ? 0x21 : 0x22;
-		pet.PushUAction((UAction)pet.m_locomote.m_64);
+		if (!pet.m_locomote.m_action)
+			pet.m_locomote.m_action = (UAction)(PercentChance(50) ? 0x21 : 0x22);
+		pet.PushUAction(pet.m_locomote.m_action);
 		pet.BumpAnyToys();
 	}
 	if (pet.m_4ba4) {
@@ -860,11 +854,11 @@ bool PetSprite::IsLocomotionTargetReached(AlpoSprite *sprite)
 			most = 128;
 			isToMiddle = false;
 		} else {
-			reach = m_locomote.m_00;
-			low = m_locomote.m_0004;
-			high = m_locomote.m_0008;
-			most = m_locomote.m_000c;
-			isToMiddle = m_locomote.m_0020;
+			reach = m_locomote.m_reach;
+			low = m_locomote.m_lowest;
+			high = m_locomote.m_highest;
+			most = m_locomote.m_mostTurn;
+			isToMiddle = m_locomote.m_toMiddle;
 		}
 		XTPoint<int> there = GetSpriteLocation1(sprite);
 		XTPoint<int> here = GetSpriteLocation1(this);
@@ -1000,7 +994,7 @@ void PetSprite::BumpAnyToys()
 bool PetSprite::CheckForCustomLocomoteConditions()
 {
 	if (m_internals.m_001c > 0) {
-		switch (m_locomote.m_0028) {
+		switch (m_locomote.m_gait) {
 		case 2:
 			if (GetAdjValue((EAdj)1) == 1) {
 				XTPoint<int> toy = GetAndrewFuturePoint(10, GetSpriteDrawPointLog(m_locomote.m_goTo, 0), GetSpriteDrawPointLog(m_locomote.m_goTo, 1));
@@ -1013,7 +1007,7 @@ bool PetSprite::CheckForCustomLocomoteConditions()
 					toy = GetAndrewFuturePoint(frames, GetSpriteDrawPointLog(m_locomote.m_goTo, 0), GetSpriteDrawPointLog(m_locomote.m_goTo, 1));
 					own = GetMyLocomoteFuturePt(frames);
 					if (g_ShlGlobals->m_screen.Contains(toy) && ComputeCatchToyStuff(own, toy, &again, &target, action)) {
-						m_locomote.m_0030 = action;
+						m_locomote.m_catchAction = action;
 						m_3ccc = target;
 						return true;
 					}
@@ -1077,7 +1071,7 @@ bool PetSprite::ComputeCatchToyStuff(XTPoint<int> own, XTPoint<int> toy, UAction
 
 bool PetSprite::CheckForBlendAlign()
 {
-	switch (m_locomote.m_0028) {
+	switch (m_locomote.m_gait) {
 	case 1:
 	case 2: {
 		int neutral = m_neutral;
@@ -1130,7 +1124,7 @@ bool PetSprite::CheckForBlendAlign()
 
 XTPoint<int> PetSprite::GetMyLocomoteFuturePt(int frames)
 {
-	return MakePoint(m_locomote.m_0034 + (m_locomote.m_0034 - m_locomote.m_003c) * frames, m_locomote.m_0038 + (m_locomote.m_0038 - m_locomote.m_0040) * frames);
+	return MakePoint(m_locomote.m_here.x + (m_locomote.m_here.x - m_locomote.m_before.x) * frames, m_locomote.m_here.y + (m_locomote.m_here.y - m_locomote.m_before.y) * frames);
 }
 
 void PetSprite::StartLocomotionLayering(UAction action)
@@ -1179,15 +1173,15 @@ void PetSprite::DoLocomoteHeadTracking(int distance)
 {
 	bool isProud = GetTraitValue2(this, (BehaviorTrait)9) > 50;
 	if (m_locomote.m_7c)
-		SetHeadTracking(true, m_locomote.m_7c, (HeadTrackMode)(IsSpriteInShelf1(m_locomote.m_7c) ? 1 : m_locomote.m_0048), 2500, false);
+		SetHeadTracking(true, m_locomote.m_7c, (HeadTrackMode)(IsSpriteInShelf1(m_locomote.m_7c) ? 1 : m_locomote.m_headTrack), 2500, false);
 	else if (isProud && distance > 300)
 		SnootyNose();
 	else if (m_internals.m_carrying)
 		EyeTrackSprite1(0);
-	else if (m_locomote.m_0028 == 4)
+	else if (m_locomote.m_gait == 4)
 		LookForward();
 	else if (m_locomote.m_goTo == g_CursorSprite || distance > 300 && percentChance(50))
 		LookAtUser();
 	else
-		SetHeadTracking(true, m_locomote.m_goTo, (HeadTrackMode)(IsSpriteInShelf1(m_locomote.m_goTo) ? 1 : m_locomote.m_0048), 2500, false);
+		SetHeadTracking(true, m_locomote.m_goTo, (HeadTrackMode)(IsSpriteInShelf1(m_locomote.m_goTo) ? 1 : m_locomote.m_headTrack), 2500, false);
 }

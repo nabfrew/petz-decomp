@@ -474,7 +474,7 @@ void PetSprite::InitPetSprite(const LoadInfo &loadInfo, EChrz kind, char *linezN
 	g_Oberon.AddAlpo(*this);
 	g_Oberon.MoveAlpoToHere(*this, -1);
 	if (IsSaverOn()) {
-		m_goalManager->SetProcessing(true);
+		m_goalManager->m_processing = true;
 		// it comes from outside of the screen
 		XTPoint<int> place;
 		if (percentChance(50)) {
@@ -489,7 +489,7 @@ void PetSprite::InitPetSprite(const LoadInfo &loadInfo, EChrz kind, char *linezN
 		PushUAction((UAction)1);
 		m_goalManager->AddGoal(GoalToken(96, 99, (AlpoSprite *)g_EmptySprite, (AlpoSprite *)g_EmptySprite, -1, -1, -1));
 	} else {
-		m_goalManager->SetProcessing(false);
+		m_goalManager->m_processing = false;
 		NewState((PetState)14);
 	}
 }

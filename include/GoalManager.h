@@ -59,7 +59,6 @@ public:
 	bool GetGoalFromHistory(int, XTimestamp &);
 	void SetGoalHistory(int, XTimestamp &);
 	bool DidGoalRecently(int, int);
-	void SetProcessing(bool on) { m_processing = on; }	// guessed name, by PetSprite::InitPetSprite
 	GoalToken &GetGoal(int i) { return m_goals[i]; }	// guessed name
 	GoalToken *GetFirstGoal() { return &m_goals[0]; }	// guessed name
 
@@ -67,9 +66,9 @@ private:
 	pfvector<GoalRequestToken, const char *> m_toDoList;	// 0x04
 public:	// read from outside: EmotionFear matches with the field, a function for it loses it
 	CharacterSprite *m_pet;					// 0x10
-private:
 	pfvector<GoalToken, const char *> m_goals;		// 0x14  ten, the first is the one at work
-	bool m_processing;					// 0x20
+	bool m_processing;					// 0x20  written from outside too, without a function: four functions show it
+private:
 	GoalToken m_interrupted;				// 0x24
 	XTimestamp m_interruptedTime;				// 0x164
 	pfvector<GoalHistoryToken, const char *> m_history;	// 0x168

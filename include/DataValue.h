@@ -52,7 +52,7 @@ public:
 	DataValue(bool);
 	DataValue(const DataValue &);
 	virtual ~DataValue();
-	virtual int Center() const { ((DataValue *)this)->Update(); return m_center + m_offset; }
+	virtual int Center() const { ((DataValue *)this)->Update(); int center = m_center; return center + m_offset; }
 	virtual void StreamOut(ostream &) const;
 	virtual void StreamIn(istream &);
 	virtual void Print() const;

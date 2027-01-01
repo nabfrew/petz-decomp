@@ -524,10 +524,10 @@ void PetSprite::WrestlePet2(AlpoSprite *other, bool flag)
 
 void PetSprite::ResetLocomoteVariables0()
 {
-	m_locomote.m_00 = m_internals.m_0000;
-	m_locomote.m_0004 = -128;
-	m_locomote.m_000c = m_locomote.m_0008 = 128;
-	m_locomote.m_0010 = 1;
+	m_locomote.m_reach = m_internals.m_0000;
+	m_locomote.m_lowest = -128;
+	m_locomote.m_mostTurn = m_locomote.m_highest = 128;
+	m_locomote.m_area = (ScreenArea)1;
 	m_locomote.m_0015 = true;
 	m_locomote.m_7c = 0;
 	m_locomote.m_0014 = false;
@@ -535,27 +535,27 @@ void PetSprite::ResetLocomoteVariables0()
 	m_locomote.m_0017 = false;
 	m_locomote.m_0018 = false;
 	m_locomote.m_0019 = false;
-	m_locomote.m_0024 = 0;
-	m_locomote.m_001c = 10000;
-	m_locomote.m_0020 = false;
+	m_locomote.m_sound = (PetSoundType)0;
+	m_locomote.m_topSpeed = 10000;
+	m_locomote.m_toMiddle = false;
 	m_locomote.m_0021 = false;
-	m_locomote.m_0048 = 0;
-	m_locomote.m_004c = 0;
-	m_locomote.m_0050 = 0;
-	m_locomote.m_0054 = MapFromUBall((UBall)0);
+	m_locomote.m_headTrack = (HeadTrackMode)0;
+	m_locomote.m_beside.x = 0;
+	m_locomote.m_beside.y = 0;
+	m_locomote.m_ball = MapFromUBall((UBall)0);
 	m_3cb8 = MapFromUBall((UBall)3);
 	m_locomote.m_0058 = true;
-	m_locomote.m_005c = 0;
+	m_locomote.m_layer = (UAction)0;
 	m_locomote.m_60 = (UAction)0;
-	m_locomote.m_64 = 0;
-	m_locomote.m_0028 = 0;
+	m_locomote.m_action = (UAction)0;
+	m_locomote.m_gait = 0;
 	m_locomote.m_002c = false;
-	m_locomote.m_0030 = -1;
+	m_locomote.m_catchAction = (UAction)-1;
 	m_locomote.m_68 = false;
-	m_locomote.m_0034 = 0;
-	m_locomote.m_0038 = 0;
-	m_locomote.m_003c = 0;
-	m_locomote.m_0040 = 0;
+	m_locomote.m_here.x = 0;
+	m_locomote.m_here.y = 0;
+	m_locomote.m_before.x = 0;
+	m_locomote.m_before.y = 0;
 }
 
 void PetSprite::ResetDockingVariables0()

@@ -643,8 +643,8 @@ XTPoint<int> CharacterSprite::ProjectPointGivenRotation(XTPoint<int> point, int 
 		ProjectPoint(&point, rotation, way.y);
 	int angle = PtToPtAngle(&point, &start);
 	if (setArc && GetIsPetz()) {
-		((PetSprite *)this)->m_locomote.m_0004 = AddAngles(angle, -32);
-		((PetSprite *)this)->m_locomote.m_0008 = AddAngles(angle, 32);
+		((PetSprite *)this)->m_locomote.m_lowest = AddAngles(angle, -32);
+		((PetSprite *)this)->m_locomote.m_highest = AddAngles(angle, 32);
 	}
 	return point;
 }

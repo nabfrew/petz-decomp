@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 273" width="600" height="273" role="img" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif"><title>114 of 220 files complete</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 273" width="600" height="273" role="img" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif"><title>115 of 220 files complete</title>
 <defs><radialGradient id="b" cx=".34" cy=".3" r=".7"><stop offset=".1" stop-color="#ffb199"/><stop offset=".55" stop-color="#e5533a"/></radialGradient></defs>
 <circle cx="13.6" cy="13.6" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
 <circle cx="40.9" cy="13.6" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
@@ -30,7 +30,7 @@
 <circle cx="150.0" cy="40.9" r="11" fill="url(#b)"/>
 <circle cx="177.3" cy="40.9" r="11" fill="url(#b)"/>
 <circle cx="204.5" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="231.8" cy="40.9" r="11" fill="url(#b)"/>
+<circle cx="231.8" cy="40.9" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
 <circle cx="259.1" cy="40.9" r="11" fill="url(#b)"/>
 <circle cx="286.4" cy="40.9" r="11" fill="url(#b)"/>
 <circle cx="313.6" cy="40.9" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
@@ -78,11 +78,11 @@
 <circle cx="259.1" cy="95.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
 <circle cx="286.4" cy="95.5" r="11" fill="url(#b)"/>
 <circle cx="313.6" cy="95.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
-<circle cx="340.9" cy="95.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
+<circle cx="340.9" cy="95.5" r="11" fill="url(#b)"/>
 <circle cx="368.2" cy="95.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
-<circle cx="395.5" cy="95.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
+<circle cx="395.5" cy="95.5" r="11" fill="url(#b)"/>
 <circle cx="422.7" cy="95.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
-<circle cx="450.0" cy="95.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
+<circle cx="450.0" cy="95.5" r="11" fill="url(#b)"/>
 <circle cx="477.3" cy="95.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
 <circle cx="504.5" cy="95.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
 <circle cx="531.8" cy="95.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
@@ -168,7 +168,8 @@
 <circle cx="313.6" cy="204.5" r="11" fill="url(#b)"/>
 <circle cx="340.9" cy="204.5" r="11" fill="url(#b)"/>
 <circle cx="368.2" cy="204.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
-<circle cx="395.5" cy="204.5" r="11" fill="url(#b)"/>
+<circle cx="395.5" cy="204.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
+<path d="M395.5 193.5a11 11 0 0 0 0 22Z" fill="#e5533a"/>
 <circle cx="422.7" cy="204.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
 <circle cx="450.0" cy="204.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
 <circle cx="477.3" cy="204.5" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>

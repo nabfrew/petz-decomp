@@ -662,7 +662,7 @@ void StateDroppedOntoLedge::Execute(CharacterSprite &sprite, bool isNew, bool is
 	target.y += 1000;
 	pet.SetHeadTarget(&target, 0);
 	if (result & 1) {
-		pet.m_goalManager->SetProcessing(true);
+		pet.m_goalManager->m_processing = true;
 		if (pet.m_goalManager->GetActiveGoalToken()->m_index == 5 && pet.m_goalManager->GetActiveGoalToken()->m_38 == 100)
 			pet.m_goalManager->DeleteGoal(0, true);
 		pet.m_goalManager->AddGoal(GoalToken(5, 100, g_EmptySprite, g_EmptySprite, 1, -1, -1));

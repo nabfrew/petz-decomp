@@ -101,7 +101,7 @@ void PlanAdoptionKitFaceoff::Execute(CharacterSprite &sprite, PlanToken &token)
 		XTPoint<int> point = pet.GetSpriteLocation1(token.m_second);
 		point.x += 200;
 		point.y += 100;
-		pet.m_locomote.m_000c = 128;
+		pet.m_locomote.m_mostTurn = 128;
 		pet.m_locomote.m_7c = token.m_second;
 		pet.LocomoteToPoint2(point.x, point.y);
 		if (index != token.m_index)
@@ -111,7 +111,7 @@ void PlanAdoptionKitFaceoff::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 4:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 64;
+		pet.m_locomote.m_mostTurn = 64;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 8:
@@ -157,7 +157,7 @@ void PlanAffectionToCursor::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 0:
 		token.m_second = g_CursorSprite;
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 64;
+		pet.m_locomote.m_mostTurn = 64;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 2:
@@ -274,7 +274,7 @@ void PlanAmbushPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_vars.m_tries = 0;
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0014 = token.m_3c == 0 && PercentChance(50);
-		pet.m_locomote.m_000c = 64;
+		pet.m_locomote.m_mostTurn = 64;
 		pet.m_locomote.m_0015 = false;
 		pet.LocomoteToSprite1(token.m_second);
 		if (token.m_vars.m_6c)
@@ -283,7 +283,7 @@ void PlanAmbushPet::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 4:
 		token.m_vars.m_tries = 0;
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_0015 = false;
 		pet.LocomoteToSprite1(token.m_second);
 		if (token.m_vars.m_6c)
@@ -378,11 +378,11 @@ void PlanBattEyes::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_0015 = false;
 		pet.m_locomote.m_0014 = false;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 * 2;
-		pet.m_locomote.m_0024 = 5;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 * 2;
+		pet.m_locomote.m_sound = (PetSoundType)5;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 4:
@@ -517,8 +517,8 @@ void PlanBeOnLedge::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_locomote.m_0004 = a;
-		pet.m_locomote.m_0008 = b;
+		pet.m_locomote.m_lowest = a;
+		pet.m_locomote.m_highest = b;
 		if (!sink)
 			pet.m_locomote.m_0014 = PercentChance(50);
 		else
@@ -612,8 +612,8 @@ void PlanBringSpriteToSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 4:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 8:
@@ -668,10 +668,10 @@ void PlanBringToyInShame::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000;
 		pet.m_locomote.m_0014 = true;
-		pet.m_locomote.m_0024 = 0x16;
-		pet.m_locomote.m_005c = 0x70;
+		pet.m_locomote.m_sound = (PetSoundType)0x16;
+		pet.m_locomote.m_layer = (UAction)0x70;
 		pet.LocomoteToSprite1(g_CursorSprite);
 		pet.EyesSad();
 		break;
@@ -725,9 +725,9 @@ void PlanBounceOffShelf::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_001c = -1;
+		pet.m_locomote.m_topSpeed = -1;
 		pet.m_locomote.m_0016 = true;
-		pet.m_locomote.m_0024 = pet.GetAdjValue((EAdj)1) == 1 ? 0x2e : 0x39;
+		pet.m_locomote.m_sound = (PetSoundType)(pet.GetAdjValue((EAdj)1) == 1 ? 0x2e : 0x39);
 		pet.LocomoteToSprite1(g_Case);
 		pet.EyesClosed();
 		break;
@@ -839,9 +839,9 @@ void PlanCaptureSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0014 = PercentChance(10);
-		pet.m_locomote.m_0048 = 1;
-		pet.m_locomote.m_000c = 64;
-		pet.m_locomote.m_0010 = 2;
+		pet.m_locomote.m_headTrack = (HeadTrackMode)1;
+		pet.m_locomote.m_mostTurn = 64;
+		pet.m_locomote.m_area = (ScreenArea)2;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 4:
@@ -862,8 +862,8 @@ void PlanCaptureSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		point.y = g_Oberon.m_0004->GetHorizonAt(point) + 5;
 		pet.m_4ae4->SetDrawPoint(point);
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0004 = 100;
-		pet.m_locomote.m_0008 = -100;
+		pet.m_locomote.m_lowest = 100;
+		pet.m_locomote.m_highest = -100;
 		pet.m_locomote.m_7c = token.m_first;
 		pet.LocomoteToSprite1(pet.m_4ae4);
 		break;
@@ -931,8 +931,8 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 0:
 		token.m_vars.m_tries = 0;
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0048 = 1;
-		pet.m_locomote.m_0010 = 2;
+		pet.m_locomote.m_headTrack = (HeadTrackMode)1;
+		pet.m_locomote.m_area = (ScreenArea)2;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 1: {
@@ -1018,10 +1018,10 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (token.m_first != g_EmptySprite && (pet.IsSpriteInContainer1(token.m_first) || pet.GetSpriteHoldingSprite1(token.m_first) != g_EmptySprite))
 			token.m_first = g_EmptySprite;
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0048 = 1;
+		pet.m_locomote.m_headTrack = (HeadTrackMode)1;
 		pet.m_locomote.m_0018 = true;
 		if (token.m_first && token.m_first != g_EmptySprite) {
-			pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+			pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 			pet.LocomoteToSprite1(token.m_first);
 		} else if (token.m_28 == 1) {
 			XTPoint<int> point;
@@ -1041,8 +1041,8 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 				point.y += 300;
 			if (g_ShlGlobals->m_screen.bottom - point.y <= 300)
 				point.y -= 300;
-			pet.m_locomote.m_00 = pet.m_internals.m_0000;
-			pet.m_locomote.m_0028 = 9;
+			pet.m_locomote.m_reach = pet.m_internals.m_0000;
+			pet.m_locomote.m_gait = 9;
 			if (token.m_vars.m_6c)
 				pet.m_locomote.m_0014 = true;
 			pet.LocomoteToPoint2(point.x, point.y);
@@ -1354,9 +1354,9 @@ void PlanChaseFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 12:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_7c = token.m_second;
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_0018 = true;
-		pet.m_locomote.m_0024 = PickFrom3(27, 8, 31);
+		pet.m_locomote.m_sound = (PetSoundType)PickFrom3(27, 8, 31);
 		pet.LocomoteToSprite1(token.m_second);
 		pet.PushUAction((UAction)0x5e);
 		break;
@@ -1440,10 +1440,10 @@ void PlanChaseSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		return;
 	case 4:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_0016 = true;
 		pet.m_locomote.m_0018 = true;
-		pet.m_locomote.m_0024 = 25;
+		pet.m_locomote.m_sound = (PetSoundType)25;
 		pet.LocomoteToSprite1(token.m_first);
 		pet.PushUAction((UAction)0x61);
 		break;
@@ -1631,13 +1631,13 @@ void PlanCircleTogether::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_4c = 0;
 		pet.ResetLocomoteVariables0();
 		if (PercentChance(40))
-			pet.m_locomote.m_0024 = PickFrom2(27, 8);
-		pet.m_locomote.m_000c = 32;
+			pet.m_locomote.m_sound = (PetSoundType)PickFrom2(27, 8);
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_7c = token.m_second;
-		pet.m_locomote.m_001c = -1;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_topSpeed = -1;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		token.m_vars.m_tries++;
-		pet.m_locomote.m_0024 = 5;
+		pet.m_locomote.m_sound = (PetSoundType)5;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 1:
@@ -1706,8 +1706,8 @@ void PlanClimbWall::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0004 = a;
-		pet.m_locomote.m_0008 = b;
+		pet.m_locomote.m_lowest = a;
+		pet.m_locomote.m_highest = b;
 		pet.m_locomote.m_0014 = PercentChance(50);
 		pet.LocomoteToPoint2(point.x, point.y);
 		break;
@@ -1770,8 +1770,8 @@ void PlanComfortPet::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 4:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 10:
@@ -1984,14 +1984,14 @@ void PlanDig::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_4c = 0;
 		pet.ResetLocomoteVariables0();
 		if (!token.m_28) {
-			pet.m_locomote.m_0028 = 4;
+			pet.m_locomote.m_gait = 4;
 			pet.m_locomote.m_0015 = false;
 			pet.LookForward();
 		}
 		pet.m_locomote.m_0014 = PercentChance(25);
-		pet.m_locomote.m_000c = 32;
-		pet.m_locomote.m_0004 = -96;
-		pet.m_locomote.m_0008 = 96;
+		pet.m_locomote.m_mostTurn = 32;
+		pet.m_locomote.m_lowest = -96;
+		pet.m_locomote.m_highest = 96;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 6:
@@ -2070,7 +2070,7 @@ void PlanDig::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 24:
 		token.m_4c = 20;
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 28: {
@@ -2139,7 +2139,7 @@ void PlanDropZone::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 0:
 		token.m_4c = 8;
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 3;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 3;
 		pet.m_locomote.m_0015 = false;
 		pet.LocomoteToPoint2(pet.m_4b80.x, pet.m_4b80.y);
 		break;
@@ -2240,8 +2240,8 @@ void PlanEatDrinkFromBowl::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.DetachSprites(-1, 666);
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0014 = PercentChance(10);
-		pet.m_locomote.m_0048 = 1;
-		pet.m_locomote.m_000c = 64;
+		pet.m_locomote.m_headTrack = (HeadTrackMode)1;
+		pet.m_locomote.m_mostTurn = 64;
 		pet.m_locomote.m_0018 = token.m_vars.m_6c;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
@@ -2299,7 +2299,7 @@ void PlanEatDrinkFromBowl::Execute(CharacterSprite &sprite, PlanToken &token)
 		return;
 	case 36:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 37:
@@ -2478,10 +2478,10 @@ void PlanEnterPetDoor::Execute(CharacterSprite &sprite, PlanToken &token)
 			point.y += 300;
 		pet.m_4ae4->SetDrawPoint(point);
 		if (token.m_vars.m_6c && !pet.m_4b98) {
-			pet.m_locomote.m_0024 = 22;
+			pet.m_locomote.m_sound = (PetSoundType)22;
 			pet.EyesSad();
 		}
-		pet.m_locomote.m_0010 = 2;
+		pet.m_locomote.m_area = (ScreenArea)2;
 		pet.LocomoteToSprite1(pet.m_4ae4);
 		break;
 	}
@@ -2498,15 +2498,15 @@ void PlanEnterPetDoor::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 4: {
 		Sprite_Door *door = GetDoor();
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		XTPoint<int> point = door->m_3c70.GetCenter();
 		point.y += 50;
 		pet.m_4ae4->SetDrawPoint(point);
 		if (token.m_vars.m_6c && !pet.m_4b98) {
-			pet.m_locomote.m_0024 = 22;
+			pet.m_locomote.m_sound = (PetSoundType)22;
 			pet.EyesSad();
 		}
-		pet.m_locomote.m_0010 = 2;
+		pet.m_locomote.m_area = (ScreenArea)2;
 		pet.m_locomote.m_0021 = true;
 		pet.LocomoteToSprite1(pet.m_4ae4);
 		break;
@@ -2599,8 +2599,8 @@ void PlanFierceInfant::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 4:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000;
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_303c = 4;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
@@ -2662,9 +2662,9 @@ void PlanFierceInfant::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.EyesNormal();
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = true;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
-		pet.m_locomote.m_0054 = token.m_second->MapFromUBall((UBall)0x11);
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_ball = token.m_second->MapFromUBall((UBall)0x11);
+		pet.m_locomote.m_mostTurn = 32;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 56:
@@ -2723,11 +2723,11 @@ void PlanFollowSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		if (token.m_28 != -1)
-			pet.m_locomote.m_00 = token.m_28;
+			pet.m_locomote.m_reach = token.m_28;
 		if (token.m_2c == 0x1cf) {
-			pet.m_locomote.m_0024 = 25;
+			pet.m_locomote.m_sound = (PetSoundType)25;
 			pet.m_locomote.m_0014 = false;
 		} else
 			pet.m_locomote.m_0014 = !token.m_3c && PercentChance(50);
@@ -2826,8 +2826,8 @@ void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.EyesMean();
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000;
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	}
@@ -2860,13 +2860,13 @@ void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 		Sprite_Util *util = pet.m_4ae4;
 		util->SetDrawPoint(pet.ProjectPointGivenRotation(nose, pet.GetSpriteRotation1(token.m_second), Ahead(token.m_30), false));
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_0015 = false;
 		pet.m_locomote.m_7c = token.m_second;
 		if (pet.IsShelfHere0() && pet.IsSpriteJuxtaposedWithShelf1(&pet, true) != pet.IsSpriteJuxtaposedWithShelf1(token.m_second, true))
 			pet.m_locomote.m_0018 = true;
 		pet.LocomoteToSprite1(pet.m_4ae4);
-		pet.m_locomote.m_0010 = 2;
+		pet.m_locomote.m_area = (ScreenArea)2;
 		pet.m_303c = 4;
 		break;
 	}
@@ -2917,7 +2917,7 @@ void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.EyesMean();
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 * 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 * 2;
 		pet.m_locomote.m_7c = token.m_second;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
@@ -3050,7 +3050,7 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 8:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0014 = true;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 10:
@@ -3072,7 +3072,7 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 20:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_0015 = false;
 		pet.LocomoteToSprite1(pet.m_4ae4);
 		break;
@@ -3240,8 +3240,8 @@ void PlanGoToOpenFullscreenArea::Execute(CharacterSprite &sprite, PlanToken &tok
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0004 = -64;
-		pet.m_locomote.m_0008 = 64;
+		pet.m_locomote.m_lowest = -64;
+		pet.m_locomote.m_highest = 64;
 		pet.m_locomote.m_0016 = true;
 		pet.LocomoteToPoint2(token.m_28, token.m_2c);
 		break;
@@ -3298,9 +3298,9 @@ void PlanGoToSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.ResetLocomoteVariables0();
 		if (token.m_28 == 1) {
 			pet.m_303c = 4;
-			pet.m_locomote.m_000c = 32;
+			pet.m_locomote.m_mostTurn = 32;
 		}
-		pet.m_locomote.m_00 = token.m_2c;
+		pet.m_locomote.m_reach = token.m_2c;
 		if (token.m_30 != -1)
 			pet.m_locomote.m_0021 = token.m_30 != 0;
 		pet.m_locomote.m_0021 = true;	// the original's: so the line before is for nothing
@@ -3481,8 +3481,8 @@ void PlanHairball::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 0: {
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0014 = PercentChance(25);
-		pet.m_locomote.m_0004 = -64;
-		pet.m_locomote.m_0008 = 64;
+		pet.m_locomote.m_lowest = -64;
+		pet.m_locomote.m_highest = 64;
 		const XTRect<int, long> &screen = g_ShlGlobals->m_screen;
 		pet.LocomoteToPoint2(rand2(screen.left + 100, screen.right - 100), rand2(g_ShlGlobals->m_screen.top + 100, g_ShlGlobals->m_screen.bottom - 100));
 		break;
@@ -3541,19 +3541,19 @@ void PlanHideBehindSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.ResetLocomoteVariables0();
 		token.m_vars.m_b8 = pet.AmICatlike() ? PickFrom3(29, 27, 1) : 1;
 		pet.m_locomote.m_7c = token.m_first;
-		pet.m_locomote.m_0028 = 8;
-		pet.m_locomote.m_0024 = token.m_28 == 1 ? (pet.AmIDoglike() ? 33 : 22) : 22;
+		pet.m_locomote.m_gait = 8;
+		pet.m_locomote.m_sound = (PetSoundType)(token.m_28 == 1 ? (pet.AmIDoglike() ? 33 : 22) : 22);
 		pet.m_locomote.m_0019 = true;
 		pet.m_internals.m_00f4 = g_Case;
 		pet.m_3b70 = -30000;
-		pet.m_locomote.m_0010 = 2;
+		pet.m_locomote.m_area = (ScreenArea)2;
 		pet.LocomoteToSprite1(pet.m_internals.m_00f4);
 		pet.ResetStack((ResetType)1, 5);
 		pet.PushUAction((UAction)0x60);
 		break;
 	case 1:
-		if (token.m_40 > 1 && pet.m_locomote.m_0024 == 33) {
-			pet.m_locomote.m_0024 = 22;
+		if (token.m_40 > 1 && pet.m_locomote.m_sound == 33) {
+			pet.m_locomote.m_sound = (PetSoundType)22;
 			token.m_28 = 0;
 		}
 		break;
@@ -3684,7 +3684,7 @@ void PlanInBasket::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 4: {
 		pet.ResetLocomoteVariables0();
 		XTPoint<int> point = pet.GetSpriteLocation1(token.m_first);
-		pet.m_locomote.m_000c = 128;
+		pet.m_locomote.m_mostTurn = 128;
 		point.y -= 200;
 		pet.m_locomote.m_7c = token.m_first;
 		pet.LocomoteToPoint2(point.x, point.y);
@@ -3832,9 +3832,9 @@ void PlanInvestigateSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_0014 = true;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 * 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 * 2;
 		pet.m_locomote.m_0021 = true;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
@@ -3873,8 +3873,8 @@ void PlanInvestigateSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 8:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0048 = 1;
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_headTrack = (HeadTrackMode)1;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_0015 = false;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
@@ -3921,7 +3921,7 @@ void PlanInvestigateSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 24:
 		token.m_first = g_CursorSprite;
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 64;
+		pet.m_locomote.m_mostTurn = 64;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 26:
@@ -4013,8 +4013,8 @@ void PlanJumpThroughHoop::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 64;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_mostTurn = 64;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 2:
@@ -4369,11 +4369,11 @@ void PlanLureMouse::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_locomote.m_7c = pet.m_4ae4;
 		pet.m_locomote.m_0015 = false;
 		if (token.m_vars.m_70.x < pet.m_4ae4->GetDrawPoint().x) {
-			pet.m_locomote.m_0004 = -96;
-			pet.m_locomote.m_0008 = -32;
+			pet.m_locomote.m_lowest = -96;
+			pet.m_locomote.m_highest = -32;
 		} else {
-			pet.m_locomote.m_0004 = 32;
-			pet.m_locomote.m_0008 = 96;
+			pet.m_locomote.m_lowest = 32;
+			pet.m_locomote.m_highest = 96;
 		}
 		pet.LocomoteToPoint2(token.m_vars.m_70.x, token.m_vars.m_70.y);
 		pet.EyesMean();
@@ -4399,9 +4399,9 @@ void PlanLureMouse::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_4ae4->SetDrawPoint(token.m_vars.m_78);
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_000c = 64;
-		pet.m_locomote.m_0028 = 6;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 3;
+		pet.m_locomote.m_mostTurn = 64;
+		pet.m_locomote.m_gait = 6;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 3;
 		pet.LocomoteToSprite1(pet.m_4ae4);
 		break;
 	case 13:
@@ -4459,7 +4459,7 @@ void PlanLureMouse::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_4ae4->SetDrawPoint(token.m_vars.m_78);
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_000c = 64;
+		pet.m_locomote.m_mostTurn = 64;
 		pet.LocomoteToSprite1(pet.m_4ae4);
 		break;
 	case 60:
@@ -4547,7 +4547,7 @@ void PlanMarkTerritory::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 0:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0014 = PercentChance(25);
-		pet.m_locomote.m_0028 = 4;
+		pet.m_locomote.m_gait = 4;
 		pet.m_locomote.m_0015 = false;
 		pet.LookForward();
 		pet.LocomoteToPoint2(token.m_vars.m_78.x, token.m_vars.m_78.y);
@@ -4556,9 +4556,9 @@ void PlanMarkTerritory::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_44 = 0;
 		token.m_vars.m_64 = rand2(1, 10);
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0028 = 4;
+		pet.m_locomote.m_gait = 4;
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_001c = -1;
+		pet.m_locomote.m_topSpeed = -1;
 		pet.LocomoteToPoint2(token.m_vars.m_78.x, token.m_vars.m_78.y);
 		break;
 	case 5:
@@ -4617,7 +4617,7 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		pet.DetachSprites(-1, 0x29a);
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		pet.m_locomote.m_0015 = false;
 		XTPoint<int> point;
 		point.x = Width(g_ShlGlobals->m_screen) / 2 + g_ShlGlobals->m_screen.left;
@@ -4625,8 +4625,8 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 		horizon = g_Oberon.m_0004->GetHorizonAt(point);
 		point.y = (Height(g_ShlGlobals->m_screen) / 2 + g_ShlGlobals->m_screen.top - horizon) / 2 + horizon;
 		pet.m_4ba4 = PickFrom2(64, -64);
-		pet.m_locomote.m_0004 = 64;
-		pet.m_locomote.m_0008 = -64;
+		pet.m_locomote.m_lowest = 64;
+		pet.m_locomote.m_highest = -64;
 		pet.m_4ae4->SetDrawPoint(point);
 		pet.LocomoteToPoint2(point.x, point.y);
 		break;
@@ -4697,16 +4697,16 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 		return;
 	case 24: {
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_mostTurn = 32;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		if (PercentChance(50))
-			pet.m_locomote.m_0024 = 5;
+			pet.m_locomote.m_sound = (PetSoundType)5;
 		pet.m_locomote.m_7c = token.m_second;
 		XTPoint<int> point2;
 		point2.x = Width(g_ShlGlobals->m_screen) / 2 + g_ShlGlobals->m_screen.left;
 		int horizon = g_Oberon.m_0004->GetHorizonAt(point2);
 		point2.y = (Height(g_ShlGlobals->m_screen) / 2 + g_ShlGlobals->m_screen.top - horizon) / 2 + horizon;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		pet.LocomoteToPoint2(point2.x, point2.y);
 		break;
 	}
@@ -4777,10 +4777,10 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 		return;
 	case 60:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000;
+		pet.m_locomote.m_mostTurn = 32;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000;
 		if (PercentChance(50))
-			pet.m_locomote.m_0024 = 5;
+			pet.m_locomote.m_sound = (PetSoundType)5;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 61:
@@ -4792,9 +4792,9 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 64:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0028 = 1;
-		pet.m_locomote.m_0054 = token.m_second->MapFromUBall((UBall)10);
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_gait = 1;
+		pet.m_locomote.m_ball = token.m_second->MapFromUBall((UBall)10);
+		pet.m_locomote.m_mostTurn = 32;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 68: {
@@ -4804,7 +4804,7 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 			point3.y = g_Oberon.m_0004->GetHorizonAt(point3) + 10;
 		pet.m_4ae4->SetDrawPoint(point3);
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_0015 = false;
 		pet.m_303c = 4;
 		pet.m_locomote.m_0021 = true;
@@ -4910,7 +4910,7 @@ void PlanMothering::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_7c = token.m_second;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
@@ -4929,9 +4929,9 @@ void PlanMothering::Execute(CharacterSprite &sprite, PlanToken &token)
 			distance = 10;
 		pet.m_4ae4->SetDrawPoint(Before(pet, token.m_second, point, distance));
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_0024 = 5;
+		pet.m_locomote.m_sound = (PetSoundType)5;
 		pet.LocomoteToSprite1(pet.m_4ae4);
 		pet.m_303c = 4;
 		break;
@@ -5022,8 +5022,8 @@ void PlanMountSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		((PetSprite *)&*token.m_first)->PushEvent((EventName)0x19, g_EmptySprite, &pet);
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0014 = token.m_3c == 0 && PercentChance(50);
-		pet.m_locomote.m_000c = 32;
-		pet.m_locomote.m_0050 = -pet.m_internals.m_0000;
+		pet.m_locomote.m_mostTurn = 32;
+		pet.m_locomote.m_beside.y = -pet.m_internals.m_0000;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 1:
@@ -5096,11 +5096,11 @@ void PlanMountSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			x = point.x - 10;
 		pet.m_4ae4->SetDrawPoint(MakePoint(x, rect.bottom));
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0004 = 64;
-		pet.m_locomote.m_0008 = -64;
+		pet.m_locomote.m_lowest = 64;
+		pet.m_locomote.m_highest = -64;
 		pet.m_locomote.m_0014 = PercentChance(50);
 		pet.m_locomote.m_7c = token.m_first;
-		pet.m_locomote.m_000c = 64;
+		pet.m_locomote.m_mostTurn = 64;
 		pet.LocomoteToSprite1(pet.m_4ae4);
 		break;
 	}
@@ -5444,7 +5444,7 @@ void PlanNurse::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_4c = 48;
 		pet.DetachSprites(-1, 0x29a);
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_7c = token.m_second;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
@@ -5465,10 +5465,10 @@ void PlanNurse::Execute(CharacterSprite &sprite, PlanToken &token)
 			token.m_vars.m_6c = false;
 			pet.m_3cb8 = pet.MapFromUBall((UBall)10);
 		}
-		pet.m_locomote.m_0048 = 1;
+		pet.m_locomote.m_headTrack = (HeadTrackMode)1;
 		pet.m_3c78 = 0;
-		pet.m_locomote.m_0004 = -64;
-		pet.m_locomote.m_0008 = 64;
+		pet.m_locomote.m_lowest = -64;
+		pet.m_locomote.m_highest = 64;
 		pet.BounceDockToSprite2(pet.m_4ae4, -1);
 		break;
 	}
@@ -5599,7 +5599,7 @@ void PlanNurse::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 40:
 		token.m_4c = 48;
 		pet.SetDepth(token.m_first, 3);
-		pet.m_locomote.m_0054 = token.m_second->MapFromUBall((UBall)0x10);
+		pet.m_locomote.m_ball = token.m_second->MapFromUBall((UBall)0x10);
 		pet.CrawlToSprite1(token.m_second);
 		break;
 	case 41: {
@@ -5747,15 +5747,15 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0014 = PercentChance(10);
 		if (pet.AreWeAsleep())
-			pet.m_locomote.m_0024 = 0;
+			pet.m_locomote.m_sound = (PetSoundType)0;
 		if (token.m_2c == 0)
-			pet.m_locomote.m_0028 = 1;
-		pet.m_locomote.m_0048 = 1;
+			pet.m_locomote.m_gait = 1;
+		pet.m_locomote.m_headTrack = (HeadTrackMode)1;
 		if (!pet.CanISnagHang() && pet.GetSpriteHoldingSprite1(token.m_first))
-			pet.m_locomote.m_000c = 32;
+			pet.m_locomote.m_mostTurn = 32;
 		if (token.m_vars.m_6c && pet.IsShelfHere0() && pet.IsSpriteJuxtaposedWithShelf1(&pet, true) != pet.IsSpriteJuxtaposedWithShelf1(token.m_first, true))
 			pet.m_locomote.m_0018 = true;
-		pet.m_locomote.m_0010 = 2;
+		pet.m_locomote.m_area = (ScreenArea)2;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 1:
@@ -5880,8 +5880,8 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		point.y = g_Oberon.m_0004->GetHorizonAt(point) + 5;
 		pet.m_4ae4->SetDrawPoint(point);
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0004 = 100;
-		pet.m_locomote.m_0008 = -100;
+		pet.m_locomote.m_lowest = 100;
+		pet.m_locomote.m_highest = -100;
 		pet.m_locomote.m_7c = token.m_first;
 		pet.LocomoteToSprite1(pet.m_4ae4);
 		break;
@@ -5968,7 +5968,7 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 * 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 * 2;
 		pet.LocomoteToSprite1(token.m_first);
 		pet.PushUAction((UAction)0x5d);
 		break;
@@ -6035,13 +6035,13 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0017 = true;
-		pet.m_locomote.m_001c = -1;
+		pet.m_locomote.m_topSpeed = -1;
 		if (pet.CanIPounce())
-			pet.m_locomote.m_0028 = 2;
+			pet.m_locomote.m_gait = 2;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 13:
-		if (pet.m_locomote.m_0030 != -1) {
+		if (pet.m_locomote.m_catchAction != -1) {
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
 			return;
 		}
@@ -6056,8 +6056,8 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		if (pet.GetSpriteSpeed1(token.m_first) < 5) {
-			pet.m_locomote.m_0028 = 0;
-			pet.m_locomote.m_001c = 5;
+			pet.m_locomote.m_gait = 0;
+			pet.m_locomote.m_topSpeed = 5;
 		}
 		break;
 	case 14:
@@ -6066,7 +6066,7 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 16:
 		token.m_4c = 0;
 		pet.ResetDockingVariables0();
-		pet.SkidorJumpDockToSprite2(token.m_first, (UAction)pet.m_locomote.m_0030);
+		pet.SkidorJumpDockToSprite2(token.m_first, pet.m_locomote.m_catchAction);
 		break;
 	case 17:
 		if (pet.IsSpriteBeingHeldBySprite2(token.m_first, token.m_second)) {
@@ -6087,9 +6087,9 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 		return;
 	case 20:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000;
 		pet.m_locomote.m_0018 = true;
-		pet.m_locomote.m_000c = 64;
+		pet.m_locomote.m_mostTurn = 64;
 		pet.LocomoteToSprite1(token.m_second);
 		pet.PushUAction((UAction)0x5d);
 		break;
@@ -6501,8 +6501,8 @@ void PlanPushWithNose::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 0:
 		pet.DetachSprites(-1, 0x29a);
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0048 = 1;
-		pet.m_locomote.m_000c = 32;
+		pet.m_locomote.m_headTrack = (HeadTrackMode)1;
+		pet.m_locomote.m_mostTurn = 32;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 4:
@@ -6606,8 +6606,8 @@ void PlanPutToBed::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 32;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_mostTurn = 32;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 1:
@@ -6780,12 +6780,12 @@ void PlanRideOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0028 = 3;
-		pet.m_locomote.m_001c = -1;
+		pet.m_locomote.m_gait = 3;
+		pet.m_locomote.m_topSpeed = -1;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 1:
-		if (pet.m_locomote.m_0030 != -1) {
+		if (pet.m_locomote.m_catchAction != -1) {
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
 			return;
 		}
@@ -6913,8 +6913,8 @@ void PlanRunAround::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_4c = 0;
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0016 = true;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 * 2;
-		pet.m_locomote.m_0010 = 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 * 2;
+		pet.m_locomote.m_area = (ScreenArea)2;
 		token.m_vars.m_70.x = token.m_vars.m_70.x == pet.m_4b88.left ? pet.m_4b88.right : pet.m_4b88.left;
 		token.m_vars.m_70.y = PickFrom2(pet.m_4b88.top, pet.m_4b88.bottom);
 		pet.LocomoteToPoint2(token.m_vars.m_70.x, token.m_vars.m_70.y);
@@ -6990,10 +6990,10 @@ void PlanRunAwayFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 4:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 * 3;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 * 3;
 		pet.m_locomote.m_7c = token.m_second;
-		pet.m_locomote.m_000c = 32;
-		pet.m_locomote.m_0024 = 5;
+		pet.m_locomote.m_mostTurn = 32;
+		pet.m_locomote.m_sound = (PetSoundType)5;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 5:
@@ -7020,7 +7020,7 @@ void PlanRunAwayFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.TargetACornerToAvoidSprite(token.m_second, &corner);
 		pet.m_locomote.m_7c = token.m_second;
 		pet.m_locomote.m_0018 = true;
-		pet.m_locomote.m_0024 = 31;
+		pet.m_locomote.m_sound = (PetSoundType)31;
 		token.m_vars.m_tries = 0;
 		pet.LocomoteToPoint2(corner.x, corner.y);
 		break;
@@ -7029,7 +7029,7 @@ void PlanRunAwayFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.TargetACornerToAvoidSprite(token.m_second, &corner);
 		pet.m_locomote.m_7c = token.m_second;
 		pet.m_locomote.m_0018 = true;
-		pet.m_locomote.m_0024 = 31;
+		pet.m_locomote.m_sound = (PetSoundType)31;
 		pet.LocomoteToPoint2(corner.x, corner.y);
 		break;
 	case 22:
@@ -7055,7 +7055,7 @@ void PlanRunAwayFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.TargetACornerToAvoidSprite(token.m_second, &corner);
 		pet.m_locomote.m_7c = token.m_second;
 		pet.m_locomote.m_0018 = true;
-		pet.m_locomote.m_0024 = 31;
+		pet.m_locomote.m_sound = (PetSoundType)31;
 		pet.ResetStack((ResetType)0, 5);
 		pet.LocomoteToPoint2(corner.x, corner.y);
 		break;
@@ -7064,7 +7064,7 @@ void PlanRunAwayFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.TargetACornerToAvoidSprite(token.m_second, &corner);
 		pet.m_locomote.m_7c = token.m_second;
 		pet.m_locomote.m_0018 = true;
-		pet.m_locomote.m_0024 = 31;
+		pet.m_locomote.m_sound = (PetSoundType)31;
 		pet.ResetStack((ResetType)0, 5);
 		token.m_vars.m_tries++;
 		pet.LocomoteToPoint2(corner.x, corner.y);
@@ -7132,16 +7132,16 @@ void PlanRunAwayFromSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		XTPoint<int> point;
 		pet.TargetACornerToAvoidSprite(token.m_first, &point);
 		pet.m_locomote.m_7c = token.m_first;
-		pet.m_locomote.m_0028 = 8;
-		pet.m_locomote.m_0024 = token.m_28 != 0 && pet.AmIDoglike() ? 33 : 22;
+		pet.m_locomote.m_gait = 8;
+		pet.m_locomote.m_sound = (PetSoundType)(token.m_28 != 0 && pet.AmIDoglike() ? 33 : 22);
 		pet.ResetStack((ResetType)0, 5);
 		pet.LocomoteToPoint2(point.x, point.y);
 		pet.PushUAction((UAction)0x60);
 		break;
 	}
 	case 5:
-		if (token.m_40 > 1 && pet.m_locomote.m_0024 == 33) {
-			pet.m_locomote.m_0024 = 22;
+		if (token.m_40 > 1 && pet.m_locomote.m_sound == 33) {
+			pet.m_locomote.m_sound = (PetSoundType)22;
 			token.m_28 = 0;
 		}
 		break;
@@ -7226,9 +7226,9 @@ void PlanScarePet::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000;
-		pet.m_locomote.m_000c = 0x20;
-		pet.m_locomote.m_0028 = 6;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000;
+		pet.m_locomote.m_mostTurn = 0x20;
+		pet.m_locomote.m_gait = 6;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 9:
@@ -7240,9 +7240,9 @@ void PlanScarePet::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 12:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_00 = 0;
-		pet.m_locomote.m_000c = 0x20;
-		pet.m_locomote.m_0028 = 7;
+		pet.m_locomote.m_reach = 0;
+		pet.m_locomote.m_mostTurn = 0x20;
+		pet.m_locomote.m_gait = 7;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 13:
@@ -7381,8 +7381,8 @@ void PlanSharpenClawsOnSprite::Execute(CharacterSprite &sprite, PlanToken &token
 			point.x = token.m_vars.m_edge == 6 ? rect.left - pet.m_internals.m_0000 : rect.right + pet.m_internals.m_0000;
 			point.y = rect.bottom;
 		}
-		pet.m_locomote.m_0004 = a;
-		pet.m_locomote.m_0008 = b;
+		pet.m_locomote.m_lowest = a;
+		pet.m_locomote.m_highest = b;
 		pet.m_locomote.m_0014 = PercentChance(50);
 		pet.m_locomote.m_7c = token.m_first;
 		pet.LocomoteToPoint2(point.x, point.y);
@@ -7701,10 +7701,10 @@ void PlanSleepTogether::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 44:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000;
 		pet.m_locomote.m_0014 = true;
-		pet.m_locomote.m_000c = 0x20;
-		pet.m_locomote.m_0050 = -pet.m_internals.m_0000 * 2;
+		pet.m_locomote.m_mostTurn = 0x20;
+		pet.m_locomote.m_beside.y = -pet.m_internals.m_0000 * 2;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 45:
@@ -7822,9 +7822,9 @@ void PlanSnagHangFromSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 * 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 * 2;
 		if (pet.AmIDoglike())
-			pet.m_locomote.m_000c = 32;
+			pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_0014 = PercentChance(50);
 		pet.LocomoteToSprite1(token.m_first);
 		break;
@@ -7896,8 +7896,8 @@ void PlanSniffPet::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000;
-		pet.m_locomote.m_000c = 0x20;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000;
+		pet.m_locomote.m_mostTurn = 0x20;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 1:
@@ -7908,9 +7908,9 @@ void PlanSniffPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 4:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0028 = 1;
-		pet.m_locomote.m_0054 = token.m_second->MapFromUBall((UBall)10);
-		pet.m_locomote.m_000c = 0x10;
+		pet.m_locomote.m_gait = 1;
+		pet.m_locomote.m_ball = token.m_second->MapFromUBall((UBall)10);
+		pet.m_locomote.m_mostTurn = 0x10;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 5:
@@ -8002,11 +8002,11 @@ void PlanSniffSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = 50;
-		pet.m_locomote.m_000c = 0x20;
-		pet.m_locomote.m_0028 = 5;
+		pet.m_locomote.m_reach = 50;
+		pet.m_locomote.m_mostTurn = 0x20;
+		pet.m_locomote.m_gait = 5;
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_0010 = 2;
+		pet.m_locomote.m_area = (ScreenArea)2;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 4:
@@ -8021,9 +8021,9 @@ void PlanSniffSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 8:
 		token.m_4c = 0;
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0028 = 4;
+		pet.m_locomote.m_gait = 4;
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_001c = -1;
+		pet.m_locomote.m_topSpeed = -1;
 		pet.m_locomote.m_0018 = true;
 		pet.LookForward();
 		if (token.m_first == g_EmptySprite)
@@ -8076,8 +8076,8 @@ void PlanSnubSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 0:
 		pet.EyesMean();
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 0x20;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_mostTurn = 0x20;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 4:
@@ -8110,7 +8110,7 @@ void PlanSnubSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.TargetACornerToAvoidSprite(token.m_first, &point);
 		token.m_vars.m_70 = point;
 		pet.m_locomote.m_0016 = true;
-		pet.m_locomote.m_0024 = 7;
+		pet.m_locomote.m_sound = (PetSoundType)7;
 		pet.m_locomote.m_7c = token.m_first;
 		pet.LocomoteToPoint2(point.x, point.y);
 		break;
@@ -8191,11 +8191,11 @@ void PlanSnubSpriteFinicky::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 4:
 		pet.EyesMean();
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 0x20;
+		pet.m_locomote.m_mostTurn = 0x20;
 		if (token.m_first->GetIsMice())
-			pet.m_locomote.m_00 = pet.m_internals.m_0000 * 2;
+			pet.m_locomote.m_reach = pet.m_internals.m_0000 * 2;
 		else
-			pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+			pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 6:
@@ -8236,7 +8236,7 @@ void PlanSnubSpriteFinicky::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.TargetACornerToAvoidSprite(token.m_first, &point);
 		token.m_vars.m_70 = point;
 		pet.m_locomote.m_0016 = true;
-		pet.m_locomote.m_0024 = 7;
+		pet.m_locomote.m_sound = (PetSoundType)7;
 		pet.m_locomote.m_7c = token.m_first;
 		pet.LocomoteToPoint2(point.x, point.y);
 		break;
@@ -8329,7 +8329,7 @@ void PlanSpraySprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 0x40;
+		pet.m_locomote.m_mostTurn = 0x40;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	case 4: {
@@ -8543,8 +8543,8 @@ void PlanStalkAttackSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		XTPoint<int> point;
 		pet.TargetACornerToAvoidSprite(token.m_first, &point);
 		pet.m_locomote.m_7c = token.m_first;
-		pet.m_locomote.m_0004 = -96;
-		pet.m_locomote.m_0008 = 96;
+		pet.m_locomote.m_lowest = -96;
+		pet.m_locomote.m_highest = 96;
 		pet.m_locomote.m_0014 = PercentChance(50);
 		pet.LocomoteToPoint2(point.x, point.y);
 		pet.PushUAction((UAction)0x61);
@@ -8714,7 +8714,7 @@ void PlanStealToy::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.ResetLocomoteVariables0();
 		pet.m_fudgers[43].SetFudgerNow(100);
 		pet.m_3cb8 = pet.MapFromUBall((UBall)0x17);
-		pet.m_locomote.m_000c = 0x40;
+		pet.m_locomote.m_mostTurn = 0x40;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 9:
@@ -8796,9 +8796,9 @@ void PlanSuckleSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 0:
 		pet.DetachSprites(-1, 0x29a);
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0004 = -64;
-		pet.m_locomote.m_000c = 0x40;
-		pet.m_locomote.m_0008 = 64;
+		pet.m_locomote.m_lowest = -64;
+		pet.m_locomote.m_mostTurn = 0x40;
+		pet.m_locomote.m_highest = 64;
 		pet.m_locomote.m_0014 = PercentChance(50);
 		pet.LocomoteToSprite1(token.m_first);
 		break;
@@ -8904,8 +8904,8 @@ void PlanSunYourself::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_vars.m_70.x = rand2(pet.m_4b88.left, pet.m_4b88.right);
 		token.m_vars.m_70.y = rand2(pet.m_4b88.top, pet.m_4b88.bottom);
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0004 = -64;
-		pet.m_locomote.m_0008 = 64;
+		pet.m_locomote.m_lowest = -64;
+		pet.m_locomote.m_highest = 64;
 		pet.LocomoteToPoint2(token.m_vars.m_70.x, token.m_vars.m_70.y);
 		break;
 	}
@@ -8958,17 +8958,17 @@ void PlanSwatSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = cone;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_mostTurn = cone;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		if (pet.IsShelfHere0() && pet.IsSpriteInShelf1(token.m_first)) {
 			int top = pet.GetSpriteDrawRect1(g_Case).top;
 			XTPoint<int> point = pet.GetSpriteLocation1(token.m_first);
 			if (point.y - top < 100)
-				pet.m_locomote.m_00 = pet.m_internals.m_0000;
+				pet.m_locomote.m_reach = pet.m_internals.m_0000;
 		}
 		pet.m_locomote.m_0018 = token.m_vars.m_6c;
 		token.m_vars.m_6c = false;
-		pet.m_locomote.m_0010 = 2;
+		pet.m_locomote.m_area = (ScreenArea)2;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 4:
@@ -9057,7 +9057,7 @@ void PlanSwitchSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = false;
 		if (PercentChance(50))
-			pet.m_locomote.m_0028 = 7;
+			pet.m_locomote.m_gait = 7;
 		pet.LocomoteToPoint2(token.m_vars.m_78.x, token.m_vars.m_78.y);
 		break;
 	case 45:
@@ -9213,7 +9213,7 @@ void PlanTossSpriteWithPet::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 0:
 		token.m_4c = 0;
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		pet.LocomoteToPoint2(g_ShlGlobals->m_screen.left + 50, g_ShlGlobals->m_screen.bottom - 150);
 		break;
 	case 4:
@@ -9262,7 +9262,7 @@ void PlanTossSpriteWithPet::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 44:
 		token.m_4c = 0;
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		pet.m_locomote.m_7c = token.m_second;
 		pet.LocomoteToPoint2(pet.m_4b80.x, pet.m_4b80.y);
 		break;
@@ -9334,9 +9334,9 @@ void PlanTugOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0004 = -64;
-		pet.m_locomote.m_000c = 0x40;
-		pet.m_locomote.m_0008 = 64;
+		pet.m_locomote.m_lowest = -64;
+		pet.m_locomote.m_mostTurn = 0x40;
+		pet.m_locomote.m_highest = 64;
 		pet.m_locomote.m_0014 = PercentChance(50);
 		pet.LocomoteToSprite1(token.m_first);
 		break;
@@ -9376,7 +9376,7 @@ void PlanTugOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.EyesMean();
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = false;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 * 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 * 2;
 		pet.LocomoteToSprite1(token.m_second);
 		break;
 	}
@@ -9453,7 +9453,7 @@ void PlanWantAttention::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 0:
 		token.m_first = g_CursorSprite;
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_000c = 0x40;
+		pet.m_locomote.m_mostTurn = 0x40;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 4:
@@ -9528,8 +9528,8 @@ void PlanWatchClouds::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0004 = 100;
-		pet.m_locomote.m_0008 = -100;
+		pet.m_locomote.m_lowest = 100;
+		pet.m_locomote.m_highest = -100;
 		const XTRect<int, long> &screen = g_ShlGlobals->m_screen;
 		token.m_vars.m_70.x = rand2(-200, 200) + (screen.right - screen.left) / 2 + g_ShlGlobals->m_screen.left;
 		token.m_vars.m_70.y = g_Oberon.m_0004->GetHorizonAt(token.m_vars.m_70) + 30;

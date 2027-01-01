@@ -438,6 +438,19 @@ In a file with two or more classes of several bases the groups of thunks (`??_E.
 - One accessor more (`GetID()`) **behind** a temporary `GoalToken` decides how its destructor is taken apart. To find the number: empty calls behind it, in a trial copy.
 - `Execute` of `StateSleepWalk` and `StateLocomote` have the riddle of the `Filter`s too; both have a frame for exceptions.
 
+## From the states of 76, 78, 79, 81, 82 and 83
+- Temporaries share a place on the stack only with others of the same kind of life: if the frame is 8 bytes too large, bind the returned point first (`const XTPoint<int> &there = f();`) and pass it then. [P: `StateSniffer`, `StateMounter`, `StatePickUpSprite`]
+- Two sides of a comparison are not worked out in the order of the source when both are calls: `a(x) != a(y)` calls y first in an `if`, x first when the result goes into a `bool`. Try both orders before anything else. [P: `StateCarryPetDock`]
+- `cmp eax, ecx` / `jg` or `cmp ecx, eax` / `jl` tells which side of `<=` a value stood on. [P: `StateEatDrinkFromBowl`]
+- `sete al`, `cmp al, bl` in place of one `jne`: the `bool` is a variable and is asked twice (`if (isFull && ...) ... if (!isFull && ...)`); the second question leaves no code. [P: the same]
+- Zero kept in ebx or ebp depends on how often zero is used in the whole function; a wrong form far away changes it everywhere. So look first for lines that differ for another reason. [P: the same, 47 lines gone by one comparison]
+- Equal ends of branches (`SetPlanStepStatus(4); return;`) are put together by the compiler, in the place of the last one. No `goto` is needed for them. [P: `StateContactee`]
+- `rect = f(); rect.DoesIsect(screen)` with a copy reads all four values first; on the returned rectangle itself it reads them one by one. [P: the same]
+- A rectangle around two others is `rect.Union(a, b)`, the twin of `Isect(a, b)`: both parameters by reference, `b` worked out first. [P: `StateCatFightee`]
+- `x += a.x; y += a.y;` apart and `p += a` differ in registers: the first reaches y through the object, the second through the point. [P: one place in `StateBounceDock`]
+- `SetProcessing(true)` as an inline function gave eax for ecx in four functions: the field was written directly. So a small inline function that is only guessed is a suspect when one register is wrong. [P: `StateDroppedOntoLedge`, `ForcePetInBasket`]
+- `rect.Shrink(20, 0)` against two lines: one inline call more or less decides at the end of a large function whether `~XDLink` stands in place. [P: `MeetFoodFinickinessRequirement`]
+
 ## Macros without code: what hangs on each
 
 Each was made to expand to nothing, alone, in copies, and all files compiled (`functions` counts those made by the compiler too, each once; against 7,061 matched; 2027-01-01). Names, conditions and what is called are guessed in all of them.

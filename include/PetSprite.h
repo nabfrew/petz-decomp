@@ -69,39 +69,37 @@ struct RelationshipRange {	// 0x24 bytes; guessed: from one to the other
 	}
 };
 
+// Names guessed, types by what the fields are given to.
 class LocomoteType {
 public:
-	int m_00;	// 0x0000
-	int m_0004;	// 0x0004
-	int m_0008;	// 0x0008
-	int m_000c;	// 0x000c
-	int m_0010;	// 0x0010
+	int m_reach;	// 0x0000  how near it has to come
+	int m_lowest;	// 0x0004  these two: the angles that it may come from
+	int m_highest;	// 0x0008
+	int m_mostTurn;	// 0x000c  difference of angle allowed
+	ScreenArea m_area;	// 0x0010  where on the screen
 	bool m_0014;	// 0x0014
 	bool m_0015;	// 0x0015
 	bool m_0016;	// 0x0016
 	bool m_0017;	// 0x0017
 	bool m_0018;	// 0x0018
 	bool m_0019;	// 0x0019
-	int m_001c;	// 0x001c
-	bool m_0020;	// 0x0020
+	int m_topSpeed;	// 0x001c  of the one it walks to
+	bool m_toMiddle;	// 0x0020  the distance is measured between the middles
 	bool m_0021;	// 0x0021
-	int m_0024;	// 0x0024
-	int m_0028;	// 0x0028
+	PetSoundType m_sound;	// 0x0024
+	int m_gait;	// 0x0028  0 to 9, how it goes
 	bool m_002c;	// 0x002c
-	int m_0030;	// 0x0030
-	int m_0034;	// 0x0034
-	int m_0038;	// 0x0038
-	int m_003c;	// 0x003c
-	int m_0040;	// 0x0040
+	UAction m_catchAction;	// 0x0030  -1: none
+	XTPoint<int> m_here;	// 0x0034  where it is, and where it was a step before
+	XTPoint<int> m_before;	// 0x003c
 	bool m_0044;	// 0x0044
-	int m_0048;	// 0x0048
-	int m_004c;	// 0x004c
-	int m_0050;	// 0x0050
-	int m_0054;	// 0x0054  ?
+	HeadTrackMode m_headTrack;	// 0x0048
+	XTPoint<int> m_beside;	// 0x004c  goes there instead, seen from the other one
+	int m_ball;	// 0x0054  of the other one
 	bool m_0058;	// 0x0058
-	int m_005c;	// 0x005c
+	UAction m_layer;	// 0x005c
 	UAction m_60;	// 0x0060
-	int m_64;	// 0x0064
+	UAction m_action;	// 0x0064
 	bool m_68;	// 0x0068
 	XTSmartPtr<AlpoSprite *> m_goTo;	// 0x006c  the sprite that this one walks to
 	XTSmartPtr<AlpoSprite *> m_7c;	// 0x007c

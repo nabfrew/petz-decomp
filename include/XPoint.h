@@ -95,6 +95,15 @@ template <class T, class S> struct XTRect {
 		bottom = r.bottom > bottom ? r.bottom : bottom;
 		return *this;
 	}
+	// guessed name and form, the twin of Isect(a, b); StateCatFightee::Execute matches only with it
+	XTRect &Union(const XTRect &a, const XTRect &b)
+	{
+		left = a.left < b.left ? a.left : b.left;
+		top = a.top < b.top ? a.top : b.top;
+		right = a.right > b.right ? a.right : b.right;
+		bottom = a.bottom > b.bottom ? a.bottom : b.bottom;
+		return *this;
+	}
 	XTRect &Isect(const XTRect &a, const XTRect &b)
 	{
 		if (a.DoesIsect(b)) {

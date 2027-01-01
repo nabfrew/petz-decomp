@@ -110,3 +110,5 @@ Compared with petz-modern on 2026-12-31, read only. The first five are known the
 | `PetSprite::MapNipperMasterToSlave` (96) | the warning about an unknown animation names another function, `MapWrestlerMasterToSlave` | matched | nothing of it is seen in the game |
 | `StatePotatoBug::Execute` (107) | as long as the pet does not roll yet, the height of the horizon is asked for at a point that was never set | matched | not compared; an effect only where the horizon is not the same height everywhere |
 | `PetzApp::DoWM_DISPLAYCHANGE` (71) | the new height of the screen is added to the old lower edge, where the right edge is set from the left one and the width | read in the listing, all but one call matched | not compared |
+| `StatePeekFromBasket::Execute` (78) | a field is set to 2 unless it is 1, and is then asked whether it is 3; so what stands behind that question never happens | matched | not compared |
+| `StateBounceDock::Execute` (82) | the jump 0x48 is chosen with a chance of 0 percent, so never | read in the listing, all but registers matched | not compared |

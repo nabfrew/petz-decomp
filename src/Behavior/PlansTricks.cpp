@@ -54,7 +54,7 @@ void PlanTrickBounceOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 4:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_0048 = 1;
+		pet.m_locomote.m_headTrack = (HeadTrackMode)1;
 		pet.m_locomote.m_0014 = true;
 		pet.m_locomote.m_0015 = false;
 		pet.LocomoteToSprite1(token.m_first);
@@ -140,8 +140,8 @@ void PlanTrickFetchSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 4:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000;
-		pet.m_locomote.m_000c = 64;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000;
+		pet.m_locomote.m_mostTurn = 64;
 		pet.m_locomote.m_0018 = true;
 		pet.LocomoteToSprite1(token.m_second);
 		pet.PushUAction((UAction)0x5d);
@@ -298,7 +298,7 @@ void PlanTrickPreWait::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_vars.m_e4 = 0;
 		pet.DetachSprites(-1, 666);
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000;
 		pet.LocomoteToSprite1(token.m_second);
 		pet.PushUAction((UAction)0x5e);
 		break;
@@ -620,7 +620,7 @@ void PlanNaughtyHideAllToys::Execute(CharacterSprite &sprite, PlanToken &token)
 		return;
 	case 4:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 8:
@@ -649,7 +649,7 @@ void PlanNaughtyHideAllToys::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 16:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0018 = true;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		pet.m_locomote.m_0014 = PercentChance(20);
 		pet.LocomoteToSprite1(token.m_first);
 		break;
@@ -692,7 +692,7 @@ void PlanNaughtyHideAllToys::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 32:
 		pet.m_locomote.m_0019 = true;
-		pet.m_locomote.m_0020 = true;
+		pet.m_locomote.m_toMiddle = true;
 		pet.LocomoteToSprite1(g_Case);
 		break;
 	case 36:
@@ -802,7 +802,7 @@ void PlanNaughtyMakeAMess::Execute(CharacterSprite &sprite, PlanToken &token)
 		return;
 	case 4:
 		pet.ResetLocomoteVariables0();
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 8:
@@ -828,7 +828,7 @@ void PlanNaughtyMakeAMess::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 16:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0018 = true;
-		pet.m_locomote.m_00 = pet.m_internals.m_0000 / 2;
+		pet.m_locomote.m_reach = pet.m_internals.m_0000 / 2;
 		pet.m_locomote.m_0014 = PercentChance(20);
 		pet.LocomoteToSprite1(token.m_first);
 		break;
