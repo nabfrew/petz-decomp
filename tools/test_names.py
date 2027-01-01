@@ -204,6 +204,11 @@ class InlineFunctions(NamesCase):
         self.fail(f'not both found: {out}')
 
     def test_excused_by_its_own_kind_only(self):
+        # Rows of its own: the twin has one in config/parked.csv, which is stale where the twin matches. The function
+        # that turns may have one all the same.
+        p = mock.patch.object(progress, 'parked', lambda: [{'function': name, 'state': 'works'} for name in names.table() if BEHAVIOR in name])
+        p.start()
+        self.addCleanup(p.stop)
         n = self.states()
         saved, twin = self.top / 'saved.json', self.top / 'twin.json'
         self.header(n[True, False])

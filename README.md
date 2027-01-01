@@ -14,8 +14,8 @@ source against the original.
 ## Progress
 
 <!-- numbers -->
-**65.7 % of the program matches, byte for byte**: 982,944 of 1,494,992 bytes, 5,506 of 6,040 functions, 115 of 220 source files complete.
-State of 1 January 2027, 18:42.
+**68.0 % of the program matches, byte for byte**: 1,015,968 of 1,494,992 bytes, 5,584 of 6,040 functions, 115 of 220 source files complete.
+State of 1 January 2027, 19:22.
 <!-- /numbers -->
 
 <picture>

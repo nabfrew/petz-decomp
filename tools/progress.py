@@ -21,7 +21,8 @@ failure and a loss like any other.
 An object in which only the thunks of several classes stand in another order has a line of its own, if it is shown
 that the same source gives the original's order too (tools/thunk_order.py). It is never counted as complete. One that
 was complete and stands there now, or the other way round, has moved; one that stands in neither line any more is a loss.
-Exit code: 0 fine; 1 a file does not compile, is refused, or something was lost; 2 not the right compiler.
+Exit code: 0 fine; 1 a file does not compile, is refused, something was lost, or config/parked.csv has a row for a
+function that is matched; 2 not the right compiler.
 """
 import argparse
 import collections
@@ -66,6 +67,12 @@ def parked(table=ROOT / 'config' / 'parked.csv'):
         if r['state'] not in ('works', 'open'):
             raise SystemExit(f'config/parked.csv: state must be works or open: {r}')
     return rows
+
+
+def stale(rows, matched, turning=()):
+    """The parked functions that are matched now, so that their rows must go. Merging brings back rows that were taken out.
+    turning: those of config/names.csv, which match at one time and not at another; they may keep a row."""
+    return [r['function'] for r in rows if r['function'] in matched and r['function'] not in turning]
 
 
 class Progress:
@@ -212,12 +219,12 @@ def main():
               + ('; not counted, nor these objects as complete: ' + ', '.join(map(str, up)) if up else ''))
         for name in now:
             print(f'  matches with {p.hanging[name]} further {what}, not as it stands: {name}')
-    park, have = parked(), {f.name for f in p.matched}
+    park = parked()
     print(f'parked     {sum(r["state"] == "open" for r in park):9,}, and {sum(r["state"] == "works" for r in park)} that work the same but do not match')
-    for r in park:
-        if r['function'] in have:
-            print(f'  is matched now, take it off config/parked.csv: {r["function"]}')
-    code = int(bool(p.failed))
+    gone = stale(park, {f.name for f in p.matched}, p.excused)
+    for name in gone:
+        print(f'  STALE ROW: matched now, take it off config/parked.csv: {name}')
+    code = int(bool(p.failed or gone and tc.right))
     if a.save:
         if not tc.right:
             print('not saved: another compiler')

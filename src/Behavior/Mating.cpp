@@ -16,10 +16,6 @@
 #include "VeterinaryInfo.h"
 #include "XBrain.h"
 
-// To go when ShlGlobals.h declares the field as XTimestamp: that it is one is proven, without the object in between
-// GetFreeLoveMode does not match.
-#define AsTimestamp(T) (*(const XTimestamp *)&(T))
-
 StateConceive::StateConceive() : State(0x48, 'DEF ')
 {
 }
@@ -135,7 +131,7 @@ bool PetSprite::GetFreeLoveMode(PetSprite *pet)
 		return true;
 	if (conceptions < 4) {
 		XTimestamp now;
-		return now.DaysSince(AsTimestamp(g_ShlGlobals->m_firstLaunched)) > (conceptions - 1) * 5 ? true : false;
+		return now.DaysSince(g_ShlGlobals->m_firstLaunched) > (conceptions - 1) * 5 ? true : false;
 	}
 	return false;
 }

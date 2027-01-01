@@ -15,6 +15,9 @@
 #include "Oberon.h"
 #include "CursorSprite.h"
 
+// The other one is known to be a pet here. How the authors wrote this is not known.
+#define Pet(P) ((PetSprite *)(CharacterSprite *)(P))
+
 // guessed name
 static inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
 {
@@ -293,7 +296,7 @@ void StatePotatoBug::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 			pet.BumpAnyToys();
 			XTSmartPtr<CharacterSprite *> other;
 			if (pet.GetOtherSuitablePet(other, (EChrz)-1)) {
-				PetSprite *there = (PetSprite *)(CharacterSprite *)other;
+				PetSprite *there = Pet(other);
 				XTPoint<int> nose = pet.GetBallPoint(pet.MapFromUBall((UBall)0xf));
 				XTRect<int, long> place = there->GetDrawRect();
 				if (!pet.AmIAChildToYou(there) && place.Contains(nose))

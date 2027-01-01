@@ -89,25 +89,25 @@ void PetSprite::HandleSocialAwareness()
 			continue;
 		XTPoint<int> point = GetSpriteLocation1(toys[i]);
 		if ((IsThisAMouse(toys[i]) || toys[i]->GetAdjValue((EAdj)36) > 50) ? farRect.Contains(point) : nearRect.Contains(point)) {
-		if (g_ShlGlobals->m_360 - GetFrameLastNoticed(toys[i]->GetID()) > m_internals.m_0134.m_000c || event == 20 || event == 21) {
-			AlpoSprite *grabbed = s_UserGrab;
-			if (toys[i] != grabbed || m_internals.m_0134.m_0978 != grabbed || g_ShlGlobals->m_360 - m_internals.m_0134.m_0974 >= 70) {
-				PushEvent((EventName)event, toys[i], g_CursorSprite);
-				if (toys[i] == grabbed) {
-					m_internals.m_0134.m_0974 = g_ShlGlobals->m_360;
-					m_internals.m_0134.m_0978 = grabbed;
+			if (g_ShlGlobals->m_360 - GetFrameLastNoticed(toys[i]->GetID()) > m_internals.m_0134.m_000c || event == 20 || event == 21) {
+				AlpoSprite *grabbed = s_UserGrab;
+				if (toys[i] != grabbed || m_internals.m_0134.m_0978 != grabbed || g_ShlGlobals->m_360 - m_internals.m_0134.m_0974 >= 70) {
+					PushEvent((EventName)event, toys[i], g_CursorSprite);
+					if (toys[i] == grabbed) {
+						m_internals.m_0134.m_0974 = g_ShlGlobals->m_360;
+						m_internals.m_0134.m_0978 = grabbed;
+					}
+				}
+				SetFrameLastNoticed(toys[i]->GetID(), g_ShlGlobals->m_360);
+				if (m_internals.m_009c && !m_internals.m_0134.m_0988) {
+					m_internals.m_0134.m_0988 = (AlpoSprite *)toys[i];
+					m_internals.m_0134.m_0010 = rand2(10, 30);
+					m_internals.m_0134.m_0998 = (AlpoSprite *)(XSprite *)m_3378;
+					SetHeadTracking(true, (AlpoSprite *)toys[i], (HeadTrackMode)0, 2500, false);
+					m_internals.m_0134.m_000c = m_internals.m_0134.m_0008 + rand2(-1, 4);
 				}
 			}
-			SetFrameLastNoticed(toys[i]->GetID(), g_ShlGlobals->m_360);
-			if (m_internals.m_009c && !m_internals.m_0134.m_0988) {
-				m_internals.m_0134.m_0988 = (AlpoSprite *)toys[i];
-				m_internals.m_0134.m_0010 = rand2(10, 30);
-				m_internals.m_0134.m_0998 = (AlpoSprite *)(XSprite *)m_3378;
-				SetHeadTracking(true, (AlpoSprite *)toys[i], (HeadTrackMode)0, 2500, false);
-				m_internals.m_0134.m_000c = m_internals.m_0134.m_0008 + rand2(-1, 4);
-			}
 		}
-	}
 	}
 }
 

@@ -197,6 +197,10 @@ class WrongSource(Case):
         with self.assertRaisesRegex(SystemExit, 'more than one line for f$'):
             progress.parked(table)
 
+    def test_stale_rows(self):
+        rows = [{'function': f} for f in ('matched', 'turns', 'parked')]
+        self.assertEqual(progress.stale(rows, {'matched', 'turns', 'other'}, {'turns': (2,)}), ['matched'])
+
     def test_missing_in_a_complete_object(self):
         self.assertEqual(check.exit_code(self.compare(ONLY)), 0)
         h = self.top / 'include' / 'PetzCommon.h'
@@ -431,18 +435,19 @@ class CacheAndProgress(Case):
     SHARED = False
 
     def test_cache(self):
-        first = self.compile(WAVE)
+        own = '#include "Wave.h"\n', '#include "Wave.h"\n// only test_cache\n'  # no other test has compiled this text
+        first = self.compile(WAVE, own)
         self.assertFalse(first.cached)
-        self.assertTrue(self.compile(WAVE).cached)
-        self.assertFalse(self.compile(WAVE, fresh=True).cached)
-        self.assertFalse(build(self.put(WAVE), ['/Oy-']).cached)
-        self.assertFalse(self.compile(WAVE).cached)
-        r = self.compile(WAVE)
+        self.assertTrue(self.compile(WAVE, own).cached)
+        self.assertFalse(self.compile(WAVE, own, fresh=True).cached)
+        self.assertFalse(build(self.put(WAVE, own), ['/Oy-']).cached)
+        self.assertFalse(self.compile(WAVE, own).cached)
+        r = self.compile(WAVE, own)
         self.assertTrue(r.cached)
         data = bytearray(r.path.read_bytes())  # an object changed by hand
         data[len(data) // 2] ^= 1
         r.path.write_bytes(data)
-        self.assertFalse(self.compile(WAVE).cached)
+        self.assertFalse(self.compile(WAVE, own).cached)
 
     def test_changed_header(self):
         self.compile(WAVE)
@@ -508,6 +513,17 @@ class CacheAndProgress(Case):
         p, counts = self.counted(self.with_other_body(STACK))
         self.assertFalse(counts)
         self.assertFalse(p.warnings)
+
+    def test_row_of_a_matched_function(self):
+        r = [self.compile(WAVE)]
+        name = next(f.name for f in progress.Progress(self.o, r).recorded if 'QuickCheckValid' in f.name)
+        rows = [{'function': n, 'state': 'works'} for n in (name, '?NotHere@@YAXXZ')]
+        with mock.patch.object(progress, 'compile_all', lambda *a: r), mock.patch.object(progress, 'parked', lambda: rows):
+            code, out = self.main(progress)
+            self.assertEqual(code, 1)
+            self.assertEqual([x.split()[-1] for x in out.split('\n') if 'STALE ROW' in x], [name])
+            with mock.patch.dict(progress.names.ALLOWED, {name: (4, 'names')}), mock.patch.object(progress.names, 'table', lambda: {name: (4, 'names')}):
+                self.assertEqual(self.main(progress)[0], 0)
 
     def test_warning_is_always_shown(self):
         r = [self.compile(WAVE), self.with_other_body(STACK)]

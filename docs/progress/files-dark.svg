@@ -30,7 +30,7 @@
 <circle cx="150.0" cy="40.9" r="11" fill="url(#b)"/>
 <circle cx="177.3" cy="40.9" r="11" fill="url(#b)"/>
 <circle cx="204.5" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="231.8" cy="40.9" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
+<circle cx="231.8" cy="40.9" r="11" fill="url(#b)"/>
 <circle cx="259.1" cy="40.9" r="11" fill="url(#b)"/>
 <circle cx="286.4" cy="40.9" r="11" fill="url(#b)"/>
 <circle cx="313.6" cy="40.9" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
@@ -112,7 +112,7 @@
 <circle cx="586.4" cy="122.7" r="11" fill="url(#b)"/>
 <circle cx="13.6" cy="150.0" r="11" fill="url(#b)"/>
 <circle cx="40.9" cy="150.0" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
-<circle cx="68.2" cy="150.0" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
+<circle cx="68.2" cy="150.0" r="11" fill="url(#b)"/>
 <circle cx="95.5" cy="150.0" r="11" fill="url(#b)"/>
 <circle cx="122.7" cy="150.0" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
 <circle cx="150.0" cy="150.0" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
@@ -187,14 +187,16 @@
 <circle cx="177.3" cy="231.8" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
 <circle cx="204.5" cy="231.8" r="11" fill="url(#b)"/>
 <circle cx="231.8" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="259.1" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="286.4" cy="231.8" r="11" fill="url(#b)"/>
+<circle cx="259.1" cy="231.8" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
+<path d="M259.1 220.8a11 11 0 0 0 0 22Z" fill="#e5533a"/>
+<circle cx="286.4" cy="231.8" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
+<path d="M286.4 220.8a11 11 0 0 0 0 22Z" fill="#e5533a"/>
 <circle cx="313.6" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="340.9" cy="231.8" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
-<path d="M340.9 220.8a11 11 0 0 0 0 22Z" fill="#e5533a"/>
+<circle cx="340.9" cy="231.8" r="11" fill="url(#b)"/>
 <circle cx="368.2" cy="231.8" r="11" fill="url(#b)"/>
 <circle cx="395.5" cy="231.8" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
-<circle cx="422.7" cy="231.8" r="11" fill="url(#b)"/>
+<circle cx="422.7" cy="231.8" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
+<path d="M422.7 220.8a11 11 0 0 0 0 22Z" fill="#e5533a"/>
 <circle cx="450.0" cy="231.8" r="10" fill="none" stroke="#4a3323" stroke-width="2"/>
 <circle cx="477.3" cy="231.8" r="11" fill="url(#b)"/>
 <circle cx="504.5" cy="231.8" r="11" fill="url(#b)"/>

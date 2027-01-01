@@ -189,7 +189,7 @@ class Jump(collections.namedtuple('Jump', 'at text question yes ways')):
 
 class Reader:
     def __init__(self, o, lines, static=False):
-        seen, self.lost = slots.heights(o, lines, 2)
+        seen, self.lost = slots.heights(o, lines, 1_000_000)  # about 2 seconds; the longest that is solved below it takes 846,000, the next 1,355,000
         self.lines = slots.named(lines, {} if self.lost else seen)
         self.index = {x[0]: i for i, x in enumerate(self.lines)}
         self.static = static

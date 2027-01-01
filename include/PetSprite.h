@@ -139,7 +139,10 @@ public:
 	EdgeName m_edge;	// 0x0018
 	XTSmartPtr<Ledge *> m_onLedge;	// 0x001c  the one that this pet is on, or goes to
 	bool m_002c;	// 0x002c
-	char m_002d[0x18];	// 0x002d  not known
+	XTPoint<int> m_tugPoint;	// 0x0030  guessed name: where the toy is that is tugged at
+	XTPoint<int> m_tugStart;	// 0x0038  guessed name: where it was when the pet last gave way
+	int m_tugAngle;	// 0x0040  guessed name
+	bool m_isTuggedByHand;	// 0x0044  guessed name: by the user, not by another pet
 	bool m_isWrestling;	// 0x0045  or comes to it
 	bool m_46;	// 0x0046
 	int m_48;	// 0x0048
@@ -585,7 +588,10 @@ bool IsAgeRight(bool a, bool newborn, bool infant)
 	EmotionManager *m_emotionManager;	// 0x3d58
 	CharacterDebugManager *m_3d5c;	// 0x3d5c
 	LocomoteType m_locomote;	// 0x3d60
-	int m_3dec[7];	// 0x3dec
+	XTPoint<int> m_hand;	// 0x3dec  guessed name: GetHandBorderPoint of the last frame
+	XTPoint<int> m_3df4;	// 0x3df4  GetDrawPoint of the last frame
+	XTPoint<int> m_push;	// 0x3dfc  guessed name: how far it pushed the carrying case in the last frame
+	int m_3e04;	// 0x3e04
 	PetzInternals m_internals;	// 0x3e08
 	RecentFlagsType m_recentFlags;	// 0x4910
 	ActivitiesType m_activities;	// 0x4944

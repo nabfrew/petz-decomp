@@ -20,7 +20,6 @@ import functools
 import itertools
 import re
 import sys
-import time
 
 import funcdiff
 from check import object_number
@@ -134,10 +133,11 @@ def walk(o, lines, known):
     return seen, bad, open_
 
 
-def heights(o, lines, seconds=None):
+def heights(o, lines, most=None):
     """({offset: height}, problems). Where a call's arguments are not known, the number is taken with which
-    all branches meet at the same height and every return is right. seconds: how long to look for it."""
-    known, start = {}, time.monotonic()
+    all branches meet at the same height and every return is right. most: so many lines are walked through in the
+    search for it, then it ends. A count and no time: what comes out must not hang on how busy the computer is."""
+    known, walked = {}, 0
     seen, bad, open_ = walk(o, lines, known)
     better = True
     while bad and better:
@@ -145,8 +145,9 @@ def heights(o, lines, seconds=None):
         one = [{at: n} for at, pend in sorted(open_.items()) for n in range(0, pend + 4, 4)]
         two = ({**x, **y} for x, y in itertools.combinations(one, 2) if x.keys() != y.keys())
         for change in itertools.chain(one, two):
-            if seconds and time.monotonic() - start > seconds:
+            if most and walked > most:
                 break
+            walked += len(lines)
             r = walk(o, lines, {**known, **change})
             if len(r[1]) < len(bad):
                 known.update(change)

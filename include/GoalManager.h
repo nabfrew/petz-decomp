@@ -68,9 +68,9 @@ public:	// read from outside: EmotionFear matches with the field, a function for
 	CharacterSprite *m_pet;					// 0x10
 	pfvector<GoalToken, const char *> m_goals;		// 0x14  ten, the first is the one at work
 	bool m_processing;					// 0x20  written from outside too, without a function: four functions show it
-private:
-	GoalToken m_interrupted;				// 0x24
+	GoalToken m_interrupted;				// 0x24  both read from outside by HandleDisciplined
 	XTimestamp m_interruptedTime;				// 0x164
+private:
 	pfvector<GoalHistoryToken, const char *> m_history;	// 0x168
 };
 
