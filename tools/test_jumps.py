@@ -110,6 +110,20 @@ class Jumps(unittest.TestCase):
                 count += len(a)
         self.assertGreater(count, 0)
 
+    def test_a_way_to_another_call(self):
+        # as PlanPlayFetch and RunUpdateTugging were: the questions equal, one way leads to another call or constant
+        a = ['cmp dword ptr [ecx + 4], 0', 'je @5', 'push 20', 'call {?F@@}', 'ret', 'push 12', 'call {?F@@}', 'ret']
+        self.assertEqual(jumps.way_notes(listing(*a), listing(*a)), [])
+        b = [a[0], 'je @2'] + a[2:]
+        notes = jumps.way_notes(listing(*a), listing(*b))
+        self.assertEqual(len(notes), 2)
+        self.assertIn('?F@@(12)', notes[0])
+        self.assertIn('?F@@(20)', notes[1])
+        # the same call in another place is the same way
+        c = a[:5] + ['push 20'] + a[6:]
+        d = [c[0], 'je @2'] + c[2:]
+        self.assertEqual(jumps.way_notes(listing(*c), listing(*d)), [])
+
     def test_field_and_side(self):
         a = ['mov eax, dword ptr [ecx + 4]', 'cmp eax, dword ptr [ecx + 8]', 'jl @5', 'mov eax, 1', 'ret', 'mov eax, 2', 'ret']
         b = ['mov eax, dword ptr [ecx + 8]', 'cmp eax, dword ptr [ecx + 4]', 'jg @5'] + a[3:]

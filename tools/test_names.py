@@ -179,7 +179,7 @@ class Caught(NamesCase):
         self.assertRegex(p.failed[0], '5 further inline functions, that is never counted')
 
 
-class InlineFunctions(NamesCase):
+class InlineCase(NamesCase):
     """Genome.cpp, object 130, with true inline functions more in a header."""
 
     def header(self, count):
@@ -207,18 +207,24 @@ class InlineFunctions(NamesCase):
                 return out
         self.fail(f'not both found: {out}')
 
-    def test_excused_by_its_own_kind_only(self):
+    def saved(self, behaviour):
+        """(the numbers, a file with what is matched while BehaviorChromosome() or its twin is)"""
         # Rows of its own, for the two in this file: a function that turns may have one while it matches.
         p = mock.patch.object(progress, 'parked', lambda: [{'function': name, 'state': 'works'} for name in (BEHAVIOR, LOOKS)])
         p.start()
         self.addCleanup(p.stop)
-        n = self.states()
-        saved, twin = self.top / 'saved.json', self.top / 'twin.json'
-        self.header(n[True, False])
-        code, out = self.main(progress, '--save', saved)
+        n, file = self.states(), self.top / 'saved.json'
+        self.header(n[behaviour, not behaviour])
+        code, out = self.main(progress, '--save', file)
         self.assertEqual(code, 0, out)
         self.assertIn('hang on the number of inline functions: 1 of 3 do not match now', out)
+        return n, file
 
+
+class InlineFunctions(InlineCase):
+    def test_excused_by_its_own_kind_only(self):
+        n, saved = self.saved(True)
+        twin = self.top / 'twin.json'
         self.header(n[False, True])  # off now, and the twin on: excused, listed, not counted
         code, out = self.main(progress, '--against', saved)
         self.assertEqual(code, 0, out)
@@ -238,19 +244,6 @@ class InlineFunctions(NamesCase):
         self.assertRegex(out, r'not lost, but not matched now, hangs on the number of inline functions: \S+ \?\?0LooksChromosome@@QAE@XZ')
         self.assertIn(': 0 lost', out)
 
-        self.put(GENOME, ('LooksChromosome() : Chromosome(eTrait_Count)', 'LooksChromosome() : Chromosome(eTrait_Count + 1)'))  # a mistake in the twin: a loss
-        code, out = self.main(progress, '--against', twin)
-        self.assertEqual(code, 1)
-        self.assertRegex(out, r'  LOST \S+ \?\?0LooksChromosome@@QAE@XZ')
-        self.assertRegex(out, r'  LOST \S+ \?\?0Genome@@QAE@XZ')  # it has the twin in place
-        self.assertIn(': 2 lost', out)
-
-        self.put(GENOME, ('c_BehaviorAlleles = 22;', 'c_BehaviorAlleles = 23;'))  # another body: no number helps
-        code, out = self.main(progress, '--against', saved)
-        self.assertEqual(code, 1)
-        self.assertRegex(out, r'MATCHES WITH NO NUMBER OF INLINE FUNCTIONS: \?\?0BehaviorChromosome')
-        self.assertRegex(out, r'  LOST \S+ \?\?0BehaviorChromosome@@QAE@XZ')
-
     def test_kinds_are_kept_apart(self):
         """Each is tried with further ones of its own kind and no other."""
         for name, (obj, what) in names.ALLOWED.items():
@@ -260,6 +253,28 @@ class InlineFunctions(NamesCase):
             counts = {'names': ('further', 64), 'inline functions': ('front', 32)}[what]
             self.assertEqual(sorted(c.kwargs[counts[0]] for c in made.call_args_list), list(range(counts[1])))
             self.assertTrue(all(set(c.kwargs) == {'tc', counts[0]} for c in made.call_args_list))
+
+
+class InlineTwinWrong(InlineCase):
+    def test_a_mistake_is_a_loss(self):
+        n, twin = self.saved(False)
+        self.header(n[True, False])     # where it does not match anyway
+        self.put(GENOME, ('LooksChromosome() : Chromosome(eTrait_Count)', 'LooksChromosome() : Chromosome(eTrait_Count + 1)'))  # a mistake in the twin: a loss
+        code, out = self.main(progress, '--against', twin)
+        self.assertEqual(code, 1)
+        self.assertRegex(out, r'  LOST \S+ \?\?0LooksChromosome@@QAE@XZ')
+        self.assertRegex(out, r'  LOST \S+ \?\?0Genome@@QAE@XZ')  # it has the twin in place
+        self.assertIn(': 2 lost', out)
+
+
+class InlineBodyWrong(InlineCase):
+    def test_no_number_helps_another_body(self):
+        n, saved = self.saved(True)
+        self.put(GENOME, ('c_BehaviorAlleles = 22;', 'c_BehaviorAlleles = 23;'))  # another body: no number helps
+        code, out = self.main(progress, '--against', saved)
+        self.assertEqual(code, 1)
+        self.assertRegex(out, r'MATCHES WITH NO NUMBER OF INLINE FUNCTIONS: \?\?0BehaviorChromosome')
+        self.assertRegex(out, r'  LOST \S+ \?\?0BehaviorChromosome@@QAE@XZ')
 
 
 if __name__ == '__main__':

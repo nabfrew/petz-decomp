@@ -22,7 +22,7 @@
 #include "ToySprite.h"
 #include "MouseSprite.h"
 
-// GetScreen(): PlanSSBringProp needs it (calls of smart pointers), PlanDig must not have it, the other plans here take both
+// GetScreen(): PlanSSBringProp, PlanGoToSprite and PlanSwitchSprite need it, PlanDig must not have it, the other plans here take both
 // guessed: as in StatesBasic.cpp
 static inline int GetTargetBall(const PetSprite &pet) { return pet.m_3310; }
 
@@ -2797,12 +2797,6 @@ static inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
 	int y = a.y - b.y;
 	return _fround(sqrt((double)(y * y + x * x)));
 }
-// guessed: a point straight ahead, for a turn; -2 stands for ten
-static inline XTPoint<int> Ahead(int distance)
-{
-	XTPoint<int> p = { 0, distance == -2 ? 10 : distance };
-	return p;
-}
 
 void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 {
@@ -2857,8 +2851,11 @@ void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 		return;
 	case 20: {
 		XTPoint<int> nose = ((PetSprite *)(AlpoSprite *)token.m_second)->GetNosePointIfFacingForward();
-		Sprite_Util *util = pet.m_4ae4;
-		util->SetDrawPoint(pet.ProjectPointGivenRotation(nose, pet.GetSpriteRotation1(token.m_second), Ahead(token.m_30), false));
+		XTPoint<int> way = { 0, token.m_30 };
+		if (way.y == -2)
+			way.y = 10;
+		nose = pet.ProjectPointGivenRotation(nose, pet.GetSpriteRotation1(token.m_second), way, false);
+		pet.m_4ae4->SetDrawPoint(nose);
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_0015 = false;
@@ -3010,8 +3007,10 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_vars.m_54 = pet.GetSpriteRotation1(&pet);
 		pet.DetachSprites(-1, 666);
 		if (!token.m_28) {
-			pet.m_4ae4->SetDrawPoint(token.m_second->GetBallPoint(token.m_second->MapFromUBall((UBall)10)));
-			((PetSprite *)(AlpoSprite *)token.m_second)->m_4ae4->SetDrawPoint(pet.GetUBallPoint((UBall)10));
+			XTPoint<int> point = token.m_second->GetBallPoint(token.m_second->MapFromUBall((UBall)10));
+			pet.m_4ae4->SetDrawPoint(point);
+			point = pet.GetUBallPoint((UBall)10);
+			((PetSprite *)(AlpoSprite *)token.m_second)->m_4ae4->SetDrawPoint(point);
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
 			return;
 		}
@@ -3275,9 +3274,6 @@ PlanGoToSprite::PlanGoToSprite(const PlanGoToSprite &other) : Plan(other)
 {
 }
 
-// guessed name
-static inline bool DoRectsMeet(const XTRect<int, long> &r, const XTRect<int, long> &screen) { return screen.DoesIsect(r); }
-
 void PlanGoToSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
@@ -3307,7 +3303,7 @@ void PlanGoToSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.LocomoteToSprite1(token.m_first);
 		break;
 	case 1:
-		if (pet.AmIHostChar() && pet.m_4b9a && !DoRectsMeet(pet.GetDrawRect(), g_ShlGlobals->m_screen)) {
+		if (pet.AmIHostChar() && pet.m_4b9a && !GetScreen().DoesIsect(pet.GetDrawRect())) {
 			g_Oberon.m_0004->SetHostCharacterInfo(&pet);
 			pet.SetShouldIBeDeleted(true);
 			HWND window = g_DlgGlobals->m_24;
@@ -3316,7 +3312,7 @@ void PlanGoToSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		break;
 	case 2:
-		if (pet.AmIHostChar() && pet.m_4b9a && !DoRectsMeet(pet.GetDrawRect(), g_ShlGlobals->m_screen)) {
+		if (pet.AmIHostChar() && pet.m_4b9a && !GetScreen().DoesIsect(pet.GetDrawRect())) {
 			g_Oberon.m_0004->SetHostCharacterInfo(&pet);
 			pet.SetShouldIBeDeleted(true);
 			HWND window = g_DlgGlobals->m_24;
@@ -4208,15 +4204,14 @@ void PlanLonely::Execute(CharacterSprite &sprite, PlanToken &token)
 		return;
 	case 8:
 		pet.PlayUAction4((UAction)0x1f9, false, token.m_first, token.m_second, true);
-		if (token.m_first == g_CursorSprite) {
+		if (token.m_first == g_CursorSprite)
 			pet.LookAtUser();
-			pet.EyesNormal();
-		} else {
+		else {
 			if (index != token.m_index)
 				return;
 			pet.LookAtSprite1(token.m_first);
-			pet.EyesNormal();
 		}
+		pet.EyesNormal();
 		break;
 	case 12:
 		pet.m_goalManager->GetActiveGoalToken()->m_first = token.m_first;
@@ -4360,7 +4355,11 @@ void PlanLureMouse::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56);
 			return;
 		}
-		if (!pet.GetPointNearMouseHole(&token.m_vars.m_70) || !pet.PutUtilityAtMouseHole()) {
+		if (!pet.GetPointNearMouseHole(&token.m_vars.m_70)) {
+			pet.m_goalManager->PlanFailure();
+			return;
+		}
+		if (!pet.PutUtilityAtMouseHole()) {
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
@@ -4436,7 +4435,7 @@ void PlanLureMouse::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
 			return;
 		}
-		break;
+		// the original goes on into the next step here
 	case 26:
 		if (token.m_40 < pet.MapBiorhythmToRange((PetBiorhythm)1, 45, 15))
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
@@ -4900,7 +4899,6 @@ PlanMothering::PlanMothering(const PlanMothering &other) : Plan(other)
 {
 }
 
-static inline XTPoint<int> Before(PetSprite &pet, AlpoSprite *other, const XTPoint<int> &point, int distance) { return pet.ProjectPointGivenRotation(point, pet.GetSpriteRotation1(other), MakePoint(0, distance), false); }
 void PlanMothering::Execute(CharacterSprite &sprite, PlanToken &token)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
@@ -4923,11 +4921,12 @@ void PlanMothering::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 4: {
 		pet.DetachSprites(-1, 0x29a);
-		XTPoint<int> point = ((PetSprite *)&*token.m_second)->GetNosePointIfFacingForward();
-		int distance = token.m_28;
-		if (distance == -2)
-			distance = 10;
-		pet.m_4ae4->SetDrawPoint(Before(pet, token.m_second, point, distance));
+		XTPoint<int> nose = ((PetSprite *)&*token.m_second)->GetNosePointIfFacingForward();
+		XTPoint<int> way = { 0, token.m_28 };
+		if (way.y == -2)
+			way.y = 10;
+		nose = pet.ProjectPointGivenRotation(nose, pet.GetSpriteRotation1(token.m_second), way, false);
+		pet.m_4ae4->SetDrawPoint(nose);
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_mostTurn = 32;
 		pet.m_locomote.m_0015 = false;
@@ -5806,8 +5805,11 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.ResetPickUpVariables0();
 		pet.m_3cc4 = token.m_28;
 		XTSmartPtr<AlpoSprite *> sprite(token.m_first);
-		if (token.m_2c == 1 && token.m_first->GetIsChrz())
-			token.m_2c = 0;
+		if (token.m_2c == 1) {
+			bool isChrz = token.m_first->GetIsChrz();
+			if (isChrz)
+				token.m_2c = 0;
+		}
 		if (token.m_2c == 1) {
 			if (token.m_first == pet.m_goalManager->GetActiveGoalToken()->m_first)
 				pet.m_goalManager->GetActiveGoalToken()->m_first = g_EmptySprite;
@@ -5833,17 +5835,21 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.ResetPickUpVariables0();
 		pet.m_3cc4 = token.m_28;
 		XTSmartPtr<AlpoSprite *> sprite(token.m_first);
-		if (token.m_2c == 1 && token.m_first->GetIsChrz())
-			token.m_2c = 0;
+		if (token.m_2c == 1) {
+			bool isChrz = token.m_first->GetIsChrz();
+			if (isChrz)
+				token.m_2c = 0;
+		}
 		if (token.m_2c == 1) {
 			if (token.m_first == pet.m_goalManager->GetActiveGoalToken()->m_first)
 				pet.m_goalManager->GetActiveGoalToken()->m_first = g_EmptySprite;
 			token.m_first = g_EmptySprite;
 		} else
 			token.m_4c = 0;
-		if (pet.AmIDoglike())
-			pet.PickUpSprite4(sprite, (UAction)(pet.IsThisADogLieDownNeutral(pet.m_neutral) ? 0x5b : 0x5a), 0, token.m_2c != 0);
-		else
+		if (pet.AmIDoglike()) {
+			int neutral = pet.m_neutral;
+			pet.PickUpSprite4(sprite, (UAction)(pet.IsThisADogLieDownNeutral(neutral) ? 0x5b : 0x5a), 0, token.m_2c != 0);
+		} else
 			pet.PickUpSprite4(sprite, (UAction)0x5a, 0, token.m_2c != 0);
 		break;
 	}
@@ -6158,6 +6164,9 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 					pet.m_goalManager->PlanFailure();
 					return;
 				}
+			} else {
+				pet.m_goalManager->PlanFailure();
+				return;
 			}
 		}
 		break;
@@ -6324,7 +6333,7 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanSuccess();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
 		return;
 	case 67:
 		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)68);
@@ -7621,7 +7630,6 @@ PlanSleepTogether::PlanSleepTogether(const PlanSleepTogether &other) : Plan(othe
 {
 }
 
-static inline XTPoint<int> Beside(PetSprite &pet, AlpoSprite *other, const XTPoint<int> &point, int distance) { return pet.ProjectPointGivenRotation(point, pet.GetSpriteRotation1(other), MakePoint(distance, 0), false); }
 void PlanSleepTogether::Execute(CharacterSprite &sprite, PlanToken &token)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
@@ -8402,7 +8410,7 @@ void PlanSSBringProp::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.LocomoteToPoint2(PercentChance(50) ? g_ShlGlobals->m_screen.left - 1000 : g_ShlGlobals->m_screen.right + 1000, rand2(g_ShlGlobals->m_screen.top, g_ShlGlobals->m_screen.bottom));
 		break;
 	case 1:
-		if (!DoRectsMeet(pet.GetSpriteDrawRect1(&pet), GetScreen())) {
+		if (!GetScreen().DoesIsect(pet.GetSpriteDrawRect1(&pet))) {
 			if (PercentChance(30)) {
 				g_ShlGlobals->m_368 = 20;
 				pet.EnterBackyard();
@@ -8432,7 +8440,11 @@ void PlanSSBringProp::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanSuccess();
 		return;
 	case 36:
-		if (!pet.AmIAttachedToSprite1(token.m_first) || (token.m_first && token.m_first->GetAdjValue((EAdj)4) == 100)) {
+		if (!pet.AmIAttachedToSprite1(token.m_first)) {
+			pet.m_goalManager->PlanFailure();
+			return;
+		}
+		if (token.m_first && token.m_first->GetAdjValue((EAdj)4) == 100) {
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
@@ -8444,7 +8456,7 @@ void PlanSSBringProp::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.LocomoteToPoint2(PercentChance(50) ? g_ShlGlobals->m_screen.left - 1000 : g_ShlGlobals->m_screen.right + 1000, rand2(g_ShlGlobals->m_screen.top, g_ShlGlobals->m_screen.bottom));
 		break;
 	case 37:
-		if (!DoRectsMeet(pet.GetSpriteDrawRect1(&pet), GetScreen())) {
+		if (!GetScreen().DoesIsect(pet.GetSpriteDrawRect1(&pet))) {
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
 			return;
 		}
@@ -9061,7 +9073,7 @@ void PlanSwitchSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.LocomoteToPoint2(token.m_vars.m_78.x, token.m_vars.m_78.y);
 		break;
 	case 45:
-		if (!DoRectsMeet(pet.GetDrawRect(), g_ShlGlobals->m_screen) && token.m_vars.m_tries++ > 28) {
+		if (!GetScreen().DoesIsect(pet.GetDrawRect()) && token.m_vars.m_tries++ > 28) {
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48);
 			return;
 		}

@@ -245,14 +245,13 @@ void ToySprite3D::RunUpdate()
 	if (GetSpeed() > c_Alpo_MinThrowSpeed) {
 		if (GetBounced())
 			Toss();
-	} else if (GetAdjValue((EAdj)10) == 3) {
+	} else if (GetAdjValue((EAdj)10) == 3)
 		Rest(false);
-		m_fudgers[2].SetIsAimOff(false);
-		m_fudgers[0].SetIsAimOff(false);
-		m_fudgers[1].SetIsAimOff(false);
-		PopScriptOnHoldPoint();
-		FixRects(false);
-	}
+	m_fudgers[2].SetIsAimOff(false);
+	m_fudgers[0].SetIsAimOff(false);
+	m_fudgers[1].SetIsAimOff(false);
+	PopScriptOnHoldPoint();
+	FixRects(false);
 }
 
 void ToySprite3D::RunClicksGrabbed(const char *grabbed)
@@ -309,8 +308,6 @@ void ToySprite3D::RunUpdateTugging()
 				} else {
 					m_3358 = g_CursorSprite;
 					m_fudgers[41].SetAimTarget(0);
-					m_fudgers[39].SetAimTarget(0);
-					m_fudgers[40].SetAimTarget(0);
 				}
 			}
 		} else if (!m_tuggingPet)

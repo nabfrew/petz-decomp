@@ -564,4 +564,16 @@ register of the address and that of the number were exchanged, and some 350 othe
 
 **A function without a differing line that still "differs"**: read the line `exception table`. A zero where the original has an address means
 `catch (ErrorType)` and not `catch (...)`. `tools/jumps.py` says it as `CATCH` since then; `tools/slots.py` does not see it. [P: `LoadDownloadedScripts`]
+
+**Plans of object 101** (2027-01-01). Unlike the Filters of 99 they have no beginning or end in common that is missing; each had its own cause.
+- A point is named, turned in place and then given on: `XTPoint<int> nose = ...; nose = pet.ProjectPointGivenRotation(nose, ...); ball->SetDrawPoint(nose);`. A temporary handed straight on puts the places on the stack in another order. [P: `GetFaceToFace`, `Mothering`, `GivingGifts`]
+- Two tests with the same answer as two `if`s, each with its own way out, not `||`. [P: `SSBringProp`, `LureMouse`]
+- A plain local for an answer that is tested once (`bool isChrz = ...; if (isChrz)`) adds own cost and no code. Only the cost speaks for it. [L: `PickUpSprite`]
+- `GetScreen().DoesIsect(r)` and `g_ShlGlobals->m_screen.DoesIsect(r)` give the same code but another number of calls. Measure each place by itself. [P: `GoToSprite`, `SwitchSprite`, `SSBringProp`]
+- A function can hang on the first function of its file: `Lonely` matches only with a few more nodes in `PlanActNeglected`. [P, measured with empty statements; the real form is not found]
+
+**`same` was not enough** (`PlanPlayFetch`, `LureMouse`, `ToySprite3D::RunUpdate`, `RunUpdateTugging`, 2027-01-01). Four functions were parked as working though one way of a
+test led elsewhere: to the same call with another constant, or to fewer calls. `jumps.py` paired the questions and found them equal. Since then it
+follows each pair of jumps that stand for each other and compares the calls behind them (`WAY`). Most hits come from bodies in place, from shared ends and from
+repeated blocks that were paired one off; so read both listings at the two addresses.
 - Two fields set to zero one after the other may be one point with `Set(0, 0)`. Behind a store through the reference of an inline function the compiler reads fields back from memory that it kept in hand before. So `m_3be8` and `m_3bf0` of `AlpoSprite` are one `XTPoint<double>`. [P: `SetVelocity(double, double)` matches, the constructor came from some 20 lines to 8; no other function changed]

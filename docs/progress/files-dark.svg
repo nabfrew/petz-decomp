@@ -7,7 +7,7 @@
 <text x="325.0" y="15.0" fill="#cbb294" font-size="13" text-anchor="start">not matching yet</text>
 <g><title>Goals.cpp: 113,776 bytes, 73 % match</title><path d="M0.0 30.0h118.4v146.6h-118.4Z" fill="#4a3323"/><path d="M0.0 30.0h86.5v146.6h-86.5Z" fill="#74402c"/><path d="M0.0 30.0h118.4v146.6h-118.4Z" fill="none" stroke="#0d1117"/></g>
 <text x="5.0" y="45.0" fill="#ffe9b8" font-size="12" text-anchor="start">Goals</text>
-<g><title>Plans.cpp: 109,920 bytes, 77 % match</title><path d="M0.0 176.6h118.4v141.6h-118.4Z" fill="#4a3323"/><path d="M0.0 176.6h92.2v141.6h-92.2Z" fill="#74402c"/><path d="M0.0 176.6h118.4v141.6h-118.4Z" fill="none" stroke="#0d1117"/></g>
+<g><title>Plans.cpp: 109,920 bytes, 87 % match</title><path d="M0.0 176.6h118.4v141.6h-118.4Z" fill="#4a3323"/><path d="M0.0 176.6h104.1v141.6h-104.1Z" fill="#74402c"/><path d="M0.0 176.6h118.4v141.6h-118.4Z" fill="none" stroke="#0d1117"/></g>
 <text x="5.0" y="191.6" fill="#ffe9b8" font-size="12" text-anchor="start">Plans</text>
 <g><title>Wintrfce.cpp: 71,200 bytes, 83 % match</title><path d="M0.0 318.3h118.4v91.7h-118.4Z" fill="#4a3323"/><path d="M0.0 318.3h98.9v91.7h-98.9Z" fill="#74402c"/><path d="M0.0 318.3h118.4v91.7h-118.4Z" fill="none" stroke="#0d1117"/></g>
 <text x="5.0" y="333.3" fill="#ffe9b8" font-size="12" text-anchor="start">Wintrfce</text>
@@ -60,7 +60,7 @@
 <g><title>XFurInfo.cpp: 10,320 bytes, 68 % match</title><path d="M305.8 373.0h42.5v37.0h-42.5Z" fill="#4a3323"/><path d="M305.8 373.0h29.1v37.0h-29.1Z" fill="#74402c"/><path d="M305.8 373.0h42.5v37.0h-42.5Z" fill="none" stroke="#0d1117"/></g>
 <g><title>DirSpyTask.cpp: 9,952 bytes, 60 % match</title><path d="M348.3 124.6h38.2v39.7h-38.2Z" fill="#4a3323"/><path d="M348.3 124.6h23.3v39.7h-23.3Z" fill="#74402c"/><path d="M348.3 124.6h38.2v39.7h-38.2Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Docking.cpp: 9,936 bytes, 88 % match</title><path d="M386.5 124.6h38.1v39.7h-38.1Z" fill="#4a3323"/><path d="M386.5 124.6h33.9v39.7h-33.9Z" fill="#74402c"/><path d="M386.5 124.6h38.1v39.7h-38.1Z" fill="none" stroke="#0d1117"/></g>
-<g><title>ToySprite.cpp: 9,904 bytes, 74 % match</title><path d="M424.6 124.6h38.0v39.7h-38.0Z" fill="#4a3323"/><path d="M424.6 124.6h28.3v39.7h-28.3Z" fill="#74402c"/><path d="M424.6 124.6h38.0v39.7h-38.0Z" fill="none" stroke="#0d1117"/></g>
+<g><title>ToySprite.cpp: 9,904 bytes, 77 % match</title><path d="M424.6 124.6h38.0v39.7h-38.0Z" fill="#4a3323"/><path d="M424.6 124.6h29.5v39.7h-29.5Z" fill="#74402c"/><path d="M424.6 124.6h38.0v39.7h-38.0Z" fill="none" stroke="#0d1117"/></g>
 <g><title>VoiceRec.cpp: 9,376 bytes, 82 % match</title><path d="M462.7 124.6h36.0v39.7h-36.0Z" fill="#4a3323"/><path d="M462.7 124.6h29.9v39.7h-29.9Z" fill="#74402c"/><path d="M462.7 124.6h36.0v39.7h-36.0Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Host.cpp: 9,200 bytes, 81 % match</title><path d="M498.7 124.6h35.3v39.7h-35.3Z" fill="#4a3323"/><path d="M498.7 124.6h28.9v39.7h-28.9Z" fill="#74402c"/><path d="M498.7 124.6h35.3v39.7h-35.3Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Petting.cpp: 8,752 bytes, 93 % match</title><path d="M534.0 124.6h33.6v39.7h-33.6Z" fill="#4a3323"/><path d="M534.0 124.6h31.6v39.7h-31.6Z" fill="#74402c"/><path d="M534.0 124.6h33.6v39.7h-33.6Z" fill="none" stroke="#0d1117"/></g>

@@ -18,6 +18,7 @@ question are noted. Then the questions of both sides are paired by what they ask
     ONLY      constants, fields, calls and returned values that one side alone has
     NUMBER    a constant that one side uses more often: what it is used for, and how often on either side
     SWITCH    a `switch` through a table in which a value leads to another place, or which the other side has not
+    WAY       a jump, the same on both sides, leads to other calls or constants (up to the next question)
     CATCH     a `catch` catches something else (tools/catches.py); a `works` row with it is wrong, read or not
 
 A condition turned round together with its ways is the same and not shown. The places a `switch` leads to are paired by
@@ -37,6 +38,7 @@ None of it is a proof. Exit code 0: all the same, 1: something to look at, 2: no
 import argparse
 import collections
 import csv
+import difflib
 import difflib
 import functools
 import hashlib
@@ -1050,6 +1052,59 @@ def number_notes(l, r):
     return notes
 
 
+BARE = re.compile(r'@0x[0-9a-f]+|@\d+|\$L\d+|0x00[0-9A-F]{6}')
+TO = re.compile(r'j\w+ @(0x[0-9a-f]+|\d+)$')
+# what is called or in place as the inliner has it: no sign of another way
+INNER = re.compile(r'\?\?[01234]|XDLink|_destruct|_construct|_deallocate|_allocate|SafeDelete|Allocate@|\?\?_|PBD@Z$|__ftol')
+
+
+def reached(lines, place, start):
+    """The calls with their constants from `start` up to the next question or the end; None if it runs in a circle."""
+    out, pushed, i = [], [], place.get(start)
+    for _ in range(200):
+        if i is None or i >= len(lines):
+            return None
+        text = lines[i][2]
+        to = TO.match(text)
+        if text.startswith('jmp') and to:
+            i = place.get(int(to[1], 0))
+            continue
+        if text.startswith('ret') or to or text.startswith('jmp'):
+            return out
+        number = re.match(r'push (-?(?:0x[0-9a-f]+|\d+))$', text)
+        if number and int(number[1], 0):  # 0 comes and goes with `push ebx`
+            pushed.append(int(number[1], 0))
+        if text.startswith('call'):
+            what = re.search(r'\{([^}]+)\}|\+ (0x[0-9a-f]+)\]$', text)
+            name = what and (what[1] or what[2]) or '?'
+            if not INNER.search(name):
+                out.append((name, tuple(pushed)))
+            pushed = []
+        i += 1
+    return None
+
+
+def way_notes(ours, theirs):
+    """Jumps that stand for each other line by line, but lead to other calls."""
+    a, b = [BARE.sub('@', x[2]) for x in ours], [BARE.sub('@', x[2]) for x in theirs]
+    partner = {}
+    for m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        partner.update((m.a + k, m.b + k) for k in range(m.size))
+    here, there = [{x[0]: i for i, x in enumerate(z)} for z in (ours, theirs)]
+    notes = []
+    for i, j in partner.items():
+        p, q = TO.match(ours[i][2]), TO.match(theirs[j][2])
+        if not p or not q or partner.get(here.get(int(p[1], 0))) == there.get(int(q[1], 0)):
+            continue
+        x, y = reached(ours, here, int(p[1], 0)), reached(theirs, there, int(q[1], 0))
+        if x is None or y is None or x == y:
+            continue
+        for who, line, z in ('ours', ours[i], x), ('original', theirs[j], y):
+            calls = '; '.join(f'{n}({", ".join(map(str, c))})' for n, c in z[:3]) or 'nothing'
+            notes.append(f'WAY       {who:8} {line[0]:x} {line[2].split()[0]:4} {calls}'[:230])
+    return notes
+
+
 def compare(o, ours, theirs, caught=((), ())):
     """(verdict, [lines to look at], questions paired, questions, what was not compared)"""
     l, r = Reader(o, ours), Reader(o, theirs)
@@ -1079,6 +1134,7 @@ def compare(o, ours, theirs, caught=((), ())):
             notes.append(f'ARGUMENT  {who:8} {z[2]:x} {z[0]} ({", ".join(z[1])})')
     notes += number_notes(l, r)
     notes += switch_notes(l, r)
+    notes += way_notes(ours, theirs)
     notes += catches.notes(*caught)
     if l.lost or r.lost:
         limits.append('places on the stack not told apart')
