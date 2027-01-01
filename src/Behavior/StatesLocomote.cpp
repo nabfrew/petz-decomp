@@ -323,7 +323,7 @@ void StatePerformLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isL
 			pet.m_fudgers[0].SetAimRate(600);
 			pet.m_locomote.m_action = (UAction)0xc;
 			isLayered = true;
-		} else if (pet.m_internals.m_carrying && !(pet.m_internals.m_dependentID == -1 && pet.m_goalManager->GetActiveGoalToken()->m_index == 26)
+		} else if (pet.m_internals.m_carrying && pet.m_internals.m_dependentID == -1 && pet.m_goalManager->GetActiveGoalToken()->m_index != 26
 			|| pet.m_locomote.m_gait == 5 || pet.m_locomote.m_gait == 6) {
 			pet.m_fudgers[0].SetAimRate(100);
 			pet.m_locomote.m_action = (UAction)6;

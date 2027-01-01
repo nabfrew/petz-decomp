@@ -30,6 +30,7 @@ from objflow import by_name, is_class, strip
 from original import original
 
 SLOT = re.compile(r'\[esp(?: \+ ([^\]]*?))?(?: ([+-]) (0x[0-9a-f]+|\d+))?\]')
+MOST = 3_000_000    # lines walked through in the search for the heights of one function
 SAVED = 'ebx', 'ebp', 'esi', 'edi'
 
 
@@ -136,7 +137,7 @@ def walk(o, lines, known):
 def heights(o, lines, most=None):
     """({offset: height}, problems). Where a call's arguments are not known, the number is taken with which
     all branches meet at the same height and every return is right. most: so many lines are walked through in the
-    search for it, then it ends. A count and no time: what comes out must not hang on how busy the computer is."""
+    search for it, then it ends, and the last problem says so. A count and no time: what comes out must not hang on how busy the computer is."""
     known, walked = {}, 0
     seen, bad, open_ = walk(o, lines, known)
     better = True
@@ -146,7 +147,7 @@ def heights(o, lines, most=None):
         two = ({**x, **y} for x, y in itertools.combinations(one, 2) if x.keys() != y.keys())
         for change in itertools.chain(one, two):
             if most and walked > most:
-                break
+                return seen, bad + [f'search given up after {walked:,} lines: too many calls whose arguments are not known']
             walked += len(lines)
             r = walk(o, lines, {**known, **change})
             if len(r[1]) < len(bad):
@@ -189,11 +190,11 @@ def pairs(a, b):
             yield from ((None, j) for j in b[j1:j2])
 
 
-def look(o, ours, theirs):
+def look(o, ours, theirs, most=MOST):
     """(problems with the height, things to look at)"""
     lost, lists = [], []
     for who, l in ('ours', ours), ('original', theirs):
-        seen, bad = heights(o, l)
+        seen, bad = heights(o, l, most)
         lost += [f'{who} {x}' for x in bad]
         lists.append(named(l, seen))
     both = list(pairs(*lists))
@@ -238,7 +239,7 @@ def main():
             continue
         lost, notes = look(o, funcdiff.ours(c, v.ours), funcdiff.theirs(o, v.theirs))
         print(f'{v.name}: ' + ('height lost' if lost else 'nothing to look at' if not notes else f'{len(notes)} lines to look at'))
-        for x in lost[:6]:
+        for x in lost[:6] + [x for x in lost[6:] if 'given up' in x]:
             print('  LOST ' + x)
         for x in notes:
             print('  ' + x)

@@ -30,6 +30,13 @@ class Slots(unittest.TestCase):
     def test_wrong_height_is_said(self):
         self.assertTrue(slots.heights(original(), listing('push esi', 'ret'))[1])
 
+    def test_search_ends_by_itself(self):
+        # the returns cannot both be right, whatever the calls take
+        l = listing(*('push eax', 'call dword ptr [eax]') * 30, 'je @0x3e', 'ret', 'push esi', 'ret')
+        lost, _ = slots.look(original(), l, l, most=5000)
+        self.assertEqual(sum('given up' in x for x in lost), 2, lost)
+        self.assertFalse(any('given up' in x for x in slots.look(original(), l[:4], l[:4], most=5000)[0]))
+
     def test_function_against_itself(self):
         import funcdiff
         o = original()
