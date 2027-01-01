@@ -149,6 +149,7 @@ Behavior/EmotionManager.cpp,84,-/YX,"name of the file guessed, from the class; i
 Behavior/Suckling.cpp,110,-/YX,"name of the file guessed; initialisers first"
 Behavior/PetSounds.cpp,103,-/YX,"name of the file guessed; initialisers first"
 Behavior/PetEmotions.cpp,98,-/YX,"name of the file guessed; initialisers first"
+Petz/WinMain32.cpp,71,-/YX,"name true, from the texts of its errors; initialisers first"
 Behavior/SocialAwareness.cpp,108,-/YX,"name of the file guessed, from the class; initialisers first"
 Behavior/Mating.cpp,93,-/YX,"name of the file guessed; initialisers first"
 Behavior/Nipping.cpp,96,-/YX,"name of the file guessed; initialisers first"

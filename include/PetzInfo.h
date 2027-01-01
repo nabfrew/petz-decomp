@@ -144,8 +144,8 @@ public:
 	CommentInfo *m_5bbac;	// 0x5bbac
 	pfvector<CommentInfo *, const char *> m_5bbb0;	// 0x5bbb0
 	int m_5bbbc;	// 0x5bbbc  ?
-	int m_5bbc0;	// 0x5bbc0
-	int m_5bbc4;	// 0x5bbc4
+	XTimestamp m_5bbc0;	// 0x5bbc0
+	XTimestamp m_5bbc4;	// 0x5bbc4
 	bool m_5bbc8;	// 0x5bbc8
 	pfvector<HistoryType, const char *> m_5bbcc;	// 0x5bbcc
 	pfvector<HistoryType, const char *> m_5bbd8;	// 0x5bbd8

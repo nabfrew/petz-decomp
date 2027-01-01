@@ -9,6 +9,9 @@ enum EVocabType { eVocabCommands, eVocabMore };	// guessed names
 class VoiceRec {
 public:
 	VoiceRec(HWND window);
+	~VoiceRec() {}
+	// guessed: ~PetzApp calls the destructor only if there is a function more between them
+	static void Destroy() { SafeDelete(s_Self); }
 	void LogMessage(char *text);
 	void SetZeroLevel();
 	void LogLevel(short level);

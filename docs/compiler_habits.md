@@ -476,3 +476,6 @@ The number of source lines decides for none of them: a check that leaves no code
 - A field set through a function in place, for a plain assignment: the calls before it have less to share, and the registers after it change. An empty function gives the first and not the second, so the two can be told apart. [P: `DoBirthDialog`, `DoOnHisOwnPetDialog`]
 - `xor edx, edx; test bl, bl; setne dl; add edx, 186`: `b ? 187 : 186`. `186 + b` gives `xor cx, cx; mov cl, bl; and ecx, 0xffff`. [P: `DoOnHisOwnPetDialog`]
 - `test al, al` turned into a number that waits over a call (`sete bl`, later `neg`, `sbb`): the answer was kept in a `bool` before the other side was asked. [P: `TryToTargetAnEdge6`, edge 5]
+- `catch (T)` and `catch (...)` give the same code; only the exception table tells them apart (the type in the entry of the handler is 0 for `...`). [P: `PetzApp::DoDrawFrame`]
+- A large function that the original has in place, though ours calls it: a rarely used branch of it can be a function of its own, which costs the outer one only a call. [L: `GetClientRectGlobal`]
+- Many `return 0` in a `switch`: blocks in front of the surviving copy get copies of their own, blocks behind it jump back to it. So the place of that copy tells which cases stand last in the source. [L: `PetzApp::DoWndProc`, 1,071 to 967 instructions by moving the cases of the mouse to the end]

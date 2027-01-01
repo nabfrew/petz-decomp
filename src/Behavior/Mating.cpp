@@ -16,8 +16,8 @@
 #include "VeterinaryInfo.h"
 #include "XBrain.h"
 
-// To go when PetzInfo.h and ShlGlobals.h declare these fields as XTimestamp: that they are is proven, without the
-// object in between neither GetFreeLoveMode nor ModifyCourtshipStage matches.
+// To go when ShlGlobals.h declares the field as XTimestamp: that it is one is proven, without the object in between
+// GetFreeLoveMode does not match.
 #define AsTimestamp(T) (*(const XTimestamp *)&(T))
 
 StateConceive::StateConceive() : State(0x48, 'DEF ')
@@ -228,7 +228,7 @@ void PetSprite::ModifyCourtshipStage(PetSprite *pet, bool isForward)
 {
 	if (!isForward) {
 		XTimestamp now;
-		if (now.MinutesSince(AsTimestamp(m_petzInfo->m_5bbc4)) <= 20)
+		if (now.MinutesSince(m_petzInfo->m_5bbc4) <= 20)
 			return;
 		RelationshipType mine, yours;
 		GetSpriteRelationship(pet, mine, false);
@@ -240,8 +240,8 @@ void PetSprite::ModifyCourtshipStage(PetSprite *pet, bool isForward)
 		AffinityDescriptor affinity;
 		if (!GetPersonality()->GetAffinity(pet->m_loadInfo.m_guid, affinity))
 			SetFreshPetAffinity(pet);
-		m_petzInfo->m_5bbc4 = XTimestamp().m_time;
-		pet->m_petzInfo->m_5bbc4 = XTimestamp().m_time;
+		m_petzInfo->m_5bbc4 = XTimestamp();
+		pet->m_petzInfo->m_5bbc4 = XTimestamp();
 		bool isParent = AreEitherOfUsParents(pet);
 		AffinityDescriptor next;
 		next.m_type = eAffinityPositive;
@@ -287,8 +287,8 @@ void PetSprite::ModifyCourtshipStage(PetSprite *pet, bool isForward)
 			&& (isDestined && !isIncest || isCompatible && isHorny || isFreeLove && !isIncest)) {
 			XTimestamp now;
 			if (now.MinutesSince(m_petzInfo->m_5bbc0) >= GetCourtshipRate(pet)) {
-				m_petzInfo->m_5bbc0 = XTimestamp().m_time;
-				pet->m_petzInfo->m_5bbc0 = XTimestamp().m_time;
+				m_petzInfo->m_5bbc0 = XTimestamp();
+				pet->m_petzInfo->m_5bbc0 = XTimestamp();
 				AffinityDescriptor next;
 				next.m_type = eAffinityPositive;
 				if (mine.m_8 != 2)
