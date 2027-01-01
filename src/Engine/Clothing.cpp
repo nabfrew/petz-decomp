@@ -247,15 +247,13 @@ bool FlatClothingInfo::Parse(LinezCache &cache, const XLibraryList *libraries)
 	return true;
 }
 
-// Guessed name and place. Proven is one inline function between DoPutOn and SetN: the first call in a function
-// is refused only from inside another one.
-inline void SetCount(pfvector<int, const char *> &list, int count) { list.SetN(count); }
-
+// Works the same, does not match: see config/parked.csv
 void FlatClothingInfo::DoPutOn()
 {
+	int j;
 	Linez &linez = *m_wornOn->m_owner->m_linez;
 	pfvector<int, const char *> index(linez.m_balls);
-	SetCount(index, linez.m_balls);
+	index.SetFull();
 	if (!linez.m_species) {
 		dprintf("#### ERROR: can't put FlatClothing on non-petz!");
 		return;
@@ -267,7 +265,7 @@ void FlatClothingInfo::DoPutOn()
 		int n = index[linez.m_added[i].m_base] - 1;
 		if (n > 0) {
 			BallDrawInfo ball = m_balls[n];
-			ball.m_ball = linez.m_balls + i;
+			ball.m_ball = linez.GetBalls() + i;
 			m_balls.Append(ball);
 		}
 	}
@@ -296,19 +294,18 @@ void FlatClothingInfo::DoPutOn()
 		linez.m_textureInfo[ball].m_texture = CalcTextureIndex(m_balls[i].m_20);
 		linez.m_clothing->m_covered[ball] = true;
 		linez.m_textureInfo[ball].m_paint = m_balls[i].m_paint;
-		for (int j = 0; j < linez.m_textureInfo[ball].m_paint.GetSize(); j++) {
+		for (j = 0; j < linez.m_textureInfo[ball].m_paint.GetSize(); j++) {
 			PaintBallInfo &paint = linez.m_textureInfo[ball].m_paint[j];
 			paint.m_34 = CalcTextureIndex(paint.m_34);
 			paint.m_48 = CalcColorArea(paint.m_48, linez);
 		}
 	}
-	m_104.SetN(m_lines.GetSize());
-	memset(m_104.m_data, 0, m_lines.GetSize() * sizeof(LinezInfo));
+	m_104.SetN(m_lines.GetSize()).SetZero();
 	for (i = 0; i < m_lines.GetSize(); i++) {
 		LineDrawInfo &spec = m_lines[i];
 		LinezInfo &old = m_104[i];
 		spec.m_28 = -1;
-		for (int j = 0; j < linez.m_lineCount; j++) {
+		for (j = 0; j < linez.m_lineCount; j++) {
 			LinezInfo &line = linez.m_lines[j];
 			if ((line.m_start == spec.m_start || line.m_start == spec.m_end) && (line.m_end == spec.m_start || line.m_end == spec.m_end)) {
 				spec.m_28 = j;
@@ -384,25 +381,16 @@ bool AddClothingInfo::Parse(LinezCache &cache, const XLibraryList *libraries)
 	if (!in.eof())
 		in >> m_attach.m_firstBall >> commaOptional >> m_attach.m_firstLine;
 	m_attach.m_clothType = m_clothType;
-	for (const char *line = cache.m_lines.GetNextLine(); line && _stricmp(line, "end"); line = cache.m_lines.GetNextLine()) {
+	for (const char *line = cache.m_lines.GetNextLine(); line; line = cache.m_lines.GetNextLine()) {
+		if (!_stricmp(line, "end"))
+			break;
 		myistrstream in(line);
 		BallAdd ball;
-		ball.m_base = -1;
-		ball.m_offset.x = ball.m_offset.y = ball.m_offset.z = 0;
-		ball.m_color = 0xf8;
-		ball.m_outlineColor = -1;
-		ball.m_fuzz = 0;
-		ball.m_colorArea = -1;
-		ball.m_outline = -1;
-		ball.m_ballSize = 0;
-		ball.m_bodyArea = 0;
-		ball.m_group = 0;
-		ball.m_texture = -1;
-		ball.m_likeBall = -1;
+		ball.SetDefaults();
 		in >> ws;
 		in.peek();
 		ball.m_bodyArea = 19;
-		in >> ball.m_base >> commaOptional >> ball.m_offset.x >> commaOptional >> ball.m_offset.y >> commaOptional >> ball.m_offset.z >> commaOptional
+		in >> ball.m_base >> commaOptional >> ball.m_offset >> commaOptional
 			>> ball.m_color >> commaOptional >> ball.m_outlineColor >> commaOptional >> ball.m_fuzz >> commaOptional >> ball.m_colorArea >> commaOptional
 			>> ball.m_outline >> commaOptional >> ball.m_ballSize >> commaOptional >> ball.m_texture >> commaOptional;
 		TrueColor(ball.m_color);
@@ -411,7 +399,9 @@ bool AddClothingInfo::Parse(LinezCache &cache, const XLibraryList *libraries)
 		m_balls.Append(ball);
 	}
 	int i = 0;
-	for (line = cache.m_lines.GetNextLine(); line && _stricmp(line, "end"); line = cache.m_lines.GetNextLine(), i++) {
+	for (line = cache.m_lines.GetNextLine(); line; i++, line = cache.m_lines.GetNextLine()) {
+		if (!_stricmp(line, "end"))
+			break;
 		myistrstream in(line);
 		LinezInfo spec;
 		Linez::ParseALineSpec(spec, in, false, 100);
@@ -421,9 +411,12 @@ bool AddClothingInfo::Parse(LinezCache &cache, const XLibraryList *libraries)
 		m_attach.m_firstBall = m_balls.GetSize();
 	if (m_attach.m_firstLine < 0)
 		m_attach.m_firstLine = m_lines.GetSize();
-	for (line = cache.m_lines.GetNextLine(); line && _stricmp(line, "end"); line = cache.m_lines.GetNextLine()) {
+	for (line = cache.m_lines.GetNextLine(); line; line = cache.m_lines.GetNextLine()) {
+		if (!_stricmp(line, "end"))
+			break;
 		myistrstream in(line);
-		in >> i >> commaOptional >> m_extras[i].m_0;
+		in >> i >> commaOptional;
+		in >> m_extras[i].m_0;
 	}
 	return true;
 }
@@ -440,7 +433,7 @@ void AddClothingInfo::DoPutOn()
 			ball.m_base = abs(ball.m_base);
 			if (!linez.m_species) {
 				ball.m_base = 0;
-				ball.m_offset.x = ball.m_offset.y = ball.m_offset.z = 0;
+				SetNull(ball.m_offset);
 			}
 			if (ball.m_base >= linez.m_balls) {
 				BallAdd &base = linez.m_added[ball.m_base - linez.m_balls];
@@ -613,9 +606,10 @@ Clothing::Clothing(const Clothing &other) : m_flats(other.m_flats), m_adds(other
 
 Clothing::Clothing(LinezCache &cache, ESpecies species)
 {
+	const char *line;
 	ClearCovered();
 	if (cache.SetFilePosition("[Flat Clothing]"))
-		for (const char *line = cache.m_lines.GetNextLine(); line; line = cache.m_lines.GetNextLine()) {
+		while ((line = cache.GetNextLine()) != 0) {
 			FlatClothingInfo info;
 			EClothType type;
 			if (info.InitFromLnz(line, species, type))
@@ -624,7 +618,7 @@ Clothing::Clothing(LinezCache &cache, ESpecies species)
 				RemoveSlot(type, 0);
 		}
 	if (cache.SetFilePosition("[Add Clothing]"))
-		for (const char *line = cache.m_lines.GetNextLine(); line; line = cache.m_lines.GetNextLine()) {
+		while ((line = cache.GetNextLine()) != 0) {
 			AddClothingInfo info;
 			EClothType type;
 			if (info.InitFromLnz(line, species, type))
@@ -656,8 +650,9 @@ bool Clothing::LoadClothingSpec(const ClothingSpec &spec, ESpecies species)
 		AddTo(*info, 0);
 	else
 		ok = false;
-	SafeDelete(libraries);
-	SafeDelete(info);
+	// Written out and not by SafeDelete: only then is this function too large to be put in place below, as the original has it.
+	if (libraries) { delete libraries; libraries = 0; }
+	if (info) { delete info; info = 0; }
 	return ok;
 }
 
@@ -780,11 +775,20 @@ bool Clothing::RemoveItemFromPet(ScriptSprite &sprite, int ball, ClothingSpec &s
 	return false;
 }
 
-// guessed: that these are functions
-inline XTVector3<int, long> Between(const XTVector3<int, long> &a, const XTVector3<int, long> &b, int percent)
+// The same two as in XLinez.cpp, where they are guessed too; Average below matches only with them.
+template <class T> inline T Average(T from, T to, int percent)
 {
-	return XTVector3<int, long>(a.x + (b.x - a.x) * percent / 100, a.y + (b.y - a.y) * percent / 100, a.z + (b.z - a.z) * percent / 100);
+	return from + (to - from) * percent / 100;
 }
+template <class T, class U> inline XTVector3<T, U> AverageV(const XTVector3<T, U> &from, const XTVector3<T, U> &to, int percent)
+{
+	XTVector3<T, U> v;
+	v[0] = ::Average(from[0], to[0], percent);
+	v[1] = ::Average(from[1], to[1], percent);
+	v[2] = ::Average(from[2], to[2], percent);
+	return v;
+}
+// guessed: that this is a function
 inline double Between(double a, double b, int percent) { return a + (b - a) * percent * 0.01; }
 
 inline istream &operator>>(istream &in, ClothingAdjustment::CAPoint &p)
@@ -816,7 +820,7 @@ void ClothingAdjustment::Average(const ClothingAdjustment &a, const ClothingAdju
 {
 	for (int i = 0; i < 17; i++)
 		if (m_points[i].m_isSet) {
-			m_points[i].m_offset = Between(a.m_points[i].m_offset, b.m_points[i].m_offset, percent);
+			m_points[i].m_offset = AverageV(a.m_points[i].m_offset, b.m_points[i].m_offset, percent);
 			m_points[i].m_scale = Between(a.m_points[i].m_scale, b.m_points[i].m_scale, percent);
 		}
 }

@@ -531,3 +531,13 @@ The number of source lines decides for none of them: a check that leaves no code
 **Variables that are never used still cost the inliner** (Filters of object 99, 2027-01-01). Counts and sums that stay 0 or constant leave no code,
 but their declarations and the formula over them add to the function's own cost, and so decide which later calls stand in place. If many
 sister functions all lack own cost, look for what they begin and end with in common before tuning each. See the working notes.
+
+**A `delete` written out costs more than `SafeDelete`** (`Clothing::LoadClothingSpec`, 2027-01-01). `if (p) { delete p; p = 0; }` gives the same
+code as `SafeDelete(p)`, but its nodes count as the function's own. Where our function is put in place at a call and the original's is not, and it
+ends with `SafeDelete`, try this first. [P for this function: with `SafeDelete` its own cost is below 174 and the caller does not match.]
+
+**Two loops with one counter, two places on the stack** (`FlatClothingInfo::DoPutOn`). If all places on the stack are there but in another order, try one
+`int j;` for several inner loops instead of one in each: the order of the places follows that of the variables. [L]
+
+**`while ((line = cache.GetNextLine()) != 0)` is not the same as the `for` with two calls**: the code is, the count of the calls still to come is
+not. The constructor of `Clothing` came from 109 differing lines to 29 with it, and four functions of templates with it. [P]
