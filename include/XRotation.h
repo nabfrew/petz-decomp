@@ -157,4 +157,20 @@ public:
 	double m_angle;			// 0x18
 };
 
+// Names and form guessed. The same text serves XLinez.cpp and Clothing.cpp, whose functions match with it, so it is
+// likely one pair in a header; that it is this one, where XTVector3 stands, is likely too, not proven.
+template <class T> inline T Average(T from, T to, int percent)
+{
+	T average = from + (to - from) * percent / 100;
+	return average;
+}
+template <class T, class U> inline XTVector3<T, U> AverageV(const XTVector3<T, U> &from, const XTVector3<T, U> &to, int percent)
+{
+	XTVector3<T, U> v;
+	v[0] = ::Average(from[0], to[0], percent);
+	v[1] = ::Average(from[1], to[1], percent);
+	v[2] = ::Average(from[2], to[2], percent);
+	return v;
+}
+
 #endif

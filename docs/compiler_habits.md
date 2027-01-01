@@ -558,4 +558,4 @@ register of the address and that of the number were exchanged, and some 350 othe
 `int i;` at the top for all loops gave the places on the stack. [P]
 
 **A function without a differing line that still "differs"**: read the line `exception table`. A zero where the original has an address means
-`catch (ErrorType)` and not `catch (...)`. `tools/jumps.py` and `tools/slots.py` do not see this. [P: `LoadDownloadedScripts`]
+`catch (ErrorType)` and not `catch (...)`. `tools/jumps.py` says it as `CATCH` since then; `tools/slots.py` does not see it. [P: `LoadDownloadedScripts`]

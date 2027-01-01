@@ -3,7 +3,11 @@ import unittest
 
 import funcdiff
 import jumps
+from check import object_number
+from compare import Comparison
+from compile import build
 from original import original
+from pecoff import ROOT
 
 
 def listing(*texts):
@@ -74,6 +78,37 @@ class Jumps(unittest.TestCase):
         self.assertIn('changed', jumps.wrong_rows(row('works', jumps.mark(notes[:1])), found)[0])
         self.assertEqual(len(jumps.wrong_rows(row('works', ''), {})), 1)
         self.assertEqual(jumps.wrong_rows(row('works', ''), {('a.cpp', 'f'): ('same', [], 2, 2, '')}), [])
+
+    def test_another_catch_is_wrong_even_if_read(self):
+        notes = jumps.catches.notes([['...']], [['?AW4ErrorType@@']])
+        self.assertEqual(len(notes), 2)
+        self.assertEqual(jumps.catches.notes([['...']], [['...']]), [])
+        code = listing('ret')
+        r = jumps.compare(self.o, code, code, ([['...']], [['?AW4ErrorType@@']]))
+        self.assertEqual((r[0], r[1]), ('look', notes))
+        row = [{'file': 'a.cpp', 'function': 'f', 'state': 'works', 'tried': jumps.mark(notes)}]
+        self.assertIn('catches something else', jumps.wrong_rows(row, {('a.cpp', 'f'): r})[0])
+        row[0]['state'] = 'open'
+        self.assertEqual(jumps.wrong_rows(row, {('a.cpp', 'f'): r}), [])
+
+    def test_what_the_exe_catches(self):
+        # ours had `...` in a row marked `works`; the code is the same byte for byte
+        get = lambda start: jumps.catches.theirs(self.o, self.o.named[next(n for n in self.o.named if n.startswith(start))][0])
+        self.assertEqual(get('?LoadDownloadedScripts@ScriptSprite@@'), [['?AW4ErrorType@@']])
+        self.assertEqual(get('?LoadScripts@ScriptSprite@@'), [['?AW4ErrorType@@']])
+        self.assertEqual(get('??0ScriptSprite@@'), [])  # only things to be destroyed
+        self.assertEqual(get('?UpdateSwing@ScriptSprite@@'), [])  # no exception part
+
+    def test_ours_and_theirs_read_the_same(self):
+        r = build(ROOT / 'src/Engine/XScrSprt.cpp')
+        c = Comparison(self.o, r.object, object_number('Engine/XScrSprt.cpp'))
+        count = 0
+        for v in c.verdicts:
+            if v.state == 'matched' and v.theirs is not None:
+                a, b = jumps.catches.ours(c, v.ours), jumps.catches.theirs(self.o, v.theirs)
+                self.assertEqual(a, b, v.name)
+                count += len(a)
+        self.assertGreater(count, 0)
 
     def test_field_and_side(self):
         a = ['mov eax, dword ptr [ecx + 4]', 'cmp eax, dword ptr [ecx + 8]', 'jl @5', 'mov eax, 1', 'ret', 'mov eax, 2', 'ret']

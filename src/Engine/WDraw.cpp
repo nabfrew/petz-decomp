@@ -976,7 +976,7 @@ void *XDrawPort::MakePictureFromRect(const XTRect<int, long> &place)
 		memcpy(to->bmiColors, theirIdealBitmap.bmiColors, sizeof(to->bmiColors));
 		memcpy(to + 1, port->m_bits, Height(r) * row);
 	}
-	catch (ErrorType) {
+	catch (...) {
 		XApex::ClearError();
 		dprintf("that didn't work");
 	}
@@ -1021,7 +1021,7 @@ void *XDrawPort::MakePictureFromBuffer(const XTRect<int, long> &r)
 		memcpy(to->bmiColors, theirIdealBitmap.bmiColors, sizeof(to->bmiColors));
 		memcpy(to + 1, port->m_bits, Height(r) * row);
 	}
-	catch (ErrorType) {
+	catch (...) {
 		XApex::ClearError();
 		dprintf("that didn't work");
 	}

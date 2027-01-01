@@ -5,6 +5,10 @@
 
 #include "ShlGlobals.h"
 
+// thrown when somebody touches the computer while the screen saver starts; the value's name is guessed. WinMain catches it, so it
+// stands in a header; that it is this one is guessed
+enum ESSEarlyAbortError { eSSEarlyAbort = 0 };
+
 class CSSvGlobals {
 public:
 	CSSvGlobals();

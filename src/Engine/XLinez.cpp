@@ -984,23 +984,6 @@ void Linez::ReallyLoadLinezFile(const char *name, unsigned int seed, XBallz *bal
 		m_furInfo->Init();
 }
 
-// guessed: that these are functions, their names, and that they do not stand in a header
-template <class T> inline T Average(T from, T to, int percent)
-{
-	T average = from + (to - from) * percent / 100;
-	return average;
-}
-
-
-template <class T, class U> inline XTVector3<T, U> AverageV(const XTVector3<T, U> &from, const XTVector3<T, U> &to, int percent)
-{
-	XTVector3<T, U> v;
-	v[0] = ::Average(from[0], to[0], percent);
-	v[1] = ::Average(from[1], to[1], percent);
-	v[2] = ::Average(from[2], to[2], percent);
-	return v;
-}
-
 // guessed: what a value becomes when it is made larger by a factor
 inline int Scale(int value, double factor)
 {

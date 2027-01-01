@@ -435,7 +435,7 @@ void PetSprite::InitPetSprite(const LoadInfo &loadInfo, EChrz kind, char *linezN
 				child->m_recentFlags.m_0c = false;
 				child->InitBreedSprite(PetzInfo::s_AdoptedPetLoadInfo[i], false);
 				child->CreateHeadShot(eColor0xF3);
-			} catch (...) {
+			} catch (ErrorType) {
 				delete child;
 				throw;
 			}

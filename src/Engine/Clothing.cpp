@@ -775,20 +775,6 @@ bool Clothing::RemoveItemFromPet(ScriptSprite &sprite, int ball, ClothingSpec &s
 	return false;
 }
 
-// The same two as in XLinez.cpp, where they are guessed too; Average below matches only with them.
-template <class T> inline T Average(T from, T to, int percent)
-{
-	T average = from + (to - from) * percent / 100;
-	return average;
-}
-template <class T, class U> inline XTVector3<T, U> AverageV(const XTVector3<T, U> &from, const XTVector3<T, U> &to, int percent)
-{
-	XTVector3<T, U> v;
-	v[0] = ::Average(from[0], to[0], percent);
-	v[1] = ::Average(from[1], to[1], percent);
-	v[2] = ::Average(from[2], to[2], percent);
-	return v;
-}
 // guessed: that this is a function
 inline double Between(double a, double b, int percent) { return a + (b - a) * percent * 0.01; }
 

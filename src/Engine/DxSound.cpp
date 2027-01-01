@@ -153,7 +153,7 @@ bool CDxSound::Init(HWND hWnd, DWORD dwLevel)
 			DS_CHECK(s_pPDSB->Play(0,0, DSBPLAY_LOOPING ))
 		}
 		bResult = true;
-	} catch (const Exceptf &e) {
+	} catch (Exceptf &e) {
 		dsprintf("%s", e.m_text);
 		bResult = false;
 	}

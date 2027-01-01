@@ -26,9 +26,6 @@ void GetPetzString(int id, char *text, unsigned int size);
 #define TEXT_WALLPAPER 0x1b5a
 #define TEXT_USER_NAME 0x1c02
 
-// thrown when somebody touches the computer while the screen saver starts; the value's name is guessed
-enum ESSEarlyAbortError { eSSEarlyAbort = 0 };
-
 extern RECT theGasGuageRect;
 
 CShlGlobals *g_ShlGlobals = 0;

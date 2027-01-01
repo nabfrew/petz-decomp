@@ -83,7 +83,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, char *commandLine, int show)
 	catch (ErrorType error) {
 		g_PetzApp.m_error = error;
 	}
-	catch (...) {
+	catch (ESSEarlyAbortError) {
 		XApex::ClearError();
 		g_PetzApp.m_error = eNoError;
 	}

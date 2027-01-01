@@ -18,6 +18,7 @@ question are noted. Then the questions of both sides are paired by what they ask
     ONLY      constants, fields, calls and returned values that one side alone has
     NUMBER    a constant that one side uses more often: what it is used for, and how often on either side
     SWITCH    a `switch` through a table in which a value leads to another place, or which the other side has not
+    CATCH     a `catch` catches something else (tools/catches.py); a `works` row with it is wrong, read or not
 
 A condition turned round together with its ways is the same and not shown. The places a `switch` leads to are paired by
 the values that lead there; values that part where the other side has them together are shown, unless the places do the same. Values that differ by the way one came are `?`, places on the stack without a known
@@ -46,6 +47,7 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 
+import catches
 import funcdiff
 import slots
 import store
@@ -1048,7 +1050,7 @@ def number_notes(l, r):
     return notes
 
 
-def compare(o, ours, theirs):
+def compare(o, ours, theirs, caught=((), ())):
     """(verdict, [lines to look at], questions paired, questions, what was not compared)"""
     l, r = Reader(o, ours), Reader(o, theirs)
     notes, good, limits = [], 0, []
@@ -1077,6 +1079,7 @@ def compare(o, ours, theirs):
             notes.append(f'ARGUMENT  {who:8} {z[2]:x} {z[0]} ({", ".join(z[1])})')
     notes += number_notes(l, r)
     notes += switch_notes(l, r)
+    notes += catches.notes(*caught)
     if l.lost or r.lost:
         limits.append('places on the stack not told apart')
     most = max(len(l.jumps), len(r.jumps))
@@ -1117,7 +1120,8 @@ def one_file(job):
         for v in c.verdicts:
             if v.theirs is not None and (v.name in names or any(n.endswith('*') and n[:-1] in v.name for n in names)):
                 lines = own_labels(funcdiff.ours(c, v.ours)), funcdiff.theirs(o, v.theirs)
-                out[v.name] = shared('jumps', lines, lambda: compare(o, *lines))
+                caught = catches.ours(c, v.ours), catches.theirs(o, v.theirs)
+                out[v.name] = shared('jumps', (lines, caught), lambda: compare(o, *lines, caught))
         return out
     return path, {n: tuple(x) for n, x in shared('jumps_file', (r.key, number, sorted(names)), make).items()}
 
@@ -1149,7 +1153,8 @@ def all_parked(states, jobs=None):
 
 
 def wrong_rows(rows, results):
-    """[what is wrong]: a `works` row that is not `same` needs the mark of these very findings."""
+    """[what is wrong]: a `works` row that is not `same` needs the mark of these very findings;
+    with another `catch` it is wrong in any case."""
     out = []
     for r in rows:
         if r['state'] != 'works':
@@ -1157,6 +1162,8 @@ def wrong_rows(rows, results):
         result, where = results.get((r['file'], r['function'])), f'{r["file"]} {r["function"]}'
         if result is None:
             out.append(f'{where}: not compiled, or not in the source')
+        elif any(n.startswith('CATCH') for n in result[1]):
+            out.append(f'{where}: catches something else than the original')
         elif result[0] != 'same' and mark(result[1]) not in r['tried']:
             why = 'its findings have changed since they were read' if 'jumps read' in r['tried'] else 'its findings were not read'
             out.append(f'{where}: {result[0]}, and {why}')
