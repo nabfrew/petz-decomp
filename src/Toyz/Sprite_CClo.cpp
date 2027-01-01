@@ -84,6 +84,10 @@ void Sprite_CClo::InitCClo(short id, const XLibraryList *libraries)
 	FixRects(false);
 }
 
+// Guessed, name and place: RunAlways has one inline call more than its code shows, behind SetZero, and the same four
+// arguments stand in all three places.
+inline void Sprite_CClo::PlayClosetSound(int index) { PlaySoundIndex(index, false, 100, 0, 0); }
+
 void Sprite_CClo::RunAlways()
 {
 	AlpoSprite::RunAlways();
@@ -96,7 +100,7 @@ void Sprite_CClo::RunAlways()
 	}
 	for (int i = 0; i < m_waits.GetSize(); i++) {
 		if (m_waits[i] == 1) {
-			PlaySoundIndex(1, false, 100, 0, 0);
+			PlayClosetSound(1);
 			SetDirty(true);
 		}
 		m_waits[i] = max(0, m_waits[i] - 1);
@@ -112,7 +116,7 @@ void Sprite_CClo::RunClicks()
 		if (g_ShlGlobals->m_2da[0] && !g_ShlGlobals->m_2da[1]) {
 			if (m_place.Contains(mouse)) {
 				for (i = 0; i < m_spots.GetSize(); i++) {
-					if (m_spots[i].Contains(mouse) && m_waits[i] == 0) {
+					if (IsOnFullSpot(i, mouse)) {
 						int piece = m_first * m_rows + i;
 						if (piece >= 0 && piece < m_clothes.GetSize()) {
 							ToySprite *toy = dynamic_cast<ToySprite *>(XDownload::DLLNew((ELoadType)2,
@@ -192,7 +196,7 @@ void Sprite_CClo::RunClicks()
 				if (m_first < 2 - m_columns)
 					m_first = 2 - m_columns;
 				if (first != m_first) {
-					PlaySoundIndex(0, false, 100, 0, 0);
+					PlayClosetSound(0);
 					SetDirty(m_clip, true);
 					m_waits.SetZero();
 				}
@@ -208,7 +212,7 @@ void Sprite_CClo::RunClicks()
 				if (m_first > m_clothes.GetSize() / m_rows - 1)
 					m_first = m_clothes.GetSize() / m_rows - 1;
 				if (first != m_first) {
-					PlaySoundIndex(0, false, 100, 0, 0);
+					PlayClosetSound(0);
 					SetDirty(m_clip, true);
 					m_waits.SetZero();
 				}
@@ -291,12 +295,18 @@ bool Sprite_CClo::MoveAlpoInside(AlpoSprite &sprite, AlpoSprite *user)
 	return false;
 }
 
+// Guessed name; see LoadToyzData in Sprite_TClo.cpp.
+static inline Filmstrip *NewPicture(const char *name, int count)
+{
+	return dynamic_cast<Filmstrip *>(XDownload::DLLNew((ELoadType)3, name, count));
+}
+
 void Sprite_CClo::LoadClotData()
 {
 	int size = 0;
 	pfvector<DLLName, const char *> names;
-	pfvector<LoadInfo, const char *> known;
 	pfvector<LoadInfo, const char *> added;
+	pfvector<LoadInfo, const char *> known;
 	XCursor::theirCursor->JumpCutToCursor((CursorType)-99, false);
 	g_DataFile.GetInstData(c_CClo_ListSizeKey, &size, sizeof(size), REG_BINARY, false);
 	if (size > 0) {
@@ -327,7 +337,7 @@ void Sprite_CClo::LoadClotData()
 		strcpy(name.m_name, added[k].m_displayName);
 		names.Append(name);
 		m_clothes.Append(added[k]);
-		m_isNew.AppendAllocate() = !(added[k].m_flags & 1);
+		m_isNew.Append(!(added[k].m_flags & 1));
 	}
 	for (; i < known.GetSize(); i++) {
 		m_clothes.Append(known[i]);
@@ -342,8 +352,7 @@ void Sprite_CClo::LoadClotData()
 		g_DataFile.DelInstData(c_CClo_NameInfoKey);
 	}
 	for (i = 0; i < m_clothes.GetSize(); i++)
-		m_pictures.Append(dynamic_cast<Filmstrip *>(XDownload::DLLNew((ELoadType)3,
-			m_clothes[i].m_displayName, m_clothes[i].m_count)));
+		m_pictures.Append(NewPicture(m_clothes[i].m_displayName, m_clothes[i].m_count));
 	m_first = m_clothes.GetSize() / m_rows / 2 - m_columns / 2;
 	g_ShlGlobals->m_2c4 = true;
 }

@@ -114,3 +114,6 @@ Compared with petz-modern on 2026-12-31, read only. The first five are known the
 | `PetzApp::DoWM_DISPLAYCHANGE` (71) | the new height of the screen is added to the old lower edge, where the right edge is set from the left one and the width | read in the listing, all but one call matched | not compared |
 | `StatePeekFromBasket::Execute` (78) | a field is set to 2 unless it is 1, and is then asked whether it is 3; so what stands behind that question never happens | matched | not compared |
 | `StateBounceDock::Execute` (82) | the jump 0x48 is chosen with a chance of 0 percent, so never | read in the listing, all but registers matched | not compared |
+| `CWave::CWave(const CWave &)` (4) | calls `Free` before its fields have values: harmless only if the memory was zero | matched | not compared; nothing seen of it unless it crashes |
+| `CWave::ConvertToPCM` (4) | where converting fails, the memory for the new sound is not given back | matched | not compared; no effect |
+| `XAbstractDraw::CreatePetzPalette` (34) | a loop over the colours between the two halves of the fixed ones never has anything to do | all but registers matched | not compared; no effect |

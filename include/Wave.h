@@ -5,6 +5,7 @@
 class CWave {
 public:
 	CWave();
+	CWave(const CWave &from);
 	~CWave();
 	void Init();
 	bool Create(const char *name);

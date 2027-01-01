@@ -56,8 +56,9 @@ class Case(unittest.TestCase):
     def put(self, rel, *changes):
         """A copy of a source file with changes [(old, new)]; each must fit exactly once."""
         text = (SOURCES / rel).read_text('utf-8')
-        if rel == WAVE:  # the last function is parked, one byte differs: the tests want only matched ones
-            text = text.split('\nint CWave::UnpackRiff()')[0]
+        if rel == WAVE:  # one function is parked, one byte differs: the tests want only matched ones
+            head, rest = text.split('\nint CWave::UnpackRiff()')
+            text = head + '\nint CWave::ConvertToPCM()' + rest.split('\nint CWave::ConvertToPCM()')[1]
         if rel == LIBRARY:  # likewise: three functions are parked, the rest stays
             head, rest = text.split('\nXLibraryListSmall::~XLibraryListSmall()')
             text = head + '\nXLibraryListLarge::~' + rest.split('\nXLibraryListLarge::~')[1]
@@ -135,7 +136,7 @@ class WrongSource(Case):
         self.assertEqual(check.exit_code(c), 1)
 
     def test_changed_text(self):
-        c = self.compare(WAVE, ('"%s"', '"%d"'))
+        c = self.compare(WAVE, ('"%s", text', '"%d", text'))
         self.assertDiffers(self.verdict(c, 'ShowError'), 'symbol')
 
     def test_wrong_symbol_with_equal_bytes(self):

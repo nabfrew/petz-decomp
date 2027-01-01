@@ -532,7 +532,7 @@ XBallz *Clothing::TakeOffAll()
 		}
 	if (changed)
 		ballz->ClothesAddBallzChanged();
-	m_covered.Clear();
+	ClearCovered();
 	return ballz;
 }
 
@@ -604,7 +604,7 @@ bool Clothing::IsBeingWorn(EClothType type) const
 
 Clothing::Clothing(const Clothing &other) : m_flats(other.m_flats), m_adds(other.m_adds)
 {
-	m_covered.Clear();
+	ClearCovered();
 	for (int i = 0; i < m_flats.GetSize(); i++)
 		m_flats[i].ClearBeingWorn();
 	for (i = 0; i < m_adds.GetSize(); i++)
@@ -613,7 +613,7 @@ Clothing::Clothing(const Clothing &other) : m_flats(other.m_flats), m_adds(other
 
 Clothing::Clothing(LinezCache &cache, ESpecies species)
 {
-	m_covered.Clear();
+	ClearCovered();
 	if (cache.SetFilePosition("[Flat Clothing]"))
 		for (const char *line = cache.m_lines.GetNextLine(); line; line = cache.m_lines.GetNextLine()) {
 			FlatClothingInfo info;

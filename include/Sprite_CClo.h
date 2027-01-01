@@ -25,6 +25,9 @@ private:
 	// guessed names: where a spot is
 	int GetColumn(int spot) const { return spot / m_rows; }
 	int GetRow(int spot) const { return spot % m_rows; }
+	void PlayClosetSound(int index);	// guessed
+	// guessed name; that there is such a function shows in the registers of RunClicks
+	bool IsOnFullSpot(int i, const XTPoint<int> &p) const { return m_spots[i].Contains(p) && m_waits[i] == 0; }
 
 	XTRect<int, long> m_buttons[2];	// 0x3c68  to the left and to the right
 	int m_presses[2];	// 0x3c88  1: the mouse is down since it was pressed here; 2: let go here

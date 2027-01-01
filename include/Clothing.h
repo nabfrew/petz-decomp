@@ -43,6 +43,8 @@ public:
 	Clothing() { m_covered.Clear(); }	// by LnzInfo::LoadClothes
 	Clothing(const Clothing &);
 	Clothing(LinezCache &, ESpecies);
+	// guessed name; that there is such a function shows in the copy constructor, which calls _construct
+	void ClearCovered() { m_covered.Clear(); }
 	void PutOnAll(XBallz &, bool);
 	XBallz *TakeOffAll();
 	void GetClothesSpecs(pfvector<ClothingSpec, const char *> &);
