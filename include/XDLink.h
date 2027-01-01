@@ -53,6 +53,10 @@ protected:
 
 class XSmartObject : public XDLink {
 public:
+	// Guessed name. Likely: the object takes the link into its ring, and not the pointer itself. Only so is the
+	// address worked out first where an object with a destructor is alive, and in the call itself elsewhere.
+	void AddLink(XDLink &link) { link.AttachTo(*this); }
+
 	virtual ~XSmartObject()
 	{
 		while (m_next != this)
@@ -77,13 +81,13 @@ public:
 	// them: see "The inliner" in docs/compiler_habits.md before changing a word here.
 	T operator=(T p)
 	{
-		T old = m_pointer;
-		if (p == old) return p;
-		if (IsLinked())
+		XDLINK_CHECK(m_next);
+		if (p == m_pointer) return p;
+		if (m_next != this)
 			XDLink::Detach();
 		m_pointer = p;
 		if (p)
-			AttachTo(*p);
+			p->AddLink(*this);
 		return p;
 	}
 	XTSmartPtr &operator=(const XTSmartPtr &other)

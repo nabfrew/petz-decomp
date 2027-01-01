@@ -12,6 +12,7 @@
 #include "WarnErr.h"
 #include "VoiceRec.h"
 #include "WinMenu.h"
+#include "Wintrfce.h"
 #include "DxSound.h"
 #include "XCursor.h"
 #include "WDib.h"
@@ -41,21 +42,6 @@
 enum EStretchType { StretchNone, StretchFull, StretchInside };	// the names of the values are guessed
 enum EAlignMode { AlignLeft, AlignCentre };	// the names of the values are guessed
 
-// The two fonts of the papers of adoption. Names of the class and its functions true, of fields guessed.
-class AdoptFonts {
-public:
-	AdoptFonts();
-	~AdoptFonts() { ClearFonts(); }	// guessed
-	static int CALLBACK CheckIfFontInSystem(ENUMLOGFONTEX *, NEWTEXTMETRICEX *, int, LPARAM);
-	void ClearFonts();
-	AdoptFonts &Init();
-
-	HFONT m_text;		// 0x0
-	HFONT m_pledge;		// 0x4
-	bool m_8;
-	bool m_isLarge;		// 0x9  the font of Windows is
-};
-
 void PaintHBITMAPToDlgItemHANDLE(HBITMAP, HWND, HDC, int, int, EStretchType);
 void PaintTextToDlgItemHANDLE(HFONT, char *, HWND, HDC, int, EAlignMode, int);
 HBITMAP LoadBitmapWithPalette(HINSTANCE, const char *, HPALETTE);
@@ -67,10 +53,7 @@ static char s_MonthText[12][10] = {
 };
 static char s_DayType[4][3] = { "st", "nd", "rd", "th" };
 
-enum EPhotoType { PhotoThis, PhotoNext, PhotoAll };	// the names of the values are guessed
-enum EIntroExitDialogMode { IntroExitStart = 0, IntroExitStop = 1, IntroExitSwap = 2, IntroExitTrial = 3, IntroExitLast = 4 };	// the names of the values are guessed
 
-int DoIntroExitDialogs(EIntroExitDialogMode, bool, bool);
 HANDLE GetDIBHandleForBitmapResource(HINSTANCE, int, bool);
 void DrawTextToDlgItemHANDLE(HFONT, char *, HWND, HDC, int, unsigned int, int);
 void PaintDIBToDlgItemHANDLE(HANDLE, HWND, HDC, int, int, EStretchType);
@@ -90,7 +73,6 @@ BOOL CALLBACK AdoptPetDlgProc(HWND, UINT, WPARAM, LPARAM);
 BOOL CALLBACK IntroDialogProc(HWND, UINT, WPARAM, LPARAM);
 BOOL CALLBACK TravelDiaryDlgProc(HWND, UINT, WPARAM, LPARAM);
 BOOL CALLBACK PhotoDlgProc(HWND, UINT, WPARAM, LPARAM);
-void DoPhotoDialog(EPhotoType);
 void ChangeDefaultButton(HWND, unsigned int, unsigned int);
 BOOL CALLBACK ImportConfirmDlgProc(HWND, UINT, WPARAM, LPARAM);
 

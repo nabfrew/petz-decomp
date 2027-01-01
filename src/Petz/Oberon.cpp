@@ -131,7 +131,7 @@ Area &Oberon::RemArea(Area &area)
 	for (int i = 0; i < m_0034.GetSize(); i++) {
 		if (m_0034[i] == &area) {
 			m_0034.Remove(i);
-			return area;
+			break;
 		}
 	}
 	return area;

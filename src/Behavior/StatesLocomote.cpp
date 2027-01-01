@@ -88,7 +88,7 @@ void StateLocomote::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 					pet.m_3ccc.y = g_ShlGlobals->m_screen.bottom;
 			}
 			pet.m_locomote.m_goTo = pet.m_4ad4;
-			pet.m_locomote.m_goTo->SetDrawPoint(MakePoint(pet.m_3ccc.x, pet.m_3ccc.y));
+			pet.m_locomote.m_goTo->SetDrawPoint(pet.m_3ccc);
 		}
 		pet.m_4b98 = true;
 		if (pet.m_locomote.m_0014 && pet.GetSpriteScreenArea(&pet) == 1 && !(pet.GetActiveGoal() && pet.GetActiveGoal()->IsBusy())) {
@@ -791,10 +791,11 @@ void StateSleepWalk::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 		Pet(pet.m_second)->PushUAction((UAction)0x1fe);
 	}
 	if ((pet.IsCued((CueType)10) || pet.IsCued((CueType)11)) && pet.m_second->GetAdjValue((EAdj)2) == 16) {
-		if (!pet.m_activities.m_180)
+		if (!pet.m_activities.m_180) {
 			pet.m_activities.m_180 = g_Oberon.m_0004->MakeDirtHere(pet.GetDrawPoint());
-		if (pet.m_activities.m_180 && pet.IsShelfHere0())
-			pet.m_activities.m_180->SetDepth(g_Case, 0);
+			if (pet.m_activities.m_180 && pet.IsShelfHere0())
+				pet.m_activities.m_180->SetDepth(g_Case, 0);
+		}
 		if (pet.IsCued((CueType)10)) {
 			((Sprite_Hole *)(AlpoSprite *)pet.m_second)->Dig(true);
 			int angle = NormalizeAngleFunc(pet.GetSpriteRotation1(&pet) + rand2(-15, 15));

@@ -42,9 +42,9 @@ def lines(code, fields, table=None):
             if not out or out[-1][0] + out[-1][1] <= pos:
                 out.append((pos, 1, f'db {code[pos]:#04x}'))
             pos += 1
-    for p in range(end, len(code) - 3, 4):
+    for p in range(end, len(code), 4):
         if p not in fields:  # byte tables and filling
-            out.append((p, 4, 'db ' + ' '.join(f'{b:02x}' for b in code[p:p + 4])))
+            out.append((p, len(code[p:p + 4]), 'db ' + ' '.join(f'{b:02x}' for b in code[p:p + 4])))
         else:
             out.append((p, 4, 'dd {' + fields[p] + '}'))
     return out

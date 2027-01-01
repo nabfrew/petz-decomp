@@ -89,6 +89,55 @@ class Jumps(unittest.TestCase):
         self.assertEqual(self.compare(a, b)[0], 'same')
         self.assertEqual(self.compare(a, b[:4] + ['je @7'] + a[5:])[0], 'look')
 
+    def table(self, *places, byte=None):
+        """A switch over [this+4], values 3 and on: lines with the addresses they have."""
+        a = ['mov eax, dword ptr [ecx + 4]', 'add eax, -3', f'cmp eax, {len(byte or places) - 1:#x}', 'ja @14']
+        a += ['xor edx, edx', 'mov dl, byte ptr [eax]   ; {@0x1c}'] if byte else ['nop', 'nop']
+        a += [f'jmp dword ptr [{"edx" if byte else "eax"}*4]   ; {{@0x10}}', 'nop']
+        a += ['mov ebx, 6', 'jmp @13', 'mov ebx, 1', 'jmp @13', 'nop', 'call {?A@@YAXXZ}', 'ret', 'nop']
+        out = listing(*a) + [(16 + 4 * i, 4, f'dd {{@{p:#x}}}') for i, p in enumerate(places)]
+        if byte:
+            out = out[:16] + [(0x10 + 4 * i, 4, f'dd {{@{p:#x}}}') for i, p in enumerate(places)]
+            out += [(0x1c + i, 4, 'db ' + ' '.join(f'{b:02x}' for b in byte[i:i + 4])) for i in range(0, len(byte), 4)]
+        return out
+
+    def test_switch_by_addresses(self):
+        a, b = self.table(8, 10, 14), self.table(10, 8, 14)
+        s = jumps.Reader(self.o, a).switches
+        self.assertEqual([(x.form, x.to) for x in s], [('[this+0x4]', {3: 8, 4: 10, 5: 14, None: 14})])
+        self.assertEqual(jumps.compare(self.o, a, a)[:2], ('same', []))
+        # the same calls, stores and questions follow; only the number in the register is another
+        r = jumps.compare(self.o, a, b)
+        self.assertEqual((r[0], words(r)), ('look', {'SWITCH'}))
+        self.assertTrue(any('case 3: in registers: 0x6' in n for n in r[1]), r[1])
+
+    def test_switch_by_bytes(self):
+        # four functions had SE_ERR_DLLNOTFOUND (32), the last value of the table, with the rest
+        theirs = self.table(8, 10, 14, byte=[0, 0, 2, 1, 2, 2, 0])
+        ours = self.table(8, 10, 14, byte=[0, 0, 2, 1, 2, 2, 2])
+        r = jumps.compare(self.o, ours, theirs)
+        self.assertEqual(words(r), {'SWITCH'})
+        self.assertTrue(all('case 9 (elsewhere' in n for n in r[1]), r[1])
+        # numbered in another order, with the same meaning
+        self.assertEqual(jumps.compare(self.o, self.table(14, 8, 10, byte=[1, 1, 0, 2, 0, 0, 1]), theirs)[:2], ('same', []))
+        # a table on one side alone
+        self.assertIn('SWITCH', words(jumps.compare(self.o, listing('mov eax, dword ptr [ecx + 4]', 'ret'), theirs)))
+
+    def test_switch_in_the_exe(self):
+        # GoalEat::Filter had cases 20 and 21 for 19 and 21
+        theirs = self.lines('?Filter@GoalEat@@')
+        s = jumps.Reader(self.o, theirs).switches[-1]
+        there = s.to[3]
+        self.assertEqual([v for v, to in s.to.items() if to == there], [3, 5, 6, 19, 21])
+        self.assertNotIn(None, s.to.values())
+        at, n, t = theirs[-1]
+        b = t.split()[1:]
+        self.assertEqual(at + n, 0x54f)
+        b[-3], b[-2] = b[-2], b[-3]
+        r = jumps.compare(self.o, theirs[:-1] + [(at, n, 'db ' + ' '.join(b))], theirs)
+        self.assertEqual(words(r), {'SWITCH'})
+        self.assertTrue(any('case 19 ' in x for x in r[1]) and any('case 20 ' in x for x in r[1]), r[1])
+
     def test_nothing_to_pair(self):
         a = ['cmp dword ptr [ecx + 4], 3', 'je @3', 'ret', 'call {?A@@YAXXZ}', 'ret']
         b = ['cmp dword ptr [ecx + 0x1234], 0x77', 'jl @3', 'call {?Something@Else@@YAXXZ}', 'call {?B@Other@@QAEXXZ}', 'mov eax, 9', 'ret']

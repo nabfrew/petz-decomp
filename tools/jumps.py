@@ -16,9 +16,10 @@ question are noted. Then the questions of both sides are paired by what they ask
     UNSURE    paired, but where the ways lead does not tell which is which
     ARGUMENT  the same call with another constant in the same place
     ONLY      constants, fields, calls and returned values that one side alone has
+    SWITCH    a `switch` through a table in which a value leads to another place, or which the other side has not
 
-A condition turned round together with its ways is the same and not shown. Cases of a `switch` through a table are not
-compared case by case. Values that differ by the way one came are `?`, places on the stack without a known
+A condition turned round together with its ways is the same and not shown. The places a `switch` leads to are paired by
+the values that lead there; values that part where the other side has them together are shown, unless the places do the same. Values that differ by the way one came are `?`, places on the stack without a known
 value `L`; they stand for anything, and a question with them is paired by the rest.
 
 Verdict of a function: `same` every question has its partner and asks the same, nothing ONLY on one side but
@@ -187,18 +188,20 @@ class Jump(collections.namedtuple('Jump', 'at text question yes ways')):
     """ways: what follows if the question is answered yes, and if no."""
 
 
+Switch = collections.namedtuple('Switch', 'at form to')
+
+
 class Reader:
     def __init__(self, o, lines, static=False):
         seen, self.lost = slots.heights(o, lines, 1_000_000)  # about 2 seconds; the longest that is solved below it takes 846,000, the next 1,355,000
         self.lines = slots.named(lines, {} if self.lost else seen)
         self.index = {x[0]: i for i, x in enumerate(self.lines)}
         self.static = static
-        self.tables = any(t.startswith('jmp') and '[' in t and '*4' in t for _, _, t in self.lines)
         self.only = {k: collections.Counter() for k in ('constant', 'field', 'call', 'returns')}
         self._blocks()
         self._follow()
         self.jumps = self._jumps()
-        self.table = [self._way(i) if i is not None else () for i in self.table]
+        self.switches = self._switches()
 
     def _blocks(self):
         starts = {0}
@@ -214,8 +217,6 @@ class Reader:
                     starts.add(self.index[int(m[1], 0)])
         starts = sorted(s for s in starts if s < len(self.lines))
         self.blocks = {s: e for s, e in zip(starts, starts[1:] + [len(self.lines)])}
-        self.table = [self.index.get(int(m[1], 0)) for _, _, t in self.lines
-                      for m in [re.match(r'dd \{@(0x[0-9a-f]+|\d+)', t)] if m]
         self.cases = sorted({self.index[int(m[1], 0)] for _, _, t in self.lines if t.startswith('dd {@')
                              for m in [re.search(r'@(0x[0-9a-f]+|\d+)', t)] if int(m[1], 0) in self.index})
 
@@ -561,6 +562,85 @@ class Reader:
             s = n[0][0]
         return tuple(out)
 
+    def _bytes(self):
+        out = {}
+        for at, _, t in self.lines:
+            if t.startswith('db '):
+                out.update({at + i: int(b, 16) for i, b in enumerate(t[3:].split())})
+        return out
+
+    def _switches(self):
+        """Each jump through a table: what is asked, and where each value leads; None: every other value."""
+        out, data = [], self._bytes()
+        places = {at: self.index.get(int(m[1], 0)) for at, _, t in self.lines for m in [re.match(r'dd \{@(0x[0-9a-f]+|\d+)', t)] if m}
+        ends = {e: s for s, e in self.blocks.items()}
+        for s, e in self.blocks.items():
+            at, _, t = self.lines[e - 1]
+            m = re.search(r'\{@(0x[0-9a-f]+|\d+)\}', t)
+            if not (t.startswith('jmp') and '[' in t and m):
+                continue
+            addresses = int(m[1], 0)
+            small = next((int(k[1], 0) for _, _, x in reversed(self.lines[s:e - 1])
+                          for k in [re.match(r'mov .l, byte ptr \[.*\{@(0x[0-9a-f]+|\d+)\}', x)] if k), None)
+            # the question in front: value - first > how many
+            guard = ends.get(s)
+            flags = self.exit[guard].flags if guard in self.exit else None
+            if guard is None or not self.lines[s - 1][2].startswith('ja ') or not flags or flags[0] != 'cmp' or flags[2][0]:
+                out.append(Switch(at, '?', {None: None}))
+                continue
+            form, low = show((flags[1][0], 0)), flags[1][1]
+            to = {}
+            for i in range(flags[2][1] + 1):
+                n = i if small is None else data.get(small + i)
+                to[i - low] = places.get(addresses + 4 * n) if n is not None else None
+            to[None] = self._to(self.lines[s - 1][2])
+            out.append(Switch(at, form, to))
+        return sorted(out)
+
+    def register_constants(self, s):
+        """Numbers but 0 and -1 that are loaded into registers from a block to the next question."""
+        out, seen = set(), set()
+        while s is not None and s not in seen:
+            seen.add(s)
+            for _, _, t in self.lines[s:self.blocks[s]]:
+                m = re.match(r'mov (e?[abcd]x|[abcd]l|e[sd]i|ebp), (0x[0-9a-f]+|\d+)$', t)
+                if m and int(m[2], 0) not in (0, 0xff, 0xffff, 0xffffffff):
+                    out.add(int(m[2], 0))
+            n = self._next(s)
+            s = n[0][0] if len(n) == 1 else None
+        return out
+
+    def same_place(self, a, b):
+        """Whether from two places on the same is done, to the end and whichever way."""
+        return a == b or a is not None and b is not None and self._kinds[a] == self._kinds[b]
+
+    @functools.cached_property
+    def _kinds(self):
+        """{block: number}, the same number for blocks with the same text that go on to blocks with the same number"""
+        text, on = {}, {}
+        for s, e in self.blocks.items():
+            last = self.lines[e - 1][2]
+            text[s] = tuple(re.sub(r'@(0x[0-9a-f]+|\d+)$', '@', t) for _, _, t in self.lines[s:e] if not re.match(r'jmp @', t))
+            on[s] = [n for n, _ in self._next(s)]
+        def joined(s):
+            out, seen = [], set()
+            while s not in seen:
+                seen.add(s)
+                out += text[s]
+                if len(on[s]) != 1:
+                    return tuple(out), on[s]
+                s = on[s][0]
+            return tuple(out), ()
+        whole = {s: joined(s) for s in self.blocks}
+        number = {s: 0 for s in self.blocks}
+        while True:
+            keys = {s: (w[0], tuple(number[n] for n in w[1])) for s, w in whole.items()}
+            order = {k: i for i, k in enumerate(dict.fromkeys(keys.values()))}
+            new = {s: order[k] for s, k in keys.items()}
+            if len(order) == len(set(number.values())):
+                return new
+            number = new
+
     def _jumps(self):
         out = []
         for s in sorted(self.exit):
@@ -575,6 +655,70 @@ class Reader:
             else:
                 out.append(Jump(at, t, q[0], q[1], (taken, not_) if q[1] else (not_, taken)))
         return out
+
+
+def first_different(x, y):
+    """The steps of two ways from the one before the first that differs on."""
+    n = next((i for i, (p, q) in enumerate(zip(x, y)) if near(p, q) < .6), min(len(x), len(y)))
+    n = max(0, n - 1)
+    return x[n:n + 4], y[n:n + 4]
+
+
+def numbers(values):
+    """3, 5 to 9, others"""
+    out, v = [], sorted(x for x in values if x is not None)
+    while v:
+        n = next((i for i in range(1, len(v)) if v[i] != v[0] + i), len(v))
+        out += [f'{v[0]} to {v[n - 1]}'] if n > 2 else map(str, v[:n])
+        v = v[n:]
+    return ', '.join(out + ['others'] * (None in values))
+
+
+def switch_notes(l, r):
+    """[lines to look at] for the tables of two Readers"""
+    notes, a, b = [], l.switches, r.switches
+    size = lambda s: set(s.to)
+    alike = lambda x, y: near(x.form, y.form) + len(size(x) & size(y)) / max(1, len(size(x) | size(y)))
+    # in the order of the code, the best fit as a whole
+    best = [[(0.0, ())] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(len(a) - 1, -1, -1):
+        for j in range(len(b) - 1, -1, -1):
+            s, rest = best[i + 1][j + 1]
+            best[i][j] = max(best[i + 1][j], best[i][j + 1], (s + alike(a[i], b[j]) - .5, ((i, j), *rest)), key=lambda x: x[0])
+    couples = best[0][0][1]
+    for who, z, k in ('ours', a, 0), ('original', b, 1):
+        for i, s in enumerate(z):
+            if i not in {c[k] for c in couples}:
+                notes.append(f'SWITCH    {who:8} {s.at:x} {s.form}: {numbers(size(s) - {None})}, no such table on the other side')
+    for who, z in ('ours', a), ('original', b):
+        for s in z:
+            unread = [v for v, at in s.to.items() if at is None]
+            if unread:
+                notes.append(f'SWITCH    {who:8} {s.at:x} {s.form}: not known where it leads: {numbers(unread)}')
+    for i, j in couples:
+        x, y = a[i], b[j]
+        if near(x.form, y.form) < .8:
+            notes += [f'SWITCH    ours     {x.at:x} {x.form}', f'SWITCH    original {y.at:x} {y.form}']
+        values = sorted(size(x) | size(y), key=lambda v: (v is None, v or 0))
+        leads = {v: (x.to.get(v, x.to[None]), y.to.get(v, y.to[None])) for v in values}
+        # each place has one partner, the one most values speak for
+        count, mine, theirs = collections.Counter(leads.values()), {}, {}
+        for (p, q), _ in sorted(count.items(), key=lambda c: (-c[1], -ways_alike(l._way(c[0][0]), r._way(c[0][1])))):
+            if p not in mine and q not in theirs:
+                mine[p], theirs[q] = q, p
+        for p, q in dict.fromkeys(leads.values()):
+            # a place more on one side is no difference if it does what the partner does
+            other = mine.get(p) != q and not (p in mine and r.same_place(mine[p], q)) and not (q in theirs and l.same_place(theirs[q], p))
+            w = l._way(p), r._way(q)
+            c = l.register_constants(p), r.register_constants(q)
+            if c[0] != c[1]:    # `error = 6` for `error = 1`: seen in no store, call or question
+                w = tuple(('in registers: ' + (', '.join(map(hex, sorted(n))) or 'nothing'), *x) for n, x in zip(c, w))
+            if other or c[0] != c[1] or ways_alike(*w) < .7:
+                w = first_different(*w)
+                who = numbers([v for v in values if leads[v] == (p, q)])
+                word = f'case {who}' + (' (elsewhere together with other values)' if other else '')
+                notes += [f'SWITCH    ours     {x.at:x} {word}: {"; ".join(w[0])}'[:230], f'SWITCH    original {y.at:x} {word}: {"; ".join(w[1])}'[:230]]
+    return notes
 
 
 def said(q):
@@ -761,22 +905,7 @@ def compare(o, ours, theirs):
     for x, y in other_arguments(ours, theirs):
         for who, z in (('ours', x), ('original', y)):
             notes.append(f'ARGUMENT  {who:8} {z[2]:x} {z[0]} ({", ".join(z[1])})')
-    if l.tables or r.tables:
-        if len(l.table) != len(r.table):
-            notes.append(f'TABLE     ours has {len(l.table)} cases in tables, the original {len(r.table)}')
-        for i, (x, y) in enumerate(zip(l.table, r.table)):
-            if len(l.table) == len(r.table) and ways_alike(x, y) < .7:
-                notes += [f'TABLE     case {i} ours: {"; ".join(x[:4])}'[:230], f'{"":17}original: {"; ".join(y[:4])}'[:230]]
-        # the order in which cases are numbered follows the code; so what each byte leads to is compared
-        x, y = ([int(b, 16) for _, _, t in z.lines if t.startswith('db ') for b in t[3:].split()] for z in (l, r))
-        while x and y and len(x) > len(y):
-            x.pop()     # filling
-        for i, (p, q) in enumerate(zip(x, y)):
-            p, q = (z.table[n] if n < len(z.table) else None for z, n in ((l, p), (r, q)))
-            if p is None or q is None:
-                break
-            if ways_alike(p, q) < .7:
-                notes += [f'TABLE     byte {i} ours: {"; ".join(p[:4])}'[:230], f'{"":17}original: {"; ".join(q[:4])}'[:230]]
+    notes += switch_notes(l, r)
     if l.lost or r.lost:
         limits.append('places on the stack not told apart')
     most = max(len(l.jumps), len(r.jumps))

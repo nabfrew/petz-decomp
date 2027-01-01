@@ -136,6 +136,7 @@ void Area_ScreenSaver::DoIDM_FILE_ACTIVATESSV()
 			break;
 		case SE_ERR_FNF:
 		case SE_ERR_PNF:
+		case SE_ERR_DLLNOTFOUND:
 			error = 6;
 			strcpy(path, name);
 			break;
@@ -146,7 +147,6 @@ void Area_ScreenSaver::DoIDM_FILE_ACTIVATESSV()
 		case SE_ERR_DDEFAIL:
 		case SE_ERR_DDEBUSY:
 		case SE_ERR_NOASSOC:
-		case SE_ERR_DLLNOTFOUND:
 		default:
 			itoa(result, path, 10);
 		}
@@ -184,6 +184,7 @@ void Area_ScreenSaver::DoIDM_OPTIONS_SCREENSAVER()
 			break;
 		case SE_ERR_FNF:
 		case SE_ERR_PNF:
+		case SE_ERR_DLLNOTFOUND:
 			error = 6;
 			strcpy(path, "rundll32.exe");
 			break;
@@ -194,7 +195,6 @@ void Area_ScreenSaver::DoIDM_OPTIONS_SCREENSAVER()
 		case SE_ERR_DDEFAIL:
 		case SE_ERR_DDEBUSY:
 		case SE_ERR_NOASSOC:
-		case SE_ERR_DLLNOTFOUND:
 		default:
 			itoa(result, path, 10);
 		}

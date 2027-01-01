@@ -17,10 +17,10 @@
 #include "GoalManager.h"
 #include "SBehaviorRegistry.h"
 
-// Where Filter or Execute is missing it is not written yet.
-// guessed: one more inline function than we know of stands in some of the Filters. One is enough, wherever it
-// stands; this is the most likely place.
-static inline AlpoSprite *GetEmptySprite() { return g_EmptySprite; }
+// Every Filter that works out a value of its own begins with the same variables and ends with the same formula,
+// also where nothing is ever added to some of them: what the compiler knows to be 0 leaves no code, but it counts
+// for the inliner. RunAwayFromSprite, TugOnSprite and Hairball show the divisions by the counts. Names guessed.
+// ChewOnSprite, Eat and SnubSprite match only with no more than what they use; why is open.
 
 const char *GoalActNeglected::c_goalName = "actNeglected";
 
@@ -159,6 +159,9 @@ int GoalAffectionToCursor::Filter(CharacterSprite &sprite, GoalSearchContext con
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 0 && context != 2 && context != 3)
@@ -178,16 +181,20 @@ int GoalAffectionToCursor::Filter(CharacterSprite &sprite, GoalSearchContext con
 		return 0;
 	if (!pet.IFeelOKAbout(second) || pet.IFeelFinickyAbout(second))
 		return 0;
-	int mood = 0;
 	// the original's: this is always 0, as `first` was just set to the empty sprite
-	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0
 		: pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
 	a = 75;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(0, 150), 2);
+	count++;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 7);
-	int other = pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 3);
+	count++;
+	other += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 3);
+	otherCount++;
 	other += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 9);
-	return mood / 2 + attitude / 3 + other / 6;
+	otherCount++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalAffectionToCursor::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -274,8 +281,10 @@ int GoalBeOnLedge::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	int others = 0, other = 0, moods = 0, mood = 0;
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
+	otherCount = 0, other = 0, count = 0, mood = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 0 && context != 2 && context != 3)
@@ -292,13 +301,13 @@ int GoalBeOnLedge::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 		if (pet.AmIDoglike() || first->GetAdjValue((EAdj)2) != 23)
 			return 0;
 	} else
-		first = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	if (second == 0 || second == g_EmptySprite)
-		second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	else {
 		if (second != g_CursorSprite)
 			return 0;
-		second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 		factor = 0.5;
 	}
 	if (event == 0x3e) {
@@ -309,21 +318,23 @@ int GoalBeOnLedge::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	b = 0;
 	if (pet.AmICatlike()) {
 		mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 70), 0);
+		count++;
 		mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 5);
-		moods = 2;
+		count++;
 		other += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 2);
-		others = 1;
+		otherCount++;
 	} else {
 		if (pet.GetTraitValue2(&pet, (BehaviorTrait)3) <= 75 || pet.GetTraitValue2(&pet, (BehaviorTrait)5) <= 75)
 			return 0;
 		mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 70), 0);
+		count++;
 		mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 25), 3);
+		count++;
 		mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 25), 5);
-		moods = 3;
+		count++;
 	}
-	mood /= moods;
-	other = others ? other / (others * 3) : 0;
-	return (int)((mood + other) * factor);
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalBeOnLedge::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -509,20 +520,13 @@ int GoalBurySprite::Filter(CharacterSprite &sprite, GoalSearchContext context, E
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	int bonus = 0;
-	int mood = 0;
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
-	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
-		return 0;
-	if (context != 0 && context != 2 && context != 3)
-		return 0;
-	if (!pet.AmIDoglike())
-		return 0;
-	if (!g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff())
-		return 0;
-	if (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
-		return 0;
-	if (!g_Oberon.m_0004->GetAdjRegion((EAreaAdj)0).GetN())
+	int score = 0;
+	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || (context != 0 && context != 2 && context != 3) || !pet.AmIDoglike()
+		|| !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff()
+		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
+		|| !g_Oberon.m_0004->GetAdjRegion((EAreaAdj)0).GetN())
 		return 0;
 	if (first && first != g_EmptySprite) {
 		if (pet.IsSpriteInStrongContainer1(first) || first->GetIsMice() || first == g_CursorSprite || first->GetAdjValue((EAdj)8) == 100)
@@ -534,12 +538,12 @@ int GoalBurySprite::Filter(CharacterSprite &sprite, GoalSearchContext context, E
 	}
 	if (!pet.IFeelOKAbout(first) || pet.IFeelFinickyAbout(first))
 		return 0;
-	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0
 		: pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
 	if (second == 0 || second == g_EmptySprite)
-		second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	else if (second == g_CursorSprite) {
-		second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 		factor = 0.25;
 	} else if (event != 0x3c)
 		return 0;
@@ -549,9 +553,13 @@ int GoalBurySprite::Filter(CharacterSprite &sprite, GoalSearchContext context, E
 	} else
 		a = context == 0 && event != 20 && event != 5 && event != 6 && event != 21 && event != 4 ? 25 : 75;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 1);
+	count++;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 0);
-	int other = pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 4);
-	return (int)((mood / 2 + bonus + attitude / 3 + other / 3) * factor);
+	count++;
+	other += pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 4);
+	otherCount++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalBurySprite::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -729,23 +737,30 @@ int GoalCatNap::Filter(CharacterSprite &sprite, GoalSearchContext context, Event
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if ((context != 2 && context != 3) || !g_ShlGlobals->m_30 || pet.AmIDoglike())
 		return 0;
 	if (first && first != g_EmptySprite)
 		return 0;
-	first = (AlpoSprite *)XTSmartPtr<AlpoSprite *>(g_EmptySprite);
+	first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	if (second && second != g_EmptySprite)
 		return 0;
-	second = (AlpoSprite *)XTSmartPtr<AlpoSprite *>(g_EmptySprite);
+	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	if (pet.GetPetBiorhythm2(&pet, (PetBiorhythm)0) > 80)
 		return 0;
 	a = 75;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 0);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 0);
+	count++;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 7);
-	int other = pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 2);
-	return other / 3 + mood / 2;
+	count++;
+	other += pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 2);
+	otherCount++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalCatNap::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -980,6 +995,9 @@ int GoalChaseSprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant)
 		|| (context != 0)
 		|| (!g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff())
@@ -987,18 +1005,18 @@ int GoalChaseSprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 		|| (!pet.IsThisAPet(second) || pet.AlreadyInvolvedWith(second, event, false)))
 		return 0;
 	RelationshipRange range(0, 0, 0, 0);
-	PetSprite *other = (PetSprite *)(AlpoSprite *)second;
-	bool adult = pet.AmIAnAdultToYou(other) || other->AmIAnAdultToYou(&pet);
+	PetSprite *partner = (PetSprite *)(AlpoSprite *)second;
+	bool adult = pet.AmIAnAdultToYou(partner) || partner->AmIAnAdultToYou(&pet);
 	if (!pet.MatchRelationshipRangeCheck(range, adult))
 		return 0;
 	if (event != 0x23 && event != 0x13)
 		return 0;
 	if (first && first != g_EmptySprite)
 		return 0;
-	first = (AlpoSprite *)XTSmartPtr<AlpoSprite *>(g_EmptySprite);
+	first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	if (!adult && !pet.MatchRelationships(second, range, event != 0x23))
 		return 0;
-	int attitude = second == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(0, 100), XTSmartPtr<AlpoSprite *>(second));
+	attitude = second == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(0, 100), XTSmartPtr<AlpoSprite *>(second));
 	if (pet.AmIDoglike() && event == 0x23)
 		b = 0;
 	else if (event == 0x13 && PercentChance(pet.ChanceOfInteractingWithNearbyPet()))
@@ -1006,8 +1024,10 @@ int GoalChaseSprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	else
 		return 0;
 	a = 98;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 2);
-	return (int)((mood + attitude / 3) * 10.0);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 2);
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalChaseSprite::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -1073,9 +1093,9 @@ int GoalChewOnSprite::Filter(CharacterSprite &sprite, GoalSearchContext context,
 		return 0;
 	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
 	if (second == 0 || second == g_EmptySprite)
-		second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	else if (second == g_CursorSprite) {
-		second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 		factor *= 0.5;
 	} else
 		return 0;
@@ -1191,6 +1211,9 @@ int GoalClimbWall::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 2 && context != 3)
@@ -1205,15 +1228,18 @@ int GoalClimbWall::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 		return 0;
 	if (first && first != g_EmptySprite)
 		return 0;
-	first = (AlpoSprite *)XTSmartPtr<AlpoSprite *>(g_EmptySprite);
+	first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	if (second && second != g_EmptySprite)
 		return 0;
-	second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = 75;
 	b = 0;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 5);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 5);
+	count++;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 0);
-	return mood / 2;
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalClimbWall::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -1426,6 +1452,9 @@ int GoalDefendToy::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 0 || event != 0x2a)
@@ -1439,8 +1468,8 @@ int GoalDefendToy::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	if (!pet.IsThisAPet(second))
 		return 0;
 	RelationshipRange range(0, 0, 1, 0, 0);
-	PetSprite *other = (PetSprite *)(AlpoSprite *)second;
-	bool adult = pet.AmIAnAdultToYou(other) || other->AmIAnAdultToYou(&pet);
+	PetSprite *partner = (PetSprite *)(AlpoSprite *)second;
+	bool adult = pet.AmIAnAdultToYou(partner) || partner->AmIAnAdultToYou(&pet);
 	if (!pet.MatchRelationshipRangeCheck(range, adult))
 		return 0;
 	if (!first || first == g_EmptySprite)
@@ -1448,7 +1477,9 @@ int GoalDefendToy::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	if (!adult && !pet.MatchRelationships(second, range, false))
 		return 0;
 	a = 99;
-	return 10000;
+	bonus = 10000;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalDefendToy::Execute(CharacterSprite &, GoalToken &token)
@@ -1480,21 +1511,18 @@ int GoalDigUpSprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
-		return 0;
-	if (context != 0 && context != 2 && context != 3)
-		return 0;
-	if (!pet.AmIDoglike())
-		return 0;
-	if (!pet.AmIOKToDoStuff() || !g_ShlGlobals->m_30)
-		return 0;
-	if (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
+	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || (context != 0 && context != 2 && context != 3) || !pet.AmIDoglike()
+		|| !pet.AmIOKToDoStuff() || !g_ShlGlobals->m_30
+		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5)))
 		return 0;
 	if (first == 0 || first == g_EmptySprite)
-		first = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	else if (first && first->GetAdjValue((EAdj)2) == 16) {
 		second = first;
-		first = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	} else
 		return 0;
 	if (second == 0 || second == g_EmptySprite) {
@@ -1505,11 +1533,16 @@ int GoalDigUpSprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	} else if (second->GetAdjValue((EAdj)2) != 16)
 		return 0;
 	a = (context == 0 && event != 20 && event != 5 && event != 6 && event != 21 && event != 4) ? 25 : 75;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 1);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 1);
+	count++;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(75, 50), 0);
-	int wish = pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 4);
-	wish += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 10);
-	return wish / 6 + mood / 2;
+	count++;
+	other += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 4);
+	otherCount++;
+	other += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 10);
+	otherCount++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalDigUpSprite::Execute(CharacterSprite &, GoalToken &token)
@@ -1587,9 +1620,9 @@ int GoalEat::Filter(CharacterSprite &sprite, GoalSearchContext context, EventNam
 		case 3:
 		case 5:
 		case 6:
-		case 20:
+		case 19:
 		case 21:
-			if (pet.MeetFoodFinickinessRequirement(first) && (pet.m_goalManager->GetActiveGoalToken()->m_index != 7 || first != pet.m_goalManager->GetActiveGoalToken()->m_first)) {
+			if (pet.MeetFoodFinickinessRequirement(first) && (pet.m_goalManager->GetActiveGoalToken()->m_index != 7 || !(pet.m_goalManager->GetActiveGoalToken()->m_first == first))) {
 				factor = 10.0;
 				a = 99;
 			} else
@@ -1801,6 +1834,9 @@ int GoalFierceInfant::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 3)
@@ -1818,7 +1854,9 @@ int GoalFierceInfant::Filter(CharacterSprite &sprite, GoalSearchContext context,
 		return 0;
 	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = 98;
-	return 100;
+	bonus = 100;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalFierceInfant::Execute(CharacterSprite &, GoalToken &token)
@@ -1857,7 +1895,9 @@ int GoalFollowSprite::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 0 && context != 3)
@@ -1875,9 +1915,9 @@ int GoalFollowSprite::Filter(CharacterSprite &sprite, GoalSearchContext context,
 		first = XTSmartPtr<AlpoSprite *>(g_CursorSprite);
 	int speed = pet.GetSpriteSpeed1(first);
 	bool isPrey = first && first->GetAdjValue((EAdj)34) >= 50 && speed > 0;
-	DataValue liking;
-	pet.GetPersonality()->GetSpriteAttitude(28, liking);
-	bool isLiked = first && first->GetAdjValue((EAdj)34) > 0 && first->GetAdjValue((EAdj)28) > 0 && liking.GetValue() >= 50;
+	DataValue adjective;
+	pet.GetPersonality()->GetSpriteAttitude(28, adjective);
+	bool isLiked = first && first->GetAdjValue((EAdj)34) > 0 && first->GetAdjValue((EAdj)28) > 0 && adjective.GetValue() >= 50;
 	RelationshipRange range(1, 0, 2, 1, 1);
 	if (!pet.IFeelOKAbout(first) || pet.IFeelFinickyAbout(first))
 		return 0;
@@ -1890,16 +1930,22 @@ int GoalFollowSprite::Filter(CharacterSprite &sprite, GoalSearchContext context,
 		factor *= speed > 0 ? 0.5 : 0.1;
 	if (first->GetRooted() && pet.m_goalManager->DidGoalRecently(m_registryIndex, (isLiked ? 1 : 3) * 60) && PercentChance(95))
 		return 0;
-	int attitude = first == GetEmptySprite() ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
+	attitude = first == g_EmptySprite ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
 	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = (context == 0 && event != 20 && event != 5 && event != 6 && event != 21 && event != 4) ? 25 : 75;
 	b = !isPrey && !isLiked ? pet.m_internals.m_0000 : pet.m_internals.m_0000 * 2;
 	c = PercentChance(pet.AmICatlike() ? 50 : 80) ? 1 : 27;
 	d = 0;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 3) + pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 1);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 3);
+	count++;
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 1);
+	count++;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(50, 50), 2);
-	int wish = pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 10);
-	return (int)((attitude / 3 + wish / 3 + mood / 3) * factor);
+	count++;
+	other += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 10);
+	otherCount++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalFollowSprite::Execute(CharacterSprite &, GoalToken &token)
@@ -1940,14 +1986,10 @@ int GoalGiveGiftSolo::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
-	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
-		return 0;
-	if (context != 0 && context != 3)
-		return 0;
-	if (!pet.AmIOKToDoStuff())
-		return 0;
-	if (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
+	int score = 0;
+	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || (context != 0 && context != 3) || !pet.AmIOKToDoStuff() || (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5)))
 		return 0;
 	RelationshipRange range(2, 0, 2, 1);
 	if (second && second != g_EmptySprite) {
@@ -1960,7 +2002,7 @@ int GoalGiveGiftSolo::Filter(CharacterSprite &sprite, GoalSearchContext context,
 		if (!second)
 			return 0;
 	}
-	int attitude = second == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(second));
+	attitude = second == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(second));
 	a = 75;
 	if (first && first != g_EmptySprite)
 		return 0;
@@ -1989,10 +2031,14 @@ int GoalGiveGiftSolo::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	}
 	if (!first || pet.IsSpriteInStrongContainer1(first))
 		return 0;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(0, 75), 2);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(0, 75), 2);
+	count++;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 7);
-	int wish = pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 3);
-	return (int)((attitude / 3 + wish / 3 + mood / 2) * factor);
+	count++;
+	other += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 3);
+	otherCount++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalGiveGiftSolo::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -2188,7 +2234,9 @@ int GoalGravityGame::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 0 && context != 2 && context != 3)
@@ -2211,7 +2259,7 @@ int GoalGravityGame::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	}
 	if (!pet.IFeelOKAbout(first) || pet.IFeelFinickyAbout(first))
 		return 0;
-	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), (AlpoSprite *)first);
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), (AlpoSprite *)first);
 	if (second == 0 || second == g_EmptySprite)
 		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	else if (second == g_CursorSprite) {
@@ -2221,9 +2269,12 @@ int GoalGravityGame::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 		return 0;
 	a = 75;
 	b = 0;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 1);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 1);
+	count++;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 5);
-	return (int)((attitude / 3 + mood / 2) * factor);
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalGravityGame::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -2429,6 +2480,9 @@ int GoalGroom::Filter(CharacterSprite &sprite, GoalSearchContext context, EventN
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 1 && context != 3)
@@ -2445,15 +2499,17 @@ int GoalGroom::Filter(CharacterSprite &sprite, GoalSearchContext context, EventN
 	if (g_ShlGlobals && g_ShlGlobals->m_2b)
 		need = 0;
 	a = need > 90 ? 98 : 75;
-	int wish;
 	if (need > 70)
-		wish = 100;
+		bonus = 100;
 	else {
 		if (context == 1 && PercentChance(90))
 			return 0;
-		wish = pet.AmICatlike() ? 50 : 25;
+		bonus = pet.AmICatlike() ? 50 : 25;
 	}
-	return pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 9) + wish;
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 9);
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalGroom::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -2491,6 +2547,9 @@ int GoalGroomCapturedSprite::Filter(CharacterSprite &sprite, GoalSearchContext c
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant)
 		|| (context != 3)
 		|| !g_ShlGlobals->m_30
@@ -2506,7 +2565,9 @@ int GoalGroomCapturedSprite::Filter(CharacterSprite &sprite, GoalSearchContext c
 	else if (second != infant)
 		return 0;
 	a = 98;
-	return 100;
+	bonus = 100;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalGroomCapturedSprite::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -2603,8 +2664,9 @@ int GoalHairball::Filter(CharacterSprite &sprite, GoalSearchContext context, Eve
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	int mood = 0, moods = 0, wish = 0;
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if ((!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		|| (context != 1 && context != 3)
 		|| (!pet.AmICatlike())
@@ -2622,12 +2684,13 @@ int GoalHairball::Filter(CharacterSprite &sprite, GoalSearchContext context, Eve
 	a = 99;
 	if (pet.GetTraitValue2(&pet, (BehaviorTrait)11) > 0) {
 		mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 11);
-		moods = 1;
+		count++;
 	} else
-		wish = 200;
+		bonus = 200;
 	if (pet.m_petzInfo->m_biorhythms[3].GetVal() > 10)
 		factor = 3.0;
-	return (int)(((moods == 0 ? 0 : mood / moods) + wish) * factor);
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalHairball::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -2660,6 +2723,9 @@ int GoalHoardSprites::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 2)
@@ -2670,12 +2736,15 @@ int GoalHoardSprites::Filter(CharacterSprite &sprite, GoalSearchContext context,
 		return 0;
 	if (first && first != g_EmptySprite)
 		return 0;
-	first = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+	first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	if (second && second != g_EmptySprite)
 		return 0;
-	second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = 98;
-	return pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 12);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 12);
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalHoardSprites::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -2818,18 +2887,23 @@ int GoalIdle::Filter(CharacterSprite &sprite, GoalSearchContext context, EventNa
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 3)
 		return 0;
 	if (first && first != g_EmptySprite)
 		return 0;
-	first = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+	first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	if (second && second != g_EmptySprite)
 		return 0;
-	second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = 75;
-	return 50;
+	bonus = 50;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalIdle::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -2935,6 +3009,9 @@ int GoalInBasket::Filter(CharacterSprite &sprite, GoalSearchContext context, Eve
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 0)
@@ -2951,14 +3028,17 @@ int GoalInBasket::Filter(CharacterSprite &sprite, GoalSearchContext context, Eve
 		return 0;
 	if (!pet.IFeelOKAbout(first) || pet.IFeelFinickyAbout(first))
 		return 0;
-	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
 	if (second && second != g_EmptySprite)
 		return 0;
 	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = 98;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 7);
-	int other = pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 3);
-	return mood + other / 3 + attitude / 3;
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 7);
+	count++;
+	other += pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 3);
+	otherCount++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalInBasket::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -3139,7 +3219,9 @@ int GoalJumpThroughHoop::Filter(CharacterSprite &sprite, GoalSearchContext conte
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 0)
@@ -3160,17 +3242,20 @@ int GoalJumpThroughHoop::Filter(CharacterSprite &sprite, GoalSearchContext conte
 		return 0;
 	if (!pet.IFeelOKAbout(first) || pet.IFeelFinickyAbout(first))
 		return 0;
-	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 50), XTSmartPtr<AlpoSprite *>(first));
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 50), XTSmartPtr<AlpoSprite *>(first));
 	if (second == 0 || second == g_EmptySprite)
 		second = g_CursorSprite;
 	else if (second != g_CursorSprite)
 		return 0;
 	a = 99;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 5);
-	int other = pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 10);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 5);
+	count++;
+	other += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 10);
+	otherCount++;
 	if (g_Oberon.m_0004->GetAdjRegion((EAreaAdj)10).GetN() > 0)
 		factor = 3.0;
-	return (int)((mood + other / 3 + attitude / 3) * factor);
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalJumpThroughHoop::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -3393,6 +3478,9 @@ int GoalLureMouse::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 0 && context != 2)
@@ -3429,7 +3517,10 @@ int GoalLureMouse::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 		return 0;
 	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = 98;
-	return pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 10);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 10);
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalLureMouse::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -3496,6 +3587,9 @@ int GoalMarkTerritory::Filter(CharacterSprite &sprite, GoalSearchContext context
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 3)
@@ -3504,14 +3598,17 @@ int GoalMarkTerritory::Filter(CharacterSprite &sprite, GoalSearchContext context
 		return 0;
 	if (first && first != g_EmptySprite)
 		return 0;
-	first = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+	first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	if (second && second != g_EmptySprite)
 		return 0;
-	second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = 25;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(50, 50), 2);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(50, 50), 2);
+	count++;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(50, 50), 7);
-	return mood / 2;
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalMarkTerritory::Execute(CharacterSprite &, GoalToken &token)
@@ -3626,6 +3723,9 @@ int GoalMothering::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant)
 		|| (context != 3)
 		|| !g_ShlGlobals->m_30
@@ -3640,7 +3740,9 @@ int GoalMothering::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	else if (second != infant)
 		return 0;
 	a = 98;
-	return 100;
+	bonus = 100;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalMothering::Execute(CharacterSprite &, GoalToken &token)
@@ -3677,6 +3779,9 @@ int GoalMotheringGroom::Filter(CharacterSprite &sprite, GoalSearchContext contex
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant)
 		|| (context != 3)
 		|| !g_ShlGlobals->m_30
@@ -3691,7 +3796,9 @@ int GoalMotheringGroom::Filter(CharacterSprite &sprite, GoalSearchContext contex
 	else if (second != infant)
 		return 0;
 	a = 98;
-	return 100;
+	bonus = 100;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalMotheringGroom::Execute(CharacterSprite &, GoalToken &token)
@@ -3771,6 +3878,9 @@ int GoalNaughty::Filter(CharacterSprite &sprite, GoalSearchContext context, Even
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 2 && context != 3)
@@ -3779,12 +3889,15 @@ int GoalNaughty::Filter(CharacterSprite &sprite, GoalSearchContext context, Even
 		return 0;
 	if (first && first != g_EmptySprite)
 		return 0;
-	first = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+	first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	if (second && second != g_EmptySprite)
 		return 0;
-	second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = 98;
-	return pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 4);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 4);
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalNaughty::Execute(CharacterSprite &, GoalToken &token)
@@ -3821,10 +3934,12 @@ int GoalNesting::Filter(CharacterSprite &sprite, GoalSearchContext context, Even
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant)
-		|| (context != 3)
-		|| !g_ShlGlobals->m_30
-		|| (pet.m_internals.m_dependentID == -1))
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
+	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
+		return 0;
+	if (context != 3 || !g_ShlGlobals->m_30 || pet.m_internals.m_dependentID == -1)
 		return 0;
 	if (first && first != g_EmptySprite) {
 		if (first->GetAdjValue((EAdj)8) < 75 || first->GetAdjValue((EAdj)23) < 75)
@@ -3848,7 +3963,9 @@ int GoalNesting::Filter(CharacterSprite &sprite, GoalSearchContext context, Even
 	a = 98;
 	if (pet.GetPetBiorhythm2(&pet, (PetBiorhythm)0) > 80)
 		return 0;
-	return 80;
+	bonus = 80;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalNesting::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -3916,6 +4033,9 @@ int GoalNewbornWriggle::Filter(CharacterSprite &sprite, GoalSearchContext contex
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if (context != 2 && context != 3)
@@ -3931,7 +4051,9 @@ int GoalNewbornWriggle::Filter(CharacterSprite &sprite, GoalSearchContext contex
 	else if (!(second == XTSmartPtr<AlpoSprite *>(g_EmptySprite)))
 		return 0;
 	a = 99;
-	return 100;
+	bonus = 100;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalNewbornWriggle::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -4068,6 +4190,9 @@ int GoalNurse::Filter(CharacterSprite &sprite, GoalSearchContext context, EventN
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant)
 		|| (context != 3)
 		|| !g_ShlGlobals->m_30
@@ -4085,7 +4210,9 @@ int GoalNurse::Filter(CharacterSprite &sprite, GoalSearchContext context, EventN
 		return 0;
 	a = 98;
 	b = 1;
-	return 100;
+	bonus = 100;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalNurse::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -4210,8 +4337,9 @@ int GoalPlayFetch::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
-	int mood = 0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	if ((context != 0 && context != 3) || !pet.AmIOKToDoStuff())
@@ -4230,7 +4358,7 @@ int GoalPlayFetch::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	}
 	if (!pet.IFeelOKAbout(first) || pet.IFeelFinickyAbout(first))
 		return 0;
-	int toy = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0
 		: pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
 	if (!(second && second != g_EmptySprite)) {
 		second = pet.FindFetchPartner();
@@ -4239,15 +4367,19 @@ int GoalPlayFetch::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	}
 	if (!pet.IFeelOKAbout(second) || pet.IFeelFinickyAbout(second))
 		return 0;
-	int partner = second == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0
+	liking = second == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0
 		: pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(second));
 	if (pet.GetTraitValue2(&pet, (BehaviorTrait)0x10) > 75)
 		factor = factor * (event == 5 ? 3.0 : 1.5);
 	a = context == 0 && event != 20 && event != 5 && event != 6 && event != 21 && event != 4 ? 25 : second == g_CursorSprite ? 98 : 75;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 1);
+	count++;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 0);
-	int other = pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 2);
-	return (int)((mood / 2 + toy / 3 + partner / 3 + other / 3) * factor);
+	count++;
+	other += pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 2);
+	otherCount++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalPlayFetch::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -4301,7 +4433,9 @@ int GoalPlayWithSprite::Filter(CharacterSprite &sprite, GoalSearchContext contex
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || (context != 0 && context != 3) || !pet.AmIOKToDoStuff()
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5)))
 		return 0;
@@ -4326,11 +4460,11 @@ int GoalPlayWithSprite::Filter(CharacterSprite &sprite, GoalSearchContext contex
 	}
 	if (!pet.IFeelOKAbout(first) || pet.IFeelFinickyAbout(first))
 		return 0;
-	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
 	if (second == 0 || second == g_EmptySprite)
-		second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	else if (second == g_CursorSprite) {
-		second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 		factor *= 0.5;
 	} else
 		return 0;
@@ -4338,11 +4472,14 @@ int GoalPlayWithSprite::Filter(CharacterSprite &sprite, GoalSearchContext contex
 		a = 99;
 	else
 		a = context == 0 && event != 20 && event != 5 && event != 6 && event != 21 && event != 4 ? 25 : second == g_CursorSprite ? 98 : 75;
-	int mood = 0;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 1);
+	count++;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 0);
-	int other = pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 2);
-	return (int)((other / 3 + attitude / 3 + mood / 2) * factor);
+	count++;
+	other += pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 2);
+	otherCount++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalPlayWithSprite::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -4454,19 +4591,25 @@ int GoalPropUsed::Filter(CharacterSprite &sprite, GoalSearchContext context, Eve
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if ((pet.m_internals.m_dependentID != -1 && !m_19) || (pet.GetIsNewborn() && !m_forNewborn)
 		|| (pet.GetIsInfant() && !m_forInfant) || context != 0 || (g_ShlGlobals && g_ShlGlobals->m_2b)
 		|| !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff() || (event != 0x11 && event != 0x12))
 		return 0;
 	if (first == 0 || first == g_EmptySprite || !pet.IFeelOKAbout(first) || pet.IFeelFinickyAbout(first))
 		return 0;
-	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
 	if (second == 0)
-		second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = PercentChance(60) ? 98 : 99;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 10);
-	int other = pet.GetPersonality()->MatchAttitude(DataValue(0, 100), 2);
-	return attitude / 3 + other / 3 + mood;
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 10);
+	count++;
+	other += pet.GetPersonality()->MatchAttitude(DataValue(0, 100), 2);
+	otherCount++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalPropUsed::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -4503,7 +4646,9 @@ int GoalPushWithNose::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	int bonus = 0;
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || (context != 3 && context != 2) || (g_ShlGlobals && g_ShlGlobals->m_2b)
 		|| !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff()
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5)) || pet.GetIsAdult())
@@ -4518,19 +4663,22 @@ int GoalPushWithNose::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	}
 	if (!pet.IFeelOKAbout(first) || pet.IFeelFinickyAbout(first))
 		return 0;
-	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
 	if (second && second != g_EmptySprite)
 		return 0;
-	second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = 98;
-	int other;
 	if (!pet.GetIsInfant()) {
 		bonus = 25;
-		other = pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 10);
+		other += pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 10);
+		otherCount++;
 	} else
-		other = pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 10);
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 1);
-	return attitude / 3 + (other / 3 + bonus) + mood;
+		other += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 10);
+		otherCount++;
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 1);
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalPushWithNose::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -4577,6 +4725,9 @@ int GoalPutToBed::Filter(CharacterSprite &sprite, GoalSearchContext context, Eve
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || context != 3 || !g_ShlGlobals->m_30 || pet.m_internals.m_dependentID == -1
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5)))
 		return 0;
@@ -4602,7 +4753,9 @@ int GoalPutToBed::Filter(CharacterSprite &sprite, GoalSearchContext context, Eve
 	else if (second != infant)
 		return 0;
 	a = 98;
-	return 100;
+	bonus = 100;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalPutToBed::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -4787,7 +4940,9 @@ int GoalRideOnSprite::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || context != 0 || !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff()
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5)))
 		return 0;
@@ -4806,7 +4961,7 @@ int GoalRideOnSprite::Filter(CharacterSprite &sprite, GoalSearchContext context,
 		factor *= 2.0;
 	if (!pet.IFeelOKAbout(first) || pet.IFeelFinickyAbout(first))
 		return 0;
-	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), (AlpoSprite *)first);
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), (AlpoSprite *)first);
 	if (second == 0 || second == g_EmptySprite)
 		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	else if (second == g_CursorSprite) {
@@ -4815,9 +4970,12 @@ int GoalRideOnSprite::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	} else
 		return 0;
 	a = event != 20 && event != 5 && event != 6 && event != 21 && event != 4 ? 25 : second == g_CursorSprite ? 98 : 75;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 5);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 5);
+	count++;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 0);
-	return (int)((attitude / 3 + mood / 2) * factor);
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalRideOnSprite::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -4857,16 +5015,24 @@ int GoalRollOnGround::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	int bonus = 0;
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
-	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || (context != 0 && context != 3 && context != 2) || !pet.AmIOKToDoStuff()
-		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
-		|| (context == 0 && event != 0x3d) || (first && first != g_EmptySprite)
-		|| g_Oberon.m_0004->GetAdjRegion((EAreaAdj)8).GetN() == 0)
+	int score = 0;
+	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || (context != 0 && context != 3 && context != 2))
 		return 0;
-	first = (AlpoSprite *)XTSmartPtr<AlpoSprite *>(g_EmptySprite);
+	if (!pet.AmIOKToDoStuff())
+		return 0;
+	if (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
+		return 0;
+	if (context == 0 && event != 0x3d)
+		return 0;
+	if (first && first != g_EmptySprite)
+		return 0;
+	if (g_Oberon.m_0004->GetAdjRegion((EAreaAdj)8).GetN() == 0)
+		return 0;
+	first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	if (second == 0 || second == g_EmptySprite)
-		second = (AlpoSprite *)XTSmartPtr<AlpoSprite *>(g_EmptySprite);
+		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	else if (event != 0x3d)
 		return 0;
 	if (context == 0 && event == 0x3d) {
@@ -4874,10 +5040,12 @@ int GoalRollOnGround::Filter(CharacterSprite &sprite, GoalSearchContext context,
 		a = 99;
 	} else
 		a = 75;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 0);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 0);
+	count++;
 	if (context == 3)
 		factor = 2.0;
-	return (int)((mood + bonus) * factor);
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalRollOnGround::Execute(CharacterSprite &, GoalToken &token)
@@ -4909,9 +5077,9 @@ int GoalRunAround::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	int mood = 0;
-	int count = 0;
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	bool vacuum = first != 0 && first->GetAdjValue((EAdj)2) == 36;
@@ -4921,11 +5089,11 @@ int GoalRunAround::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	if (vacuum) {
 		if (pet.GetTraitValue2(&pet, (BehaviorTrait)3) < 50)
 			return 0;
-		first = (AlpoSprite *)XTSmartPtr<AlpoSprite *>(g_EmptySprite);
+		first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 		b = 0x24;
 		a = 99;
-		mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 3);
-		count = 1;
+		mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 3);
+		count++;
 	} else {
 		if (pet.m_goalManager->DidGoalRecently(m_registryIndex, 180) && PercentChance(95))
 			return 0;
@@ -4933,17 +5101,18 @@ int GoalRunAround::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 			return 0;
 		if (!g_Oberon.m_0004->GetAdjRegion((EAreaAdj)4).GetN())
 			return 0;
-		first = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 		a = 75;
 	}
 	if (second && second != g_EmptySprite)
 		return 0;
-	second = (AlpoSprite *)XTSmartPtr<AlpoSprite *>(g_EmptySprite);
+	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 0);
 	count++;
 	if (context == 3)
 		factor = 2.0;
-	return (int)((count == 0 ? 0 : mood / count) * factor);
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalRunAround::Execute(CharacterSprite &, GoalToken &token)
@@ -5019,11 +5188,9 @@ int GoalRunAwayFromSprite::Filter(CharacterSprite &sprite, GoalSearchContext con
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	int mood = 0;
-	int count = 0;
-	int attitude = 0;
-	int bonus = 0;
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
 		return 0;
 	bool attacked = event == 0x22;
@@ -5049,8 +5216,8 @@ int GoalRunAwayFromSprite::Filter(CharacterSprite &sprite, GoalSearchContext con
 		if (!pet.IFeelOKAbout(first))
 			factor = 2.0;
 		a = event == 20 || event == 5 || event == 6 || event == 21 || event == 4 ? 99 : 98;
-		mood = pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 3);
-		count = 1;
+		mood += pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 3);
+		count++;
 	} else {
 		XTRect<int, long> &screen = g_ShlGlobals->m_screen;
 		int height = pet.GetDrawRect().bottom - screen.top;
@@ -5085,14 +5252,15 @@ int GoalRunAwayFromSprite::Filter(CharacterSprite &sprite, GoalSearchContext con
 						pet.MapAndPlayPetSound((PetSoundType)0x18);
 				}
 			} else {
-				mood = pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 3);
-				count = 1;
+				mood += pet.GetPersonality()->MatchAttitude(DataValue(0, 50), 3);
+				count++;
 			}
 		} else
 			return 0;
 	}
 	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
-	return (int)((attitude / 3 + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalRunAwayFromSprite::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -5184,8 +5352,9 @@ int GoalSharpenClawsOnSprite::Filter(CharacterSprite &sprite, GoalSearchContext 
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	int attitude = 0;
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || (context != 0 && context != 3) || !pet.AmICatlike()
 		|| !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff()
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
@@ -5216,16 +5385,19 @@ int GoalSharpenClawsOnSprite::Filter(CharacterSprite &sprite, GoalSearchContext 
 		attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
 	}
 	if (second == 0 || second == g_EmptySprite)
-		second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	else if (second == g_CursorSprite) {
-		second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 		factor = 0.5;
 	} else
 		return 0;
 	a = context == 0 && event != 20 && event != 5 && event != 6 && event != 21 && event != 4 && first != pet.m_4ae4 ? 25
 		: second == g_CursorSprite ? 98 : 75;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 9);
-	return (int)((attitude / 3 + mood / 3 + 50) * factor);
+	other += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 9);
+	otherCount++;
+	bonus = 50;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalSharpenClawsOnSprite::Execute(CharacterSprite &, GoalToken &token)
@@ -5285,6 +5457,9 @@ int GoalSinkDrink::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if ((pet.m_internals.m_dependentID != -1 && !m_19) || (pet.GetIsNewborn() && !m_forNewborn)
 		|| (pet.GetIsInfant() && !m_forInfant) || (context != 3 && context != 0) || (g_ShlGlobals && g_ShlGlobals->m_2b)
 		|| !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff() || !pet.GetIsCatz() || event != 0x11
@@ -5296,16 +5471,19 @@ int GoalSinkDrink::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 		return 0;
 	if (context == 3 && !first->GetActive())
 		return 0;
-	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
 	if (second == 0)
-		second = XTSmartPtr<AlpoSprite *>(GetEmptySprite());
+		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	else if (!(second == XTSmartPtr<AlpoSprite *>(g_EmptySprite)))
 		return 0;
 	a = PercentChance(20) ? 98 : 99;
 	b = 0;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 15);
-	int other = pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 5);
-	return attitude / 3 + (other / 3 + mood);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 15);
+	count++;
+	other += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 5);
+	otherCount++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalSinkDrink::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -5345,10 +5523,9 @@ int GoalSleep::Filter(CharacterSprite &sprite, GoalSearchContext context, EventN
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	int attitude = 0;
-	int bonus = 0;
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
-	int mood;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || (context != 0 && context != 1) || !g_ShlGlobals->m_30
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5)))
 		return 0;
@@ -5362,28 +5539,28 @@ int GoalSleep::Filter(CharacterSprite &sprite, GoalSearchContext context, EventN
 		first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	if (second && second != g_EmptySprite)
 		return 0;
-	second = (AlpoSprite *)XTSmartPtr<AlpoSprite *>(g_EmptySprite);
+	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	int sleepiness = pet.GetPetBiorhythm2(&pet, (PetBiorhythm)0);
 	if (sleepiness < 10) {
 		bonus = 25;
 		a = 99;
 		b = 1;
 		factor = 10.0;
-		mood = 0;
 	} else if (sleepiness < 30) {
 		bonus = 25;
-		mood = 0;
 		a = 75;
 		b = 0;
 	} else {
 		if (first == g_EmptySprite || first->GetAdjValue((EAdj)8) < 75 || first->GetAdjValue((EAdj)23) < 75 || sleepiness >= 75
 			|| !PercentChance(pet.MapTraitToRange((BehaviorTrait)0, 100, 25)))
 			return 0;
-		mood = pet.GetPersonality()->MatchAttitude(DataValue(0, 100), 0);
+		mood += pet.GetPersonality()->MatchAttitude(DataValue(0, 100), 0);
+		count++;
 		a = context == 0 && event != 20 && event != 5 && event != 6 && event != 21 && event != 4 ? 25 : 75;
 		b = sleepiness < 40;
 	}
-	return (int)((attitude / 3 + mood + bonus) * factor);
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalSleep::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -5649,8 +5826,9 @@ int GoalSniffSprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	int attitude = 0;
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || context != 3 || !pet.AmIDoglike()
 		|| !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff()
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
@@ -5683,7 +5861,9 @@ int GoalSniffSprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	} else
 		return 0;
 	a = second == g_CursorSprite ? 98 : 75;
-	return (int)((attitude / 3 + 75) * factor);
+	bonus = 75;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalSniffSprite::Execute(CharacterSprite &, GoalToken &token)
@@ -5807,7 +5987,9 @@ int GoalSpraySprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || context != 0 || !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff()
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
 		|| !pet.IsThisAPet(second) || pet.AlreadyInvolvedWith(second, event, false))
@@ -5843,8 +6025,10 @@ int GoalSpraySprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 		b = 0;
 	}
 	a = 98;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 10);
-	return (int)(mood * factor);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 10);
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalSpraySprite::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -6000,7 +6184,9 @@ int GoalStalkAttackSprite::Filter(CharacterSprite &sprite, GoalSearchContext con
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || (context != 0 && context != 2 && context != 3)
 		|| !pet.AmIOKToDoStuff() || !pet.AmICatlike()
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5)))
@@ -6021,7 +6207,7 @@ int GoalStalkAttackSprite::Filter(CharacterSprite &sprite, GoalSearchContext con
 	}
 	if (!pet.IFeelOKAbout(first) || pet.IFeelFinickyAbout(first))
 		return 0;
-	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
 	if (second == 0 || second == g_EmptySprite)
 		second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	else if (second == g_CursorSprite) {
@@ -6033,9 +6219,12 @@ int GoalStalkAttackSprite::Filter(CharacterSprite &sprite, GoalSearchContext con
 		a = 99;
 	else
 		a = context == 0 && event != 20 && event != 5 && event != 6 && event != 21 && event != 4 ? 25 : second == g_CursorSprite ? 98 : 75;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(0, 150), 1);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(0, 150), 1);
+	count++;
 	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 150), 0);
-	return (int)((attitude / 3 + mood / 2) * factor);
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalStalkAttackSprite::Execute(CharacterSprite &, GoalToken &token)
@@ -6067,9 +6256,9 @@ int GoalStealToy::Filter(CharacterSprite &sprite, GoalSearchContext context, Eve
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	int bonus = 0;
-	int mood;
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || context != 0 || (event != 0x13 && event != 0x15 && event != 0x21)
 		|| !pet.AmIDoglike() || !g_ShlGlobals->m_30
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
@@ -6083,20 +6272,21 @@ int GoalStealToy::Filter(CharacterSprite &sprite, GoalSearchContext context, Eve
 	if (goal != 0xf && (goal != 0x68 || event != 0x21))
 		return 0;
 	RelationshipRange range(0, 0, 1, 0, 0);
-	PetSprite *other = (PetSprite *)(AlpoSprite *)second;
-	bool adult = pet.AmIAnAdultToYou(other) || other->AmIAnAdultToYou(&pet);
+	PetSprite *partner = (PetSprite *)(AlpoSprite *)second;
+	bool adult = pet.AmIAnAdultToYou(partner) || partner->AmIAnAdultToYou(&pet);
 	if (!pet.MatchRelationshipRangeCheck(range, adult) || (!adult && !pet.MatchRelationships(second, range, true)))
 		return 0;
 	a = 98;
 	if (event == 0x21) {
 		bonus = 10000;
-		mood = 0;
 	} else {
-		mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 4);
+		mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 4);
+		count++;
 		if (pet.GetTraitValue2(&pet, (BehaviorTrait)4) > 50)
 			factor = 10.0;
 	}
-	return (int)((mood + bonus) * factor);
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalStealToy::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -6132,7 +6322,9 @@ int GoalSunYourself::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || (context != 3 && context != 2) || !pet.AmIOKToDoStuff()
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
 		|| (first && first != g_EmptySprite) || g_Oberon.m_0004->GetAdjRegion((EAreaAdj)7).GetN() == 0)
@@ -6140,12 +6332,14 @@ int GoalSunYourself::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	if (second && second != g_EmptySprite)
 		return 0;
-	second = (AlpoSprite *)XTSmartPtr<AlpoSprite *>(g_EmptySprite);
+	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = 98;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(0, 100), 0);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(0, 100), 0);
+	count++;
 	if (context == 3)
 		factor = 3.0;
-	return (int)(mood * factor);
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalSunYourself::Execute(CharacterSprite &, GoalToken &token)
@@ -6177,6 +6371,9 @@ int GoalSwitchSprite::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || context != 2 || !pet.AmIDoglike() || (g_ShlGlobals && g_ShlGlobals->m_2b)
 		|| g_ShlGlobals->m_shellMode == 0 || !pet.AmIOKToDoStuff() || pet.GetTraitValue2(&pet, (BehaviorTrait)10) < 95)
 		return 0;
@@ -6186,7 +6383,8 @@ int GoalSwitchSprite::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	pfvector<XTSmartPtr<AlpoSprite *>, const char *> &toys = pet.m_internals.m_0adc;
 	if ((pet.GetAllToys(false, 0, toys, false, false) == 0 || PercentChance(50)) && pet.IsShelfHere0())
 		pet.GetAllToys(false, g_Case, toys, false, false);
-	if (pet.RemoveSpritesWeDontKnowAbout(toys) == 0)
+	int n = pet.RemoveSpritesWeDontKnowAbout(toys);
+	if (n == 0)
 		return 0;
 	for (int i = 0; i < pet.m_internals.m_0adc.GetSize() && first == g_EmptySprite; i++) {
 		RelationshipType relation;
@@ -6200,7 +6398,10 @@ int GoalSwitchSprite::Filter(CharacterSprite &sprite, GoalSearchContext context,
 		return 0;
 	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = 98;
-	return pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 10);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 10);
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalSwitchSprite::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -6263,17 +6464,18 @@ int GoalSuckleSprite::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	int bonus = 0;
-	int mood = 0;
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || context != 0 || (g_ShlGlobals && g_ShlGlobals->m_2b) || !g_ShlGlobals->m_30
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
 		|| event != 0x14 || !first || first == g_EmptySprite || pet.IsSpriteInStrongContainer1(first)
 		|| first->GetAdjValue((EAdj)2) != 18 || !pet.IFeelOKAbout(first))
 		return 0;
-	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(first));
 	if (!second || second == g_EmptySprite || second != g_CursorSprite || !pet.IFeelOKAbout(second) || pet.IFeelFinickyAbout(second))
 		return 0;
-	int liking = second == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(second));
+	liking = second == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(second));
 	a = 98;
 	bool isYoung = pet.GetPetBiorhythm2(&pet, (PetBiorhythm)8) <= PetzInfo::GetAdultAge();
 	bool isFinicky = pet.IFeelFinickyAbout(first);
@@ -6285,15 +6487,17 @@ int GoalSuckleSprite::Filter(CharacterSprite &sprite, GoalSearchContext context,
 	if (!isYoung && !isShy && !isTasty) {
 		if (isFinicky)
 			return 0;
-		mood = pet.GetPersonality()->MatchAttitude(DataValue(0, 25), 0);
+		mood += pet.GetPersonality()->MatchAttitude(DataValue(0, 25), 0);
+		count++;
 		mood += pet.GetPersonality()->MatchAttitude(DataValue(0, 25), 2);
+		count++;
 		mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 25), 1);
-		mood /= 3;
+		count++;
 	} else {
 		bonus = 500;
-		mood = 0;
 	}
-	return attitude / 3 + liking / 3 + mood + bonus;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalSuckleSprite::Execute(CharacterSprite &, GoalToken &token)
@@ -6325,7 +6529,9 @@ int GoalTossSpriteWithPet::Filter(CharacterSprite &sprite, GoalSearchContext con
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || context != 0 || !pet.AmIDoglike() || !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff()
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
 		|| !pet.IsThisAPet(second) || pet.AlreadyInvolvedWith(second, event, false))
@@ -6351,7 +6557,7 @@ int GoalTossSpriteWithPet::Filter(CharacterSprite &sprite, GoalSearchContext con
 	RelationshipRange range(1, 0, 2, 0, 0);
 	if (!pet.MatchRelationships(second, range, event != offer))
 		return 0;
-	int attitude = second == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(second));
+	attitude = second == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), XTSmartPtr<AlpoSprite *>(second));
 	if (event == 0x13) {
 		if (!PercentChance(pet.ChanceOfInteractingWithNearbyPet()))
 			return 0;
@@ -6362,8 +6568,10 @@ int GoalTossSpriteWithPet::Filter(CharacterSprite &sprite, GoalSearchContext con
 		b = 0;
 	}
 	a = 98;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 5);
-	return (int)((attitude / 3 + mood) * factor);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 5);
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalTossSpriteWithPet::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -6532,11 +6740,9 @@ int GoalTugOnSprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	int mood = 0;
-	int count = 0;
-	int other = 0;
-	int otherCount = 0;
-	int bonus = 0;
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || context != 0 || !pet.AmIDoglike() || !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff()
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5)))
 		return 0;
@@ -6552,27 +6758,30 @@ int GoalTugOnSprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 		bool adult = pet.AmIAnAdultToYou(partner) || partner->AmIAnAdultToYou(&pet);
 		if (!pet.MatchRelationshipRangeCheck(range, adult) || (!adult && !pet.MatchRelationships(second, range, true)))
 			return 0;
-		mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 1);
+		mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 1);
+		count++;
 		mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 100), 0);
-		count = 2;
+		count++;
 	} else if (event == 0x14) {
 		if (!first || first == g_EmptySprite || pet.IsSpriteInStrongContainer1(first) || first->GetAdjValue((EAdj)2) != 35
 			|| second != g_CursorSprite)
 			return 0;
 		bonus = 500;
-		other = pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 0);
+		other += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 0);
+		otherCount++;
 		other += pet.GetPersonality()->MatchAttitude(DataValue(100, 50), 1);
-		otherCount = 2;
+		otherCount++;
 	} else
 		return 0;
 	if (!pet.IFeelOKAbout(first) || pet.IFeelFinickyAbout(first))
 		return 0;
-	int attitude = first == GetEmptySprite() ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), (AlpoSprite *)first);
+	attitude = first == g_EmptySprite ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), (AlpoSprite *)first);
 	if (!pet.IFeelOKAbout(second) || pet.IFeelFinickyAbout(second))
 		return 0;
-	int liking = second == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), (AlpoSprite *)second);
+	liking = second == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), (AlpoSprite *)second);
 	a = 98;
-	return attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalTugOnSprite::Execute(CharacterSprite &sprite, GoalToken &token)
@@ -6716,21 +6925,26 @@ int GoalWatchClouds::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
+	int score = 0;
 	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || (context != 3 && context != 2) || !pet.AmIOKToDoStuff()
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
 		|| (first && first != g_EmptySprite) || g_Oberon.m_0004->GetAdjRegion((EAreaAdj)6).GetN() == 0)
 		return 0;
-	first = (AlpoSprite *)XTSmartPtr<AlpoSprite *>(g_EmptySprite);
+	first = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	if (second && second != g_EmptySprite)
 		return 0;
-	second = (AlpoSprite *)XTSmartPtr<AlpoSprite *>(g_EmptySprite);
+	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = 98;
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(0, 150), 0);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(0, 150), 0);
+	count++;
 	if (context == 3)
 		factor = 3.0;
-	int other = pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 10);
-	return (int)((other / 3 + mood) * factor);
+	other += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 10);
+	otherCount++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalWatchClouds::Execute(CharacterSprite &, GoalToken &token)
@@ -6763,6 +6977,9 @@ int GoalWatchObject::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	XTSmartPtr<AlpoSprite *> &first, XTSmartPtr<AlpoSprite *> &second, int &b, int &c, int &d)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
+	double factor = 1.0;
+	int score = 0;
 	if ((context != 0 && context != 3) || !pet.AmIOKToDoStuff()
 		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
 		|| pet.m_goalManager->GetCurrentGoalOf(pet.m_goalManager->GetActiveGoalToken()->m_index, 0, 0, 0)
@@ -6787,16 +7004,18 @@ int GoalWatchObject::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 		return 0;
 	if (!pet.IFeelOKAbout(first) || pet.IFeelFinickyAbout(first))
 		return 0;
-	int attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), (AlpoSprite *)first);
+	attitude = first == XTSmartPtr<AlpoSprite *>(g_EmptySprite) ? 0 : pet.GetPersonality()->MatchAttitude(DataValue(100, 100), (AlpoSprite *)first);
 	if (second && second != g_EmptySprite && second != g_CursorSprite)
 		return 0;
-	second = (AlpoSprite *)XTSmartPtr<AlpoSprite *>(g_EmptySprite);
+	second = XTSmartPtr<AlpoSprite *>(g_EmptySprite);
 	a = 75;
-	DataValue liking;
-	pet.GetPersonality()->GetSpriteAttitude(28, liking);
-	int interest = liking.GetValue() + first->GetAdjValue((EAdj)28);
-	int mood = pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 7);
-	return attitude / 3 + (interest + mood / 3);
+	DataValue adjective;
+	pet.GetPersonality()->GetSpriteAttitude(28, adjective);
+	int interest = adjective.GetValue() + first->GetAdjValue((EAdj)28);
+	mood += pet.GetPersonality()->MatchAttitude(DataValue(100, 75), 7);
+	count++;
+	score = (int)((attitude / 3 + liking / 3 + (otherCount == 0 ? 0 : other / (otherCount * 3)) + (count == 0 ? 0 : mood / count) + bonus) * factor);
+	return score;
 }
 
 void GoalWatchObject::Execute(CharacterSprite &sprite, GoalToken &token)
