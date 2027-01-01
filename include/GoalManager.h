@@ -59,6 +59,8 @@ public:
 	bool GetGoalFromHistory(int, XTimestamp &);
 	void SetGoalHistory(int, XTimestamp &);
 	bool DidGoalRecently(int, int);
+	// guessed: by the order in which three Filters of Goals.cpp work out the arguments
+	bool DidGoalMinutes(int goal, int minutes) { return DidGoalRecently(goal, minutes * 60); }
 	GoalToken &GetGoal(int i) { return m_goals[i]; }	// guessed name
 	GoalToken *GetFirstGoal() { return &m_goals[0]; }	// guessed name
 

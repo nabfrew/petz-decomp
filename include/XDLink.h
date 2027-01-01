@@ -90,12 +90,13 @@ public:
 			p->AddLink(*this);
 		return p;
 	}
-	XTSmartPtr &operator=(const XTSmartPtr &other)
+	// The value and not the pointer itself comes back: ChaseSprite and SleepWalk of the goals, a = b = c
+	T operator=(const XTSmartPtr &other)
 	{
-		*this = other.m_pointer;
-		return *this;
+		return *this = other.m_pointer;
 	}
 	bool operator==(T const p) const { return m_pointer == p; }
+	bool operator!=(T const p) const { return m_pointer != p; }	// without it !(a == b) was needed in eight places
 	operator T() const { return m_pointer; }
 	T operator->() const { return m_pointer; }
 

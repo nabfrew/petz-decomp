@@ -99,8 +99,8 @@ struct PetzInfo_V2 {
 	XTimestamp m_0030, m_0034, m_0038, m_003c, m_0040, m_0044, m_0048;
 	unsigned int m_004c;	// 0x0048
 	P2AttitudeType m_attitudes[200];	// 0x004c
-	PetzInfoBlock m_blocks0[40];		// 0x162c
-	PetzInfoBlock m_blocks[40];		// 0x450c
+	TrickMemoryType m_tricks0[40][5][3];	// 0x162c
+	TrickMemoryType m_tricks[40][5][3];	// 0x450c
 	int m_73ec[555];
 	int m_biorhythms[6];	// 0x7c98
 	int m_7cb0[8];
@@ -141,7 +141,7 @@ int chksum_streambuf::sync()
 // Guessed names, likely members of the two. Proven: the constructor clears both by an inline function each, by what is
 // called there and what is put in place. They stand here because PetzInfo.h reaches Genome.cpp, where one inline
 // function more in a header turns two registers.
-static inline void ClearBlocks(PetzInfoPOD &pet) { memset(pet.m_0050, 0, sizeof(pet.m_0050)); }
+static inline void ClearBlocks(PetzInfoPOD &pet) { memset(pet.m_tricks, 0, sizeof(pet.m_tricks)); }
 static inline void ClearColors(PetSavedColorInfo &colors) { colors.m_isSet = colors.m_isChanged = false; }
 
 PetzInfoPOD::PetzInfoPOD()
@@ -184,7 +184,7 @@ PetzInfoPOD &PetzInfoPOD::operator=(const PetzInfoPOD &other)
 	m_0044 = other.m_0044;
 	m_0048 = other.m_0048;
 	m_004c = other.m_004c;
-	memcpy(m_0050, other.m_0050, sizeof(m_0050));
+	memcpy(m_tricks, other.m_tricks, sizeof(m_tricks));
 	m_biorhythms = other.m_biorhythms;
 	m_9bc = other.m_9bc;
 	m_colors = other.m_colors;
@@ -720,7 +720,7 @@ bool PetzInfo::LoadAV2Pet(ifstream &from, PetzInfo &pet, unsigned short checksum
 	pet.m_0048 = old.m_0048;
 	pet.m_004c = old.m_004c;
 	for (int i = 0; i < 8; i++)
-		pet.m_0050[i] = old.m_blocks[blocks[i]];
+		memcpy(pet.m_tricks[i], old.m_tricks[blocks[i]], sizeof(pet.m_tricks[i]));
 	pet.m_biorhythms[0].SetVal(old.m_biorhythms[0]);
 	pet.m_biorhythms[1].SetVal(old.m_biorhythms[1]);
 	pet.m_biorhythms[2].SetVal(old.m_biorhythms[2]);
@@ -1072,7 +1072,7 @@ void PetzInfoPOD::StreamOut(ostream &to) const
 	WRITE(m_0044);
 	WRITE(m_0048);
 	WRITE(m_004c);
-	WRITE(m_0050);
+	WRITE(m_tricks);
 	for (int i = 0; i < 9; i++)
 		m_biorhythms[i].StreamOut(to);
 	WRITE(m_9bc);
@@ -1101,7 +1101,7 @@ void PetzInfoPOD::StreamIn(istream &from)
 	READ(m_0044);
 	READ(m_0048);
 	READ(m_004c);
-	READ(m_0050);
+	READ(m_tricks);
 	for (int i = 0; i < 9; i++)
 		m_biorhythms[i].StreamIn(from);
 	READ(m_9bc);

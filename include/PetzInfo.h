@@ -22,6 +22,7 @@ class TextInfo;
 class VeterinaryHistory;
 class XDib;
 enum ELoadType;
+enum PetPlanName;
 
 // name true; that the compiler makes its constructor is proven, and by that what the fields are
 struct HistoryType {
@@ -30,9 +31,13 @@ struct HistoryType {
 	int m_14;
 };
 
-// 300 bytes of one of eight kinds, as they stand in the files of both versions; name guessed, use not known
-struct PetzInfoBlock {
-	int m_values[75];
+// What is learnt for a gesture. True name of the type, the fields guessed.
+struct TrickMemoryType {
+	PetPlanName m_plan;	// 0x00
+	int m_trick;		// 0x04  an action; for the plan 105 another number
+	int m_hardTrick;	// 0x08  -1: none; now and then done instead when the trick is known well
+	int m_number;		// 0x0c  given to the plan when there is no sprite
+	int m_strength;		// 0x10  in percent
 };
 
 class PetzInfoPOD {
@@ -62,7 +67,8 @@ public:
 	XTimestamp m_0044;	// 0x0044
 	XTimestamp m_0048;	// 0x0048
 	unsigned int m_004c;	// 0x004c  ?
-	PetzInfoBlock m_0050[8];	// 0x0050
+	// for each flavour of what is held out, each gesture and each of three alternatives; the name guessed
+	TrickMemoryType m_tricks[8][5][3];	// 0x0050
 	pfvector<XBrain, const char *> m_biorhythms;	// 0x09b0
 	int m_9bc;	// 0x09bc  a number of the clock of Windows, so that two files of one pet can be told apart
 	PetSavedColorInfo m_colors;	// 0x09c0

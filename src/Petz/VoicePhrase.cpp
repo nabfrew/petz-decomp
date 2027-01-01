@@ -96,12 +96,6 @@ void PetSprite::HandleVoiceRecognition()
 		ReactToVoiceInterpretation((WordConceptIndex)-2);
 }
 
-// what is learnt for a gesture; true name of the type, the fields guessed
-struct TrickMemoryType {
-	int m_goal;		// 0x0  0x69: none yet
-	int m_trick;	// 0x4
-};
-
 // guessed
 inline void SetFocus(CharacterVoiceFocus &focus, CharacterSprite *sprite)
 {
@@ -184,14 +178,14 @@ void PetSprite::ReactToVoiceInterpretation(WordConceptIndex concept)
 		goto DoTrick;
 	case eWordConceptIndex_up: {
 		TrickMemoryType *memory = GetRandomNewTrickForThisGesture((GestureType)1);
-		trick = memory->m_goal == 0x69 ? 0x213 : memory->m_trick;
+		trick = memory->m_plan == 0x69 ? 0x213 : memory->m_trick;
 		if (trick != -1)
 			goto DoTrick;
 	}
 	case eWordConceptIndex_down:
 	case eWordConceptIndex_hide: {
 		TrickMemoryType *memory = GetRandomNewTrickForThisGesture((GestureType)1);
-		trick = memory->m_goal == 0x69 ? 0x213 : memory->m_trick;
+		trick = memory->m_plan == 0x69 ? 0x213 : memory->m_trick;
 		if (trick != -1)
 			goto DoTrick;
 	}

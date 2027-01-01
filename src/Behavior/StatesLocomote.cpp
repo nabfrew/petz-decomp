@@ -770,7 +770,7 @@ void StateSleepWalk::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 		else
 			pet.SetHeadTracking(true, pet.m_second, (HeadTrackMode)0, 2500, false);
 	}
-	if (pet.IsCued((CueType)4) && pet.m_3300 != pet.m_other) {
+	if (pet.IsCued((CueType)4) && (ScriptSprite *)pet.m_3300 != pet.m_other) {
 		if (pet.m_other == g_CursorSprite)
 			pet.LookAtUser();
 		else

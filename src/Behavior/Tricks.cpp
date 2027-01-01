@@ -18,19 +18,6 @@
 #include "EmotionManager.h"
 #include "Personality.h"
 
-// What is learnt for a gesture. True name of the type, the fields guessed.
-struct TrickMemoryType {
-	PetPlanName m_plan;	// 0x00
-	int m_trick;		// 0x04  an action; for the plan 105 another number
-	int m_hardTrick;	// 0x08  -1: none; now and then done instead when the trick is known well
-	int m_number;		// 0x0c  given to the plan when there is no sprite
-	int m_strength;		// 0x10  in percent
-};
-
-// The tricks of a pet: for each flavour of what is held out, each gesture and each of three alternatives.
-// Stopgap until PetzInfo.h declares them so.
-#define TricksOf(INFO) ((TrickMemoryType (*)[5][3])(INFO)->m_0050)
-
 TrickMemoryType DogHereGestureTricks[] = {
 	{ (PetPlanName)100, 560, -1, -1 },
 	{ (PetPlanName)101, -1, -1, -1 },
@@ -133,11 +120,11 @@ void PetSprite::InitTrickMemory()
 		for (int gesture = 0; gesture < 5; gesture++) {
 			for (int i = 0; i < 3; i++) {
 				TrickMemoryType *trick = GetRandomNewTrickForThisGesture((GestureType)gesture);
-				TricksOf(m_petzInfo)[flavor][gesture][i].m_strength = 10;
-				TricksOf(m_petzInfo)[flavor][gesture][i].m_plan = trick->m_plan;
-				TricksOf(m_petzInfo)[flavor][gesture][i].m_trick = trick->m_trick;
-				TricksOf(m_petzInfo)[flavor][gesture][i].m_hardTrick = trick->m_hardTrick;
-				TricksOf(m_petzInfo)[flavor][gesture][i].m_number = trick->m_number;
+				m_petzInfo->m_tricks[flavor][gesture][i].m_strength = 10;
+				m_petzInfo->m_tricks[flavor][gesture][i].m_plan = trick->m_plan;
+				m_petzInfo->m_tricks[flavor][gesture][i].m_trick = trick->m_trick;
+				m_petzInfo->m_tricks[flavor][gesture][i].m_hardTrick = trick->m_hardTrick;
+				m_petzInfo->m_tricks[flavor][gesture][i].m_number = trick->m_number;
 			}
 		}
 	}
@@ -155,20 +142,20 @@ void PetSprite::GetTrickToDo(AlpoSprite *treat, GestureType gesture, AlpoSprite 
 	int sum = 0;
 	int i;
 	for (i = 0; i < 3; i++)
-		sum += TricksOf(m_petzInfo)[flavor][gesture][i].m_strength;
+		sum += m_petzInfo->m_tricks[flavor][gesture][i].m_strength;
 	int n = rand2(0, sum);
 	int chosen = -1;
-	int strength = TricksOf(m_petzInfo)[flavor][gesture][0].m_strength;
+	int strength = m_petzInfo->m_tricks[flavor][gesture][0].m_strength;
 	for (i = 0; i < 3 && chosen == -1; i++) {
-		strength = TricksOf(m_petzInfo)[flavor][gesture][i].m_strength;
+		strength = m_petzInfo->m_tricks[flavor][gesture][i].m_strength;
 		if (n <= strength)
 			chosen = i;
 		else
 			n -= strength;
 	}
-	*plan = TricksOf(m_petzInfo)[flavor][gesture][chosen].m_plan;
-	int easy = TricksOf(m_petzInfo)[flavor][gesture][chosen].m_trick;
-	int hard = TricksOf(m_petzInfo)[flavor][gesture][chosen].m_hardTrick;
+	*plan = m_petzInfo->m_tricks[flavor][gesture][chosen].m_plan;
+	int easy = m_petzInfo->m_tricks[flavor][gesture][chosen].m_trick;
+	int hard = m_petzInfo->m_tricks[flavor][gesture][chosen].m_hardTrick;
 	if (hard != -1 && strength >= 75 && percentChance(75))
 		*trick = hard;
 	else
@@ -176,7 +163,7 @@ void PetSprite::GetTrickToDo(AlpoSprite *treat, GestureType gesture, AlpoSprite 
 	if (sprite)
 		*number = sprite->GetID();
 	else
-		*number = TricksOf(m_petzInfo)[flavor][gesture][chosen].m_number;
+		*number = m_petzInfo->m_tricks[flavor][gesture][chosen].m_number;
 	m_internals.m_0020 = flavor;
 	m_internals.m_trickToDo = gesture;
 	m_internals.m_0028 = chosen;
@@ -266,7 +253,7 @@ TrickMemoryType *PetSprite::GetRandomNewTrickForThisGesture(GestureType gesture)
 
 void PetSprite::LearnTrick(bool isGood)
 {
-	int strength = TricksOf(m_petzInfo)[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_strength;
+	int strength = m_petzInfo->m_tricks[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_strength;
 	int rate = GetCurrentLearningRate(isGood);
 	dprintf(" ");
 	if (isGood) {
@@ -283,17 +270,17 @@ void PetSprite::LearnTrick(bool isGood)
 	}
 	if (strength <= 0) {
 		TrickMemoryType *trick = GetRandomNewTrickForThisGesture((GestureType)m_internals.m_trickToDo);
-		TricksOf(m_petzInfo)[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_strength = 10;
-		TricksOf(m_petzInfo)[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_plan = trick->m_plan;
-		TricksOf(m_petzInfo)[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_trick = trick->m_trick;
-		TricksOf(m_petzInfo)[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_hardTrick = trick->m_hardTrick;
-		TricksOf(m_petzInfo)[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_number = trick->m_number;
+		m_petzInfo->m_tricks[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_strength = 10;
+		m_petzInfo->m_tricks[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_plan = trick->m_plan;
+		m_petzInfo->m_tricks[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_trick = trick->m_trick;
+		m_petzInfo->m_tricks[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_hardTrick = trick->m_hardTrick;
+		m_petzInfo->m_tricks[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_number = trick->m_number;
 		dprintf("(picked a new trick for alt %d!)", m_internals.m_0028);
 	} else
-		TricksOf(m_petzInfo)[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_strength = strength;
+		m_petzInfo->m_tricks[m_internals.m_0020][m_internals.m_trickToDo][m_internals.m_0028].m_strength = strength;
 	for (int i = 0; i < 3; i++)
-		dprintf("  Plan %d param %d strength %d", TricksOf(m_petzInfo)[m_internals.m_0020][m_internals.m_trickToDo][i].m_plan, TricksOf(m_petzInfo)[m_internals.m_0020][m_internals.m_trickToDo][i].m_trick,
-			TricksOf(m_petzInfo)[m_internals.m_0020][m_internals.m_trickToDo][i].m_strength);
+		dprintf("  Plan %d param %d strength %d", m_petzInfo->m_tricks[m_internals.m_0020][m_internals.m_trickToDo][i].m_plan, m_petzInfo->m_tricks[m_internals.m_0020][m_internals.m_trickToDo][i].m_trick,
+			m_petzInfo->m_tricks[m_internals.m_0020][m_internals.m_trickToDo][i].m_strength);
 }
 
 int PetSprite::GetCurrentLearningRate(bool isGood)

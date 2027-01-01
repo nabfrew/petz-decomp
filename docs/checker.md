@@ -119,3 +119,5 @@ How many parts run at once is measured before each start (`tools/room.py`, `Room
 ## Easy parts for later
 - Objects 53, 77, 105 and 197 to 220 have nothing but the initialisers of the common header, as 196, which is complete.
 - Objects 8 to 33 are the JPEG library 6b of the Independent JPEG Group, free source, compiled as C++. It is not on this computer.
+
+**The size of the register counts with a constant** (2027-01-01). `and dl, 0x36` beside `and edx, 0x36` is another number, as the upper bits stay: `GoalGreetUser::Execute` chose 0x28e for 0x18e in a row marked `works`. `jumps.py` does not compare constants: look at every `and`, `or` and `xor` that differs.

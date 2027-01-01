@@ -1297,7 +1297,7 @@ void PlanCatNap::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (index != token.m_index)
 		return;
 	if (token.m_step % 4 == 1) {
-		if (token.m_first && !(token.m_first == XTSmartPtr<AlpoSprite *>(g_EmptySprite)) && pet.IsSpriteInContainer1(token.m_first)) {
+		if (token.m_first && token.m_first != XTSmartPtr<AlpoSprite *>(g_EmptySprite) && pet.IsSpriteInContainer1(token.m_first)) {
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
