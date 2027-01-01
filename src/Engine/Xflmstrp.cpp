@@ -74,6 +74,7 @@ public:
 	// guessed names; that such calls stand in MakeUnShareable shows in what else it puts in place
 	void LoadInfo(const char *file) { m_info.XLoadFromFile(file, "rb", 0, true); }
 	void CloseBits() { m_bits->XUnlock(); }
+	void Release() { m_refs--; }	// guessed: one inline call more stands behind the catch block of MakeUnShareable
 	FilmHead *GetHead() const { return (FilmHead *)m_info.GetPointer(); }	// guessed name
 	// guessed names; two such functions are there, by what is kept in registers
 	void FreeOwnLibraryList()
@@ -155,7 +156,7 @@ void Filmstrip::Data::MakeUnShareable(Data *&data)
 				}
 				throw;
 			}
-			data->m_refs--;
+			data->Release();
 			data = own;
 		}
 	}
@@ -224,7 +225,7 @@ void Filmstrip::UnloadFilmstrip()
 
 void Filmstrip::LoadFilmstrip(const char *name)
 {
-	Data::RemoveRef(m_data);
+	UnloadFilmstrip();
 	m_data = Data::Load(m_libraries, name);
 	StInfoLocker info(m_data);
 	m_count = info->count;
@@ -233,10 +234,17 @@ void Filmstrip::LoadFilmstrip(const char *name)
 	m_stack->InitStack(256);
 }
 
+// guessed: in truth surely a function of XTRect itself. That the size comes as one object shows in the order its
+// two halves are read in, and the rectangles are filled in place, not returned (see MakeRect)
+static inline XTRect<int, long> &SetSize(XTRect<int, long> &rect, const XTSize<int, long> &size)
+{
+	return rect.Set(0, 0, size.x, size.y);
+}
+
 void Filmstrip::LoadEmptyFilmstrip(const XTSize<int, long> &size)
 {
-	Data::RemoveRef(m_data);
-	m_data = new Data(MakeRect(0, 0, size.x, size.y), MakeRect(0, 0, size.x, size.y), m_depth);
+	UnloadFilmstrip();
+	m_data = new Data(SetSize(XTRect<int, long>(), size), SetSize(XTRect<int, long>(), size), m_depth);
 	StInfoLocker info(m_data);
 	m_count = info->count;
 }
@@ -768,7 +776,7 @@ void Filmstrip::LoadBMPFilmstrip(const char *name, int color, bool any)
 	if (IsJPG(name))
 		LoadJPGFilmstrip(name);
 	else {
-		Data::RemoveRef(m_data);
+		UnloadFilmstrip();
 		XMemory memory(m_libraries);
 		memory.XLoadFromFile(name, "rb", 0, true);
 		InternalLoadPicture(&memory, color, any);
@@ -780,7 +788,7 @@ void Filmstrip::LoadBMPFilmstrip(XMemory *memory, int color, bool any)
 	char *p = (char *)memory->XLock(false, false);
 	if (p[0] == 'B' && p[1] == 'M') {
 		memory->XUnlock();
-		Data::RemoveRef(m_data);
+		UnloadFilmstrip();
 		InternalLoadPicture(memory, color, any);
 	} else {
 		memory->XUnlock();
@@ -792,7 +800,7 @@ void Filmstrip::LoadResourceFilmstrip(int id, int color, bool any)
 {
 	XMemory memory(0);
 	HGLOBAL resource = 0;
-	Data::RemoveRef(m_data);
+	UnloadFilmstrip();
 	try {
 		HRSRC place = FindResource(g_ShlGlobals->m_instance, MAKEINTRESOURCE(id), RT_BITMAP);
 		if (!place) {
@@ -1279,11 +1287,15 @@ void Filmstrip::LoadJPGFilmstrip(const char *name)
 	LoadJPGFilmstrip(&memory);
 }
 
+// guessed, as in WDraw.cpp. That two inline calls stand behind `new Data` in LoadJPGFilmstrip is shown by the inliner's
+// count (only so RemShared is called); that they are SetSize and this one is not
+static inline int PadRow(int n) { return (n + 3) & ~3; }
+
 void Filmstrip::LoadJPGFilmstrip(XMemory *memory)
 {
 	jpeg_decompress_struct cinfo;
 	jpeg_error_mgr err;
-	Data::RemoveRef(m_data);
+	UnloadFilmstrip();
 	m_count = 1;
 	cinfo.err = jpeg_std_error(&err);
 	jpeg_create_decompress(&cinfo);
@@ -1292,7 +1304,8 @@ void Filmstrip::LoadJPGFilmstrip(XMemory *memory)
 	jpeg_read_header(&cinfo, TRUE);
 	m_depth = g_ShlGlobals->m_screenDepth;
 	m_fileDepth = 24;
-	XTRect<int, long> bounds = MakeRect(0, 0, cinfo.image_width, cinfo.image_height);
+	XTRect<int, long> bounds;
+	SetSize(bounds, XTSize<int, long>(cinfo.image_width, cinfo.image_height));
 	m_data = new Data(bounds, bounds, m_depth);
 	jpeg_start_decompress(&cinfo);
 	JSAMPARRAY rows = (*cinfo.mem->alloc_sarray)((j_common_ptr)&cinfo, JPOOL_IMAGE, cinfo.output_width * cinfo.output_components + 10, 1);
@@ -1300,7 +1313,7 @@ void Filmstrip::LoadJPGFilmstrip(XMemory *memory)
 		int row = m_depth * cinfo.output_width / 8;
 		jpeg_read_scanlines(&cinfo, rows, 1);
 		unsigned char *to = GetBits();
-		to += (cinfo.output_height - cinfo.output_scanline) * ((row + 3) & ~3);
+		to += (cinfo.output_height - cinfo.output_scanline) * PadRow(row);
 		unsigned char *from = rows[0];
 		switch (m_depth) {
 		case 8: {
@@ -1315,9 +1328,9 @@ void Filmstrip::LoadJPGFilmstrip(XMemory *memory)
 		case 16: {
 			for (JDIMENSION x = 0; x < cinfo.image_width; x++) {
 				int c = *(int *)from & 0xffffff;
-				from += 3;
 				*(short *)to = (c >> 6 & 0x3e0) + (c >> 19 & 0x1f) + ((c & 0xf8) << 7);
 				to += 2;
+				from += 3;
 			}
 			break;
 		}

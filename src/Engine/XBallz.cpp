@@ -1557,7 +1557,11 @@ inline int AddShade(int color, int shade)
 	return color;
 }
 
-inline void AddShade(RenderBlock &block, int shade) { block.m_color = AddShade(block.m_color, shade); }
+inline void AddShade(RenderBlock &block, int shade)
+{
+	int color = AddShade(block.m_color, shade);
+	block.m_color = color;
+}
 // A texture can only be put on a colour of a ramp.
 inline bool ApplyTexture(RenderBlock &block, XTexture *texture)
 {
@@ -1668,12 +1672,14 @@ void XBallz::SetBallTextureInfo(CircleRenderBlock &circle, const BallState &stat
 		if (m_linez->m_textureInfo[ball].m_4) {
 			XIntRotation now, turned;
 			GetBallRotation(now, state, ball, balls[ball]);
-			m_paintCache[ball].m_rotation.TransposeTimes(now, turned);
-			m_paintCache[ball].m_step.x = turned[2][0] || turned[2][2] ? ArcTan(turned[2][2], turned[2][0]) : 0;
-			m_paintCache[ball].m_step.y = turned[2][1] || turned[2][2] ? ArcTan(turned[2][2], turned[2][1]) : 0;
-			m_paintCache[ball].m_scroll += m_paintCache[ball].m_step;
-			m_paintCache[ball].m_rotation = now;
-			circle.m_scroll = &m_paintCache[ball].m_scroll;
+			PaintCache &c = m_paintCache[ball];
+			c.m_rotation.TransposeTimes(now, turned);
+			const XTVector3<long, long> &z = turned[2];
+			c.m_step.x = z[0] || z[2] ? ArcTan(z[2], z[0]) : 0;
+			c.m_step.y = z[1] || z[2] ? ArcTan(z[2], z[1]) : 0;
+			c.m_scroll += c.m_step;
+			c.m_rotation = now;
+			circle.m_scroll = &c.m_scroll;
 		} else
 			circle.m_scroll = 0;
 	}
