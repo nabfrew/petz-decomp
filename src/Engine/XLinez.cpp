@@ -210,13 +210,12 @@ void Linez::SetBodyAreaDefaults()
 	for (i = 0; i < m_addedBalls; i++) {
 		int area = m_bodyAreas[m_balls + i];
 		if (area == 8) {
-			int ball = m_balls + i;
-			for (int j = m_linesOfBall[ball].m_count - 1; j >= 0; j--) {
-				int other = m_bodyAreas[GetOtherBall(ball, m_linesOfBall[ball].m_lines[j])];
+			for (int j = m_linesOfBall[m_balls + i].m_count - 1; j >= 0; j--) {
+				int other = m_bodyAreas[GetOtherBall(m_balls + i, m_linesOfBall[m_balls + i].m_lines[j])];
 				if (other != 8 && other != 1)
 					area = other;
 			}
-			m_added[i].m_bodyArea = m_bodyAreas[ball] = (EBodyArea)area;
+			m_added[i].m_bodyArea = m_bodyAreas[m_balls + i] = (EBodyArea)area;
 		}
 	}
 	FixupBodyAreas();
@@ -988,7 +987,8 @@ void Linez::ReallyLoadLinezFile(const char *name, unsigned int seed, XBallz *bal
 // guessed: that these are functions, their names, and that they do not stand in a header
 template <class T> inline T Average(T from, T to, int percent)
 {
-	return from + (to - from) * percent / 100;
+	T average = from + (to - from) * percent / 100;
+	return average;
 }
 
 
@@ -1431,13 +1431,22 @@ inline XTVector3<double, double> &operator*=(XTVector3<double, double> &v, const
 
 inline double GetLength(const XTVector3<double, double> &v) { return sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); }
 
-inline XTVector3<double, double> AverageV(const XTVector3<double, double> &from, const XTVector3<double, double> &to, double percent)
+// Guessed names. That they are functions of their own: Average and Update of PaintBallInfo both come nearer with them,
+// and with them Update has about the number of source lines that the exe records.
+inline void SetLength(XTVector3<double, double> &v, double length) { v *= length / GetLength(v); }
+
+inline void Round(XTVector3<double, double> &v)
 {
-	XTVector3<double, double> v;
-	v[0] = ::Average(from[0], to[0], percent);
-	v[1] = ::Average(from[1], to[1], percent);
-	v[2] = ::Average(from[2], to[2], percent);
-	return v;
+	v.x = _fround(v.x);
+	v.y = _fround(v.y);
+	v.z = _fround(v.z);
+}
+
+inline void Assign(XTVector3<long, long> &to, const XTVector3<double, double> &v)
+{
+	to.x = (long)v.x;
+	to.y = (long)v.y;
+	to.z = (long)v.z;
 }
 
 ostream &operator<<(ostream &to, const PaintBallInfo &paint)
@@ -1477,7 +1486,7 @@ void PaintBallInfo::Average(const PaintBallInfo &from, const PaintBallInfo &to, 
 	m_18 = ::Average(from.m_18, to.m_18, percent);
 	m_block.m_fuzz = ::Average(from.m_block.m_fuzz, to.m_block.m_fuzz, percent);
 	m_00 = AverageV(from.m_00, to.m_00, percent);
-	m_00 *= 1 / GetLength(m_00);
+	SetLength(m_00, 1);
 	m_1c = -1;
 }
 
@@ -1489,13 +1498,9 @@ CircleRenderBlock *PaintBallInfo::Update(int size, XTVector3<long, long> &offset
 		m_1c = size;
 		m_20 = size / 2;
 		XTVector3<double, double> v(m_00);
-		v *= m_20 / GetLength(v);
-		v.x = _fround(v.x);
-		v.y = _fround(v.y);
-		v.z = _fround(v.z);
-		m_28.x = (long)v.x;
-		m_28.y = (long)v.y;
-		m_28.z = (long)v.z;
+		SetLength(v, m_20);
+		Round(v);
+		Assign(m_28, v);
 	}
 	m_block.m_scroll = &m_scroll;
 	m_block.m_texture = 0;

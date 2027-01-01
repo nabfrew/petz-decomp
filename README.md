@@ -14,8 +14,8 @@ source against the original.
 ## Progress
 
 <!-- numbers -->
-**71.8 % of the program matches, byte for byte**: 1,073,248 of 1,494,992 bytes, 5,650 of 6,040 functions, 120 of 220 source files complete.
-State of 1 January 2027, 20:36.
+**71.8 % of the program matches, byte for byte**: 1,073,760 of 1,494,992 bytes, 5,652 of 6,040 functions, 120 of 220 source files complete.
+State of 1 January 2027, 21:20.
 <!-- /numbers -->
 
 <picture>
@@ -37,7 +37,7 @@ The compiler writes 2,662 more small functions by itself. They are checked too, 
 Set aside means that a function behaves the same, as far as we can tell, but its bytes differ, or that it is parked with
 open questions. [`config/parked.csv`](config/parked.csv) lists each of them, with what was tried.
 <!-- set-aside -->
-Of the 340 set aside more than 12 hours before this update, 97 match now (29%).
+Of the 347 set aside more than 12 hours before this update, 99 match now (29%).
 <!-- /set-aside -->
 
 <picture>

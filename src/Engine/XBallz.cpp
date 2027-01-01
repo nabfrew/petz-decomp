@@ -16,7 +16,6 @@
 #define WORK_FRAME_SIZE (FIELD_OFFSET(BallFrame, m_balls) + 67 * sizeof(XPointRot3_16) + sizeof(short) + 67 * sizeof(BallSizeMod))
 
 XBallzDataBase *XBallzData::s_BallzGeneratingLast_bdtFileNotFound_Error = 0;
-XBallGroupMaster XBallGroupMaster::s_Global(0x200000);
 
 BallState &BallState::Clear()
 {
@@ -64,6 +63,12 @@ BallFrameEx::BallFrameEx(unsigned int balls) : m_balls(balls)
 XBallGroupMaster::XBallGroupMaster(unsigned int limit) : m_ring(this, 0), m_30(0), m_used(0), m_limit(limit)
 {
 }
+
+inline XBallGroupMaster::~XBallGroupMaster()
+{
+}
+
+XBallGroupMaster XBallGroupMaster::s_Global(0x200000);
 
 void XBallGroup::Detach()
 {
@@ -1525,14 +1530,14 @@ int XBallz::HitColorGroupTest(const XTRect<int, long> &rect, BallState &state, c
 
 static const int cMaxCircleDiameterActual = 127;	// true name
 
-inline const int &minmax(const int &a, const int &low, const int &high)
+template <class T> inline const T &minmax(const T &a, const T &low, const T &high)
 {
 	return a < low ? low : a > high ? high : a;
 }
 
-inline XTVector3<long, long> Average(const XTVector3<long, long> &a, const XTVector3<long, long> &b)
+template <class T, class S> inline XTVector3<T, S> Average(const XTVector3<T, S> &a, const XTVector3<T, S> &b)
 {
-	XTVector3<long, long> c;
+	XTVector3<T, S> c;
 	c.x = (a.x + b.x) / 2;
 	c.y = (a.y + b.y) / 2;
 	c.z = (a.z + b.z) / 2;
@@ -1767,14 +1772,14 @@ void XBallz::Clip(BallState &state, const XTRect<int, long> &rect, XDrawPort &fr
 	r = rect;
 	r.top = state.m_clipRect.bottom;
 	from.XCopyBits(&to, &r, &r, (BrushType)0);
-	r = rect;
-	r.bottom = state.m_clipRect.bottom;
 	r.top = state.m_clipRect.top;
+	r.bottom = state.m_clipRect.bottom;
+	r.left = rect.left;
 	r.right = state.m_clipRect.left;
 	from.XCopyBits(&to, &r, &r, (BrushType)0);
-	r = rect;
-	r.bottom = state.m_clipRect.bottom;
 	r.top = state.m_clipRect.top;
+	r.bottom = state.m_clipRect.bottom;
+	r.right = rect.right;
 	r.left = state.m_clipRect.right;
 	from.XCopyBits(&to, &r, &r, (BrushType)0);
 }

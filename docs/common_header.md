@@ -104,15 +104,20 @@ A second finding: the precompiled header of some files ends behind `PetzCommon.h
 
 Object 60 (`XSkeleton.cpp`, all 36 functions match) is the second with this gap, and object 18's units do not close it: with 2e's in the common header, 222 to 254 units (steps of 4) of code are missing in the source part, before the first function. The cause is that of object 2, code of its own headers. With `/YX` only code behind the last `#include` counts there; with `/YXPetzCommon.h` 184 to 216 units may stand in the headers behind `PetzCommon.h`. That fits the precompiled header ending behind `PetzCommon.h`. Its places in `.bss` are right, by the guessed name of one static.
 
-**Three objects miss a like amount in the source part** (part 3a). Pads of `za[1] = 2;` behind the last `#include`, in steps of 2, only to measure:
+**Four objects miss a like amount in the source part** (part 3a). Pads of `za[1] = 2;` behind the last `#include`, in steps of 2, only to measure:
 
 | Object | Missing before the first function | Order then |
 |---|---|---|
 | 62 `XSprite.cpp` | 278 to 300 | wholly as in the exe; from 0 to 218 the 11 differences stay the same |
 | 55 `XPolyRegion.cpp` | about 290 | nearest, 3 functions of 19 still off (`RealAppend` is not matched) |
 | 60 `XSkeleton.cpp` | 222 to 254 | see above |
+| 36 `XBallz.cpp` | 120 to 144 | 144 of 167 functions in their place at 132, 132 without a pad; the rest are inline functions and templates of the headers |
 
 For 62 and 55 `#pragma hdrstop` behind `PetzCommon.h` is ruled out as it stands: the inline functions of `XSprite` and `XRegion`, which the exe has at the very end, then come first. So the missing code is not that of these two headers. What it is, is open: code of further headers that count as source, or less code before the constants than ours has with another weight. 68 shows the same sign (template functions before the initialisers), not measured.
+
+**In 36 the amount decides matches** [P: trial]: with the pad `~XBallz` and `~XBallzQuick` match, for only then is `~XDLink` compiled before them and known not to throw. `#pragma hdrstop` behind `PetzCommon.h` does not do it. So do not look for the cause in the two destructors.
+
+**`_fround` is a template** [likely, by 36]: the exe has it among the templates at the end of the object, between `_construct` and `SafeDelete`, as `minmax` and `Average`, which are templates since this stage. A name without template arguments is no objection: `SafeDelete` has none either. With `template <class T> long _fround(T)` the order of 36 is nearer by one, but over all files 3 functions are lost (`GoalGiveGiftSolo::Filter`, `GoalRunAwayFromSprite::Filter`, `StateUserTugToyTugging::Execute`) and none won, so it is not in. It would also take its units out of the code before the constants.
 
 What would decide the rest:
 - Object 2 needs about 68 units more (from the distances between its functions, about 6 units each) between the common header and its first function: which header of its own is missing.

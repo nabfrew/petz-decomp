@@ -31,7 +31,7 @@ public:
 class XBallGroupMaster {
 public:
 	XBallGroupMaster(unsigned int limit);
-	~XBallGroupMaster() {}
+	~XBallGroupMaster();
 
 	bool IsOverLimit() const { return m_used > m_limit; }	// guessed name
 
