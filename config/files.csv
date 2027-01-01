@@ -151,6 +151,7 @@ Behavior/PetGoals.cpp,100,-/YXPetzCommon.h,"name of the file guessed; initialise
 Behavior/UActions.cpp,114,-/YXPetzCommon.h,"name of the file guessed, from its tables; initialisers first"
 Behavior/Relationships.cpp,106,-/YXPetzCommon.h,"name of the file guessed; initialisers first"
 Behavior/StochasticsManager.cpp,109,,"name of the file guessed, from the class; initialisers last, so with /YX"
+Behavior/CharacterDebugManager.cpp,80,-/YXPetzCommon.h,"name of the file guessed, from the class; initialisers first"
 Behavior/EmotionManager.cpp,84,-/YXPetzCommon.h,"name of the file guessed, from the class; initialisers first"
 Behavior/Suckling.cpp,110,-/YXPetzCommon.h,"name of the file guessed; initialisers first"
 Behavior/PetSounds.cpp,103,-/YXPetzCommon.h,"name of the file guessed; initialisers first"

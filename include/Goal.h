@@ -24,6 +24,7 @@ public:
 	void SetRegistryIndex(int index) { m_registryIndex = index; }	// this and the following: guessed names
 	const char *GetName() const { return m_name; }
 	short GetNumber() const { return m_number; }
+	unsigned long GetPack() const { return m_pack; }	// guessed name
 	bool IsBusy() const { return m_17; }
 	bool IsAlignment() const { return m_14; }	// guessed after IsPetInAnAlignmentGoal
 	bool IsWithoutPause() const { return m_15; }	// guessed, by MaybeAddPauseGoal
