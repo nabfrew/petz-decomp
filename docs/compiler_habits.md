@@ -564,3 +564,4 @@ register of the address and that of the number were exchanged, and some 350 othe
 
 **A function without a differing line that still "differs"**: read the line `exception table`. A zero where the original has an address means
 `catch (ErrorType)` and not `catch (...)`. `tools/jumps.py` says it as `CATCH` since then; `tools/slots.py` does not see it. [P: `LoadDownloadedScripts`]
+- Two fields set to zero one after the other may be one point with `Set(0, 0)`. Behind a store through the reference of an inline function the compiler reads fields back from memory that it kept in hand before. So `m_3be8` and `m_3bf0` of `AlpoSprite` are one `XTPoint<double>`. [P: `SetVelocity(double, double)` matches, the constructor came from some 20 lines to 8; no other function changed]

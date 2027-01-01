@@ -98,14 +98,18 @@ inline XTPoint<int> PointOf(int x, int y)
 	return p;
 }
 
+// guessed: from one point to another, y first as in PointOf
+inline XTPoint<int> Between(const XTPoint<int> &from, const XTPoint<int> &to) { return PointOf(to.x - from.x, to.y - from.y); }
+
 // guessed: how far a point is from the corner, all in double
-inline double LengthOf(const XTPoint<int> &p)
+template <class T> inline double LengthOf(const XTPoint<T> &p)
 {
-	double x = p.x, y = p.y;
+	double y = p.y, x = p.x;
 	return sqrt(y * y + x * x);
 }
-// guessed: the angle at which it lies
-inline double AngleOf(int x, int y) { return x == 0 && y == 0 ? 0 : atan2f(y, x); }
+// guessed: the angle at which it lies. That DoDefaultPhysics reads the places of the mouse once more for it supports
+// that a point is given, not two numbers.
+inline double AngleOf(const XTPoint<int> &p) { return p.x == 0 && p.y == 0 ? 0 : atan2f(p.y, p.x); }
 
 // guessed: how far two points are from each other. That _fround is called in DoDefaultPhysics supports that it stands
 // in a function in place.
@@ -174,8 +178,7 @@ AlpoSprite::AlpoSprite()
 	m_moved = true;
 	m_speed = 0;
 	m_angle = 0;
-	m_3be8 = 0;
-	m_3bf0 = 0;
+	m_3be8.Set(0, 0);
 	m_3bf8 = 0;
 	m_3c00 = 0;
 	m_3c08.SetNull();
@@ -668,8 +671,7 @@ XTPoint<double> AlpoSprite::SetVelocity(XTPoint<int> velocity)
 {
 	m_speed = Length(velocity);
 	m_angle = velocity.x == 0 && velocity.y == 0 ? 0 : atan2f(velocity.y, velocity.x);
-	m_3be8 = 0;
-	m_3bf0 = 0;
+	m_3be8.Set(0, 0);
 	XTPoint<double> result;
 	result.Set(velocity.x, velocity.y);
 	return result;
@@ -679,8 +681,7 @@ XTPoint<double> AlpoSprite::SetVelocity(XTPoint<double> velocity)
 {
 	m_speed = Length(velocity);
 	m_angle = velocity.x == 0 && velocity.y == 0 ? 0 : atan2f(velocity.y, velocity.x);
-	m_3be8 = 0;
-	m_3bf0 = 0;
+	m_3be8.Set(0, 0);
 	return velocity;
 }
 
@@ -688,8 +689,7 @@ XTPoint<double> AlpoSprite::SetVelocity(double speed, double angle)
 {
 	m_speed = speed;
 	m_angle = angle;
-	m_3be8 = 0;
-	m_3bf0 = 0;
+	m_3be8.Set(0, 0);
 	return AlpoSprite::GetVelocity();
 }
 
@@ -831,8 +831,7 @@ void AlpoSprite::Do2DPhysics()
 	XTRect<int, long> screen = g_ShlGlobals->m_screen;
 	double keep = (100 - GetAdjValue((EAdj)10)) * 0.01;
 	if (GetDropped()) {
-		m_3be8 = 0;
-		m_3bf0 = 0;
+		m_3be8.Set(0, 0);
 	}
 	NormalizeAngle(m_angle);
 	XTPoint<double> v;
@@ -867,22 +866,22 @@ void AlpoSprite::Do2DPhysics()
 	w.x = cos(m_angle) * m_speed;
 	w.y = sin(m_angle) * m_speed;
 	rect.Offset((int)w.x, (int)w.y);
-	m_3be8 += w.x - (int)w.x;
-	m_3bf0 += w.y - (int)w.y;
-	if (m_3be8 >= 1) {
-		m_3be8 -= 1;
+	m_3be8.x += w.x - (int)w.x;
+	m_3be8.y += w.y - (int)w.y;
+	if (m_3be8.x >= 1) {
+		m_3be8.x -= 1;
 		rect.Offset(1, 0);
 	}
-	if (m_3be8 <= -1) {
-		m_3be8 += 1;
+	if (m_3be8.x <= -1) {
+		m_3be8.x += 1;
 		rect.Offset(-1, 0);
 	}
-	if (m_3bf0 >= 1) {
-		m_3bf0 -= 1;
+	if (m_3be8.y >= 1) {
+		m_3be8.y -= 1;
 		rect.Offset(0, 1);
 	}
-	if (m_3bf0 <= -1) {
-		m_3bf0 += 1;
+	if (m_3be8.y <= -1) {
+		m_3be8.y += 1;
 		rect.Offset(0, -1);
 	}
 	if (rect != old)
@@ -940,14 +939,14 @@ restart:
 	if (m_otherLedge && m_otherLedge->GetRect() != m_3680) {
 		XTRect<int, long> ledge = m_otherLedge->GetRect();
 		if (Width(ledge) == Width(m_3680) && Height(ledge) == Height(m_3680)) {
-			double speed = LengthOf(PointOf(g_ShlGlobals->m_mouse[2].x - g_ShlGlobals->m_mouse[3].x, g_ShlGlobals->m_mouse[2].y - g_ShlGlobals->m_mouse[3].y));
-			double angle = AngleOf(g_ShlGlobals->m_mouse[2].x - g_ShlGlobals->m_mouse[3].x, g_ShlGlobals->m_mouse[2].y - g_ShlGlobals->m_mouse[3].y);
-			double newSpeed = LengthOf(PointOf(g_ShlGlobals->m_mouse[0].x - g_ShlGlobals->m_mouse[1].x, g_ShlGlobals->m_mouse[0].y - g_ShlGlobals->m_mouse[1].y));
-			double newAngle = AngleOf(g_ShlGlobals->m_mouse[0].x - g_ShlGlobals->m_mouse[1].x, g_ShlGlobals->m_mouse[0].y - g_ShlGlobals->m_mouse[1].y);
+			double speed = LengthOf(Between(g_ShlGlobals->m_mouse[3], g_ShlGlobals->m_mouse[2]));
+			double angle = AngleOf(Between(g_ShlGlobals->m_mouse[3], g_ShlGlobals->m_mouse[2]));
+			double newSpeed = LengthOf(Between(g_ShlGlobals->m_mouse[1], g_ShlGlobals->m_mouse[0]));
+			double newAngle = AngleOf(Between(g_ShlGlobals->m_mouse[1], g_ShlGlobals->m_mouse[0]));
 			XTPoint<double> way;
 			way.x = cos(newAngle) * newSpeed - cos(angle) * speed;
 			way.y = sin(newAngle) * newSpeed - sin(angle) * speed;
-			if (sqrt(way.x * way.x + way.y * way.y) < 20) {
+			if (LengthOf(way) < 20) {
 				rect += MakePoint(ledge.left - m_3680.left, ledge.top - m_3680.top);
 				m_3680 = ledge;
 			} else {
@@ -1015,8 +1014,7 @@ restart:
 	}
 	if (GetDropped() || relaunch) {
 		m_3ba1 = false;
-		m_3be8 = 0;
-		m_3bf0 = 0;
+		m_3be8.Set(0, 0);
 		m_3680.SetNull();
 		relaunch = false;
 		m_otherLedge = 0;
@@ -1095,8 +1093,7 @@ restart:
 		m_speed *= keep * 0.5;
 		if (m_speed < 1) {
 			m_speed = 0;
-			m_3bf0 = 0;
-			m_3be8 = 0;
+			m_3be8.Set(0, 0);
 		}
 	} else if (m_3c18 == 0 || m_3c18 == 3) {
 		m_3bf8 += m_3c00;
@@ -1241,22 +1238,22 @@ restart:
 		NormalizeAngle(m_angle);
 		{
 			SetPolar(move, m_speed, m_angle);
-			m_3be8 += move.x - (int)move.x;
-			m_3bf0 += move.y - (int)move.y;
-			if (m_3be8 >= 1) {
-				m_3be8 -= 1;
+			m_3be8.x += move.x - (int)move.x;
+			m_3be8.y += move.y - (int)move.y;
+			if (m_3be8.x >= 1) {
+				m_3be8.x -= 1;
 				move.x += 1;
 			}
-			if (m_3be8 <= -1) {
-				m_3be8 += 1;
+			if (m_3be8.x <= -1) {
+				m_3be8.x += 1;
 				move.x -= 1;
 			}
-			if (m_3bf0 >= 1) {
-				m_3bf0 -= 1;
+			if (m_3be8.y >= 1) {
+				m_3be8.y -= 1;
 				move.y += 1;
 			}
-			if (m_3bf0 <= -1) {
-				m_3bf0 += 1;
+			if (m_3be8.y <= -1) {
+				m_3be8.y += 1;
 				move.y -= 1;
 			}
 			rect += MakePoint((int)move.x, (int)move.y);
@@ -1264,8 +1261,7 @@ restart:
 		m_3c08 = rect;
 		if (m_speed < 1) {
 			m_speed = 0;
-			m_3bf0 = 0;
-			m_3be8 = 0;
+			m_3be8.Set(0, 0);
 		}
 		m_speed *= keep;
 		if (m_3680.IsNull() && m_speed == 0 && rect == old) {
@@ -1341,12 +1337,12 @@ void AlpoSprite::SmoothPolarOffset(double length, double angle)
 	AddPolar(place, length, angle);
 	point.x = (int)place.x;
 	point.y = (int)place.y;
-	m_3be8 += place.x - point.x;
-	m_3bf0 += place.y - point.y;
-	point.x += (int)m_3be8;
-	point.y += (int)m_3bf0;
-	m_3be8 -= (int)m_3be8;
-	m_3bf0 -= (int)m_3bf0;
+	m_3be8.x += place.x - point.x;
+	m_3be8.y += place.y - point.y;
+	point.x += (int)m_3be8.x;
+	point.y += (int)m_3be8.y;
+	m_3be8.x -= (int)m_3be8.x;
+	m_3be8.y -= (int)m_3be8.y;
 	SetDrawPoint(point);
 	if (!m_grabRect.IsNull())
 		m_grabRect += GetDrawPoint() - old;

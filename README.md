@@ -14,8 +14,8 @@ source against the original.
 ## Progress
 
 <!-- numbers -->
-**72.8 % of the program matches, byte for byte**: 1,087,712 of 1,494,992 bytes, 5,677 of 6,040 functions, 117 of 220 source files complete.
-State of 1 January 2027, 23:17.
+**72.8 % of the program matches, byte for byte**: 1,087,856 of 1,494,992 bytes, 5,678 of 6,040 functions, 118 of 220 source files complete.
+State of 1 January 2027, 23:33.
 <!-- /numbers -->
 
 <picture>
@@ -37,7 +37,7 @@ The compiler writes 2,662 more small functions by itself. They are checked too, 
 Set aside means that a function behaves the same, as far as we can tell, but its bytes differ, or that it is parked with
 open questions. [`config/parked.csv`](config/parked.csv) lists each of them, with what was tried.
 <!-- set-aside -->
-Of the 373 set aside more than 12 hours before this update, 118 match now (32%).
+Of the 373 set aside more than 12 hours before this update, 119 match now (32%).
 <!-- /set-aside -->
 
 <picture>
@@ -48,7 +48,7 @@ Of the 373 set aside more than 12 hours before this update, 118 match now (32%).
 ### The source files
 
 <!-- files -->
-117 of 220 files are complete.
+118 of 220 files are complete.
 <!-- /files -->
 Each rectangle is one file, and its area is the size of the file. The filled part is the share of its bytes that match.
 Red means complete: every function, all data and their order are right, so a file can be filled and still not be complete.

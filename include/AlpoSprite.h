@@ -242,8 +242,7 @@ public:
 	bool m_moved;	// 0x3bd0
 	double m_speed;	// 0x3bd8
 	double m_angle;	// 0x3be0
-	double m_3be8;	// 0x3be8
-	double m_3bf0;	// 0x3bf0
+	XTPoint<double> m_3be8;	// 0x3be8  the part of a pixel that was not walked yet
 	double m_3bf8;	// 0x3bf8
 	double m_3c00;	// 0x3c00
 	XTRect<int, long> m_3c08;	// 0x3c08  where it is over the floor, apart from its height
