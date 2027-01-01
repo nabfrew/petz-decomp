@@ -778,7 +778,8 @@ bool Clothing::RemoveItemFromPet(ScriptSprite &sprite, int ball, ClothingSpec &s
 // The same two as in XLinez.cpp, where they are guessed too; Average below matches only with them.
 template <class T> inline T Average(T from, T to, int percent)
 {
-	return from + (to - from) * percent / 100;
+	T average = from + (to - from) * percent / 100;
+	return average;
 }
 template <class T, class U> inline XTVector3<T, U> AverageV(const XTVector3<T, U> &from, const XTVector3<T, U> &to, int percent)
 {

@@ -482,6 +482,7 @@ int ScriptSprite::ScriptRand()
 bool ScriptSprite::LoadDownloadedScripts(const char *name, bool frames, const XLibraryList *libraries)
 {
 	XMemory *memory = 0;
+	int i;
 	UnloadDownloadedScripts();
 	try {
 		if (frames)
@@ -507,16 +508,16 @@ bool ScriptSprite::LoadDownloadedScripts(const char *name, bool frames, const XL
 		data += count * sizeof(ActionInfo);
 		int length = *(int *)data;
 		data += sizeof(int);
-		for (int i = 0; i < count; i++) {
+		for (i = 0; i < count; i++) {
 			const ActionInfo &action = actions[i];
 			long number = m_338c + 100000;
 			if (action.m_startNeutral != action.m_endNeutral && action.m_isTransition)
 				m_transitions(action.m_startNeutral, action.m_endNeutral) = number;
-			if (action.m_00 < m_339c) {
-				m_actions(action.m_00) = action;
-				m_actions(action.m_00).m_isDownloaded = true;
+			if (actions[i].m_00 < m_339c) {
+				m_actions(actions[i].m_00) = actions[i];
+				m_actions(actions[i].m_00).m_isDownloaded = true;
 			} else {
-				m_actions(number) = action;
+				m_actions(number) = actions[i];
 				m_actions(number).m_isDownloaded = true;
 				m_338c++;
 			}
@@ -531,7 +532,7 @@ bool ScriptSprite::LoadDownloadedScripts(const char *name, bool frames, const XL
 		}
 		memory->XUnlock();
 		SafeDelete(memory);
-	} catch (...) {
+	} catch (ErrorType) {
 		SafeDelete(memory);
 		UnloadDownloadedScripts();
 		XApex::ClearError();
@@ -566,11 +567,11 @@ void ScriptSprite::LoadScripts(const char *name, const char *childName, const un
 	int count, length;
 	m_138 = 1;
 	m_2dc0 = (rand() >> 2) % RANDOM_NUMBERS;
-	int k;
-	for (k = 0; k < 10; k++)
-		m_2fec[k] = -1;
-	for (k = 0; k < 5; k++)
-		m_2da4[k] = -1;
+	int i;
+	for (i = 0; i < 10; i++)
+		m_2fec[i] = -1;
+	for (i = 0; i < 5; i++)
+		m_2da4[i] = -1;
 	try {
 		char *childData = 0;
 		if (!resource && !size) {
@@ -634,13 +635,12 @@ void ScriptSprite::LoadScripts(const char *name, const char *childName, const un
 		}
 		m_339c = count;
 		if (childData) {
-			for (int i = 0; i < childCount; i++) {
-				const ActionInfo &action = childActions[i];
-				if (action.m_00 < count) {
-					m_actions(action.m_00) = action;
-					m_actions(action.m_00).m_script += length;
+			for (i = 0; i < childCount; i++) {
+				if (childActions[i].m_00 < count) {
+					m_actions(childActions[i].m_00) = childActions[i];
+					m_actions(childActions[i].m_00).m_script += length;
 				} else {
-					m_actions(m_339c) = action;
+					m_actions(m_339c) = childActions[i];
 					m_actions(m_339c).m_script += length;
 					m_339c++;
 				}
@@ -672,13 +672,12 @@ void ScriptSprite::LoadScripts(const char *name, const char *childName, const un
 			child->XUnlock();
 			SafeDelete(child);
 		}
-	} catch (...) {
-		SafeDelete(child);
+	} catch (ErrorType) {
+		delete child;
 		delete memory;
 #line 1208
 		PETZ_THROW(XApex::theirError);
 	}
-	int i;
 	for (i = 0; i < m_339c; i++)
 		m_actions(i).m_isDownloaded = false;
 	for (i = 0; i < m_339c; i++) {
@@ -705,7 +704,7 @@ void ScriptSprite::LoadScripts(const char *name, const char *childName, const un
 	}
 	ResetStack((ResetType)2, 5);
 	m_3030 = -1;
-	m_3028 = m_neutral = m_3016.m_4;
+	m_neutral = m_3028 = m_3016.m_4;
 	m_3358 = 0;
 	m_2ded = false;
 	m_3044 = 0;
@@ -980,17 +979,17 @@ ScriptSprite *ScriptSprite::SetControlSprite(ScriptSprite *sprite, EShiftMode mo
 	m_controlled = sprite;
 	switch (mode) {
 	case 0:
-		sprite->m_3314 = this;
-		sprite->m_3310 = spriteBall;
-		m_3300 = sprite;
-		m_3310 = ball;
+		sprite->Set3314(this);
+		sprite->Set3310(spriteBall);
+		Set3300(sprite);
+		Set3310(ball);
 		SetDirty(sprite->GetDrawRect(), false);
 		break;
 	case 1:
-		m_3314 = sprite;
-		m_3310 = ball;
-		sprite->m_3300 = this;
-		sprite->m_3310 = spriteBall;
+		Set3314(sprite);
+		Set3310(ball);
+		sprite->m_3300 = this;	// not Set3300: the function matches only so
+		sprite->Set3310(spriteBall);
 		sprite->SetDirty(GetDrawRect(), false);
 		break;
 	}
@@ -1003,13 +1002,13 @@ ScriptSprite *ScriptSprite::EndControlSprite()
 	ScriptSprite *sprite = m_controlled;
 	if (m_ballz)
 		m_ballz->EndStackedSprite(m_nextBallState);
-	m_3300 = 0;
-	m_3310 = -1;
-	m_3314 = 0;
+	Set3300(0);
+	Set3310(-1);
+	Set3314(0);
 	if (m_controlled) {
-		m_controlled->m_3300 = 0;
-		m_controlled->m_3310 = -1;
-		m_controlled->m_3314 = 0;
+		m_controlled->Set3300(0);
+		m_controlled->Set3310(-1);
+		m_controlled->Set3314(0);
 		m_controlled = 0;
 	}
 	return sprite;

@@ -130,6 +130,11 @@ public:
 	long GetTransition(const int &from, const int &to) { return m_transitions(from, to); }	// guessed name, 0: none
 	int GetNeutral() const { return m_neutral; }	// guessed name
 	void SetSwingSprite(ScriptSprite *sprite) { m_3358 = sprite; }	// guessed name; that it is a call is supported by NewState and DoMouseDangling
+	// The three names are guessed. That they are functions is supported by SetControlSprite and EndControlSprite, which
+	// match only with them: what is called there and what stands in place depends on the number of inline calls.
+	void Set3300(ScriptSprite *sprite) { m_3300 = sprite; }
+	void Set3310(int ball) { m_3310 = ball; }
+	void Set3314(ScriptSprite *sprite) { m_3314 = sprite; }
 
 	char m_01cc[0x4];	// 0x01cc  not known
 	XTPoint<int> m_01d0;	// 0x01d0  where its middle was in the last picture

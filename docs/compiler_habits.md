@@ -547,3 +547,15 @@ ends with `SafeDelete`, try this first. [P for this function: with `SafeDelete` 
 
 **`while ((line = cache.GetNextLine()) != 0)` is not the same as the `for` with two calls**: the code is, the count of the calls still to come is
 not. The constructor of `Clothing` came from 109 differing lines to 29 with it, and four functions of templates with it. [P]
+
+**Setters count** (`SetControlSprite`, `EndControlSprite`, 2027-01-01). Where several smart pointers are set one after another and the wrong one is
+called, try a small function for each field, the plain numbers between them too: both functions matched at once when `m_3300`, `m_3310` and `m_3314`
+were set through functions. Every call still to come takes its share of the budget, also one that only stores a number. [L]
+
+**The element each time, not a reference to it** (`LoadDownloadedScripts`, `LoadScripts`). When the index lies in memory and the address of the element
+in a register worked out with `lea`, write `actions[i].m_00` and `= actions[i]` everywhere. With `const ActionInfo &action = actions[i];` the
+register of the address and that of the number were exchanged, and some 350 other forms did not change that. In the same two functions one
+`int i;` at the top for all loops gave the places on the stack. [P]
+
+**A function without a differing line that still "differs"**: read the line `exception table`. A zero where the original has an address means
+`catch (ErrorType)` and not `catch (...)`. `tools/jumps.py` and `tools/slots.py` do not see this. [P: `LoadDownloadedScripts`]
