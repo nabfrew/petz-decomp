@@ -4917,7 +4917,7 @@ int GoalReactToYesNo::Filter(CharacterSprite &, GoalSearchContext, EventName, in
 void GoalReactToYesNo::Execute(CharacterSprite &sprite, GoalToken &token)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
-	token.m_139 = true;
+	token.m_139 = false;
 	switch (token.m_34) {
 	case 0:
 		switch (token.m_3c) {

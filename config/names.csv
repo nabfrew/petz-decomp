@@ -4,3 +4,5 @@ function,obj,hangs_on,reason
 ?start_pass_1_quant@@YAXPAUjpeg_decompress_struct@@E@Z,31,names,as PlayCachedSound
 ?StreamOut@XFurInfo@@QBEXAAVostream@@@Z,46,names,as PlayCachedSound
 ??0BehaviorChromosome@@QAE@XZ,130,inline functions,the order of two instructions of Allele() hangs on how many inline functions with a body the headers have; allowed by the maintainer on 2027-01-01 (CONTRIBUTING.md)
+??0LooksChromosome@@QAE@XZ,130,inline functions,"twin of BehaviorChromosome(), the same source with another number: the order of two instructions of Allele() turns with the headers, nearly always against the twin; on 2027-01-01 it matched with 9, 10 and 31 further ones of 0 to 31 and with no number of names; allowed by the maintainer on 2027-01-01 (CONTRIBUTING.md)"
+?Filter@GoalRunAwayFromSprite@@UAEHAAVCharacterSprite@@W4GoalSearchContext@@W4EventName@@AAHAAV?$XTSmartPtr@PAVAlpoSprite@@@@4333@Z,99,inline functions,"the place of two blocks in the middle; it stopped when XTSmartPtr got its operator!=, which five other functions need; on 2027-01-01 it matched with 1 to 8, 14 and 22 to 30 further ones of 0 to 31; allowed by the maintainer on 2027-01-01 (CONTRIBUTING.md)"

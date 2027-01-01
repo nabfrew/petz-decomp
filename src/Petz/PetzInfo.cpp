@@ -373,15 +373,15 @@ bool PetzInfo::SaveAPet(const char *file, const LoadInfo &loadInfo, PetzInfo &pe
 			info.StreamOut(to);
 			pet.StreamOut(to);
 			to.write(c_InfoFileTag2, sizeof(c_InfoFileTag2));
-			if (to.good() && picture->Write(to)) {
+			if (!to.fail() && picture->Write(to)) {
 				if (pet.m_5bbf4) {
-					if (to.good() && youngPicture->Write(to)) {
+					if (!to.fail() && youngPicture->Write(to)) {
 						to.close();
-						isSaved = to.good() != 0;
+						isSaved = !to.fail();
 					}
 				} else {
 					to.close();
-					isSaved = to.good() != 0;
+					isSaved = !to.fail();
 				}
 			}
 		}

@@ -462,7 +462,7 @@ In a file with two or more classes of several bases the groups of thunks (`??_E.
 - `SetProcessing(true)` as an inline function gave eax for ecx in four functions: the field was written directly. So a small inline function that is only guessed is a suspect when one register is wrong. [P: `StateDroppedOntoLedge`, `ForcePetInBasket`]
 - `rect.Shrink(20, 0)` against two lines: one inline call more or less decides at the end of a large function whether `~XDLink` stands in place. [P: `MeetFoodFinickinessRequirement`]
 
-- `LooksChromosome()` (parked before: two instructions the other way round) began to match when `Ledge::AddInterested` came into `Ledge.h`, and `BehaviorChromosome()` stopped with the same change. So it may hang on the number of inline functions as well. The merge of `main` the same evening (new objects, other headers changed) turned both back. Twice, and each time one of the two matches: not yet in `config/names.csv`. [L]
+- `LooksChromosome()` (parked before: two instructions the other way round) began to match when `Ledge::AddInterested` came into `Ledge.h`, and `BehaviorChromosome()` stopped with the same change. So it may hang on the number of inline functions as well. The merge of `main` the same evening (new objects, other headers changed) turned both back. Since 2027-01-01 it is in `config/names.csv`: with its source as it stands it matches with 9, 10 and 31 further inline functions of 0 to 31, and with no number of names. `GoalRunAwayFromSprite::Filter` turns with them too. [P]
 
 - Habits of the door states (object 86), each shown by a match [P: `StatePreExitPetDoor`, `StateExitPetDoor`, `StateEnterPetDoor`]:
   - A point moved with `here.x += a.x - b.x; here.y += a.y - b.y;` frees the register of the first difference before the second is read; `here += a - b` works out both differences first. One register in `StateExitPetDoor` hung on that after about 400 other forms.
@@ -532,6 +532,12 @@ The number of source lines decides for none of them: a check that leaves no code
 but their declarations and the formula over them add to the function's own cost, and so decide which later calls stand in place. If many
 sister functions all lack own cost, look for what they begin and end with in common before tuning each. See the working notes.
 
+**Smart pointers and the Filters of object 99** (2027-01-01; measured in the working notes)
+- `XTSmartPtr` has an `operator!=`: write `a != b`, never `!(a == b)`. Where the two pointers are of different types the left one is read first. [supported: eight places in three files]
+- `a = b` between two smart pointers gives back the value (`T`), not a reference to the pointer. So `a = b = c` in a chain is its own form: where the original stores one pointer twice from the same register, try the chain before two statements. [supported: `ChaseSprite`, `SleepWalk` and `RunAwayFromSprite::Execute`]
+- A Filter ends in three statements: `score = ...; score += bonus; return (int)(score * factor);`. In two statements 2 to 4 nodes are missing and later calls change between called and in place. [supported: 31 Filters allow just that]
+- A wrong constant, a turned `if` or a wrong test hides behind "registers only" in a parked row. Read the `NUMBER`, `UNSURE` and `TURNED` lines of `jumps.py` before tuning anything: where the source is wrong, tuning is wasted. [P: `GoalReactToYesNo::Execute` matched by one constant]
+- `good()` of a stream is `state == 0`, `fail()` is `state & 6`: `test byte ptr [..], 6` in the original is `fail()`. [P: the code of `SaveAPet`]
 **A `delete` written out costs more than `SafeDelete`** (`Clothing::LoadClothingSpec`, 2027-01-01). `if (p) { delete p; p = 0; }` gives the same
 code as `SafeDelete(p)`, but its nodes count as the function's own. Where our function is put in place at a call and the original's is not, and it
 ends with `SafeDelete`, try this first. [P for this function: with `SafeDelete` its own cost is below 174 and the caller does not match.]

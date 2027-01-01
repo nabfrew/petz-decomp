@@ -16,11 +16,18 @@ question are noted. Then the questions of both sides are paired by what they ask
     UNSURE    paired, but where the ways lead does not tell which is which
     ARGUMENT  the same call with another constant in the same place
     ONLY      constants, fields, calls and returned values that one side alone has
+    NUMBER    a constant that one side uses more often: what it is used for, and how often on either side
     SWITCH    a `switch` through a table in which a value leads to another place, or which the other side has not
 
 A condition turned round together with its ways is the same and not shown. The places a `switch` leads to are paired by
 the values that lead there; values that part where the other side has them together are shown, unless the places do the same. Values that differ by the way one came are `?`, places on the stack without a known
 value `L`; they stand for anything, and a question with them is paired by the rest.
+
+For NUMBER a constant counts where it is used, not where it is loaded: `push ebx` with 0 in ebx is a pushed 0. Used is:
+pushed, stored and chosen (loaded on one way, while another way brings something else), which count as one, since the same
+value goes one way or the other; compared (of `< 3` and `<= 2` the 2); added; bits (and, or, xor) and large factors.
+What `neg, sbb, and, add` or `setcc` make without a jump are two chosen values. Places on the stack, addresses and the state
+for exceptions do not count. `and dl, 0x36` beside `and edx, 0x36` leaves the upper bits and is another number.
 
 Verdict of a function: `same` every question has its partner and asks the same, nothing ONLY on one side but
 what the order of the code makes; `look` something above; `not compared` nothing could be paired.
@@ -94,6 +101,77 @@ def vague(text):
     return '?' in text or bool(re.search(r'\bL\b', text))
 
 
+def choice(v):
+    """(a, b) if the value is one of two constants, by a condition: is() is 0 or 1, mask() 0 or -1."""
+    if len(v[0]) == 1:
+        (text, n), m = v[0][0], v[1]
+        for word, one in ('is(', 1), ('mask(', -1), ('low(is(', 1):
+            if text.startswith(word) and closed(text, len(word) if word[0] != 'l' else 4):
+                return tuple(sorted((const(m)[1], const(m + one * n)[1]), key=lambda x: (x != 0, x)))
+    return None
+
+
+def closed(text, at):
+    """Whether the bracket in front of `at` is closed by the last one of the text."""
+    depth = 1 if text[at - 1] == '(' else 0
+    for i in range(at, len(text)):
+        depth += {'(': 1, ')': -1}.get(text[i], 0)
+        if depth == 0:
+            return i == len(text) - 1
+    return False
+
+
+def counts(v):
+    """Whether a sum with a constant is a number of the source: not the address of a field, nor the step of a pointer
+    that a loop of the compiler's own making moves on."""
+    return bool(v[0]) and v != ANY and not choice(v) and not any(t == 'this' or t[0] == '&' for t, _ in v[0])
+
+
+def narrow(place):
+    """The bits that an operation with this place leaves alone."""
+    if place in WIDE:
+        return 0 if place[0] == 'e' else 0xffff0000 if place[-1] in 'xip' else 0xffffff00
+    return {'byte': 0xffffff00, 'word': 0xffff0000}.get(place.split()[0], 0)
+
+
+def small(v, place):
+    """A constant that is stored in one or two bytes, with a sign."""
+    bits = 8 if place.startswith('byte') else 16 if place.startswith('word') else 32
+    if v[0] or bits == 32:
+        return v
+    n = v[1] & (1 << bits) - 1
+    return const(n - (1 << bits) if n >> bits - 1 else n)
+
+
+def reads_writes(text):
+    """({registers that are read}, {registers that are written}), as far as it matters for what is used later"""
+    op, _, rest = text.partition(' ')
+    regs = lambda x: {WIDE[w] for w in re.findall(r'\b[a-ds][a-z]{1,2}\b|\be[a-ds][a-z]\b', SYMBOLS.sub('', x)) if w in WIDE}
+    args = re.split(r',\s*(?![^{]*\})', rest) if rest else []
+    if op == 'call':
+        return regs(rest) | {'ecx'}, {'eax', 'ecx', 'edx'}
+    if op == 'ret':
+        return {'eax'}, set()
+    if op == 'pop':
+        return set(), regs(rest)
+    if op == 'cdq':
+        return {'eax'}, {'edx'}
+    if op in ('idiv', 'div'):
+        return regs(rest) | {'eax', 'edx'}, {'eax', 'edx'}
+    if op.startswith('rep') or op[:4] in ('movs', 'stos') and not op.startswith('movsx'):
+        return {'ecx', 'esi', 'edi', 'eax'}, {'ecx'}
+    if args and args[0] in WIDE:
+        whole = args[0][0] == 'e'
+        if op in ('mov', 'lea', 'movsx', 'movzx'):
+            return regs(','.join(args[1:])), regs(args[0]) if whole else set()
+        if op in ('xor', 'sub', 'sbb') and args[0] == args[1]:
+            return set(), regs(args[0])
+        if op == 'or' and args[1] in ('0xffffffff', '-1'):
+            return set(), regs(args[0])
+    return regs(rest), set()
+
+
+SYMBOLS = re.compile(r'\{[^}]*\}')
 Question = collections.namedtuple('Question', 'kind form limit')    # eq: form == limit; le, ule: form <= limit
 
 
@@ -155,15 +233,16 @@ def ask(flags, cond):
 
 
 class State:
-    __slots__ = 'regs', 'slots', 'fpu', 'flags', 'ah'
+    __slots__ = 'regs', 'slots', 'fpu', 'flags', 'ah', 'made'
 
     def __init__(self, regs=None, slots_=None, fpu=(), flags=None):
         self.regs = regs or {r: atom('?') for r in REGS}
         self.slots, self.fpu, self.flags, self.ah = slots_ or {}, list(fpu), flags, None
+        self.made = {}      # {register: the line that loaded it}
 
     def copy(self):
         s = State(dict(self.regs), dict(self.slots), self.fpu, self.flags)
-        s.ah = self.ah
+        s.ah, s.made = self.ah, dict(self.made)
         return s
 
     def key(self):
@@ -198,6 +277,9 @@ class Reader:
         self.index = {x[0]: i for i, x in enumerate(self.lines)}
         self.static = static
         self.only = {k: collections.Counter() for k in ('constant', 'field', 'call', 'returns')}
+        self.numbers, self._counted, self._at = collections.defaultdict(list), set(), 0    # {(use, constant): places}
+        self.state = () if not any(t.startswith('mov dword ptr fs:') for _, _, t in lines[:12]) else \
+            ('loc-4', 'ebp - 4') if any(t == 'mov ebp, esp' for _, _, t in lines[:2]) else ('loc-4',)
         self._blocks()
         self._follow()
         self.jumps = self._jumps()
@@ -265,6 +347,44 @@ class Reader:
             self.effects.setdefault(s, [])
         for s in self.entry:    # once more, for what stands in the block, now that all is settled
             self._run(s, self.entry[s].copy(), self.only)
+        self._chosen()
+
+    # --- constants
+    def _use(self, kind, v):
+        """A value is used: a constant counts, and of a choice without a jump both."""
+        if not v[0]:
+            self.numbers[kind, v[1]].append(self._at)
+        elif (two := choice(v)) and v not in self._counted:
+            self._counted.add(v)
+            for n in two:
+                self.numbers['chosen', n].append(self._at)
+
+    def _asked(self, q):
+        # two things that are equal are mostly two addresses: what stands between them is a place in an object
+        if q and q[0].kind in ('eq', 'le') and q[0].form and (q[0].kind == 'le' or len(q[0].form) == 1) \
+                and not any(choice(((t,), 0)) or t[0] == 'this' or t[0][0] == '&' for t in q[0].form):
+            self.numbers['compared', q[0].limit].append(self._at)
+
+    def _chosen(self):
+        """Constants that a register brings to a place where another way brings something else, if it is used there."""
+        live, before = {s: set() for s in self.blocks}, None
+        rw = {s: [reads_writes(t) for _, _, t in self.lines[s:e]] for s, e in self.blocks.items()}
+        while before != live:
+            before = {s: set(v) for s, v in live.items()}
+            for s in reversed(list(self.blocks)):
+                now = set().union(*(live[n] for n, _ in self._next(s)))
+                for read, written in reversed(rw[s]):
+                    now = now - written | read
+                live[s] = now
+        seen = set()
+        for s, st in self.exit.items():
+            for n, _ in self._next(s):
+                for r in live[n]:
+                    v = st.regs[r]
+                    if self.entry[n].regs[r] == ANY and v != ANY and (r, v, st.made.get(r)) not in seen:
+                        seen.add((r, v, st.made.get(r)))
+                        self._at = self.lines[st.made.get(r, 0)][0]
+                        self._use('chosen', v)
 
     # --- values
     def _address(self, st, text):
@@ -345,7 +465,7 @@ class Reader:
     def _run(self, s, st, count=None):
         out = []
         for i in range(s, self.blocks[s]):
-            _, _, text = self.lines[i]
+            self._at, _, text = self.lines[i]
             op, _, rest = text.partition(' ')
             args = re.split(r',\s*(?![^{]*\})', rest) if rest else []
             if op.startswith('f') and op != 'fs':
@@ -355,12 +475,15 @@ class Reader:
                 v = self._value(st, args[1], count)
                 if args[0] in WIDE:
                     r = WIDE[args[0]]
-                    st.regs[r] = v
+                    st.regs[r], st.made[r] = v, i
                     if args[0] == 'al' or args[0] == 'ah':
                         st.ah = None
                 elif '[' in args[0] and 'fs:' not in args[0]:
                     a = self._place(st, args[0])
                     slot = self._slot(a)
+                    if count is not None and slot not in self.state and not any(f'[{x}]' in args[0] for x in self.state) \
+                            and not (self.lost and '[esp' in args[0]):
+                        self._use('stored', small(v, args[0]))
                     if slot:
                         st.slots[slot] = v
                     elif not any(t.startswith('&') for t, _ in a[0]):
@@ -370,6 +493,7 @@ class Reader:
                 st.regs[WIDE[args[0]]] = self._place(st, args[1])
             elif op in ('xor', 'sub', 'sbb') and args[0] == args[1]:
                 old = st.flags
+                st.made[WIDE[args[0]]] = i
                 st.regs[WIDE[args[0]]] = const(0) if op != 'sbb' else atom(f'mask({self._said(ask(old, "ult"))})')
                 st.flags = ('cmp', const(0), const(0)) if op != 'sbb' else None
             elif op in ('add', 'sub', 'inc', 'dec', 'neg', 'imul', 'shl', 'and', 'or', 'xor', 'sar', 'shr', 'not', 'sbb', 'adc'):
@@ -377,19 +501,34 @@ class Reader:
                     continue
                 a = self._value(st, args[0], count)
                 b = self._value(st, args[-1], count) if len(args) > 1 else const(1)
-                small = lambda v: not v[0]
+                known = lambda v: not v[0]
+                if count is not None:
+                    if op in ('add', 'sub', 'inc', 'dec') and known(b) and counts(a):
+                        self.numbers['added', const(b[1] if op in ('add', 'inc') else -b[1])[1]].append(self._at)
+                    elif op == 'or' and b == const(-1):
+                        if '[' in args[0]:
+                            self._use('stored', b)
+                    elif op in ('and', 'or', 'xor') and known(b) and not known(a) and choice(a) != (0, -1):
+                        self.numbers['bits', const(b[1] | narrow(args[0]))[1] if op == 'and' else b[1]].append(self._at)
+                    elif op == 'imul' and known(b) and abs(b[1]) > 0xffff:
+                        self.numbers['factor', b[1]].append(self._at)
                 if op in ('add', 'inc'):
                     r = plus(a, b)
                 elif op in ('sub', 'dec'):
                     r = plus(a, b, -1)
                 elif op == 'neg':
                     r = times(a, -1)
-                elif op == 'shl' and small(b):
+                elif op == 'shl' and known(b):
                     r = times(a, 1 << (b[1] & 31))
-                elif op == 'imul' and small(b):
+                elif op == 'imul' and known(b):
                     r = times(self._value(st, args[1]) if len(args) == 3 else a, b[1])
                 elif op == 'or' and b == const(-1):
                     r = b
+                    if args[0] in WIDE:
+                        st.made[WIDE[args[0]]] = i
+                elif op == 'and' and known(b) and choice(a) == (0, -1):
+                    # all bits or none; of a register only the lowest byte or two are changed
+                    r = times(a, -const(b[1] | narrow(args[0]))[1])
                 elif op == 'and' and b == const(0):
                     r = b
                 else:
@@ -419,6 +558,8 @@ class Reader:
                     st.flags = ('cmp', atom(f'({show(a)} and {show(b)})'), const(0))
             elif op.startswith('set'):
                 q = ask(st.flags, JCC.get('j' + op[3:]))
+                if count is not None:
+                    self._asked(q)
                 v = atom(f'is({self._said(q)})')
                 if args[0] in WIDE:
                     st.regs[WIDE[args[0]]] = v
@@ -434,11 +575,14 @@ class Reader:
                     count['call'][n] += 1
                 st.regs.update(eax=atom(n.split('@@')[0] + '()'), ecx=ANY, edx=ANY)
                 st.fpu, st.flags = [], None
+                st.made['eax'] = i
                 for k in self.taken:
                     st.slots.pop(k, None)
             elif op == 'push' or op == 'pop':
                 if op == 'push' and count is not None and re.fullmatch(r'-?\s?(0x[0-9a-f]+|\d+)', rest):
                     count['constant'][const(int(rest.replace(' ', ''), 0))[1]] += 1
+                if op == 'push' and count is not None and i > 2 and '[' not in rest:
+                    self._use('pushed', self._value(st, rest))
                 if op == 'pop' and rest in WIDE:
                     st.regs[WIDE[rest]] = atom('saved ' + rest) if rest in slots.SAVED else ANY
             elif op == 'cdq':
@@ -449,12 +593,16 @@ class Reader:
             elif op == 'ret':
                 v = show(st.regs['eax'])
                 out.append('ret')
+                if count is not None:
+                    self._use('chosen', st.regs['eax'])
                 if re.fullmatch(r'-?(0x)?[0-9a-f]+', v):
                     out.append('returns ' + v)
                     if count is not None:
                         count['returns'][v] += 1
             elif op.startswith('rep') or op in ('movsd', 'movsb', 'movsw', 'stosd', 'stosb', 'stosw'):
                 out.append(op)
+                if count is not None and op.startswith('rep'):
+                    self._use('pushed', st.regs['ecx'])
                 st.regs.update(ecx=ANY, esi=ANY, edi=ANY)
             elif op == 'xchg':
                 a, b = (WIDE.get(x) for x in args)
@@ -648,6 +796,8 @@ class Reader:
             if t[0] != 'j' or t.startswith('jmp'):
                 continue
             q = ask(self.exit[s].flags, JCC.get(t.split()[0]))
+            self._at = at
+            self._asked(q)
             n = dict((how, b) for b, how in self._next(s))
             taken, not_ = (self._way(n[h]) if h in n else () for h in ('jump', 'fall'))
             if q is None:
@@ -878,6 +1028,26 @@ def other_arguments(ours, theirs):
                 yield x, y
 
 
+SAME_WAY = {'pushed': 0, 'stored': 0, 'chosen': 0}
+
+
+def number_notes(l, r):
+    """[lines to look at]: constants that one side uses more often"""
+    values = collections.defaultdict(lambda: ({}, {}))
+    for side, z in enumerate((l, r)):
+        for (kind, n), c in list(z.numbers.items()):
+            values[SAME_WAY.get(kind, kind), n][side][kind] = c
+    notes = []
+    for (_, n), (a, b) in sorted(values.items(), key=lambda x: (str(x[0][0]), x[0][1])):
+        count = [sum(map(len, z.values())) for z in (a, b)]
+        if count[0] != count[1]:
+            text = [', '.join(f'{k} {len(c)}' for k, c in sorted(z.items())) or 'not there' for z in (a, b)]
+            if max(count) < 7:      # few enough to look at each
+                text = [s + (f' (at {" ".join(f"{x:x}" for c in z.values() for x in sorted(c))})' if z else '') for s, z in zip(text, (a, b))]
+            notes.append(f'NUMBER    {n:#x}: ours {text[0]}; original {text[1]}')
+    return notes
+
+
 def compare(o, ours, theirs):
     """(verdict, [lines to look at], questions paired, questions, what was not compared)"""
     l, r = Reader(o, ours), Reader(o, theirs)
@@ -905,6 +1075,7 @@ def compare(o, ours, theirs):
     for x, y in other_arguments(ours, theirs):
         for who, z in (('ours', x), ('original', y)):
             notes.append(f'ARGUMENT  {who:8} {z[2]:x} {z[0]} ({", ".join(z[1])})')
+    notes += number_notes(l, r)
     notes += switch_notes(l, r)
     if l.lost or r.lost:
         limits.append('places on the stack not told apart')
@@ -953,6 +1124,7 @@ def one_file(job):
 
 def mark(notes):
     """What stands in config/parked.csv when the findings have been read: it changes with the findings, not with places in the code."""
+    notes = [re.sub(r' \(at [0-9a-f ]+\)', '', n) for n in notes]
     text = '\n'.join(re.sub(r'^(\S+(?: SIDE)? +(?:ours|original)) +[0-9a-f]+ ', r'\1 ', n) for n in notes)
     return 'jumps read ' + hashlib.sha1(text.encode()).hexdigest()[:6]
 

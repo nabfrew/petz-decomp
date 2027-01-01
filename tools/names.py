@@ -1,8 +1,7 @@
-"""The five functions that hang on what their headers hold (CONTRIBUTING.md, config/names.csv).
+"""The functions that hang on what their headers hold (CONTRIBUTING.md, config/names.csv).
 
-Four of them match or not by how many names their file has seen, the fifth, BehaviorChromosome(), by how many inline
-functions with a body stand in its headers. The exe shows neither. The maintainer has allowed that one of them does not
-match for a time, if it is shown that nothing else is wrong: with some number of further ones of its own kind it
+Some of them match or not by how many names their file has seen, the others by how many inline functions with a body
+stand in its headers. The exe shows neither. It is allowed that one of them does not match for a time, if it is shown that nothing else is wrong: with some number of further ones of its own kind it
 has to match in full (bytes, relocations, checksum).
     names              0 to 63 empty declarations behind the last #include
     inline functions   0 to 31 inline functions with an empty body before the first #include; they stand there
@@ -10,9 +9,9 @@ has to match in full (bytes, relocations, checksum).
 Each function is tried with its own kind only. The further ones stand only in the copy that the compiler gets,
 never in src/ or include/.
 
-    python tools/names.py      for each of the five: with which numbers it matches
+    python tools/names.py      for each of them: with which numbers it matches
 
-tools/progress.py asks here for each of the five that does not match. It is not counted as matched, nor its
+tools/progress.py asks here for each of them that does not match. It is not counted as matched, nor its
 object as complete; it is only not called lost. The result of the trial is kept in build/kept/ under the hash of all
 that goes in: the source with its headers, flags and compiler, all of tools/, the exe.
 """
@@ -30,12 +29,15 @@ from pecoff import ROOT
 
 NAMES, INLINE = 'names', 'inline functions'
 KINDS = {NAMES: ('further', range(64)), INLINE: ('front', range(32))}  # {kind: (argument of compile.build, numbers tried)}
-ALLOWED = {  # by the maintainer, these and no other, each with its own kind and no other
+ALLOWED = {  # by the maintainer or the maintainer (CONTRIBUTING.md), these and no other, each with its own kind and no other
     '?PlayCachedSound@CDxSound@@QAE?BVDxSHandle@@PBDABVCDxSoundFX@@PBX@Z': (2, NAMES),
     '?start_pass_main@@YAXPAUjpeg_decompress_struct@@W4J_BUF_MODE@@@Z': (17, NAMES),
     '?start_pass_1_quant@@YAXPAUjpeg_decompress_struct@@E@Z': (31, NAMES),
     '?StreamOut@XFurInfo@@QBEXAAVostream@@@Z': (46, NAMES),
     '??0BehaviorChromosome@@QAE@XZ': (130, INLINE),
+    '??0LooksChromosome@@QAE@XZ': (130, INLINE),
+    '?Filter@GoalRunAwayFromSprite@@UAEHAAVCharacterSprite@@W4GoalSearchContext@@W4EventName@@AAHAAV?$XTSmartPtr@PAVAlpoSprite@@@@4333@Z':
+        (99, INLINE),
 }
 LAST = ROOT / 'build' / 'names.json'  # the number that held last: only where the search begins
 
@@ -56,7 +58,7 @@ def table(path=ROOT / 'config' / 'names.csv'):
     for r in rows:
         name = r['function']
         if ALLOWED.get(name) != (int(r['obj']), r['hangs_on']) or name in out or not (r['reason'] or '').strip():
-            raise SystemExit(f'config/names.csv: not one of the five functions that are allowed: {r}')
+            raise SystemExit(f'config/names.csv: not one of the functions that are allowed: {r}')
         out[name] = ALLOWED[name]
     return out
 

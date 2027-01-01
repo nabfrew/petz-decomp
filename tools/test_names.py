@@ -1,4 +1,4 @@
-"""The five functions that hang on the names or inline functions of their headers: what is excused, and that nothing else is.
+"""The functions that hang on the names or inline functions of their headers: what is excused, and that nothing else is.
 
     python tools/run_tests.py          these and all other checks, side by side
 """
@@ -18,6 +18,7 @@ AT_ONCE = 3
 HINT = ROOT / 'build' / 'names_test.json'
 QUANT, MAIN = 'Engine/x_jquant1.cpp', 'Engine/x_jdmainct.cpp'
 GENOME, BEHAVIOR, LOOKS = 'Petz/Genome.cpp', '??0BehaviorChromosome@@QAE@XZ', '??0LooksChromosome@@QAE@XZ'
+FILTER = '?Filter@GoalRunAwayFromSprite@@UAEHAAVCharacterSprite@@W4GoalSearchContext@@W4EventName@@AAHAAV?$XTSmartPtr@PAVAlpoSprite@@@@4333@Z'
 PASS = '?start_pass_1_quant@@YAXPAUjpeg_decompress_struct@@E@Z'
 PASS_MAIN = '?start_pass_main@@YAXPAUjpeg_decompress_struct@@W4J_BUF_MODE@@@Z'
 BEFORE = 'METHODDEF(void)\nstart_pass_1_quant (j_decompress_ptr cinfo, boolean is_pre_scan)'
@@ -30,13 +31,15 @@ class Table(Case):
         p.write_text('function,obj,hangs_on,reason\n' + ''.join(r + '\n' for r in rows), 'utf-8')
         return p
 
-    def test_exactly_the_five(self):
+    def test_exactly_these(self):
         self.assertEqual(names.table(), {
             '?PlayCachedSound@CDxSound@@QAE?BVDxSHandle@@PBDABVCDxSoundFX@@PBX@Z': (2, 'names'),
             '?start_pass_main@@YAXPAUjpeg_decompress_struct@@W4J_BUF_MODE@@@Z': (17, 'names'),
             '?start_pass_1_quant@@YAXPAUjpeg_decompress_struct@@E@Z': (31, 'names'),
             '?StreamOut@XFurInfo@@QBEXAAVostream@@@Z': (46, 'names'),
-            BEHAVIOR: (130, 'inline functions')})
+            BEHAVIOR: (130, 'inline functions'),
+            LOOKS: (130, 'inline functions'),
+            FILTER: (99, 'inline functions')})
         self.assertEqual(names.table(), names.ALLOWED)
         self.assertEqual(names.KINDS, {'names': ('further', range(64)), 'inline functions': ('front', range(32))})
 
@@ -44,13 +47,14 @@ class Table(Case):
         good = f'{PASS},31,names,why'
         self.assertEqual(names.table(self.rows(good)), {PASS: (31, 'names')})
         for wrong in ('?QuickCheckValid@CWave@@AAE_NXZ,4,names,why', f'{PASS},30,names,why', good, f'{PASS},31,names,',
-                      f'{PASS},31,inline functions,why', f'{BEHAVIOR},130,names,why', f'{LOOKS},130,inline functions,why'):
+                      f'{PASS},31,inline functions,why', f'{BEHAVIOR},130,names,why', f'{LOOKS},130,names,why', f'{LOOKS},99,inline functions,why',
+                      '??0Chromosome@@QAE@XZ,130,inline functions,why', FILTER.replace('RunAwayFrom', 'Sniff') + ',99,inline functions,why'):
             with self.assertRaises(SystemExit):
                 names.table(self.rows(good, wrong))
 
 
 class NamesCase(Case):
-    """x_jquant1.cpp, object 31, whole and matched, with true further names in it so that one of the five does not match."""
+    """x_jquant1.cpp, object 31, whole and matched, with true further names in it so that one of the functions does not match."""
 
     @classmethod
     def setUpClass(cls):
@@ -204,9 +208,8 @@ class InlineFunctions(NamesCase):
         self.fail(f'not both found: {out}')
 
     def test_excused_by_its_own_kind_only(self):
-        # Rows of its own: the twin has one in config/parked.csv, which is stale where the twin matches. The function
-        # that turns may have one all the same.
-        p = mock.patch.object(progress, 'parked', lambda: [{'function': name, 'state': 'works'} for name in names.table() if BEHAVIOR in name])
+        # Rows of its own, for the two in this file: a function that turns may have one while it matches.
+        p = mock.patch.object(progress, 'parked', lambda: [{'function': name, 'state': 'works'} for name in (BEHAVIOR, LOOKS)])
         p.start()
         self.addCleanup(p.stop)
         n = self.states()
@@ -214,12 +217,12 @@ class InlineFunctions(NamesCase):
         self.header(n[True, False])
         code, out = self.main(progress, '--save', saved)
         self.assertEqual(code, 0, out)
-        self.assertIn('hang on the number of inline functions: 0 of 1 do not match now', out)
+        self.assertIn('hang on the number of inline functions: 1 of 3 do not match now', out)
 
-        self.header(n[False, True])  # off now: excused, listed, not counted
+        self.header(n[False, True])  # off now, and the twin on: excused, listed, not counted
         code, out = self.main(progress, '--against', saved)
         self.assertEqual(code, 0, out)
-        self.assertIn('hang on the number of inline functions: 1 of 1 do not match now', out)
+        self.assertIn('hang on the number of inline functions: 1 of 3 do not match now', out)
         self.assertIn(': 0 lost, 0 objects no longer complete', out)
         self.assertRegex(out, r'not lost, but not matched now, hangs on the number of inline functions: \S+ \?\?0BehaviorChromosome@@QAE@XZ')
         with mock.patch.object(names, 'matches', side_effect=AssertionError('tried again')):  # the result is kept
@@ -229,11 +232,18 @@ class InlineFunctions(NamesCase):
         self.assertNotIn(BEHAVIOR, have)
         self.assertIn(LOOKS, have)
 
-        self.header(n[True, False])  # the twin is a loss like any other
+        self.header(n[True, False])  # the twin the same way, with a number of its own
+        code, out = self.main(progress, '--against', twin)
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, r'not lost, but not matched now, hangs on the number of inline functions: \S+ \?\?0LooksChromosome@@QAE@XZ')
+        self.assertIn(': 0 lost', out)
+
+        self.put(GENOME, ('LooksChromosome() : Chromosome(eTrait_Count)', 'LooksChromosome() : Chromosome(eTrait_Count + 1)'))  # a mistake in the twin: a loss
         code, out = self.main(progress, '--against', twin)
         self.assertEqual(code, 1)
         self.assertRegex(out, r'  LOST \S+ \?\?0LooksChromosome@@QAE@XZ')
-        self.assertIn(': 1 lost', out)
+        self.assertRegex(out, r'  LOST \S+ \?\?0Genome@@QAE@XZ')  # it has the twin in place
+        self.assertIn(': 2 lost', out)
 
         self.put(GENOME, ('c_BehaviorAlleles = 22;', 'c_BehaviorAlleles = 23;'))  # another body: no number helps
         code, out = self.main(progress, '--against', saved)

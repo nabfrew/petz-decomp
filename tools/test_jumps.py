@@ -138,6 +138,64 @@ class Jumps(unittest.TestCase):
         self.assertEqual(words(r), {'SWITCH'})
         self.assertTrue(any('case 19 ' in x for x in r[1]) and any('case 20 ' in x for x in r[1]), r[1])
 
+    def numbers(self, *texts):
+        """{constant: how often used}, whatever for among pushed, stored and chosen"""
+        out = {}
+        for (kind, n), places in jumps.Reader(self.o, listing(*texts)).numbers.items():
+            k = n if kind in jumps.SAME_WAY else (kind, n)
+            out[k] = out.get(k, 0) + len(places)
+        return out
+
+    def test_size_of_the_register(self):
+        # GoalGreetUser::Execute chose 0x28e where the original has 0x18e, in a row marked `works`
+        a = ['cmp dword ptr [ecx + 4], 1', 'sbb edx, edx', 'and edx, 0x36', 'add edx, 0x258', 'push edx', 'call {?A@@YAXH@Z}', 'ret']
+        b = a[:2] + ['and dl, 0x36'] + a[3:]
+        self.assertEqual({k for k in self.numbers(*a) if not isinstance(k, tuple)}, {0x258, 0x28e})
+        self.assertEqual({k for k in self.numbers(*b) if not isinstance(k, tuple)}, {0x258, 0x18e})
+        r = self.compare(a, b)
+        self.assertEqual((r[0], words(r)), ('look', {'NUMBER'}))
+        self.assertEqual([n.split()[1] for n in r[1]], ['0x18e:', '0x28e:'])
+
+    def test_constant_in_a_register(self):
+        # GoalWatchObject::Filter: 2 for 0, held in a register while the order differs
+        a = ['nop', 'mov ebx, 2', 'push 5', 'push ebx', 'call {?A@@YAXHH@Z}', 'mov dword ptr [esi + 8], ebx', 'ret']
+        b = ['xor edi, edi', 'mov dword ptr [esi + 8], edi', 'push 5', 'push edi', 'call {?A@@YAXHH@Z}', 'ret']
+        self.assertIn('NUMBER', words(self.compare(a, b)))
+        b[0] = 'mov edi, 2'
+        self.assertEqual(jumps.number_notes(*(jumps.Reader(self.o, listing(*x)) for x in (a, b))), [])
+
+    def test_the_mistake_in_ReactToYesNo(self):
+        # `m_139 = true` for false, in a row marked `works` until 2027-01-01
+        theirs = self.lines('?Execute@GoalReactToYesNo@@')
+        line = 'mov byte ptr [esi + 0x139], bl'     # 0 is in bl
+        self.assertEqual([x[2] for x in theirs].count(line), 1)
+        ours = [(*x[:2], line.replace('bl', '1')) if x[2] == line else x for x in theirs]
+        r = jumps.compare(self.o, ours, theirs)
+        self.assertEqual((words(r), [n.split()[1] for n in r[1]]), ({'NUMBER'}, ['0x0:', '0x1:']))
+
+    def test_forms_of_one_choice(self):
+        end = ['push eax', 'call {?A@@YAXH@Z}', 'ret']
+        ways = ['cmp dword ptr [ecx + 4], 3', 'jl @4', 'mov eax, 0x46', 'jmp @5', 'xor eax, eax'] + end
+        mask = ['cmp dword ptr [ecx + 4], 3', 'sbb eax, eax', 'and eax, 0xffffffba', 'add eax, 0x46'] + end
+        sete = ['xor eax, eax', 'cmp dword ptr [ecx + 4], 3', 'sete al', 'dec eax', 'and eax, 0x46'] + end
+        pushed = ['nop', 'nop', 'cmp dword ptr [ecx + 4], 3', 'jl @7', 'push 0x46', 'call {?A@@YAXH@Z}', 'ret', 'push 0', 'call {?A@@YAXH@Z}', 'ret']
+        only = lambda x: {k: n for k, n in self.numbers(*x).items() if not isinstance(k, tuple)}
+        for form in ways, mask, sete, pushed:
+            self.assertEqual(only(form), {0x46: 1, 0: 1}, form)
+
+    def test_what_does_not_count(self):
+        a = ['cmp dword ptr [ecx + 4], 3', 'jl @4', 'mov eax, 1', 'ret', 'mov eax, 2', 'ret']
+        self.assertEqual(self.numbers(*a), self.numbers('cmp dword ptr [ecx + 4], 2', 'jle @4', *a[2:]))
+        # the address of a field and room on the stack
+        self.assertEqual(self.numbers('sub esp, 0x10', 'add ecx, 0x44', 'push ecx', 'call {?A@@YAXH@Z}', 'add esp, 0x14', 'ret'), {})
+        # or -1 is a stored -1
+        self.assertEqual(self.numbers('or dword ptr [ecx + 4], 0xffffffff', 'ret'), self.numbers('mov dword ptr [ecx + 4], 0xffffffff', 'ret'))
+
+    def test_mark_without_places(self):
+        a = ['NUMBER    0x3: ours stored 1 (at 156); original not there']
+        self.assertEqual(jumps.mark(a), jumps.mark([a[0].replace('156', '20 3f')]))
+        self.assertNotEqual(jumps.mark(a), jumps.mark([a[0].replace('0x3', '0x4')]))
+
     def test_nothing_to_pair(self):
         a = ['cmp dword ptr [ecx + 4], 3', 'je @3', 'ret', 'call {?A@@YAXXZ}', 'ret']
         b = ['cmp dword ptr [ecx + 0x1234], 0x77', 'jl @3', 'call {?Something@Else@@YAXXZ}', 'call {?B@Other@@QAEXXZ}', 'mov eax, 9', 'ret']

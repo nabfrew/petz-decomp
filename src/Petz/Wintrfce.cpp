@@ -4735,7 +4735,7 @@ void PreparePopupMenuOnStage(HMENU menu, unsigned int id)
 	int shown = count;
 	int m;
 	for (m = 0; m < count; m++)
-		if (!mice[m]->m_isCockroach)
+		if (mice[m]->m_isCockroach)
 			shown--;
 	if (shown > 0) {
 		strcpy(text, shown == 1 ? "Mouse" : "Both Mice");
@@ -4745,7 +4745,7 @@ void PreparePopupMenuOnStage(HMENU menu, unsigned int id)
 		if (!SetMenuItemBitmaps(menu, id + place, MF_BYCOMMAND, PetzIcons::s_Self.m_8, PetzIcons::s_Self.m_8)) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
 	}
 	for (m = 0; m < count; m++)
-		if (mice[m]->m_isCockroach)
+		if (!mice[m]->m_isCockroach)
 			s_RestorePetUniqueID[i++] = mice[m]->m_loadInfo.m_id;
 	s_NumPetsPossible = i;
 }
