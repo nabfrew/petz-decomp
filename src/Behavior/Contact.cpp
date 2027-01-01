@@ -12,14 +12,6 @@
 // The other one is known to be a pet here. How the authors wrote this is not known.
 #define Pet(P) ((PetSprite *)(AlpoSprite *)(P))
 
-// guessed name
-static inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
-{
-	int x = a.x - b.x;
-	int y = a.y - b.y;
-	return _fround(sqrt((double)(y * y + x * x)));
-}
-
 StateMounter::StateMounter() : State(69, 'DEF ')
 {
 }

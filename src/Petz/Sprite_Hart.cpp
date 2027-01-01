@@ -192,7 +192,6 @@ short Sprite_Hart::GetButtIndex(int button)
 
 // Three functions in place, names guessed. Center and ShiftY have sisters in Sprite_Adpt.cpp; the small call more
 // inside Center, and one behind the second Center, are shown by what Draw calls, and its number of source lines agrees.
-static inline void Center(XTRect<int, long> &rect, const XTRect<int, long> &in) { rect.Move(in.GetCenter() - rect.GetCenter()); }
 static inline void SetRight(XTRect<int, long> &rect, int right) { rect.right = right; }
 static inline void ShiftY(XTRect<int, long> &rect, int y)
 {

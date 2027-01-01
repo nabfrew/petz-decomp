@@ -470,7 +470,6 @@ short Sprite_Adpt::GetIconIndex(int icon)
 
 // Both guessed; that functions in place stand here is supported by the calls of - and += that Draw keeps, and by its
 // number of source lines, which agrees with them.
-static inline void Center(XTRect<int, long> &rect, const XTRect<int, long> &in) { rect += in.GetCenter() - rect.GetCenter(); }
 static inline void ShiftX(XTRect<int, long> &rect, int x)
 {
 	rect.left += x;

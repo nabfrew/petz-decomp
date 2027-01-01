@@ -19,6 +19,9 @@ HINT = ROOT / 'build' / 'names_test.json'
 QUANT, MAIN = 'Engine/x_jquant1.cpp', 'Engine/x_jdmainct.cpp'
 GENOME, BEHAVIOR, LOOKS = 'Petz/Genome.cpp', '??0BehaviorChromosome@@QAE@XZ', '??0LooksChromosome@@QAE@XZ'
 FILTER = '?Filter@GoalRunAwayFromSprite@@UAEHAAVCharacterSprite@@W4GoalSearchContext@@W4EventName@@AAHAAV?$XTSmartPtr@PAVAlpoSprite@@@@4333@Z'
+GIFT = FILTER.replace('RunAwayFromSprite', 'GiveGiftSolo')
+TUG = '?Execute@StateUserTugToyTugging@@UAEXAAVCharacterSprite@@_N1@Z'
+TUGGING = 'Behavior/Tugging.cpp'
 PASS = '?start_pass_1_quant@@YAXPAUjpeg_decompress_struct@@E@Z'
 PASS_MAIN = '?start_pass_main@@YAXPAUjpeg_decompress_struct@@W4J_BUF_MODE@@@Z'
 BEFORE = 'METHODDEF(void)\nstart_pass_1_quant (j_decompress_ptr cinfo, boolean is_pre_scan)'
@@ -39,7 +42,9 @@ class Table(Case):
             '?StreamOut@XFurInfo@@QBEXAAVostream@@@Z': (46, 'names'),
             BEHAVIOR: (130, 'inline functions'),
             LOOKS: (130, 'inline functions'),
-            FILTER: (99, 'inline functions')})
+            FILTER: (99, 'inline functions'),
+            GIFT: (99, 'inline functions'),
+            TUG: (113, 'inline functions')})
         self.assertEqual(names.table(), names.ALLOWED)
         self.assertEqual(names.KINDS, {'names': ('further', range(64)), 'inline functions': ('front', range(32))})
 
@@ -48,7 +53,9 @@ class Table(Case):
         self.assertEqual(names.table(self.rows(good)), {PASS: (31, 'names')})
         for wrong in ('?QuickCheckValid@CWave@@AAE_NXZ,4,names,why', f'{PASS},30,names,why', good, f'{PASS},31,names,',
                       f'{PASS},31,inline functions,why', f'{BEHAVIOR},130,names,why', f'{LOOKS},130,names,why', f'{LOOKS},99,inline functions,why',
-                      '??0Chromosome@@QAE@XZ,130,inline functions,why', FILTER.replace('RunAwayFrom', 'Sniff') + ',99,inline functions,why'):
+                      '??0Chromosome@@QAE@XZ,130,inline functions,why', FILTER.replace('RunAwayFrom', 'Sniff') + ',99,inline functions,why',
+                      f'{GIFT},99,names,why', f'{GIFT},113,inline functions,why', f'{TUG},113,names,why', f'{TUG},99,inline functions,why',
+                      TUG.replace('Tugging', 'Winning') + ',113,inline functions,why'):
             with self.assertRaises(SystemExit):
                 names.table(self.rows(good, wrong))
 
@@ -217,7 +224,7 @@ class InlineCase(NamesCase):
         self.header(n[behaviour, not behaviour])
         code, out = self.main(progress, '--save', file)
         self.assertEqual(code, 0, out)
-        self.assertIn('hang on the number of inline functions: 1 of 3 do not match now', out)
+        self.assertIn('hang on the number of inline functions: 1 of 5 do not match now', out)
         return n, file
 
 
@@ -228,7 +235,7 @@ class InlineFunctions(InlineCase):
         self.header(n[False, True])  # off now, and the twin on: excused, listed, not counted
         code, out = self.main(progress, '--against', saved)
         self.assertEqual(code, 0, out)
-        self.assertIn('hang on the number of inline functions: 1 of 3 do not match now', out)
+        self.assertIn('hang on the number of inline functions: 1 of 5 do not match now', out)
         self.assertIn(': 0 lost, 0 objects no longer complete', out)
         self.assertRegex(out, r'not lost, but not matched now, hangs on the number of inline functions: \S+ \?\?0BehaviorChromosome@@QAE@XZ')
         with mock.patch.object(names, 'matches', side_effect=AssertionError('tried again')):  # the result is kept
@@ -275,6 +282,14 @@ class InlineBodyWrong(InlineCase):
         self.assertEqual(code, 1)
         self.assertRegex(out, r'MATCHES WITH NO NUMBER OF INLINE FUNCTIONS: \?\?0BehaviorChromosome')
         self.assertRegex(out, r'  LOST \S+ \?\?0BehaviorChromosome@@QAE@XZ')
+
+
+class InlineStateWrong(NamesCase):
+    def test_a_mistake_in_a_state_is_caught(self):
+        """StateUserTugToyTugging::Execute holds with some number, and with a wrong constant in it with none."""
+        self.assertIsNotNone(names.holds(self.o, self.put(TUGGING), 113, TUG, workers=AT_ONCE))
+        wrong = self.put(TUGGING, ('pet.PushDogLayeredAction(0x2d3, 1, 2);', 'pet.PushDogLayeredAction(0x2d4, 1, 2);'))
+        self.assertIsNone(names.holds(self.o, wrong, 113, TUG, workers=AT_ONCE))
 
 
 if __name__ == '__main__':

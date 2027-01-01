@@ -187,8 +187,8 @@ template <class T, class S> struct XTRect {
 
 // Guessed that these are functions of their own and not members: with members XDrawPort::XDrawHackSpecular does not
 // match. That they stand in this header is supported by object 18, which comes out in the order of the exe only with
-// so many units of inline code before the constants as these, the last two functions of XTimestamp.h and 6 or 7 units
-// more make together (docs/common_header.md: Distance and Center, which many files have of their own, would be those). Names guessed.
+// so many units of inline code before the constants as these, Distance, Center and the last two functions of
+// XTimestamp.h make together (docs/common_header.md). Names guessed.
 inline int Width(const XTRect<int, long> &r) { return r.right - r.left; }
 inline int Height(const XTRect<int, long> &r) { return r.bottom - r.top; }
 
@@ -240,5 +240,17 @@ template <class T> inline long _fround(T x)
 	}
 	return 0;
 }
+
+// How far two points are from each other. Name guessed. Thirteen files use it; object 18 supports the place.
+inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
+{
+	int x = a.x - b.x;
+	int y = a.y - b.y;
+	double distance = sqrt((double)(y * y + x * x));
+	return _fround(distance);
+}
+
+// One rectangle into the middle of another. Name guessed. Three files use it; object 18 supports the place.
+inline void Center(XTRect<int, long> &rect, const XTRect<int, long> &in) { rect.Move(in.GetCenter() - rect.GetCenter()); }
 
 #endif

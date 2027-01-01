@@ -28,15 +28,6 @@ enum MouseInterestLevel { eMouseGoesTo = 1, eMouseGoesAway = 2 };
 
 AlpoSprite *GetSpriteHoldingThis(AlpoSprite *sprite);
 
-// guessed name
-static inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
-{
-	int x = a.x - b.x;
-	int y = a.y - b.y;
-	double distance = sqrt((double)(y * y + x * x));
-	return _fround(distance);
-}
-
 void MouseSprite::DoGSInMouseHole(bool isNew, bool isLeaving)
 {
 	if (isNew) {

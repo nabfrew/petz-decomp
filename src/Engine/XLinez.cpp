@@ -1493,7 +1493,6 @@ CircleRenderBlock *PaintBallInfo::Update(int size, XTVector3<long, long> &offset
 }
 
 inline double GetLength(int x, int y) { return sqrt((double)(x * x + y * y)); }
-inline void Center(XTRect<int, long> &rect, const XTRect<int, long> &in) { rect += in.GetCenter() - rect.GetCenter(); }
 
 bool PaintBallInfo::CalcBounds(const XTVector3<long, long> &offset, const XTRect<int, long> &rect)
 {

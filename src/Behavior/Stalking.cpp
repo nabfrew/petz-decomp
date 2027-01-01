@@ -17,14 +17,6 @@
 
 static const float cSnagCursorGain = 0.8f;
 
-// guessed name
-static inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
-{
-	int x = a.x - b.x;
-	int y = a.y - b.y;
-	return _fround(sqrt((double)(y * y + x * x)));
-}
-
 // guessed name: 0 where they stand on each other
 static inline int GetAngle(PetSprite &pet, XTPoint<int> &from, XTPoint<int> &to)
 {

@@ -48,14 +48,6 @@ inline Sprite_Door *GetDoor()
 // guessed: asked for before the ball that it is compared with
 static inline int GetTargetBall(const PetSprite &pet) { return pet.m_3310; }
 // guessed names, as in Plans.cpp
-static inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
-{
-	int x = a.x - b.x;
-	int y = a.y - b.y;
-	double d = sqrt((double)(y * y + x * x));
-	return _fround(d);
-}
-
 AlpoSprite *GetAlpoBySessionID(short id);
 
 // guessed: whom a young pet belongs to, asked for before the list of the pets

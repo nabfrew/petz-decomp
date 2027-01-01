@@ -17,14 +17,6 @@ static const double c_Alpo_MinThrowSpeed = 30;
 
 #define TOY_DIR "\\Art\\Sprites\\Toyz\\"
 
-// guessed: how far two points are from each other
-inline int Distance(const XTPoint<int> &from, const XTPoint<int> &to)
-{
-	int x = to.x - from.x;
-	int y = to.y - from.y;
-	return _fround(sqrt((double)(y * y + x * x)));
-}
-
 // guessed: that the second distance in AlignToPoints lies one function deeper than the first is proven, _fround is
 // called there
 inline int GetLength(const XTPoint<int> &first, const XTPoint<int> &second) { return Distance(second, first); }

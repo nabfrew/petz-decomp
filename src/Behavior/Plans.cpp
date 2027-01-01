@@ -2790,13 +2790,6 @@ PlanGetFaceToFace::PlanGetFaceToFace(const PlanGetFaceToFace &other) : Plan(othe
 
 // guessed names; that something stands in place here is proven by what the inliner has left for the rest
 static inline int Magnitude(int n) { return n < 0 ? -n : n; }
-// guessed name
-static inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
-{
-	int x = a.x - b.x;
-	int y = a.y - b.y;
-	return _fround(sqrt((double)(y * y + x * x)));
-}
 
 void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 {

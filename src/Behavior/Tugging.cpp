@@ -21,14 +21,6 @@
 static const float cTuggingCursorGain = 0.3f;
 static const float cUserTugToyCursorGain = 0.3f;
 
-// guessed name
-static inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
-{
-	int x = a.x - b.x;
-	int y = a.y - b.y;
-	return _fround(sqrt((double)(x * x + y * y)));
-}
-
 // guessed: takes a value nearer to another one, by no more than 2
 static inline void StepTowards(int &value, int target)
 {

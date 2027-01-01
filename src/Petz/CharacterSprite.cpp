@@ -29,14 +29,6 @@ XTSmartPtr<CharacterSprite *> CharacterSprite::s_DistanceSortReference;
 pfarray<TerritoryMarking, 2> CharacterSprite::s_TerritoryMarkings;
 CharacterVoiceFocus g_CharacterVoiceFocus;
 
-// guessed: how far two points are from each other
-inline int Distance(XTPoint<int> from, XTPoint<int> to)
-{
-	int x = to.x - from.x;
-	int y = to.y - from.y;
-	return _fround(sqrt((double)(y * y + x * x)));
-}
-
 // guessed: where the case is, or the adoption centre that stands in for it
 inline XTPoint<int> GetShelfPoint()
 {
@@ -51,7 +43,7 @@ int CharacterSprite::GetDistanceToSprite1(AlpoSprite *sprite) const
 {
 	XTPoint<int> there = GetSpriteLocation1(sprite);
 	XTPoint<int> here = GetSpriteLocation1((AlpoSprite *)this);
-	return Distance(here, there);
+	return Distance(there, here);
 }
 
 XTPoint<int> CharacterSprite::GetSpriteLocation1(AlpoSprite *sprite) const
@@ -75,15 +67,18 @@ int CharacterSprite::GetAngleBetweenSprites2(AlpoSprite *from, AlpoSprite *to) c
 
 int CharacterSprite::GetDistanceFromPointToSprite2(XTPoint<int> point, AlpoSprite *sprite) const
 {
-	return Distance(point, GetSpriteLocation1(sprite));
+	XTPoint<int> there = GetSpriteLocation1(sprite);
+	return Distance(there, point);
 }
 
 int CharacterSprite::GetSpriteSpeed1(AlpoSprite *sprite) const
 {
 	if (!sprite)
 		return 0;
-	if (IsSpriteBeingHeldByCursor1(sprite))
-		return Distance(g_ShlGlobals->m_mouse[1], g_ShlGlobals->m_mouse[0]);
+	if (IsSpriteBeingHeldByCursor1(sprite)) {
+		XTPoint<int> now = g_ShlGlobals->m_mouse[0], before = g_ShlGlobals->m_mouse[1];
+		return Distance(now, before);
+	}
 	return (int)sprite->GetSpeed();
 }
 
@@ -655,7 +650,7 @@ bool CharacterSprite::AreWeNearPetDoor() const
 	if (!door)
 		return false;
 	XTPoint<int> here = GetSpriteLocation1((AlpoSprite *)this);
-	return Distance(door->m_3c70.GetCenter(), here) < 75;
+	return Distance(here, door->m_3c70.GetCenter()) < 75;
 }
 
 bool CharacterSprite::GetStrongestTerritoryMarking(XTPoint<int> *place)
@@ -666,7 +661,7 @@ bool CharacterSprite::GetStrongestTerritoryMarking(XTPoint<int> *place)
 	for (int i = 0; i < 2; i++) {
 		const TerritoryMarking &marking = s_TerritoryMarkings[i];
 		if (marking.m_id && marking.m_id != m_loadInfo.m_id) {
-			int strength = Max(marking.m_strength / Max(Distance(marking.m_place, here) / 10, 1), 1);
+			int strength = Max(marking.m_strength / Max(Distance(here, marking.m_place) / 10, 1), 1);
 			if (strongest == -1 || strength > most) {
 				strongest = i;
 				most = strength;

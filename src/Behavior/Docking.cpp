@@ -23,13 +23,6 @@ static inline bool IsApart(PetSprite &pet, XTSmartPtr<AlpoSprite *> &other)
 	return pet.IsSpriteJuxtaposedWithShelf1(&pet, true) != pet.IsSpriteJuxtaposedWithShelf1(other, true);
 }
 
-static inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
-{
-	int x = a.x - b.x;
-	int y = a.y - b.y;
-	return _fround(sqrt((double)(y * y + x * x)));
-}
-
 StateBlendDock::StateBlendDock() : State(18, 'DEF ')
 {
 }
