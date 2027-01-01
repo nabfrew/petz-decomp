@@ -410,7 +410,7 @@ In a file with two or more classes of several bases the groups of thunks (`??_E.
 ## From `winmenu.cpp` (72)
 - **The order of the cases of a `switch` counts where the blocks come out in the same places anyway**: registers in cases in front and the surviving copy of a shared end followed it. 17 lines of difference went to none. [P: 104 orders of `DoMenuWndProc`]
 - `m_last += m_selected - m_first; m_first = m_selected;` gives two equal blocks that are joined; with a local variable for the difference they were not. [P]
-- Three bytes copied in an odd order: a small inline function that returns the structure by value. [P: `IdealColor`]
+- Three bytes copied in an odd order: a small inline function that returns the structure by value. [P: `GetIdealColor`]
 ## Small reads through a function, tried over whole files (`Goals`, `Plans`, `PlansTricks`, `StatesBasic`, `MouseStates`)
 - One field at a time, every place of the file where it is read was sent through an inline function, about 130 fields. Nowhere did a function match by it, and it is not the way for the many that are parked. Three reads help without loss, a fourth only in its place: the screen as a whole (`GetScreen`; `PlanSSBringProp` has all calls right with it, `PlanDig` is lost by it), the ball (`GetTargetBall`), the tiredness of a pet in the hand, its action when it is given on (`StateLookAroundAtToys`). [P for the effect, G for the names]
 - `const int &Get()` costs less than `int Get()`: the second has a temporary of its own. [P: `StateLookAroundAtToys` wants the first]

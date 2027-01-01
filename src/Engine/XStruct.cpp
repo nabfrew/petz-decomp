@@ -339,16 +339,6 @@ CXRGBColor::CXRGBColor(unsigned char red, unsigned char green, unsigned char blu
 	m_red = red; m_green = green; m_blue = blue;
 }
 
-// guessed name; XDrawPort.cpp has the same
-static inline XRGBColor_tag GetIdealColor(int index)
-{
-	XRGBColor_tag color;
-	color.red = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbRed;
-	color.green = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbGreen;
-	color.blue = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbBlue;
-	return color;
-}
-
 CXRGBColor::CXRGBColor(int color)
 {
 	if (color >= 0) {

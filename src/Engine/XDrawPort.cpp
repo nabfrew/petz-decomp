@@ -187,16 +187,6 @@ void XDrawPort::_initStaticCircleLookup()
 	dprintf("end InitCircleLookup");
 }
 
-// guessed names from here to CreateITable
-static inline XRGBColor_tag GetIdealColor(int index)
-{
-	XRGBColor_tag color;
-	color.red = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbRed;
-	color.green = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbGreen;
-	color.blue = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbBlue;
-	return color;
-}
-
 static inline int ITableIndex(const XRGBColor_tag &color)
 {
 	return color.green & 0xf0 | color.red >> 4 | (color.blue & 0xf0) << 4;

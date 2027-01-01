@@ -137,7 +137,20 @@ With both, 18 is whole; with neither, or with one alone, it is not. Supported: t
 
 **Functions that turn with the number of inline functions in front** (further ones, 0 to 31, with the two in the header; a trial, like `tools/names.py`): `StateUserTugToyTugging::Execute` matches with 3, 5 to 12, 14, 15 and 26 to 31; `GoalGiveGiftSolo::Filter` with all but 0 and 21; `GoalHairball::Filter` with all but 1 to 3 and 22 to 25. Any of them can fall with the next true function in a common header. Both turn with the number of names as well.
 
-**`GetIdealColor` is left out** (five files have it: `WDraw`, `XDrawPort`, `XStruct`, `Xflmstrp`, `winmenu`). It reads the palette of `XAbstractDraw`, and that class stands in `XDrawPort.h`, so the header is hardly in doubt [likely]; also in favour, `XDrawPort::ColorDistance`, an inline function of that header by the way the linker took it, does the same twice. But tried as a member, right behind the class and at the end of the header, the order of 17 objects is the same each time. (36 seemed to gain one place at the end. That is the order of two thunks, which turns with any function in any of five headers, and with the folder the file is compiled in.) In each place `GoalHairball::Filter` stops matching and the same three objects (169, 186, 187) come into the right order of thunks. So nothing decides the place. The change stands on `hold/getidealcolor`.
+**Their numbers are no trail to what is missing** (2027-01-02, all six on the same source, further inline functions 0 to 31):
+
+| Function | Object | Matches with |
+|---|---|---|
+| `BehaviorChromosome()` | 130 | 5 to 16, 26 to 31 |
+| `LooksChromosome()` | 130 | 17, 18 |
+| `GoalRunAwayFromSprite::Filter` | 99 | 7 to 15, 29 to 31 |
+| `GoalGiveGiftSolo::Filter` | 99 | all but 20 |
+| `GoalHairball::Filter` | 99 | 3 to 20, 25 to 31 |
+| `StateUserTugToyTugging::Execute` | 113 | 3, 5 to 12, 14, 15, 26 to 31 |
+
+No number serves all six. The two of object 130 have none in common, though one compilation has to make both match, so for them a number of functions in front cannot be the whole answer. Without `LooksChromosome()` the other five share 7 to 12, 14, 15 and 29 to 31, but that is a third of all numbers, and a range that wide says little. So nothing is looked for by it.
+
+**`GetIdealColor` is in `XDrawPort.h`** since 2027-01-02, by decision of the maintainer; its place in the header is open. Five files had it (`WDraw`, `XDrawPort`, `XStruct`, `Xflmstrp`, `winmenu`). It reads the palette of `XAbstractDraw`, and that class stands in `XDrawPort.h`, so the header is hardly in doubt [likely]; also in favour, `XDrawPort::ColorDistance`, an inline function of that header by the way the linker took it, does the same twice. But tried as a member, right behind the class and at the end of the header, the order of 17 objects is the same each time. (36 seemed to gain one place at the end. That is the order of two thunks, which turns with any function in any of five headers, and with the folder the file is compiled in.) In each place `GoalHairball::Filter` stops matching and the same three objects (169, 186, 187) come into the right order of thunks. So nothing decides the place. It stands behind the class.
 
 What would decide the rest:
 - Object 2 needs about 68 units more (from the distances between its functions, about 6 units each) between the common header and its first function: which header of its own is missing.

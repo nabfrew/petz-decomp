@@ -191,16 +191,6 @@ long WinMenu::DoWMMeasureItem(HWND window, unsigned int wParam, long lParam) con
 	return 1;
 }
 
-// guessed; as in WDraw.cpp
-inline XRGBColor_tag IdealColor(int index)
-{
-	XRGBColor_tag color;
-	color.red = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbRed;
-	color.green = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbGreen;
-	color.blue = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbBlue;
-	return color;
-}
-
 long WinMenu::DoWMDrawItem(HWND window, unsigned int wParam, long lParam) const
 {
 	DRAWITEMSTRUCT *item = (DRAWITEMSTRUCT *)lParam;
@@ -303,7 +293,7 @@ long WinMenu::DoWMDrawItem(HWND window, unsigned int wParam, long lParam) const
 		FillRect(item->hDC, &item->rcItem, back);
 		DeleteObject(back);
 		for (int i = 0; i < 10; i++) {
-			XRGBColor_tag rgb = IdealColor(10 + color * 10 + i);
+			XRGBColor_tag rgb = GetIdealColor(10 + color * 10 + i);
 			HBRUSH brush = CreateSolidBrush(PALETTERGB(rgb.red, rgb.green, rgb.blue));
 			RECT inner = item->rcItem;
 			InflateRect(&inner, -2, -2);

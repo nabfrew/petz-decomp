@@ -395,14 +395,6 @@ static inline int Pad4(int n)
 		n += 4 - n % 4;
 	return n;
 }
-static inline XRGBColor_tag GetIdealColor(int index)	// the same in WDraw.cpp, XDrawPort.cpp and XStruct.cpp
-{
-	XRGBColor_tag color;
-	color.red = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbRed;
-	color.green = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbGreen;
-	color.blue = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbBlue;
-	return color;
-}
 static inline int RampPlace(int r, int g, int b) { return (b & 0xf0) << 4 | g & 0xf0 | (r & 0xf0) >> 4; }
 
 void Filmstrip::DrawFilmstripImage(short index, XAbstractDraw *port, const XTRect<int, long> *place, const XTRect<int, long> *clip, int color, bool mirror)

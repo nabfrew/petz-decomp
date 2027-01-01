@@ -29,15 +29,6 @@ static inline WORD Make16Bit(unsigned char red, unsigned char green, unsigned ch
 }
 static inline int Pad4(int n) { return (n + 3) & ~3; }
 
-static inline XRGBColor_tag IdealColor(int index)
-{
-	XRGBColor_tag color;
-	color.red = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbRed;
-	color.green = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbGreen;
-	color.blue = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbBlue;
-	return color;
-}
-
 // as Windows wants it: with a palette the nearest colour of it
 static inline COLORREF ScreenColor(int red, int green, int blue)
 {
@@ -491,7 +482,7 @@ void XDrawPort::XCopyBits(XDrawPort *port, const XTRect<int, long> *from, const 
 
 void XDrawPort::XFrameRect(const XTRect<int, long> *place, int color)
 {
-	XRGBColor_tag c = IdealColor(color);
+	XRGBColor_tag c = GetIdealColor(color);
 	if (m_isScreen) {
 		HBRUSH brush = CreateSolidBrush(RGB(c.red, c.green, c.blue));
 		RECT r = { place->left, place->top, place->right, place->bottom };
@@ -511,7 +502,7 @@ void XDrawPort::XFrameRect(const XTRect<int, long> *place, int color)
 
 void XDrawPort::XFrameRect(const XTRect<int, long> *place, int color, int width)
 {
-	XRGBColor_tag c = IdealColor(color);
+	XRGBColor_tag c = GetIdealColor(color);
 	HPEN pen = CreatePen(PS_SOLID, width, ScreenColor(c.red, c.green, c.blue));
 	if (!pen) {
 #line 855
@@ -583,7 +574,7 @@ void XDrawPort::XFillRect(const XTRect<int, long> *place, unsigned long color)
 
 void XDrawPort::XFillRect(const XTRect<int, long> &place, int color)
 {
-	XRGBColor_tag c = IdealColor(color);
+	XRGBColor_tag c = GetIdealColor(color);
 	HBRUSH brush = CreateSolidBrush(ScreenColor(c.red, c.green, c.blue));
 	if (!brush) {
 #line 984
@@ -618,7 +609,7 @@ void XDrawPort::XFillRect(const XTRect<int, long> &place, int color)
 
 void XDrawPort::XFillPoly(HRGN region, int color)
 {
-	XRGBColor_tag c = IdealColor(color);
+	XRGBColor_tag c = GetIdealColor(color);
 	HBRUSH brush = CreateSolidBrush(ScreenColor(c.red, c.green, c.blue));
 	if (!brush) {
 #line 1045
@@ -645,7 +636,7 @@ void XDrawPort::XFill4SystemPoly(const XTPoint<int> *const points, int color, in
 		oldBitmap = SelectObject(theirDstWinGDC, m_bitmap);
 	HGDIOBJ oldBrush, oldPen;
 	if (color >= 0) {
-		XRGBColor_tag c = IdealColor(color);
+		XRGBColor_tag c = GetIdealColor(color);
 		brush = CreateSolidBrush(RGB(c.red, c.green, c.blue));
 		if (!brush) {
 #line 1081
@@ -655,7 +646,7 @@ void XDrawPort::XFill4SystemPoly(const XTPoint<int> *const points, int color, in
 	} else
 		oldBrush = SelectObject(dc, GetStockObject(HOLLOW_BRUSH));
 	if (outline >= 0) {
-		XRGBColor_tag c = IdealColor(outline);
+		XRGBColor_tag c = GetIdealColor(outline);
 		pen = CreatePen(PS_SOLID, 1, RGB(c.red, c.green, c.blue));
 		if (!pen) {
 #line 1095
@@ -690,7 +681,7 @@ void XDrawPort::XFillSystemCircle(const XTRect<int, long> *place, int color, int
 		oldBitmap = SelectObject(theirDstWinGDC, m_bitmap);
 	HGDIOBJ oldBrush, oldPen;
 	if (color >= 0) {
-		XRGBColor_tag c = IdealColor(color);
+		XRGBColor_tag c = GetIdealColor(color);
 		brush = CreateSolidBrush(RGB(c.red, c.green, c.blue));
 		if (!brush) {
 #line 1142
@@ -700,7 +691,7 @@ void XDrawPort::XFillSystemCircle(const XTRect<int, long> *place, int color, int
 	} else
 		oldBrush = SelectObject(dc, GetStockObject(HOLLOW_BRUSH));
 	if (outline >= 0) {
-		XRGBColor_tag c = IdealColor(outline);
+		XRGBColor_tag c = GetIdealColor(outline);
 		pen = CreatePen(PS_SOLID, 1, RGB(c.red, c.green, c.blue));
 		if (!pen) {
 #line 1156
@@ -828,9 +819,9 @@ void XDrawPort::XDrawText(char *text, XTRect<int, long> *place, int color, int b
 	XRGBColor_tag b = { 0, 0, 0 };
 	int format = 0;
 	int oldMode = 0;
-	XRGBColor_tag c = IdealColor(color);
+	XRGBColor_tag c = GetIdealColor(color);
 	if (back >= 0)
-		b = IdealColor(back);
+		b = GetIdealColor(back);
 	RECT r;
 	r.left = place->left;
 	r.top = place->top;
@@ -1033,7 +1024,7 @@ void *XDrawPort::MakePictureFromBuffer(const XTRect<int, long> &r)
 void XDrawPort::XLineTo(const XTPoint<int> *to, const XTPoint<int> *from, int color)
 {
 	HGDIOBJ oldBitmap = SelectObject(theirDstWinGDC, m_bitmap);
-	XRGBColor_tag c = IdealColor(color);
+	XRGBColor_tag c = GetIdealColor(color);
 	HPEN pen = CreatePen(PS_SOLID, 1, ScreenColor(c.red, c.green, c.blue));
 	if (!pen) {
 #line 1792

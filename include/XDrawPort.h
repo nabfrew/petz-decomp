@@ -43,6 +43,17 @@ public:
 	static tagBIGBITMAPHEADER theirIdealBitmap;
 };
 
+// The colour that an index stands for. Name guessed. Five files had it of their own: WDraw, XDrawPort, XStruct,
+// Xflmstrp and winmenu. Its place in this header is open: nothing decides it (docs/common_header.md, section 3).
+inline XRGBColor_tag GetIdealColor(int index)
+{
+	XRGBColor_tag color;
+	color.red = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbRed;
+	color.green = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbGreen;
+	color.blue = XAbstractDraw::theirIdealBitmap.bmiColors[index].rgbBlue;
+	return color;
+}
+
 // What circles and lines have in common: the first 28 bytes. Names of the class and of RenderMode true
 // (??0RenderBlock@@QAE@W4RenderMode@@@Z, object 36), of the fields guessed.
 enum RenderMode;
