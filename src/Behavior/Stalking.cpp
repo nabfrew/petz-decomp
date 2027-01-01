@@ -166,6 +166,7 @@ StatePouncing::StatePouncing(const StatePouncing &other) : State(other)
 void StatePouncing::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
+	UAction action;
 	if (isNew) {
 		bool isTooFar = false;
 		XTPoint<int> here = pet.GetSpriteLocation1(&pet);
@@ -206,10 +207,8 @@ void StatePouncing::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 			pet.PushScriptElements(VERB_SET_FUDGER_RATE, 0, 2000, VERB_SET_FUDGER_TARGET, 0, angle, VERB_ALIGN_BALL_TO_PT_SETUP, ball, there.x, there.y, VERB_END);
 			if (g_ShlGlobals->m_30 && !pet.AmIDoglike()) {
 				if (pet.AmICatlike()) {
-					if (distance <= 200)
-						pet.PushUAction(PercentChance(50) ? (UAction)0x8e : (UAction)0x8f);
-					else
-						pet.PushUAction(isSideways ? (UAction)0x90 : (UAction)0x8d);
+					action = distance <= 200 ? (PercentChance(50) ? (UAction)0x8e : (UAction)0x8f) : (isSideways ? (UAction)0x90 : (UAction)0x8d);
+					pet.PushUAction(action);
 				}
 			} else
 				pet.PushUAction((UAction)0x8d);

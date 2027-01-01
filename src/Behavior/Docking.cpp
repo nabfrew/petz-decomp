@@ -17,6 +17,12 @@
 #define Pet(P) ((PetSprite *)(AlpoSprite *)(P))
 
 // guessed name
+// guessed: whether only one of the two is at the shelf. The sprite comes by reference: the exe reads it before both calls
+static inline bool IsApart(PetSprite &pet, XTSmartPtr<AlpoSprite *> &other)
+{
+	return pet.IsSpriteJuxtaposedWithShelf1(&pet, true) != pet.IsSpriteJuxtaposedWithShelf1(other, true);
+}
+
 static inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
 {
 	int x = a.x - b.x;
@@ -92,7 +98,7 @@ void StateBounceDock::Execute(CharacterSprite &sprite, bool isNew, bool isLeavin
 		pet.m_3ccc = pet.GetBounceDockPoint(pet.m_other, pet.m_3c84);
 		pet.m_3ccc.x += pet.m_3c8c.x;
 		pet.m_3ccc.y += pet.m_3c8c.y;
-		bool isApart = pet.IsShelfHere0() && pet.IsSpriteJuxtaposedWithShelf1(&pet, true) != pet.IsSpriteJuxtaposedWithShelf1(pet.m_other, true);
+		bool isApart = pet.IsShelfHere0() && IsApart(pet, pet.m_other);
 		if (!pet.IsPointAboveHorizon1(pet.m_3ccc) && !isApart) {
 			int angle;
 			if (pet.m_3c88 != -999) {
@@ -159,7 +165,7 @@ void StateBounceContactDock::Execute(CharacterSprite &sprite, bool isNew, bool i
 	if (isNew) {
 		pet.m_3ca0 = pet.GetSpriteLocation1(pet.m_other);
 		pet.m_dockPlace = pet.m_other->GetBallPoint(pet.m_3c84);
-		if (pet.IsShelfHere0() && pet.IsSpriteJuxtaposedWithShelf1(&pet, true) != pet.IsSpriteJuxtaposedWithShelf1(pet.m_other, true))
+		if (pet.IsShelfHere0() && IsApart(pet, pet.m_other))
 			pet.m_action = (UAction)1;
 		else {
 			if (pet.m_3c88 != -999) {
@@ -213,7 +219,7 @@ void StateCarryPetDock::Execute(CharacterSprite &sprite, bool isNew, bool isLeav
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
 	if (isNew) {
 		pet.m_carryPlace = pet.m_other->GetBallPoint(pet.m_other->MapFromUBall((UBall)2));
-		if (pet.IsShelfHere0() && pet.IsSpriteJuxtaposedWithShelf1(&pet, true) != pet.IsSpriteJuxtaposedWithShelf1(pet.m_other, true))
+		if (pet.IsShelfHere0() && IsApart(pet, pet.m_other))
 			pet.m_action = (UAction)1;
 		else {
 			pet.m_4b80 = pet.m_carryPlace;

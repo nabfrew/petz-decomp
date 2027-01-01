@@ -846,21 +846,12 @@ void StateSleepWalk::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 bool PetSprite::IsLocomotionTargetReached(AlpoSprite *sprite)
 {
 	if (sprite) {
-		int reach, low, high, most;
-		bool isToMiddle;
-		if (m_locomote.m_68) {
-			reach = m_internals.m_0000;
-			low = -128;
-			high = 128;
-			most = 128;
-			isToMiddle = false;
-		} else {
-			reach = m_locomote.m_reach;
-			low = m_locomote.m_lowest;
-			high = m_locomote.m_highest;
-			most = m_locomote.m_mostTurn;
-			isToMiddle = m_locomote.m_toMiddle;
-		}
+		bool isFree = m_locomote.m_68;
+		int reach = isFree ? m_internals.m_0000 : m_locomote.m_reach;
+		int low = isFree ? -128 : m_locomote.m_lowest;
+		int high = isFree ? 128 : m_locomote.m_highest;
+		int most = isFree ? 128 : m_locomote.m_mostTurn;
+		bool isToMiddle = isFree ? false : m_locomote.m_toMiddle;
 		XTPoint<int> there = GetSpriteLocation1(sprite);
 		XTPoint<int> here = GetSpriteLocation1(this);
 		int distance = Distance(there, here);
