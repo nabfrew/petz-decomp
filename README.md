@@ -14,8 +14,8 @@ source against the original.
 ## Progress
 
 <!-- numbers -->
-**60.3 % of the program matches, byte for byte**: 902,016 of 1,494,992 bytes, 5,175 of 6,040 functions, 110 of 220 source files complete.
-State of 1 January 2027, 17:00.
+**61.6 % of the program matches, byte for byte**: 921,520 of 1,494,992 bytes, 5,242 of 6,040 functions, 114 of 220 source files complete.
+State of 1 January 2027, 17:35.
 <!-- /numbers -->
 
 <picture>
@@ -37,7 +37,7 @@ The compiler writes 2,662 more small functions by itself. They are checked too, 
 Set aside means that a function behaves the same, as far as we can tell, but its bytes differ, or that it is parked with
 open questions. [`config/parked.csv`](config/parked.csv) lists each of them, with what was tried.
 <!-- set-aside -->
-Of the 317 set aside more than 12 hours before this update, 46 match now (15%).
+Of the 315 set aside more than 12 hours before this update, 45 match now (14%).
 <!-- /set-aside -->
 
 <picture>
@@ -48,7 +48,7 @@ Of the 317 set aside more than 12 hours before this update, 46 match now (15%).
 ### The source files
 
 <!-- files -->
-110 of 220 files are complete.
+114 of 220 files are complete.
 <!-- /files -->
 Each ball is one file, in the order the original has them. A red ball is complete: every function, all data and their
 order are right. A half-red one has everything right except the order of a few small pieces the compiler makes by itself,

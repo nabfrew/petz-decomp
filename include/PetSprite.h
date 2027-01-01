@@ -132,7 +132,12 @@ public:
 
 class ActivitiesType {
 public:
-	char m_0000[0x18];	// 0x0000  not known
+	int m_swatPaw;	// 0x0000  guessed name: 0 or 1, with which it swats
+	bool m_hasMissed;	// 0x0004  guessed name
+	TargetHeight m_swatHeight;	// 0x0008  guessed name: of the target when it last swatted
+	int m_swatStyle;	// 0x000c  guessed name: 1 or 2, chooses between two sets of actions
+	int m_0010;	// 0x0010  not known
+	int m_climbAction;	// 0x0014  guessed name: what it does on the edge
 	EdgeName m_edge;	// 0x0018
 	XTSmartPtr<Ledge *> m_onLedge;	// 0x001c  the one that this pet is on, or goes to
 	bool m_002c;	// 0x002c

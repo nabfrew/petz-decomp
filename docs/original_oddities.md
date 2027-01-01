@@ -105,3 +105,5 @@ Compared with petz-modern on 2026-12-31, read only. The first five are known the
 | `StochasticsManager::SetLabelValue` (109) | the name of the new label is copied to an address that was never set | matched | no caller looked for; not compared |
 | `StochasticsManager::SetLabelString` (109) | puts a new label without a value before the old one, which stays | read in the listing, all but three registers matched | as above |
 | `CMouseTrap` (95), all that talks to the driver | `DeviceIoControl` gives 0 when it fails; the class takes 0 for success, so step and gain are remembered only after a failure | matched | the driver is not on the CD; not compared |
+| `PetSprite::MapNipperMasterToSlave` (96) | the warning about an unknown animation names another function, `MapWrestlerMasterToSlave` | matched | nothing of it is seen in the game |
+| `StatePotatoBug::Execute` (107) | as long as the pet does not roll yet, the height of the horizon is asked for at a point that was never set | matched | not compared; an effect only where the horizon is not the same height everywhere |

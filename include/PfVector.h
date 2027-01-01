@@ -264,6 +264,7 @@ public:
 	T &operator[](int i) { return m_data[i]; }
 	const T &operator[](int i) const { return m_data[i]; }
 	int GetSize() const { return m_size; }	// guessed name
+	int GetAllocated() const { return m_allocated; }	// guessed name; measured in RealGetAlpoList for smart pointers
 	// guessed name
 	void Sort(int (__cdecl *compare)(const void *, const void *))
 	{

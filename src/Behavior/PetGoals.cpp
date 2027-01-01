@@ -10,9 +10,6 @@
 #include "CursorSprite.h"
 #include "SBehaviorRegistry.h"
 
-// Goal::m_15 is protected; to go when Goal.h has a function for it. Guessed: that no pause follows such a goal.
-#define HasNoPause(GOAL) (((const bool *)(GOAL))[0x15])
-
 const char *PetSprite::GetGoalStringName(int goal) const
 {
 	static char buf[25];
@@ -39,7 +36,7 @@ bool PetSprite::MaybeAddPauseGoal(int goal)
 		GoalToken *token = m_goalManager->GetActiveGoalToken();
 		AlpoSprite *grabbed = s_UserGrab;
 		bool isNearHand = token->m_first == g_CursorSprite || token->m_second == g_CursorSprite || grabbed && GetDistanceToSprite1(grabbed) < m_internals.m_0000 * 2;
-		if (token->m_38 < 98 && (token->m_index == -1 || !HasNoPause(SBehaviorRegistry::GetGoal(token->m_index))) && token->m_index != 37 && token->m_index != 82 && token->m_index != 99 && token->m_index != 104 && token->m_index != 97 && (!isNearHand || !percentChance(90))) {
+		if (token->m_38 < 98 && (token->m_index == -1 || !SBehaviorRegistry::GetGoal(token->m_index)->IsWithoutPause()) && token->m_index != 37 && token->m_index != 82 && token->m_index != 99 && token->m_index != 104 && token->m_index != 97 && (!isNearHand || !percentChance(90))) {
 			if (percentChance(20))
 				m_goalManager->AddGoal(GoalToken(52, 75, g_EmptySprite, g_EmptySprite, -1, -1, -1));
 			else

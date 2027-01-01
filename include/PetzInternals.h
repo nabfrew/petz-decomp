@@ -11,23 +11,27 @@
 
 enum UAction;
 
+// Guessed name: when a sprite was last noticed.
+struct NoticedSprite {
+	short m_id;	// 0x0  0: free
+	int m_frame;	// 0x4
+};
+
 class SocialAwareness {
 public:
 	SocialAwareness &Init();
 	SocialAwareness() { Init(); }
 
-	int m_0000;	// 0x0000
-	int m_0004;	// 0x0004
+	int m_0000;	// 0x0000  how far it sees pets
+	int m_0004;	// 0x0004  how far it turns to them, and sees toys
 	int m_0008;	// 0x0008
-	int m_000c;	// 0x000c
-	int m_0010;	// 0x0010
-	short m_0014;	// 0x0014
-	int m_0018;	// 0x0018
-	char m_001c[0x958];	// 0x001c  not known
-	int m_0974;	// 0x0974
-	XTSmartPtr<AlpoSprite *> m_0978;	// 0x0978
-	XTSmartPtr<AlpoSprite *> m_0988;	// 0x0988
-	XTSmartPtr<AlpoSprite *> m_0998;	// 0x0998
+	int m_000c;	// 0x000c  frames before it notices the same one again
+	int m_0010;	// 0x0010  frames that it looks at it
+	pfarray<NoticedSprite, 300> m_noticed;	// 0x0014
+	int m_0974;	// 0x0974  when the user last picked up m_0978
+	XTSmartPtr<AlpoSprite *> m_0978;	// 0x0978  what the user has in the hand
+	XTSmartPtr<AlpoSprite *> m_0988;	// 0x0988  what this pet looks at meanwhile
+	XTSmartPtr<AlpoSprite *> m_0998;	// 0x0998  what it looked at before
 };
 
 class PetzInternals {

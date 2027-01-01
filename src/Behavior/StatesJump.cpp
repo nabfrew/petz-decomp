@@ -17,9 +17,6 @@
 #include "Ledge.h"
 #include "Sprite_Case.h"
 
-// guessed name: what it does on the edge. To be a field of ActivitiesType in PetSprite.h, which has no name for it yet.
-#define m_climbAction(P) (*(int *)((P).m_activities.m_0000 + 0x14))
-
 // guessed name: with its feet to where it can jump down
 static inline void AlignToJumpDown(PetSprite &pet, XTPoint<int> &p)
 {
@@ -124,9 +121,9 @@ void StateCrawlUpEdge::Execute(CharacterSprite &sprite, bool isNew, bool isLeavi
 		pet.m_internals.m_009c = true;
 		pet.m_4b7c = false;
 		if (pet.AmICatlike())
-			m_climbAction(pet) = PercentChance(pet.m_petzInfo->m_biorhythms[0].GetVal()) ? 0x1d0 : 0x12f;
+			pet.m_activities.m_climbAction = PercentChance(pet.m_petzInfo->m_biorhythms[0].GetVal()) ? 0x1d0 : 0x12f;
 		else
-			m_climbAction(pet) = 0xc3;
+			pet.m_activities.m_climbAction = 0xc3;
 		pet.PetGetsTiredAndHungry(2, 1);
 	}
 	if (isLeaving) {
@@ -149,23 +146,23 @@ void StateCrawlUpEdge::Execute(CharacterSprite &sprite, bool isNew, bool isLeavi
 		}
 		if (pet.GetPersonality()->MatchAttitude(DataValue(100, 1), 5) && pet.m_activities.m_edge == 5) {
 			pet.LookForward();
-			if (pet.m_4b78 == 0 || !pet.CanWeClimbInThisDirection(m_climbAction(pet))) {
+			if (pet.m_4b78 == 0 || !pet.CanWeClimbInThisDirection(pet.m_activities.m_climbAction)) {
 				pet.PushCatAction(0x1ea);
 				pet.m_4b78 = rand2(2, 8);
 				if (++pet.m_4ba0 > 3 && PercentChance(25)) {
 					pet.m_4b7c = true;
 					pet.PushTransitionToNeutralPos(pet.MapFromUNeutral((UNeutral)1));
-				} else if (pet.CanWeClimbInThisDirection(0x1d0) && m_climbAction(pet) != 0x1d0 && PercentChance(20))
-					m_climbAction(pet) = 0x1d0;
-				else if (pet.CanWeClimbInThisDirection(0x34f) && m_climbAction(pet) != 0x34f && PercentChance(25))
-					m_climbAction(pet) = 0x34f;
-				else if (pet.CanWeClimbInThisDirection(0x34e) && m_climbAction(pet) != 0x34e && PercentChance(50))
-					m_climbAction(pet) = 0x34e;
+				} else if (pet.CanWeClimbInThisDirection(0x1d0) && pet.m_activities.m_climbAction != 0x1d0 && PercentChance(20))
+					pet.m_activities.m_climbAction = 0x1d0;
+				else if (pet.CanWeClimbInThisDirection(0x34f) && pet.m_activities.m_climbAction != 0x34f && PercentChance(25))
+					pet.m_activities.m_climbAction = 0x34f;
+				else if (pet.CanWeClimbInThisDirection(0x34e) && pet.m_activities.m_climbAction != 0x34e && PercentChance(50))
+					pet.m_activities.m_climbAction = 0x34e;
 				else
-					m_climbAction(pet) = m_climbAction(pet) == 0x34d ? PickFrom3(0x1d0, 0x34f, 0x34e) : 0x34d;
+					pet.m_activities.m_climbAction = pet.m_activities.m_climbAction == 0x34d ? PickFrom3(0x1d0, 0x34f, 0x34e) : 0x34d;
 			}
 			if (!pet.m_4b7c) {
-				pet.PushCatAction(m_climbAction(pet));
+				pet.PushCatAction(pet.m_activities.m_climbAction);
 				pet.m_4b78--;
 			}
 		} else {
@@ -177,23 +174,23 @@ void StateCrawlUpEdge::Execute(CharacterSprite &sprite, bool isNew, bool isLeavi
 				int count = rand2(1, 4);
 				if (PercentChance(25)) {
 					if (PercentChance((100 - pet.m_petzInfo->m_biorhythms[0].GetVal()) / 2)) {
-						m_climbAction(pet) = 0x1ea;
+						pet.m_activities.m_climbAction = 0x1ea;
 						count = 1;
 					} else if (PercentChance(25))
-						m_climbAction(pet) = 0x1eb;
+						pet.m_activities.m_climbAction = 0x1eb;
 					else
-						m_climbAction(pet) = PercentChance(pet.m_petzInfo->m_biorhythms[0].GetVal()) ? 0x1d0 : 0x12f;
+						pet.m_activities.m_climbAction = PercentChance(pet.m_petzInfo->m_biorhythms[0].GetVal()) ? 0x1d0 : 0x12f;
 				} else if (PercentChance(25))
-					m_climbAction(pet) = PickFrom3(0x34d, 0x34e, 0x34f);
+					pet.m_activities.m_climbAction = PickFrom3(0x34d, 0x34e, 0x34f);
 				for (int i = 0; i < count; i++)
-					pet.PushCatAction(m_climbAction(pet));
+					pet.PushCatAction(pet.m_activities.m_climbAction);
 			} else {
 				pet.m_4b7c = true;
 				pet.PushTransitionToNeutralPos(pet.MapFromUNeutral((UNeutral)1));
 			}
 		}
 	} else {
-		pet.PushDogAction(m_climbAction(pet));
+		pet.PushDogAction(pet.m_activities.m_climbAction);
 		pet.m_4b7c = PercentChance(50);
 	}
 	pet.PopScript(&result);

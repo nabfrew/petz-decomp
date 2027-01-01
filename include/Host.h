@@ -78,7 +78,7 @@ template <class T> int RealGetAlpoList(const Host &host, pfvector<T, const char 
 	host.GetHostList(all, match, flags);
 	if (all.GetSize()) {
 		int size = max(list.GetSize() * 2, all.GetSize() + list.GetSize());
-		if (size > list.m_allocated)
+		if (size > list.GetAllocated())
 			list.SetSize(size);
 		for (int i = 0; i < all.GetSize(); i++) {
 			T sprite = (T)all[i];
@@ -100,11 +100,11 @@ template <class T, class U> int RealGetAlpoList(const Host &host, pfvector<T, co
 	host.GetHostList(all, match, flags);
 	if (all.GetSize()) {
 		int size = max(list.GetSize() * 2, all.GetSize() + list.GetSize());
-		if (size > list.m_allocated)
+		if (size > list.GetAllocated())
 			list.SetSize(size);
 		for (int i = 0; i < all.GetSize(); i++) {
 			T sprite = (U)all[i];
-			list.AppendAllocate() = sprite;
+			list.Append(sprite);
 		}
 	}
 	return list.GetSize() - before;

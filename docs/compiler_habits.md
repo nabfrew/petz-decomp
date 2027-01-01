@@ -245,6 +245,10 @@ Each form was compiled with all 100 sources in a copy; a form counts only if fun
 - **`XTVector3` has no `operator=` of its own** [P: `CalcEyeDir`; 0 lost over all sources without it]. `ArcTan` holds its result in a local `double` before `_fround` [likely: the place on the stack shows in `SetBallTextureInfo` and `DrawEyeball`, but neither matches yet].
 - What all arms of an `if` chain do at the end is written **once**, behind the chain; the compiler copies it into every arm itself. Written in each arm, the constants 0 and 1 go into registers. [P: `GoalPause::Execute`, `GoalNewbornWriggle::Execute`]
 - `flag = x == 0 ? true : false;` gives `test`/`sete`/`and 0ffh`, `flag = !x;` gives `neg`/`sbb`/`inc`. [P: `GoalNurse::Execute`, `GoalMate::Execute`, `GoalMountSprite::Execute`]
+- `flag = a > b ? true : false;` gives `setg al` alone. [P: object 93]
+- A local `XTimestamp` compared with a field is compared in place only if the field is an `XTimestamp` as well; with a number a temporary is made first. [P: `GetFreeLoveMode`, `ModifyCourtshipStage`]
+- `n / 3.0f * 10.0f` is folded to one factor in double precision, kept as a `real4` (`__real@4@4000d555555555555000`); `n * (10.0f / 3)` rounds the factor to a float first. [P: `StateSprayed::Execute`]
+- `if (++n == 2 ? a : n == 3 && b)` and `if (++n == 2 && a || n == 3 && b)` differ in where the false branch of `a` goes: with `?:` it leaves at once. [P: `StateNipper::Execute`]
 - `!(x == XTSmartPtr<T *>(p))` is not the same as `x != ...`: another function is called. [P: `GoalPushWithNose::Execute`]
 - `a = b = value;` with a smart pointer keeps the value in one register; `AlpoSprite *other = token.m_second; if (other != g_EmptySprite) { ... }` too, but compares with the register. [P: `GoalPlayWithSprite::Execute`, `GoalSnubSprite::Execute`]
 - `case 3: if (n < 2) { again } else end; break; case 4: end; break;` shares the end of `case 4`; `if (n >= 2) { end; break; } again;` makes a second copy. [P: `GoalSpraySprite::Execute` and five more]

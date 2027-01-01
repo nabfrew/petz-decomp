@@ -10,9 +10,6 @@
 #include "EmotionManager.h"
 #include "GoalManager.h"
 
-// GoalManager::m_pet is private. How the authors came by it is not known.
-#define PetOf(GOALS) (((CharacterSprite **)(GOALS))[4])
-
 int PetSprite::GetMaxPetEmotionName() const
 {
 	return 11;
@@ -176,7 +173,7 @@ void PetSprite::EmotionFear(EmotionToken &token)
 			XTimestamp now;
 			if (now.DaysSince(m_petzInfo->m_0044) > 0 && !(g_ShlGlobals && g_ShlGlobals->m_2b)) {
 				if (AmIHostChar()) {
-					GetAnyOffEdgePoint(*PetOf(m_goalManager), m_4b80);
+					GetAnyOffEdgePoint(*m_goalManager->m_pet, m_4b80);
 					m_4ae4->SetDrawPoint(m_4b80);
 					Sprite_Util *place = m_4ae4;
 					m_goalManager->DeleteAllGoalsBeyondIndex(-1, false);

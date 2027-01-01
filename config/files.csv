@@ -148,3 +148,8 @@ Behavior/EmotionManager.cpp,84,-/YX,"name of the file guessed, from the class; i
 Behavior/Suckling.cpp,110,-/YX,"name of the file guessed; initialisers first"
 Behavior/PetSounds.cpp,103,-/YX,"name of the file guessed; initialisers first"
 Behavior/PetEmotions.cpp,98,-/YX,"name of the file guessed; initialisers first"
+Behavior/SocialAwareness.cpp,108,-/YX,"name of the file guessed, from the class; initialisers first"
+Behavior/Mating.cpp,93,-/YX,"name of the file guessed; initialisers first"
+Behavior/Nipping.cpp,96,-/YX,"name of the file guessed; initialisers first"
+Behavior/Exotic.cpp,107,-/YX,"name of the file guessed; initialisers first"
+Behavior/Swatting.cpp,111,-/YX,"name of the file guessed; initialisers first"
