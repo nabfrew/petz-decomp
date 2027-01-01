@@ -13,15 +13,6 @@
 #include "XBrain.h"
 #include "LnzInfo.h"
 
-// guessed, as in StatesBasic.cpp: the ledge tells this one when it moves
-static inline void AddInterested(Ledge &ledge, AlpoSprite *sprite)
-{
-	for (int i = 0; i < ledge.m_interested.GetSize(); i++)
-		if (ledge.m_interested[i] == sprite)
-			return;
-	ledge.m_interested.Append(sprite);
-}
-
 void PetSprite::BeContactedBySprite4(AlpoSprite *other, int how, UAction action, bool flag)
 {
 	m_other = other;
@@ -250,7 +241,7 @@ void PetSprite::JumpToSpriteLedge2(AlpoSprite *other, EdgeName edge)
 	m_other = other;
 	m_activities.m_onLedge = XTSmartPtr<Ledge *>(other->m_ledge);
 	if (m_activities.m_onLedge->m_bounds.IsValid()) {
-		AddInterested(*m_activities.m_onLedge, this);
+		m_activities.m_onLedge->AddInterested(this);
 		PutUtilityAtJumpOnEdge(m_activities.m_onLedge, edge);
 		m_activities.m_edge = edge;
 		m_4b98 = false;

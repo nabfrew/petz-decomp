@@ -16,10 +16,6 @@
 // The other one is known to be a pet here. How the authors wrote this is not known.
 #define Pet(P) ((PetSprite *)(AlpoSprite *)(P))
 
-// Until CharacterSprite.h has two points instead of the rectangle m_3ca8: where the other one is taken. Names guessed.
-#define m_dockPlace(P) (*(XTPoint<int> *)&(P).m_3ca8.left)
-#define m_carryPlace(P) (*(XTPoint<int> *)&(P).m_3ca8.right)
-
 // guessed name
 static inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
 {
@@ -162,7 +158,7 @@ void StateBounceContactDock::Execute(CharacterSprite &sprite, bool isNew, bool i
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
 	if (isNew) {
 		pet.m_3ca0 = pet.GetSpriteLocation1(pet.m_other);
-		m_dockPlace(pet) = pet.m_other->GetBallPoint(pet.m_3c84);
+		pet.m_dockPlace = pet.m_other->GetBallPoint(pet.m_3c84);
 		if (pet.IsShelfHere0() && pet.IsSpriteJuxtaposedWithShelf1(&pet, true) != pet.IsSpriteJuxtaposedWithShelf1(pet.m_other, true))
 			pet.m_action = (UAction)1;
 		else {
@@ -172,10 +168,10 @@ void StateBounceContactDock::Execute(CharacterSprite &sprite, bool isNew, bool i
 			}
 			if (pet.m_3c80 == pet.MapFromUBall((UBall)22))
 				pet.m_fudgers[43].SetFudgerNow(100);
-			pet.PushScriptElements(VERB_ALIGN_BALL_TO_PT_SETUP, pet.m_3c80, m_dockPlace(pet).x, m_dockPlace(pet).y, VERB_END);
+			pet.PushScriptElements(VERB_ALIGN_BALL_TO_PT_SETUP, pet.m_3c80, pet.m_dockPlace.x, pet.m_dockPlace.y, VERB_END);
 		}
 		pet.PushUAction(pet.m_action);
-		pet.m_4b80 = m_dockPlace(pet);
+		pet.m_4b80 = pet.m_dockPlace;
 	}
 	if (isLeaving) {
 		pet.m_fudgers[0].Reset();
@@ -216,11 +212,11 @@ void StateCarryPetDock::Execute(CharacterSprite &sprite, bool isNew, bool isLeav
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
 	if (isNew) {
-		m_carryPlace(pet) = pet.m_other->GetBallPoint(pet.m_other->MapFromUBall((UBall)2));
+		pet.m_carryPlace = pet.m_other->GetBallPoint(pet.m_other->MapFromUBall((UBall)2));
 		if (pet.IsShelfHere0() && pet.IsSpriteJuxtaposedWithShelf1(&pet, true) != pet.IsSpriteJuxtaposedWithShelf1(pet.m_other, true))
 			pet.m_action = (UAction)1;
 		else {
-			pet.m_4b80 = m_carryPlace(pet);
+			pet.m_4b80 = pet.m_carryPlace;
 			pet.m_4b80.y -= 20;
 			pet.PushScriptElements(VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)3), pet.m_4b80.x, pet.m_4b80.y, VERB_END);
 			pet.m_action = (UAction)0x45;
@@ -229,7 +225,7 @@ void StateCarryPetDock::Execute(CharacterSprite &sprite, bool isNew, bool isLeav
 	}
 	if (isLeaving)
 		return;
-	if (pet.ArePointsTooFarApart(pet.m_other->GetBallPoint(pet.m_other->MapFromUBall((UBall)2)), m_carryPlace(pet), 15)) {
+	if (pet.ArePointsTooFarApart(pet.m_other->GetBallPoint(pet.m_other->MapFromUBall((UBall)2)), pet.m_carryPlace, 15)) {
 		pet.m_goalManager->SetPlanStepStatus((PlanStatus)4);
 		return;
 	}

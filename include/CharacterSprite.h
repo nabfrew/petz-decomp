@@ -142,9 +142,10 @@ public:
 	XTPoint<int> m_3c8c;	// 0x3c8c
 	int m_3c94;	// 0x3c94
 	bool m_3c98;	// 0x3c98
-	char m_3c99[0x7];	// 0x3c99  not known
+	int m_contactAngle;	// 0x3c9c  how the pet is turned when a contact begins; name guessed
 	XTPoint<int> m_3ca0;	// 0x3ca0
-	XTRect<int, long> m_3ca8;	// 0x3ca8
+	XTPoint<int> m_dockPlace;	// 0x3ca8  the ball of the other one that is docked to; name guessed
+	XTPoint<int> m_carryPlace;	// 0x3cb0  the same when a pet is carried; name guessed
 	int m_3cb8;	// 0x3cb8
 	int m_3cbc;	// 0x3cbc  ?
 	int m_3cc0;	// 0x3cc0

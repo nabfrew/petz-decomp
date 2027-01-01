@@ -147,11 +147,11 @@ public:
 	bool m_46;	// 0x0046
 	int m_48;	// 0x0048
 	bool m_004c;	// 0x004c
-	char m_004d[0xb];	// 0x004d  not known
+	XTPoint<int> m_sniffPlace;	// 0x0050  where the other one was when this one began to sniff; name guessed
 	bool m_0058;	// 0x0058
-	char m_0059[0x7];	// 0x0059  not known
+	int m_fightTurn;	// 0x005c  by how much the other cat turns at each step of a fight; name guessed
 	bool m_0060;	// 0x0060
-	char m_0061[0xb];	// 0x0061  not known
+	XTPoint<int> m_mountPlace;	// 0x0064  where the other one was, as m_sniffPlace; name guessed
 	// what petting needs; names guessed
 	PettingMode m_modes[40];	// 0x006c  the newest first
 	int m_balls[3];	// 0x010c  the newest first

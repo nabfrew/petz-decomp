@@ -16,6 +16,14 @@ public:
 	const XTRect<int, long> &SetBounds(const XTRect<int, long> &);
 	void NotifyInterestedSprites() const;
 	const XTRect<int, long> &GetRect() const { return m_bounds; }	// guessed name
+	// guessed name: the sprite is told when the ledge moves; the same steps stand in place in the objects 75 and 86
+	void AddInterested(AlpoSprite *sprite)
+	{
+		for (int i = 0; i < m_interested.GetSize(); i++)
+			if (m_interested[i] == sprite)
+				return;
+		m_interested.Append(sprite);
+	}
 
 	XTRect<int, long> m_bounds;	// 0x000c
 	pfvector<XTSmartPtr<AlpoSprite *>, const char *> m_interested;	// 0x001c  to be told when it moves

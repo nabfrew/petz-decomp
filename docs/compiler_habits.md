@@ -454,6 +454,17 @@ In a file with two or more classes of several bases the groups of thunks (`??_E.
 - `SetProcessing(true)` as an inline function gave eax for ecx in four functions: the field was written directly. So a small inline function that is only guessed is a suspect when one register is wrong. [P: `StateDroppedOntoLedge`, `ForcePetInBasket`]
 - `rect.Shrink(20, 0)` against two lines: one inline call more or less decides at the end of a large function whether `~XDLink` stands in place. [P: `MeetFoodFinickinessRequirement`]
 
+- `LooksChromosome()` (parked before: two instructions the other way round) began to match when `Ledge::AddInterested` came into `Ledge.h`, and `BehaviorChromosome()` stopped with the same change. So it may hang on the number of inline functions as well. The merge of `main` the same evening (new objects, other headers changed) turned both back. Twice, and each time one of the two matches: not yet in `config/names.csv`. [L]
+
+- Habits of the door states (object 86), each shown by a match [P: `StatePreExitPetDoor`, `StateExitPetDoor`, `StateEnterPetDoor`]:
+  - A point moved with `here.x += a.x - b.x; here.y += a.y - b.y;` frees the register of the first difference before the second is read; `here += a - b` works out both differences first. One register in `StateExitPetDoor` hung on that after about 400 other forms.
+  - A flag of another object read long before it is used (`mov al, [door+...]` in front of the first `if`) is a local `bool`, here `isLocked`. Written out in the condition it is read there.
+  - A field read from the object each time (`door->GetHole()`) and a local reference to it give other orders of the loads in `GetCenter()`.
+  - A variable set from a call and compared at once is a second local: `found = f(); baby = found; if (g() != found)`. With one variable it stayed in memory and every register behind it was another.
+  - `p.y += 20;` inside the branches instead of `p.y + 20` in the arguments: 94 to 32 lines.
+  - `_deallocate` called where the exe calls `_destruct` and `SafeDeleteVector`: the code stands one inline function too deep; the guessed function around it goes.
+  - `and ecx, 0xff` behind a `setl cl`: a `bool` made `int` for an argument. `setge al; test al, al`: a `bool` variable. [L: `StateGimmeSpace`]
+
 ## Macros without code: what hangs on each
 
 Each was made to expand to nothing, alone, in copies, and all files compiled (`functions` counts those made by the compiler too, each once; against 7,061 matched; 2027-01-01). Names, conditions and what is called are guessed in all of them.

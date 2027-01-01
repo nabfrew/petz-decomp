@@ -45,22 +45,6 @@ inline Sprite_Door *GetDoor()
 	return 0;
 }
 
-// guessed: whether a pet stays behind the door for now
-static inline bool MustWait(PetSprite &pet, bool isLocked)
-{
-	bool isWaiting;
-	if (!g_ShlGlobals->m_30) {
-		pfvector<XTSmartPtr<CharacterSprite *>, const char *> others(0);
-		isWaiting = pet.GetOtherPetSprites(others, (EChrz)-1);
-	} else if (!g_ShlGlobals->m_shellMode)
-		isWaiting = isLocked && pet.m_recentFlags.m_0002;
-	else
-		isWaiting = isLocked && pet.m_recentFlags.m_0002
-		|| pet.m_recentFlags.m_0002 && pet.GetPetBiorhythm2(&pet, (PetBiorhythm)7) < pet.m_petzInfo->m_001c && PercentChance(g_ShlGlobals->m_360 < 0x4ec ? 95 : 75)
-		|| pet.m_recentFlags.m_0002 && pet.GetPetBiorhythm2(&pet, (PetBiorhythm)7) >= pet.m_petzInfo->m_001c && PercentChance(75);
-	return isWaiting;
-}
-
 // guessed: asked for before the ball that it is compared with
 static inline int GetTargetBall(const PetSprite &pet) { return pet.m_3310; }
 // guessed names, as in Plans.cpp
@@ -76,14 +60,8 @@ AlpoSprite *GetAlpoBySessionID(short id);
 // guessed: whom a young pet belongs to, asked for before the list of the pets
 static inline short GetMotherID(const PetSprite &pet) { return pet.m_internals.m_0afe; }
 
-// guessed: the ledge tells this one when it moves
-static inline void AddInterested(Ledge &ledge, AlpoSprite *sprite)
-{
-	for (int i = 0; i < ledge.m_interested.GetSize(); i++)
-		if (ledge.m_interested[i] == sprite)
-			return;
-	ledge.m_interested.Append(sprite);
-}
+// guessed: GetCenter() is called there, so it stands in one more function that is put in place
+static inline void SetPlace(PetSprite &pet, const Sprite_Door &door) { pet.m_4b80 = door.GetHole().GetCenter(); }
 
 static const float cScruffCursorGain = 0.8f;
 
@@ -180,7 +158,7 @@ void StateMetascript::Execute(CharacterSprite &sprite, bool isNew, bool isLeavin
 	}
 	if (pet.IsCued((CueType)13) && !pet.GetIsNewborn())
 		pet.m_4b99 = true;
-	if (IsDoing(pet, 0x19b) && pet.IsCued((CueType)3)) {
+	if (pet.m_action == 0x19b && pet.IsCued((CueType)3)) {
 		pfvector<AlpoSprite *, const char *> toys(0);
 		AdjMatch match((EMatch)0);
 		match.Append((EAdj)7, (ETest)0, 17);
@@ -191,7 +169,8 @@ void StateMetascript::Execute(CharacterSprite &sprite, bool isNew, bool isLeavin
 			toy->InitToy(true, 0);
 			g_Oberon.MoveAlpoToHere(*toy, -1);
 			toy->SetDrawPoint(pet.GetBallPoint(pet.MapFromUBall((UBall)3)));
-			XTPoint<int> push = { 0, 0 };
+			XTPoint<int> push;
+			push.x = push.y = 0;
 			ProjectPoint(&push, pet.GetSpriteRotation1(&pet), 10);
 			toy->SetVelocity(push);
 			pet.m_goalManager->GetActiveGoalToken()->m_plan.m_first = toy;
@@ -364,39 +343,49 @@ void StatePreExitPetDoor::Execute(CharacterSprite &sprite, bool isNew, bool isLe
 			if (!isFirst && pet.GetDependentID() != -1)
 				pet.m_recentFlags.m_0c = true;
 			pet.m_recentFlags.m_000b = true;
-			pet.m_4b98 = !MustWait(pet, door->m_isLocked);
-			const XTRect<int, long> &rect = door->m_3c70;
+			bool isWaiting;
+			bool isLocked = door->m_isLocked;
+			if (!g_ShlGlobals->m_30) {
+				pfvector<XTSmartPtr<CharacterSprite *>, const char *> others(0);
+				isWaiting = pet.GetOtherPetSprites(others, (EChrz)-1);
+			} else if (!g_ShlGlobals->m_shellMode)
+				isWaiting = isLocked && pet.m_recentFlags.m_0002;
+			else
+				isWaiting = isLocked && pet.m_recentFlags.m_0002
+				|| pet.m_recentFlags.m_0002 && pet.GetPetBiorhythm2(&pet, (PetBiorhythm)7) < pet.m_petzInfo->m_001c && PercentChance(g_ShlGlobals->m_360 < 0x4ec ? 95 : 75)
+				|| pet.m_recentFlags.m_0002 && pet.GetPetBiorhythm2(&pet, (PetBiorhythm)7) >= pet.m_petzInfo->m_001c && PercentChance(75);
+			pet.m_4b98 = !isWaiting;
 			pet.m_3b70 = 50;
 			pet.m_nextBallState.m_isClipped = true;
 			pet.m_nextBallState.m_clipBase = -32000;
 			pet.m_nextBallState.m_clipZ = 0;
-			pet.m_nextBallState.m_clipRect = rect;
+			pet.m_nextBallState.m_clipRect = door->GetHole();
 			if (pet.GetDependentID() != -1) {
 				PetSprite *baby = g_Oberon.FindPet(pet.GetDependentID());
 				baby->m_nextBallState.m_isClipped = true;
 				baby->m_nextBallState.m_clipBase = -32000;
 				baby->m_nextBallState.m_clipZ = 0;
-				baby->m_nextBallState.m_clipRect = rect;
+				baby->m_nextBallState.m_clipRect = door->GetHole();
 			}
 			pet.m_fudgers[0].SetFudgerNow(64);
-			XTPoint<int> center = rect.GetCenter();
+			XTPoint<int> center = door->GetHole().GetCenter();
 			center += MakePoint(50, -20);
 			pet.SetDrawPoint(center);
 			pet.ResetStack((ResetType)2, 5);
 			pet.SupressNextAutoTransition();
 			if (pet.m_4b98 && !isFirst) {
-				XTRect<int, long> r = rect;
+				XTRect<int, long> r = door->GetHole();
 				if (!g_ShlGlobals->m_shellMode)
 					r.left += 40;
 				else
 					r.left += 10;
 				pet.PushScriptElements(VERB_SET_FUDGER_RATE, 0, 2000, VERB_SET_FUDGER_TARGET, 0, 0, VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)7), r.left, r.bottom - 10, VERB_END);
 			} else {
-				XTPoint<int> p = rect.GetCenter();
+				XTPoint<int> p = door->GetHole().GetCenter();
 				p.y += 5;
 				pet.PushScriptElements(VERB_SET_FUDGER_RATE, 0, 2000, VERB_SET_FUDGER_TARGET, 0, 0, VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)10), p.x, p.y, VERB_END);
 			}
-			pet.m_4b80 = rect.GetCenter();
+			pet.m_4b80 = door->GetHole().GetCenter();
 			pet.SetHeadTracking(true, &pet, (HeadTrackMode)0, 2500, false);
 			pet.LookAtUser();
 			if (isFirst)
@@ -404,13 +393,14 @@ void StatePreExitPetDoor::Execute(CharacterSprite &sprite, bool isNew, bool isLe
 			else
 				pet.PushUAction((UAction)0x189);
 		}
-		XTPoint<int> center = door->m_3c70.GetCenter();
+		XTPoint<int> center = door->GetHole().GetCenter();
 		if (center != pet.m_4b80) {
 			XTPoint<int> here = pet.GetSpriteLocation1(&pet);
-			here += center - pet.m_4b80;
+			here.x += center.x - pet.m_4b80.x;
+			here.y += center.y - pet.m_4b80.y;
 			pet.SetDrawPoint(here);
-			pet.m_nextBallState.m_clipRect = door->m_3c70;
-			pet.m_4b80 = door->m_3c70.GetCenter();
+			pet.m_nextBallState.m_clipRect = door->GetHole();
+			pet.m_4b80 = door->GetHole().GetCenter();
 		}
 		if (pet.PopScript(&result))
 			return;
@@ -448,7 +438,7 @@ void StateWaitBehindPetDoor::Execute(CharacterSprite &sprite, bool isNew, bool i
 		return;
 	if (isNew) {
 		pet.m_4b7c = false;
-		pet.m_4b80 = door->GetHole().GetCenter();
+		SetPlace(pet, *door);
 		if (!g_ShlGlobals->m_30)
 			pet.m_4b99 = true;
 		else if (!g_ShlGlobals->m_shellMode)
@@ -508,12 +498,7 @@ void StateWaitBehindPetDoor::Execute(CharacterSprite &sprite, bool isNew, bool i
 		}
 	}
 	if (pet.IsCued((CueType)7) && g_ShlGlobals->m_shellMode) {
-		int sound;
-		if (PercentChance(75))
-			sound = Rand(4) + 16;
-		else
-			sound = Rand(8);
-		door->PlaySoundIndex(sound, false, 100, 0, 0);
+		door->PlaySoundIndex(PercentChance(75) ? Rand(4) + 16 : Rand(8), false, 100, 0, 0);
 	}
 	if (pet.IsCued((CueType)5)) {
 		if (pet.m_second == g_CursorSprite)
@@ -623,17 +608,17 @@ void StateExitPetDoor::Execute(CharacterSprite &sprite, bool isNew, bool isLeavi
 		return;
 	if (pet.IsCued((CueType)0)) {
 		pet.m_4b7c = true;
-		pet.m_4b80 = door->m_3c70.GetCenter();
+		pet.m_4b80 = door->GetHole().GetCenter();
 		pet.m_nextBallState.m_isClipped = true;
 		pet.m_nextBallState.m_clipZ = 0;
 		pet.m_nextBallState.m_clipBase = -20;
-		pet.m_nextBallState.m_clipRect = door->m_3c70;
+		pet.m_nextBallState.m_clipRect = door->GetHole();
 		if (pet.GetDependentID() != -1) {
 			PetSprite *baby = g_Oberon.FindPet(pet.GetDependentID());
 			baby->m_nextBallState.m_isClipped = true;
 			baby->m_nextBallState.m_clipBase = 0;
 			baby->m_nextBallState.m_clipZ = -20;
-			baby->m_nextBallState.m_clipRect = door->m_3c70;
+			baby->m_nextBallState.m_clipRect = door->GetHole();
 		}
 		pet.m_internals.m_isBehindPetDoor = false;
 		g_Oberon.MoveAlpoToHere(pet, -1);
@@ -655,13 +640,14 @@ void StateExitPetDoor::Execute(CharacterSprite &sprite, bool isNew, bool isLeavi
 				pet.PushEvent((EventName)0, g_EmptySprite, pets[i]);
 		}
 	}
-	XTPoint<int> center = door->m_3c70.GetCenter();
+	XTPoint<int> center = door->GetHole().GetCenter();
 	if (pet.m_4b7c && center != pet.m_4b80) {
 		XTPoint<int> here = pet.GetSpriteLocation1(&pet);
-		here += center - pet.m_4b80;
+		here.x += center.x - pet.m_4b80.x;
+		here.y += center.y - pet.m_4b80.y;
 		pet.SetDrawPoint(here);
-		pet.m_nextBallState.m_clipRect = door->m_3c70;
-		pet.m_4b80 = door->m_3c70.GetCenter();
+		pet.m_nextBallState.m_clipRect = door->GetHole();
+		pet.m_4b80 = door->GetHole().GetCenter();
 	}
 	if (result & 1)
 		pet.m_goalManager->SetGoalProcessing(true);
@@ -678,12 +664,13 @@ StateEnterPetDoor::StateEnterPetDoor(const StateEnterPetDoor &other) : State(oth
 void StateEnterPetDoor::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 {
 	PetSprite &pet = (PetSprite &)sprite;
-	int result = 0;
 	PetSprite *baby = 0;
+	int result = 0;
 	Sprite_Door *door = GetDoor();
 	if (!isLeaving && pet.GetDependentID() != -1) {
-		baby = g_Oberon.FindPet(pet.GetDependentID());
-		if (pet.GetPetIAmCarrying() != baby) {
+		PetSprite *found = g_Oberon.FindPet(pet.GetDependentID());
+		baby = found;
+		if (pet.GetPetIAmCarrying() != found) {
 			dprintf("====> Mommy Abadandoned Baby!!! <====");
 			pet.m_goalManager->SetPlanStepStatus((PlanStatus)4);
 			return;
@@ -705,10 +692,12 @@ void StateEnterPetDoor::Execute(CharacterSprite &sprite, bool isNew, bool isLeav
 		XTPoint<int> center = door->GetHole().GetCenter();
 		pet.LookForward();
 		if (isFree) {
-			pet.PushScriptElements(VERB_SET_FUDGER_RATE, 0, 2000, VERB_SET_FUDGER_TARGET, 0, pet.GetSpriteRotation1(&pet) > 0 ? 128 : -128, VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)1), center.x, center.y + 20, VERB_END);
+			center.y += 20;
+			pet.PushScriptElements(VERB_SET_FUDGER_RATE, 0, 2000, VERB_SET_FUDGER_TARGET, 0, pet.GetSpriteRotation1(&pet) > 0 ? 128 : -128, VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)1), center.x, center.y, VERB_END);
 			pet.m_action = (UAction)0x7f;
 		} else {
-			pet.PushScriptElements(VERB_SET_FUDGER_RATE, 0, 2000, VERB_SET_FUDGER_TARGET, 0, pet.GetSpriteRotation1(&pet) > 0 ? 128 : -128, VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)1), center.x, center.y - 20, VERB_END);
+			center.y -= 20;
+			pet.PushScriptElements(VERB_SET_FUDGER_RATE, 0, 2000, VERB_SET_FUDGER_TARGET, 0, pet.GetSpriteRotation1(&pet) > 0 ? 128 : -128, VERB_ALIGN_BALL_TO_PT_SETUP, pet.MapFromUBall((UBall)1), center.x, center.y, VERB_END);
 			pet.m_action = (UAction)0x86;
 		}
 		pet.PushUAction(pet.m_action);
@@ -726,7 +715,8 @@ void StateEnterPetDoor::Execute(CharacterSprite &sprite, bool isNew, bool isLeav
 	XTPoint<int> center = door->GetHole().GetCenter();
 	if (center != pet.m_4b80) {
 		XTPoint<int> here = pet.GetSpriteLocation1(&pet);
-		here += center - pet.m_4b80;
+		here.x += center.x - pet.m_4b80.x;
+		here.y += center.y - pet.m_4b80.y;
 		pet.SetDrawPoint(here);
 		pet.m_nextBallState.m_clipRect = door->GetHole();
 		pet.m_4b80 = door->GetHole().GetCenter();
@@ -739,12 +729,14 @@ void StateEnterPetDoor::Execute(CharacterSprite &sprite, bool isNew, bool isLeav
 			pet.m_goalManager->SetPlanStepStatus((PlanStatus)4);
 			return;
 		}
-		if (pet.m_action == 0x86 && door->m_isLocked && g_ShlGlobals->m_30 && pet.GetDependentID() == -1) {
+		bool isLocked = door->m_isLocked;
+		if (pet.m_action == 0x86 && isLocked && g_ShlGlobals->m_30 && pet.GetDependentID() == -1) {
 			pet.ResetStack((ResetType)2, 5);
 			pet.SupressNextAutoTransition();
 			pet.m_action = (UAction)0x3e;
 			pet.PushUAction((UAction)0x3e);
-			XTPoint<int> push = { 0, 0 };
+			XTPoint<int> push;
+			push.x = push.y = 0;
 			ProjectPoint(&push, pet.GetSpriteRotation1(&pet), 25);
 			if (pet.GetDependentID() == -1)
 				pet.DetachSprites(75, 90);
@@ -1095,7 +1087,7 @@ void StateDropped::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 		}
 		pet.m_activities.m_onLedge = pet.GetLedgeNearby();
 		if (pet.m_activities.m_onLedge && pet.m_activities.m_onLedge->GetRect().IsValid() && !pet.GetIsNewborn() && pet.GetDependentID() == -1 && pet.m_activities.m_onLedge->m_petsAllowed) {
-			AddInterested(*pet.m_activities.m_onLedge, &pet);
+			pet.m_activities.m_onLedge->AddInterested(&pet);
 			pet.NewState((PetState)49);
 			return;
 		}
@@ -1261,7 +1253,7 @@ void StateGimmeSpace::Execute(CharacterSprite &sprite, bool isNew, bool isLeavin
 			pet.PushTransitionToNeutralPos(pet.MapFromUNeutral((UNeutral)9));
 		} else if (isFree) {
 			if (pet.m_internals.m_0104 && pet.m_goalManager->GetActiveGoalToken()->m_38 <= 98) {
-				pet.m_goalManager->AddGoal(GoalToken(0x57, 98, pet.m_internals.m_0104, g_EmptySprite, pet.GetPetBiorhythm2(&pet, (PetBiorhythm)0) < 40, 0, 1));
+				pet.m_goalManager->AddGoal(GoalToken(0x57, 98, pet.m_internals.m_0104, g_EmptySprite, (bool)(pet.GetPetBiorhythm2(&pet, (PetBiorhythm)0) < 40), 0, 1));
 				pet.m_internals.m_0104 = 0;
 				pet.ResumeAfterHeld(isFree);
 				return;
@@ -1272,7 +1264,8 @@ void StateGimmeSpace::Execute(CharacterSprite &sprite, bool isNew, bool isLeavin
 			bool isLeft = place.x < Width(g_ShlGlobals->m_screen) / 2 + g_ShlGlobals->m_screen.left;
 			int rotation = pet.GetSpriteRotation1(&pet);
 			if ((rotation < -96 || rotation > 96) && PercentChance(75)) {
-				if (pet.m_petzInfo->m_biorhythms[0].GetVal() >= 50) {
+				bool isHigh = pet.m_petzInfo->m_biorhythms[0].GetVal() >= 50;
+				if (isHigh) {
 					pet.PushUAction((UAction)(0x40 + (isLeft ? 1 : 0)));
 					pet.PushUAction((UAction)0x44);
 				} else {

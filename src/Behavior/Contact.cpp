@@ -12,12 +12,6 @@
 // The other one is known to be a pet here. How the authors wrote this is not known.
 #define Pet(P) ((PetSprite *)(AlpoSprite *)(P))
 
-// Until ActivitiesType in PetSprite.h has them: where the other one was. Names guessed.
-#define m_mountPlace(P) (*(XTPoint<int> *)((P).m_activities.m_0061 + 3))
-#define m_sniffPlace(P) (*(XTPoint<int> *)((P).m_activities.m_004d + 3))
-// The same for CharacterSprite: how the pet is turned at the start
-#define m_contactAngle(P) (*(int *)((P).m_3c99 + 3))
-
 // guessed name
 static inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
 {
@@ -54,9 +48,9 @@ void StateMounter::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 	if (pet.m_4b78 == 1)
 		pet.AttachSprite(pet.m_other, pet.MapFromUBall((UBall)20), (E3DToyAttach)0, Pet(pet.m_other)->AmICatlike() ? 3 : 49, 0, true, (EStackMode)0);
 	if (pet.m_4b78 == 2)
-		m_mountPlace(pet) = pet.GetSpriteLocation1(pet.m_other);
+		pet.m_activities.m_mountPlace = pet.GetSpriteLocation1(pet.m_other);
 	const XTPoint<int> &there = pet.GetSpriteLocation1(pet.m_other);
-	if (pet.m_4b78 >= 2 && pet.ArePointsTooFarApart(there, m_mountPlace(pet), 15)) {
+	if (pet.m_4b78 >= 2 && pet.ArePointsTooFarApart(there, pet.m_activities.m_mountPlace, 15)) {
 		pet.ResetStack((ResetType)1, 5);
 		pet.m_goalManager->SetPlanStepStatus((PlanStatus)4);
 		return;
@@ -82,7 +76,7 @@ void StateSniffer::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 {
 	PetSprite &pet = dynamic_cast<PetSprite &>(sprite);
 	if (isNew) {
-		m_sniffPlace(pet) = pet.GetSpriteLocation1(pet.m_other);
+		pet.m_activities.m_sniffPlace = pet.GetSpriteLocation1(pet.m_other);
 		pet.PushLayeredUAction((UAction)0x20a, 2, 2);
 		pet.PushUAction((UAction)1);
 	}
@@ -98,7 +92,7 @@ void StateSniffer::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 	pet.SetHeadTracking(true, pet.m_4ad4, (HeadTrackMode)1, 2500, false);
 	pet.m_303c = 4;
 	const XTPoint<int> &here = pet.GetSpriteLocation1(pet.m_other);
-	if (pet.ArePointsTooFarApart(here, m_sniffPlace(pet), 15)) {
+	if (pet.ArePointsTooFarApart(here, pet.m_activities.m_sniffPlace, 15)) {
 		pet.ResetStack((ResetType)1, 5);
 		pet.m_goalManager->SetPlanStepStatus((PlanStatus)4);
 		return;
@@ -123,7 +117,7 @@ void StateContactee::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 		pet.m_4b7c = false;
 		pet.m_4b78 = 0;
 		const int &angle = pet.m_nextBallState.m_rotation.m_angle;
-		m_contactAngle(pet) = angle;
+		pet.m_contactAngle = angle;
 		pet.SetHeadTracking(true, pet.m_other, (HeadTrackMode)1, 2500, false);
 		pet.PushUAction(pet.m_action);
 	}
@@ -132,7 +126,7 @@ void StateContactee::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 		return;
 	}
 	XTRect<int, long> rect = pet.GetSpriteDrawRect1(&pet);
-	if (!rect.DoesIsect(g_ShlGlobals->m_screen) || m_contactAngle(pet) != pet.m_nextBallState.m_rotation.m_angle) {
+	if (!rect.DoesIsect(g_ShlGlobals->m_screen) || pet.m_contactAngle != pet.m_nextBallState.m_rotation.m_angle) {
 		pet.m_goalManager->SetPlanStepStatus((PlanStatus)4);
 		return;
 	}

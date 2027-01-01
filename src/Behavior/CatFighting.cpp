@@ -15,9 +15,6 @@
 // The other one is known to be a pet here. How the authors wrote this is not known.
 #define Pet(P) ((PetSprite *)(AlpoSprite *)(P))
 
-// Until ActivitiesType in PetSprite.h has it: by how much the other one is turned at each step. Name guessed.
-#define m_fightTurn(P) (*(int *)((P).m_activities.m_0059 + 3))
-
 // guessed, like AlpoSprite::GetHostSprite: the area that this one lies in, if it is one
 static inline Area *GetArea(AlpoSprite *sprite) { return sprite->m_host ? dynamic_cast<Area *>((Host *)sprite->m_host) : 0; }
 
@@ -47,7 +44,7 @@ void StateCatFighter::Execute(CharacterSprite &sprite, bool isNew, bool isLeavin
 		pet.m_action = pet.GetCatFighterAction();
 		pet.m_4ba0 = 0;
 		pet.m_4b78 = 0;
-		m_fightTurn(pet) = 0;
+		pet.m_activities.m_fightTurn = 0;
 		pet.m_4b9c = rand2(-1, 1);
 		pet.PushUAction((UAction)0x61);
 		pet.PushUAction(pet.m_action);
@@ -74,7 +71,7 @@ void StateCatFighter::Execute(CharacterSprite &sprite, bool isNew, bool isLeavin
 	int result;
 	if (pet.PopScript(&result))
 		return;
-	m_fightTurn(pet) = 5;
+	pet.m_activities.m_fightTurn = 5;
 	if (PercentChance(10)) {
 		pet.ResetLayeredAction(0);
 		pet.MapAndPlayPetSound((PetSoundType)PickFrom3(55, 56, 24));
@@ -147,7 +144,7 @@ void StateCatFightee::Execute(CharacterSprite &sprite, bool isNew, bool isLeavin
 		pet.NewState((PetState)0x54);
 		return;
 	}
-	int turn = m_fightTurn(*Pet(pet.m_other));
+	int turn = Pet(pet.m_other)->m_activities.m_fightTurn;
 	if (turn)
 		pet.m_fudgers[0].SetFudgerNow(NormalizeAngleFunc(pet.m_nextBallState.m_rotation.m_angle + turn));
 	int result;

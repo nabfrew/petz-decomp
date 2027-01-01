@@ -14,8 +14,8 @@ source against the original.
 ## Progress
 
 <!-- numbers -->
-**68.0 % of the program matches, byte for byte**: 1,015,968 of 1,494,992 bytes, 5,584 of 6,040 functions, 115 of 220 source files complete.
-State of 1 January 2027, 19:22.
+**68.4 % of the program matches, byte for byte**: 1,023,152 of 1,494,992 bytes, 5,587 of 6,040 functions, 120 of 220 source files complete.
+State of 1 January 2027, 19:58.
 <!-- /numbers -->
 
 <picture>
@@ -48,7 +48,7 @@ Of the 315 set aside more than 12 hours before this update, 47 match now (15%).
 ### The source files
 
 <!-- files -->
-115 of 220 files are complete.
+120 of 220 files are complete.
 <!-- /files -->
 Each ball is one file, in the order the original has them. A red ball is complete: every function, all data and their
 order are right. A half-red one has everything right except the order of a few small pieces the compiler makes by itself,
