@@ -30,12 +30,12 @@ Follow "Check it yourself" in the [README](README.md).
 4. If it resists, leave your best version and a row in `config/parked.csv` with what you tried. `works` is only for a function
    whose every jump and every place on the stack was compared (`tools/jumps.py`, `tools/slots.py`); otherwise `open`.
 
-## Five functions that hang on their headers
+## Functions that hang on their headers
 
-`PlayCachedSound`, `start_pass_main`, `start_pass_1_quant`, `StreamOut` of `XFurInfo` and the constructor
-`BehaviorChromosome()` match or not by how many names or inline functions their file has seen, which the original does not
-show. A true change of a header may go in although one of these stops matching by it; `tools/names.py` checks that the
-number is the only reason. Nothing goes in just to balance the number, and at the end all five have to match.
+The functions listed in `config/names.csv` match or not by how many names or inline functions their file has seen, which
+the original does not show. A true change of a header may go in although one of these stops matching by it; `tools/names.py` checks that the
+number is the only reason. Nothing goes in just to balance the number, and at the end all of them have to match. A new one goes on the list only when
+the tool shows that it matches in full with some number, and its calls, jumps and constants are those of the original.
 
 ## Test
 
