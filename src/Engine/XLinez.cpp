@@ -1307,7 +1307,7 @@ void Linez::AverageTextureInfo(const pfarray<TextureInfo, 512> &from, const pfar
 			cprintf(0x40, "#### WARNING: paintball lists don't match (ball %d)", i);
 }
 
-inline void Linez::AverageFatList(const Linez &from, const Linez &to, int percent)
+void Linez::AverageFatList(const Linez &from, const Linez &to, int percent)
 {
 	for (int i = 511; i >= 0; i--) {
 		m_fatPercent[i] = ::Average(from.m_fatPercent[i], to.m_fatPercent[i], percent);

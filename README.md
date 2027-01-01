@@ -14,8 +14,8 @@ source against the original.
 ## Progress
 
 <!-- numbers -->
-**73.6 % of the program matches, byte for byte**: 1,099,744 of 1,494,992 bytes, 5,691 of 6,040 functions, 119 of 220 source files complete.
-State of 1 January 2027, 23:47.
+**73.5 % of the program matches, byte for byte**: 1,099,488 of 1,494,992 bytes, 5,692 of 6,040 functions, 117 of 220 source files complete.
+State of 1 January 2027, 23:54.
 <!-- /numbers -->
 
 <picture>
@@ -48,7 +48,7 @@ Of the 377 set aside more than 12 hours before this update, 127 match now (34%).
 ### The source files
 
 <!-- files -->
-119 of 220 files are complete.
+117 of 220 files are complete.
 <!-- /files -->
 Each rectangle is one file, and its area is the size of the file. The filled part is the share of its bytes that match.
 Red means complete: every function, all data and their order are right, so a file can be filled and still not be complete.

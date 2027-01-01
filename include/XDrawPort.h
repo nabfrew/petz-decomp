@@ -207,7 +207,7 @@ public:
 	void XDrawWhiskerLine(const WhiskerRenderBlock &);
 	void XDrawLine(LineRenderBlock *);
 	void XDrawCurveHack(const XTPoint<int> &, const XTPoint<int> &, int);
-	XTSize<int, long> GetSize() const { return m_size; }
+	XTSize<int, long> GetSize() const;
 	virtual XTPoint<int> GetOrigin() const { return m_origin; }
 	virtual XTRect<int, long> GetBounds() const { return MakeRect(0, 0, m_size.x, m_size.y); }
 	virtual int GetRowBytes() const { return m_rowBytes; }

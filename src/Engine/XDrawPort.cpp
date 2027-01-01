@@ -1357,3 +1357,8 @@ void XDrawPort::XDrawCurveHack(const XTPoint<int> &from, const XTPoint<int> &to,
 	}
 	CloseBits();
 }
+
+XTSize<int, long> XDrawPort::GetSize() const
+{
+	return m_size;
+}
