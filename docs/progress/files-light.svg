@@ -1,223 +1,213 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 273" width="600" height="273" role="img" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif"><title>120 of 220 files complete</title>
-<defs><radialGradient id="b" cx=".34" cy=".3" r=".7"><stop offset=".1" stop-color="#ffb199"/><stop offset=".55" stop-color="#d9361e"/></radialGradient></defs>
-<circle cx="13.6" cy="13.6" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="40.9" cy="13.6" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="68.2" cy="13.6" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="95.5" cy="13.6" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="122.7" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="150.0" cy="13.6" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="177.3" cy="13.6" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="204.5" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="231.8" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="259.1" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="286.4" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="313.6" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="340.9" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="368.2" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="395.5" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="422.7" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="450.0" cy="13.6" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="477.3" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="504.5" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="531.8" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="559.1" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="586.4" cy="13.6" r="11" fill="url(#b)"/>
-<circle cx="13.6" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="40.9" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="68.2" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="95.5" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="122.7" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="150.0" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="177.3" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="204.5" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="231.8" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="259.1" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="286.4" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="313.6" cy="40.9" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="340.9" cy="40.9" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="368.2" cy="40.9" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="395.5" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="422.7" cy="40.9" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="450.0" cy="40.9" r="11" fill="url(#b)"/>
-<circle cx="477.3" cy="40.9" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="504.5" cy="40.9" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="531.8" cy="40.9" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="559.1" cy="40.9" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="586.4" cy="40.9" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="13.6" cy="68.2" r="11" fill="url(#b)"/>
-<circle cx="40.9" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="68.2" cy="68.2" r="11" fill="url(#b)"/>
-<circle cx="95.5" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="122.7" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="150.0" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="177.3" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="204.5" cy="68.2" r="11" fill="url(#b)"/>
-<circle cx="231.8" cy="68.2" r="11" fill="url(#b)"/>
-<circle cx="259.1" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="286.4" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="313.6" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="340.9" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="368.2" cy="68.2" r="11" fill="url(#b)"/>
-<circle cx="395.5" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="422.7" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="450.0" cy="68.2" r="11" fill="url(#b)"/>
-<circle cx="477.3" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="504.5" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="531.8" cy="68.2" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="559.1" cy="68.2" r="11" fill="url(#b)"/>
-<circle cx="586.4" cy="68.2" r="11" fill="url(#b)"/>
-<circle cx="13.6" cy="95.5" r="11" fill="url(#b)"/>
-<circle cx="40.9" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="68.2" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="95.5" cy="95.5" r="11" fill="url(#b)"/>
-<circle cx="122.7" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="150.0" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="177.3" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="204.5" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="231.8" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="259.1" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="286.4" cy="95.5" r="11" fill="url(#b)"/>
-<circle cx="313.6" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="340.9" cy="95.5" r="11" fill="url(#b)"/>
-<circle cx="368.2" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="395.5" cy="95.5" r="11" fill="url(#b)"/>
-<circle cx="422.7" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="450.0" cy="95.5" r="11" fill="url(#b)"/>
-<circle cx="477.3" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="504.5" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="531.8" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="559.1" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="586.4" cy="95.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="13.6" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="40.9" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="68.2" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="95.5" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="122.7" cy="122.7" r="11" fill="url(#b)"/>
-<circle cx="150.0" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="177.3" cy="122.7" r="11" fill="url(#b)"/>
-<circle cx="204.5" cy="122.7" r="11" fill="url(#b)"/>
-<circle cx="231.8" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="259.1" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="286.4" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="313.6" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="340.9" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="368.2" cy="122.7" r="11" fill="url(#b)"/>
-<circle cx="395.5" cy="122.7" r="11" fill="url(#b)"/>
-<circle cx="422.7" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="450.0" cy="122.7" r="11" fill="url(#b)"/>
-<circle cx="477.3" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="504.5" cy="122.7" r="11" fill="url(#b)"/>
-<circle cx="531.8" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="559.1" cy="122.7" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="586.4" cy="122.7" r="11" fill="url(#b)"/>
-<circle cx="13.6" cy="150.0" r="11" fill="url(#b)"/>
-<circle cx="40.9" cy="150.0" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="68.2" cy="150.0" r="11" fill="url(#b)"/>
-<circle cx="95.5" cy="150.0" r="11" fill="url(#b)"/>
-<circle cx="122.7" cy="150.0" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="150.0" cy="150.0" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="177.3" cy="150.0" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="204.5" cy="150.0" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="231.8" cy="150.0" r="11" fill="url(#b)"/>
-<circle cx="259.1" cy="150.0" r="11" fill="url(#b)"/>
-<circle cx="286.4" cy="150.0" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="313.6" cy="150.0" r="11" fill="url(#b)"/>
-<circle cx="340.9" cy="150.0" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="368.2" cy="150.0" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="395.5" cy="150.0" r="11" fill="url(#b)"/>
-<circle cx="422.7" cy="150.0" r="11" fill="url(#b)"/>
-<circle cx="450.0" cy="150.0" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="477.3" cy="150.0" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="504.5" cy="150.0" r="11" fill="url(#b)"/>
-<circle cx="531.8" cy="150.0" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="559.1" cy="150.0" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="586.4" cy="150.0" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="13.6" cy="177.3" r="11" fill="url(#b)"/>
-<circle cx="40.9" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="68.2" cy="177.3" r="11" fill="url(#b)"/>
-<circle cx="95.5" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="122.7" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="150.0" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="177.3" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="204.5" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="231.8" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="259.1" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="286.4" cy="177.3" r="11" fill="url(#b)"/>
-<circle cx="313.6" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="340.9" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="368.2" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="395.5" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="422.7" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="450.0" cy="177.3" r="11" fill="url(#b)"/>
-<circle cx="477.3" cy="177.3" r="11" fill="url(#b)"/>
-<circle cx="504.5" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="531.8" cy="177.3" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="559.1" cy="177.3" r="11" fill="url(#b)"/>
-<circle cx="586.4" cy="177.3" r="11" fill="url(#b)"/>
-<circle cx="13.6" cy="204.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="40.9" cy="204.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="68.2" cy="204.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="95.5" cy="204.5" r="11" fill="url(#b)"/>
-<circle cx="122.7" cy="204.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="150.0" cy="204.5" r="11" fill="url(#b)"/>
-<circle cx="177.3" cy="204.5" r="11" fill="url(#b)"/>
-<circle cx="204.5" cy="204.5" r="11" fill="url(#b)"/>
-<circle cx="231.8" cy="204.5" r="11" fill="url(#b)"/>
-<circle cx="259.1" cy="204.5" r="11" fill="url(#b)"/>
-<circle cx="286.4" cy="204.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="313.6" cy="204.5" r="11" fill="url(#b)"/>
-<circle cx="340.9" cy="204.5" r="11" fill="url(#b)"/>
-<circle cx="368.2" cy="204.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="395.5" cy="204.5" r="11" fill="url(#b)"/>
-<circle cx="422.7" cy="204.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="450.0" cy="204.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="477.3" cy="204.5" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="504.5" cy="204.5" r="11" fill="url(#b)"/>
-<circle cx="531.8" cy="204.5" r="11" fill="url(#b)"/>
-<circle cx="559.1" cy="204.5" r="11" fill="url(#b)"/>
-<circle cx="586.4" cy="204.5" r="11" fill="url(#b)"/>
-<circle cx="13.6" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="40.9" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="68.2" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="95.5" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="122.7" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="150.0" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="177.3" cy="231.8" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="204.5" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="231.8" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="259.1" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="286.4" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="313.6" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="340.9" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="368.2" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="395.5" cy="231.8" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="422.7" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="450.0" cy="231.8" r="10" fill="none" stroke="#e6d9cc" stroke-width="2"/>
-<circle cx="477.3" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="504.5" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="531.8" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="559.1" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="586.4" cy="231.8" r="11" fill="url(#b)"/>
-<circle cx="13.6" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="40.9" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="68.2" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="95.5" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="122.7" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="150.0" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="177.3" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="204.5" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="231.8" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="259.1" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="286.4" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="313.6" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="340.9" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="368.2" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="395.5" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="422.7" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="450.0" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="477.3" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="504.5" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="531.8" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="559.1" cy="259.1" r="11" fill="url(#b)"/>
-<circle cx="586.4" cy="259.1" r="11" fill="url(#b)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 410" width="600" height="410" role="img" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif"><title>The 220 files by size; 120 are complete</title>
+<rect x="0" y="3" width="18" height="14" fill="#e8705c"/>
+<text x="25.0" y="15.0" fill="#6d5646" font-size="13" text-anchor="start">file complete</text>
+<rect x="150" y="3" width="18" height="14" fill="#f6c3a4"/>
+<text x="175.0" y="15.0" fill="#6d5646" font-size="13" text-anchor="start">matching so far</text>
+<rect x="300" y="3" width="18" height="14" fill="#e6d9cc"/>
+<text x="325.0" y="15.0" fill="#6d5646" font-size="13" text-anchor="start">not matching yet</text>
+<g><title>Goals.cpp: 113,776 bytes, 39 % match</title><path d="M0.0 30.0h118.4v146.6h-118.4Z" fill="#e6d9cc"/><path d="M0.0 30.0h46.7v146.6h-46.7Z" fill="#f6c3a4"/><path d="M0.0 30.0h118.4v146.6h-118.4Z" fill="none" stroke="#ffffff"/></g>
+<text x="5.0" y="45.0" fill="#2b1a10" font-size="12" text-anchor="start">Goals</text>
+<g><title>Plans.cpp: 109,920 bytes, 71 % match</title><path d="M0.0 176.6h118.4v141.6h-118.4Z" fill="#e6d9cc"/><path d="M0.0 176.6h84.7v141.6h-84.7Z" fill="#f6c3a4"/><path d="M0.0 176.6h118.4v141.6h-118.4Z" fill="none" stroke="#ffffff"/></g>
+<text x="5.0" y="191.6" fill="#2b1a10" font-size="12" text-anchor="start">Plans</text>
+<g><title>Wintrfce.cpp: 71,200 bytes, 83 % match</title><path d="M0.0 318.3h118.4v91.7h-118.4Z" fill="#e6d9cc"/><path d="M0.0 318.3h98.9v91.7h-98.9Z" fill="#f6c3a4"/><path d="M0.0 318.3h118.4v91.7h-118.4Z" fill="none" stroke="#ffffff"/></g>
+<text x="5.0" y="333.3" fill="#2b1a10" font-size="12" text-anchor="start">Wintrfce</text>
+<g><title>SBehaviorRegistry.cpp: 50,656 bytes, 100 % match</title><path d="M118.4 30.0h76.0v101.6h-76.0Z" fill="#e6d9cc"/><path d="M118.4 30.0h76.0v101.6h-76.0Z" fill="#f6c3a4"/><path d="M118.4 30.0h76.0v101.6h-76.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XBallz.cpp: 41,472 bytes, 49 % match</title><path d="M118.4 131.6h76.0v83.2h-76.0Z" fill="#e6d9cc"/><path d="M118.4 131.6h37.5v83.2h-37.5Z" fill="#f6c3a4"/><path d="M118.4 131.6h76.0v83.2h-76.0Z" fill="none" stroke="#ffffff"/></g>
+<text x="123.4" y="146.6" fill="#2b1a10" font-size="12" text-anchor="start">XBallz</text>
+<g><title>Clothing.cpp: 35,392 bytes, 69 % match</title><path d="M118.4 214.8h76.0v71.0h-76.0Z" fill="#e6d9cc"/><path d="M118.4 214.8h53.2v71.0h-53.2Z" fill="#f6c3a4"/><path d="M118.4 214.8h76.0v71.0h-76.0Z" fill="none" stroke="#ffffff"/></g>
+<text x="123.4" y="229.8" fill="#2b1a10" font-size="12" text-anchor="start">Clothing</text>
+<g><title>StatesBasic.cpp: 32,176 bytes, 44 % match</title><path d="M118.4 285.8h76.0v64.5h-76.0Z" fill="#e6d9cc"/><path d="M118.4 285.8h33.6v64.5h-33.6Z" fill="#f6c3a4"/><path d="M118.4 285.8h76.0v64.5h-76.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XLinez.cpp: 29,760 bytes, 48 % match</title><path d="M118.4 350.3h76.0v59.7h-76.0Z" fill="#e6d9cc"/><path d="M118.4 350.3h36.8v59.7h-36.8Z" fill="#f6c3a4"/><path d="M118.4 350.3h76.0v59.7h-76.0Z" fill="none" stroke="#ffffff"/></g>
+<text x="123.4" y="365.3" fill="#2b1a10" font-size="12" text-anchor="start">XLinez</text>
+<g><title>XScrSprt.cpp: 27,264 bytes, 59 % match</title><path d="M194.4 30.0h57.9v71.9h-57.9Z" fill="#e6d9cc"/><path d="M194.4 30.0h34.3v71.9h-34.3Z" fill="#f6c3a4"/><path d="M194.4 30.0h57.9v71.9h-57.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>AlpoSprite.cpp: 26,704 bytes, 52 % match</title><path d="M194.4 101.9h57.9v70.4h-57.9Z" fill="#e6d9cc"/><path d="M194.4 101.9h30.3v70.4h-30.3Z" fill="#f6c3a4"/><path d="M194.4 101.9h57.9v70.4h-57.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>PlansTricks.cpp: 25,120 bytes, 81 % match</title><path d="M194.4 172.2h57.9v66.2h-57.9Z" fill="#e6d9cc"/><path d="M194.4 172.2h47.1v66.2h-47.1Z" fill="#f6c3a4"/><path d="M194.4 172.2h57.9v66.2h-57.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Obj097.cpp: 23,904 bytes, 79 % match</title><path d="M194.4 238.4h57.9v63.0h-57.9Z" fill="#e6d9cc"/><path d="M194.4 238.4h45.8v63.0h-45.8Z" fill="#f6c3a4"/><path d="M194.4 238.4h57.9v63.0h-57.9Z" fill="none" stroke="#ffffff"/></g>
+<text x="199.4" y="253.4" fill="#2b1a10" font-size="12" text-anchor="start">Obj097</text>
+<g><title>Xflmstrp.cpp: 20,720 bytes, 30 % match</title><path d="M194.4 301.4h57.9v54.6h-57.9Z" fill="#e6d9cc"/><path d="M194.4 301.4h17.9v54.6h-17.9Z" fill="#f6c3a4"/><path d="M194.4 301.4h57.9v54.6h-57.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>StatesLocomote.cpp: 20,480 bytes, 39 % match</title><path d="M194.4 356.0h57.9v54.0h-57.9Z" fill="#e6d9cc"/><path d="M194.4 356.0h23.0v54.0h-23.0Z" fill="#f6c3a4"/><path d="M194.4 356.0h57.9v54.0h-57.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>PetzInfo.cpp: 19,968 bytes, 45 % match</title><path d="M252.3 30.0h61.2v49.8h-61.2Z" fill="#e6d9cc"/><path d="M252.3 30.0h27.9v49.8h-27.9Z" fill="#f6c3a4"/><path d="M252.3 30.0h61.2v49.8h-61.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XDrawPort.cpp: 19,584 bytes, 50 % match</title><path d="M313.5 30.0h60.0v49.8h-60.0Z" fill="#e6d9cc"/><path d="M313.5 30.0h30.1v49.8h-30.1Z" fill="#f6c3a4"/><path d="M313.5 30.0h60.0v49.8h-60.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>WinMain32.cpp: 19,008 bytes, 66 % match</title><path d="M373.5 30.0h58.3v49.8h-58.3Z" fill="#e6d9cc"/><path d="M373.5 30.0h39.0v49.8h-39.0Z" fill="#f6c3a4"/><path d="M373.5 30.0h58.3v49.8h-58.3Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Utility.cpp: 18,608 bytes, 75 % match</title><path d="M431.8 30.0h57.0v49.8h-57.0Z" fill="#e6d9cc"/><path d="M431.8 30.0h42.9v49.8h-42.9Z" fill="#f6c3a4"/><path d="M431.8 30.0h57.0v49.8h-57.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>PetEvents.cpp: 18,384 bytes, 23 % match</title><path d="M488.8 30.0h56.4v49.8h-56.4Z" fill="#e6d9cc"/><path d="M488.8 30.0h13.0v49.8h-13.0Z" fill="#f6c3a4"/><path d="M488.8 30.0h56.4v49.8h-56.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XSex.cpp: 17,888 bytes, 48 % match</title><path d="M545.2 30.0h54.8v49.8h-54.8Z" fill="#e6d9cc"/><path d="M545.2 30.0h26.5v49.8h-26.5Z" fill="#f6c3a4"/><path d="M545.2 30.0h54.8v49.8h-54.8Z" fill="none" stroke="#ffffff"/></g>
+<text x="550.2" y="45.0" fill="#2b1a10" font-size="12" text-anchor="start">XSex</text>
+<g><title>CharacterSprite.cpp: 17,136 bytes, 73 % match</title><path d="M252.3 79.8h53.5v48.8h-53.5Z" fill="#e6d9cc"/><path d="M252.3 79.8h39.1v48.8h-39.1Z" fill="#f6c3a4"/><path d="M252.3 79.8h53.5v48.8h-53.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Obj088.cpp: 17,040 bytes, 85 % match</title><path d="M252.3 128.6h53.5v48.6h-53.5Z" fill="#e6d9cc"/><path d="M252.3 128.6h45.9v48.6h-45.9Z" fill="#f6c3a4"/><path d="M252.3 128.6h53.5v48.6h-53.5Z" fill="none" stroke="#ffffff"/></g>
+<text x="257.3" y="143.6" fill="#2b1a10" font-size="12" text-anchor="start">Obj088</text>
+<g><title>Genome.cpp: 16,736 bytes, 63 % match</title><path d="M252.3 177.2h53.5v47.7h-53.5Z" fill="#e6d9cc"/><path d="M252.3 177.2h34.0v47.7h-34.0Z" fill="#f6c3a4"/><path d="M252.3 177.2h53.5v47.7h-53.5Z" fill="none" stroke="#ffffff"/></g>
+<text x="257.3" y="192.2" fill="#2b1a10" font-size="12" text-anchor="start">Genome</text>
+<g><title>DxSound.cpp: 16,688 bytes, 92 % match</title><path d="M252.3 224.9h53.5v47.6h-53.5Z" fill="#e6d9cc"/><path d="M252.3 224.9h49.6v47.6h-49.6Z" fill="#f6c3a4"/><path d="M252.3 224.9h53.5v47.6h-53.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Import.cpp: 16,336 bytes, 63 % match</title><path d="M252.3 272.4h53.5v46.6h-53.5Z" fill="#e6d9cc"/><path d="M252.3 272.4h33.8v46.6h-33.8Z" fill="#f6c3a4"/><path d="M252.3 272.4h53.5v46.6h-53.5Z" fill="none" stroke="#ffffff"/></g>
+<text x="257.3" y="287.4" fill="#2b1a10" font-size="12" text-anchor="start">Import</text>
+<g><title>WDraw.cpp: 15,984 bytes, 70 % match</title><path d="M252.3 319.0h53.5v45.6h-53.5Z" fill="#e6d9cc"/><path d="M252.3 319.0h37.8v45.6h-37.8Z" fill="#f6c3a4"/><path d="M252.3 319.0h53.5v45.6h-53.5Z" fill="none" stroke="#ffffff"/></g>
+<text x="257.3" y="334.0" fill="#2b1a10" font-size="12" text-anchor="start">WDraw</text>
+<g><title>XScrVerb.cpp: 15,952 bytes, 18 % match</title><path d="M252.3 364.5h53.5v45.5h-53.5Z" fill="#e6d9cc"/><path d="M252.3 364.5h9.8v45.5h-9.8Z" fill="#f6c3a4"/><path d="M252.3 364.5h53.5v45.5h-53.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Area.cpp: 15,936 bytes, 94 % match</title><path d="M305.8 79.8h54.2v44.8h-54.2Z" fill="#e6d9cc"/><path d="M305.8 79.8h51.2v44.8h-51.2Z" fill="#f6c3a4"/><path d="M305.8 79.8h54.2v44.8h-54.2Z" fill="none" stroke="#ffffff"/></g>
+<text x="310.8" y="94.8" fill="#2b1a10" font-size="12" text-anchor="start">Area</text>
+<g><title>PetSprite.cpp: 15,296 bytes, 36 % match</title><path d="M360.0 79.8h52.1v44.8h-52.1Z" fill="#e6d9cc"/><path d="M360.0 79.8h18.9v44.8h-18.9Z" fill="#f6c3a4"/><path d="M360.0 79.8h52.1v44.8h-52.1Z" fill="none" stroke="#ffffff"/></g>
+<g><title>winmenu.cpp: 14,112 bytes, 81 % match</title><path d="M412.1 79.8h48.0v44.8h-48.0Z" fill="#e6d9cc"/><path d="M412.1 79.8h39.4v44.8h-39.4Z" fill="#f6c3a4"/><path d="M412.1 79.8h48.0v44.8h-48.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>StatesJump.cpp: 13,856 bytes, 59 % match</title><path d="M460.1 79.8h47.2v44.8h-47.2Z" fill="#e6d9cc"/><path d="M460.1 79.8h28.3v44.8h-28.3Z" fill="#f6c3a4"/><path d="M460.1 79.8h47.2v44.8h-47.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>MouseStates.cpp: 13,712 bytes, 50 % match</title><path d="M507.3 79.8h46.7v44.8h-46.7Z" fill="#e6d9cc"/><path d="M507.3 79.8h23.4v44.8h-23.4Z" fill="#f6c3a4"/><path d="M507.3 79.8h46.7v44.8h-46.7Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Case.cpp: 13,536 bytes, 48 % match</title><path d="M553.9 79.8h46.1v44.8h-46.1Z" fill="#e6d9cc"/><path d="M553.9 79.8h22.2v44.8h-22.2Z" fill="#f6c3a4"/><path d="M553.9 79.8h46.1v44.8h-46.1Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Obj075.cpp: 13,248 bytes, 83 % match</title><path d="M305.8 124.6h42.5v47.5h-42.5Z" fill="#e6d9cc"/><path d="M305.8 124.6h35.6v47.5h-35.6Z" fill="#f6c3a4"/><path d="M305.8 124.6h42.5v47.5h-42.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XCatz.cpp: 11,824 bytes, 66 % match</title><path d="M305.8 172.1h42.5v42.4h-42.5Z" fill="#e6d9cc"/><path d="M305.8 172.1h28.1v42.4h-28.1Z" fill="#f6c3a4"/><path d="M305.8 172.1h42.5v42.4h-42.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XDogz.cpp: 11,488 bytes, 64 % match</title><path d="M305.8 214.5h42.5v41.2h-42.5Z" fill="#e6d9cc"/><path d="M305.8 214.5h27.5v41.2h-27.5Z" fill="#f6c3a4"/><path d="M305.8 214.5h42.5v41.2h-42.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>CustomDictionary.cpp: 10,992 bytes, 73 % match</title><path d="M305.8 255.7h42.5v39.4h-42.5Z" fill="#e6d9cc"/><path d="M305.8 255.7h31.4v39.4h-31.4Z" fill="#f6c3a4"/><path d="M305.8 255.7h42.5v39.4h-42.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XPlatGlobals.cpp: 10,864 bytes, 60 % match</title><path d="M305.8 295.1h42.5v39.0h-42.5Z" fill="#e6d9cc"/><path d="M305.8 295.1h25.9v39.0h-25.9Z" fill="#f6c3a4"/><path d="M305.8 295.1h42.5v39.0h-42.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Oberon.cpp: 10,848 bytes, 69 % match</title><path d="M305.8 334.1h42.5v38.9h-42.5Z" fill="#e6d9cc"/><path d="M305.8 334.1h29.7v38.9h-29.7Z" fill="#f6c3a4"/><path d="M305.8 334.1h42.5v38.9h-42.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XFurInfo.cpp: 10,320 bytes, 68 % match</title><path d="M305.8 373.0h42.5v37.0h-42.5Z" fill="#e6d9cc"/><path d="M305.8 373.0h29.1v37.0h-29.1Z" fill="#f6c3a4"/><path d="M305.8 373.0h42.5v37.0h-42.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>DirSpyTask.cpp: 9,952 bytes, 100 % match</title><path d="M348.3 124.6h38.2v39.7h-38.2Z" fill="#e6d9cc"/><path d="M348.3 124.6h38.2v39.7h-38.2Z" fill="#f6c3a4"/><path d="M348.3 124.6h38.2v39.7h-38.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Docking.cpp: 9,936 bytes, 74 % match</title><path d="M386.5 124.6h38.1v39.7h-38.1Z" fill="#e6d9cc"/><path d="M386.5 124.6h28.4v39.7h-28.4Z" fill="#f6c3a4"/><path d="M386.5 124.6h38.1v39.7h-38.1Z" fill="none" stroke="#ffffff"/></g>
+<g><title>ToySprite.cpp: 9,904 bytes, 74 % match</title><path d="M424.6 124.6h38.0v39.7h-38.0Z" fill="#e6d9cc"/><path d="M424.6 124.6h28.3v39.7h-28.3Z" fill="#f6c3a4"/><path d="M424.6 124.6h38.0v39.7h-38.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>VoiceRec.cpp: 9,376 bytes, 82 % match</title><path d="M462.7 124.6h36.0v39.7h-36.0Z" fill="#e6d9cc"/><path d="M462.7 124.6h29.9v39.7h-29.9Z" fill="#f6c3a4"/><path d="M462.7 124.6h36.0v39.7h-36.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Host.cpp: 9,200 bytes, 81 % match</title><path d="M498.7 124.6h35.3v39.7h-35.3Z" fill="#e6d9cc"/><path d="M498.7 124.6h28.9v39.7h-28.9Z" fill="#f6c3a4"/><path d="M498.7 124.6h35.3v39.7h-35.3Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Petting.cpp: 8,752 bytes, 93 % match</title><path d="M534.0 124.6h33.6v39.7h-33.6Z" fill="#e6d9cc"/><path d="M534.0 124.6h31.6v39.7h-31.6Z" fill="#f6c3a4"/><path d="M534.0 124.6h33.6v39.7h-33.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XStage.cpp: 8,448 bytes, 41 % match</title><path d="M567.6 124.6h32.4v39.7h-32.4Z" fill="#e6d9cc"/><path d="M567.6 124.6h13.6v39.7h-13.6Z" fill="#f6c3a4"/><path d="M567.6 124.6h32.4v39.7h-32.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_CClo.cpp: 8,448 bytes, 38 % match</title><path d="M348.3 164.3h34.2v37.7h-34.2Z" fill="#e6d9cc"/><path d="M348.3 164.3h13.0v37.7h-13.0Z" fill="#f6c3a4"/><path d="M348.3 164.3h34.2v37.7h-34.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>LnzInfo.cpp: 8,400 bytes, 89 % match</title><path d="M348.3 202.0h34.2v37.5h-34.2Z" fill="#e6d9cc"/><path d="M348.3 202.0h30.5v37.5h-30.5Z" fill="#f6c3a4"/><path d="M348.3 202.0h34.2v37.5h-34.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Baskets.cpp: 7,760 bytes, 100 % match</title><path d="M348.3 239.5h34.2v34.6h-34.2Z" fill="#e6d9cc"/><path d="M348.3 239.5h34.2v34.6h-34.2Z" fill="#f6c3a4"/><path d="M348.3 239.5h34.2v34.6h-34.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>PetUpdate.cpp: 7,696 bytes, 85 % match</title><path d="M348.3 274.1h34.2v34.3h-34.2Z" fill="#e6d9cc"/><path d="M348.3 274.1h29.3v34.3h-29.3Z" fill="#f6c3a4"/><path d="M348.3 274.1h34.2v34.3h-34.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>VeterinaryInfo.cpp: 7,664 bytes, 89 % match</title><path d="M348.3 308.4h34.2v34.2h-34.2Z" fill="#e6d9cc"/><path d="M348.3 308.4h30.5v34.2h-30.5Z" fill="#f6c3a4"/><path d="M348.3 308.4h34.2v34.2h-34.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdmarker.cpp: 7,648 bytes, complete</title><path d="M348.3 342.6h34.2v34.1h-34.2Z" fill="#e8705c"/><path d="M348.3 342.6h34.2v34.1h-34.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Adpt.cpp: 7,456 bytes, 75 % match</title><path d="M348.3 376.7h34.2v33.3h-34.2Z" fill="#e6d9cc"/><path d="M348.3 376.7h25.8v33.3h-25.8Z" fill="#f6c3a4"/><path d="M348.3 376.7h34.2v33.3h-34.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_TClo.cpp: 7,392 bytes, 24 % match</title><path d="M382.5 164.3h33.5v33.7h-33.5Z" fill="#e6d9cc"/><path d="M382.5 164.3h8.3v33.7h-8.3Z" fill="#f6c3a4"/><path d="M382.5 164.3h33.5v33.7h-33.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Tugging.cpp: 7,360 bytes, complete</title><path d="M415.9 164.3h33.3v33.7h-33.3Z" fill="#e8705c"/><path d="M415.9 164.3h33.3v33.7h-33.3Z" fill="none" stroke="#ffffff"/></g>
+<g><title>MouseSprite.cpp: 7,296 bytes, 83 % match</title><path d="M449.3 164.3h33.0v33.7h-33.0Z" fill="#e6d9cc"/><path d="M449.3 164.3h27.5v33.7h-27.5Z" fill="#f6c3a4"/><path d="M449.3 164.3h33.0v33.7h-33.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Xmain.cpp: 7,152 bytes, 56 % match</title><path d="M482.3 164.3h32.4v33.7h-32.4Z" fill="#e6d9cc"/><path d="M482.3 164.3h18.4v33.7h-18.4Z" fill="#f6c3a4"/><path d="M482.3 164.3h32.4v33.7h-32.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>NewGoals.cpp: 6,848 bytes, 16 % match</title><path d="M514.7 164.3h31.0v33.7h-31.0Z" fill="#e6d9cc"/><path d="M514.7 164.3h5.1v33.7h-5.1Z" fill="#f6c3a4"/><path d="M514.7 164.3h31.0v33.7h-31.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>VoicePhrase.cpp: 6,000 bytes, 18 % match</title><path d="M545.7 164.3h27.2v33.7h-27.2Z" fill="#e6d9cc"/><path d="M545.7 164.3h5.0v33.7h-5.0Z" fill="#f6c3a4"/><path d="M545.7 164.3h27.2v33.7h-27.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_PCan.cpp: 6,000 bytes, complete</title><path d="M572.8 164.3h27.2v33.7h-27.2Z" fill="#e8705c"/><path d="M572.8 164.3h27.2v33.7h-27.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>LinezCache.cpp: 5,936 bytes, 68 % match</title><path d="M382.5 198.0h27.4v33.1h-27.4Z" fill="#e6d9cc"/><path d="M382.5 198.0h18.8v33.1h-18.8Z" fill="#f6c3a4"/><path d="M382.5 198.0h27.4v33.1h-27.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Cabn.cpp: 5,648 bytes, 70 % match</title><path d="M382.5 231.1h27.4v31.5h-27.4Z" fill="#e6d9cc"/><path d="M382.5 231.1h19.3v31.5h-19.3Z" fill="#f6c3a4"/><path d="M382.5 231.1h27.4v31.5h-27.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Stalking.cpp: 5,536 bytes, 77 % match</title><path d="M382.5 262.5h27.4v30.8h-27.4Z" fill="#e6d9cc"/><path d="M382.5 262.5h21.1v30.8h-21.1Z" fill="#f6c3a4"/><path d="M382.5 262.5h27.4v30.8h-27.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Match.cpp: 5,328 bytes, 92 % match</title><path d="M382.5 293.4h27.4v29.7h-27.4Z" fill="#e6d9cc"/><path d="M382.5 293.4h25.2v29.7h-25.2Z" fill="#f6c3a4"/><path d="M382.5 293.4h27.4v29.7h-27.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Tricks.cpp: 5,264 bytes, 31 % match</title><path d="M382.5 323.1h27.4v29.3h-27.4Z" fill="#e6d9cc"/><path d="M382.5 323.1h8.5v29.3h-8.5Z" fill="#f6c3a4"/><path d="M382.5 323.1h27.4v29.3h-27.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>WSystem.cpp: 5,232 bytes, 74 % match</title><path d="M382.5 352.4h27.4v29.2h-27.4Z" fill="#e6d9cc"/><path d="M382.5 352.4h20.3v29.2h-20.3Z" fill="#f6c3a4"/><path d="M382.5 352.4h27.4v29.2h-27.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Area_ScreenSaver.cpp: 5,104 bytes, 61 % match</title><path d="M382.5 381.6h27.4v28.4h-27.4Z" fill="#e6d9cc"/><path d="M382.5 381.6h16.9v28.4h-16.9Z" fill="#f6c3a4"/><path d="M382.5 381.6h27.4v28.4h-27.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jquant2.cpp: 5,024 bytes, complete</title><path d="M409.8 198.0h27.8v27.5h-27.8Z" fill="#e8705c"/><path d="M409.8 198.0h27.8v27.5h-27.8Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Prop.cpp: 4,992 bytes, 85 % match</title><path d="M437.7 198.0h27.7v27.5h-27.7Z" fill="#e6d9cc"/><path d="M437.7 198.0h23.7v27.5h-23.7Z" fill="#f6c3a4"/><path d="M437.7 198.0h27.7v27.5h-27.7Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XRotation.cpp: 4,976 bytes, 73 % match</title><path d="M465.3 198.0h27.6v27.5h-27.6Z" fill="#e6d9cc"/><path d="M465.3 198.0h20.2v27.5h-20.2Z" fill="#f6c3a4"/><path d="M465.3 198.0h27.6v27.5h-27.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Eating.cpp: 4,864 bytes, complete</title><path d="M492.9 198.0h27.0v27.5h-27.0Z" fill="#e8705c"/><path d="M492.9 198.0h27.0v27.5h-27.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XPhenotype.cpp: 4,832 bytes, 96 % match</title><path d="M519.9 198.0h26.8v27.5h-26.8Z" fill="#e6d9cc"/><path d="M519.9 198.0h25.8v27.5h-25.8Z" fill="#f6c3a4"/><path d="M519.9 198.0h26.8v27.5h-26.8Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Xtexture.cpp: 4,816 bytes, 90 % match</title><path d="M546.6 198.0h26.7v27.5h-26.7Z" fill="#e6d9cc"/><path d="M546.6 198.0h24.1v27.5h-24.1Z" fill="#f6c3a4"/><path d="M546.6 198.0h26.7v27.5h-26.7Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Swatting.cpp: 4,816 bytes, complete</title><path d="M573.3 198.0h26.7v27.5h-26.7Z" fill="#e8705c"/><path d="M573.3 198.0h26.7v27.5h-26.7Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Exotic.cpp: 4,784 bytes, complete</title><path d="M409.8 225.5h25.1v29.0h-25.1Z" fill="#e8705c"/><path d="M409.8 225.5h25.1v29.0h-25.1Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Pres.cpp: 4,384 bytes, complete</title><path d="M409.8 254.5h25.1v26.6h-25.1Z" fill="#e8705c"/><path d="M409.8 254.5h25.1v26.6h-25.1Z" fill="none" stroke="#ffffff"/></g>
+<g><title>BannerSprite.cpp: 4,352 bytes, 86 % match</title><path d="M409.8 281.1h25.1v26.4h-25.1Z" fill="#e6d9cc"/><path d="M409.8 281.1h21.6v26.4h-21.6Z" fill="#f6c3a4"/><path d="M409.8 281.1h25.1v26.4h-25.1Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XSound.cpp: 4,288 bytes, complete</title><path d="M409.8 307.6h25.1v26.0h-25.1Z" fill="#e8705c"/><path d="M409.8 307.6h25.1v26.0h-25.1Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Xdib.cpp: 4,224 bytes, 62 % match</title><path d="M409.8 333.6h25.1v25.6h-25.1Z" fill="#e6d9cc"/><path d="M409.8 333.6h15.8v25.6h-15.8Z" fill="#f6c3a4"/><path d="M409.8 333.6h25.1v25.6h-25.1Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Mating.cpp: 4,192 bytes, complete</title><path d="M409.8 359.2h25.1v25.4h-25.1Z" fill="#e8705c"/><path d="M409.8 359.2h25.1v25.4h-25.1Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Wave.cpp: 4,176 bytes, 15 % match</title><path d="M409.8 384.7h25.1v25.3h-25.1Z" fill="#e6d9cc"/><path d="M409.8 384.7h3.9v25.3h-3.9Z" fill="#f6c3a4"/><path d="M409.8 384.7h25.1v25.3h-25.1Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdcoefct.cpp: 4,160 bytes, complete</title><path d="M435.0 225.5h24.5v25.9h-24.5Z" fill="#e8705c"/><path d="M435.0 225.5h24.5v25.9h-24.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>SocialAwareness.cpp: 4,128 bytes, 37 % match</title><path d="M459.4 225.5h24.3v25.9h-24.3Z" fill="#e6d9cc"/><path d="M459.4 225.5h9.0v25.9h-9.0Z" fill="#f6c3a4"/><path d="M459.4 225.5h24.3v25.9h-24.3Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Nipping.cpp: 4,000 bytes, complete</title><path d="M483.7 225.5h23.5v25.9h-23.5Z" fill="#e8705c"/><path d="M483.7 225.5h23.5v25.9h-23.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>PetEmotions.cpp: 4,000 bytes, 60 % match</title><path d="M507.3 225.5h23.5v25.9h-23.5Z" fill="#e6d9cc"/><path d="M507.3 225.5h14.2v25.9h-14.2Z" fill="#f6c3a4"/><path d="M507.3 225.5h23.5v25.9h-23.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XStruct.cpp: 3,984 bytes, complete</title><path d="M530.8 225.5h23.4v25.9h-23.4Z" fill="#e8705c"/><path d="M530.8 225.5h23.4v25.9h-23.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>WarnErr.cpp: 3,888 bytes, complete</title><path d="M554.2 225.5h22.9v25.9h-22.9Z" fill="#e8705c"/><path d="M554.2 225.5h22.9v25.9h-22.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Contact.cpp: 3,888 bytes, complete</title><path d="M577.1 225.5h22.9v25.9h-22.9Z" fill="#e8705c"/><path d="M577.1 225.5h22.9v25.9h-22.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>WDib.cpp: 3,872 bytes, complete</title><path d="M435.0 251.4h24.6v24.0h-24.6Z" fill="#e8705c"/><path d="M435.0 251.4h24.6v24.0h-24.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Pict.cpp: 3,760 bytes, 77 % match</title><path d="M435.0 275.4h24.6v23.3h-24.6Z" fill="#e6d9cc"/><path d="M435.0 275.4h19.1v23.3h-19.1Z" fill="#f6c3a4"/><path d="M435.0 275.4h24.6v23.3h-24.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdphuff.cpp: 3,680 bytes, complete</title><path d="M435.0 298.7h24.6v22.8h-24.6Z" fill="#e8705c"/><path d="M435.0 298.7h24.6v22.8h-24.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_SBox.cpp: 3,680 bytes, complete</title><path d="M435.0 321.4h24.6v22.8h-24.6Z" fill="#e8705c"/><path d="M435.0 321.4h24.6v22.8h-24.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_FBug.cpp: 3,648 bytes, complete</title><path d="M435.0 344.2h24.6v22.6h-24.6Z" fill="#e8705c"/><path d="M435.0 344.2h24.6v22.6h-24.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>CatFighting.cpp: 3,536 bytes, complete</title><path d="M435.0 366.8h24.6v21.9h-24.6Z" fill="#e8705c"/><path d="M435.0 366.8h24.6v21.9h-24.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>DownloadInfo.cpp: 3,440 bytes, 89 % match</title><path d="M435.0 388.7h24.6v21.3h-24.6Z" fill="#e6d9cc"/><path d="M435.0 388.7h22.0v21.3h-22.0Z" fill="#f6c3a4"/><path d="M435.0 388.7h24.6v21.3h-24.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Danc.cpp: 3,440 bytes, 52 % match</title><path d="M459.6 251.4h24.1v21.7h-24.1Z" fill="#e6d9cc"/><path d="M459.6 251.4h12.7v21.7h-12.7Z" fill="#f6c3a4"/><path d="M459.6 251.4h24.1v21.7h-24.1Z" fill="none" stroke="#ffffff"/></g>
+<g><title>StateWrestler.cpp: 3,376 bytes, 73 % match</title><path d="M483.7 251.4h23.7v21.7h-23.7Z" fill="#e6d9cc"/><path d="M483.7 251.4h17.4v21.7h-17.4Z" fill="#f6c3a4"/><path d="M483.7 251.4h23.7v21.7h-23.7Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Door.cpp: 3,376 bytes, 80 % match</title><path d="M507.4 251.4h23.7v21.7h-23.7Z" fill="#e6d9cc"/><path d="M507.4 251.4h19.1v21.7h-19.1Z" fill="#f6c3a4"/><path d="M507.4 251.4h23.7v21.7h-23.7Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Crpt.cpp: 3,312 bytes, 83 % match</title><path d="M531.1 251.4h23.2v21.7h-23.2Z" fill="#e6d9cc"/><path d="M531.1 251.4h19.4v21.7h-19.4Z" fill="#f6c3a4"/><path d="M531.1 251.4h23.2v21.7h-23.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XFudger.cpp: 3,264 bytes, complete</title><path d="M554.3 251.4h22.9v21.7h-22.9Z" fill="#e8705c"/><path d="M554.3 251.4h22.9v21.7h-22.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Crab.cpp: 3,248 bytes, 33 % match</title><path d="M577.2 251.4h22.8v21.7h-22.8Z" fill="#e6d9cc"/><path d="M577.2 251.4h7.7v21.7h-7.7Z" fill="#f6c3a4"/><path d="M577.2 251.4h22.8v21.7h-22.8Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Hart.cpp: 3,200 bytes, complete</title><path d="M459.6 273.2h20.6v23.7h-20.6Z" fill="#e8705c"/><path d="M459.6 273.2h20.6v23.7h-20.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jquant1.cpp: 3,184 bytes, complete</title><path d="M459.6 296.9h20.6v23.6h-20.6Z" fill="#e8705c"/><path d="M459.6 296.9h20.6v23.6h-20.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jmemmgr.cpp: 3,120 bytes, complete</title><path d="M459.6 320.5h20.6v23.1h-20.6Z" fill="#e8705c"/><path d="M459.6 320.5h20.6v23.1h-20.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>xdownload.cpp: 3,056 bytes, 100 % match</title><path d="M459.6 343.6h20.6v22.6h-20.6Z" fill="#e6d9cc"/><path d="M459.6 343.6h20.6v22.6h-20.6Z" fill="#f6c3a4"/><path d="M459.6 343.6h20.6v22.6h-20.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>PetzIconsAndText.cpp: 3,056 bytes, 100 % match</title><path d="M459.6 366.2h20.6v22.6h-20.6Z" fill="#e6d9cc"/><path d="M459.6 366.2h20.6v22.6h-20.6Z" fill="#f6c3a4"/><path d="M459.6 366.2h20.6v22.6h-20.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdhuff.cpp: 2,848 bytes, complete</title><path d="M459.6 388.9h20.6v21.1h-20.6Z" fill="#e8705c"/><path d="M459.6 388.9h20.6v21.1h-20.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XCursor.cpp: 2,816 bytes, complete</title><path d="M480.2 273.2h21.1v20.4h-21.1Z" fill="#e8705c"/><path d="M480.2 273.2h21.1v20.4h-21.1Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XSkeleton.cpp: 2,736 bytes, 100 % match</title><path d="M501.3 273.2h20.5v20.4h-20.5Z" fill="#e6d9cc"/><path d="M501.3 273.2h20.5v20.4h-20.5Z" fill="#f6c3a4"/><path d="M501.3 273.2h20.5v20.4h-20.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Cloc.cpp: 2,736 bytes, 69 % match</title><path d="M521.8 273.2h20.5v20.4h-20.5Z" fill="#e6d9cc"/><path d="M521.8 273.2h14.3v20.4h-14.3Z" fill="#f6c3a4"/><path d="M521.8 273.2h20.5v20.4h-20.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Bask.cpp: 2,672 bytes, complete</title><path d="M542.2 273.2h20.0v20.4h-20.0Z" fill="#e8705c"/><path d="M542.2 273.2h20.0v20.4h-20.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XPolyRegion.cpp: 2,592 bytes, 62 % match</title><path d="M562.3 273.2h19.4v20.4h-19.4Z" fill="#e6d9cc"/><path d="M562.3 273.2h12.1v20.4h-12.1Z" fill="#f6c3a4"/><path d="M562.3 273.2h19.4v20.4h-19.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>CursorSprite.cpp: 2,448 bytes, complete</title><path d="M581.7 273.2h18.3v20.4h-18.3Z" fill="#e8705c"/><path d="M581.7 273.2h18.3v20.4h-18.3Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Spra.cpp: 2,448 bytes, complete</title><path d="M480.2 293.5h18.4v20.3h-18.4Z" fill="#e8705c"/><path d="M480.2 293.5h18.4v20.3h-18.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>EmotionManager.cpp: 2,384 bytes, 89 % match</title><path d="M480.2 313.8h18.4v19.7h-18.4Z" fill="#e6d9cc"/><path d="M480.2 313.8h16.5v19.7h-16.5Z" fill="#f6c3a4"/><path d="M480.2 313.8h18.4v19.7h-18.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>DramaManager.cpp: 2,352 bytes, complete</title><path d="M480.2 333.5h18.4v19.5h-18.4Z" fill="#e8705c"/><path d="M480.2 333.5h18.4v19.5h-18.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XLibraryList.cpp: 2,336 bytes, 72 % match</title><path d="M480.2 353.0h18.4v19.3h-18.4Z" fill="#e6d9cc"/><path d="M480.2 353.0h13.4v19.3h-13.4Z" fill="#f6c3a4"/><path d="M480.2 353.0h18.4v19.3h-18.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Obj067.cpp: 2,288 bytes, complete</title><path d="M480.2 372.3h18.4v18.9h-18.4Z" fill="#e8705c"/><path d="M480.2 372.3h18.4v18.9h-18.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>PetSounds.cpp: 2,272 bytes, complete</title><path d="M480.2 391.2h18.4v18.8h-18.4Z" fill="#e8705c"/><path d="M480.2 391.2h18.4v18.8h-18.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Clot.cpp: 2,240 bytes, complete</title><path d="M498.6 293.5h17.7v19.4h-17.7Z" fill="#e8705c"/><path d="M498.6 293.5h17.7v19.4h-17.7Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdinput.cpp: 2,192 bytes, complete</title><path d="M516.3 293.5h17.3v19.4h-17.3Z" fill="#e8705c"/><path d="M516.3 293.5h17.3v19.4h-17.3Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Suckling.cpp: 2,192 bytes, complete</title><path d="M533.5 293.5h17.3v19.4h-17.3Z" fill="#e8705c"/><path d="M533.5 293.5h17.3v19.4h-17.3Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Hole.cpp: 2,144 bytes, complete</title><path d="M550.8 293.5h16.9v19.4h-16.9Z" fill="#e8705c"/><path d="M550.8 293.5h16.9v19.4h-16.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>CommentInfo.cpp: 2,064 bytes, complete</title><path d="M567.7 293.5h16.3v19.4h-16.3Z" fill="#e8705c"/><path d="M567.7 293.5h16.3v19.4h-16.3Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Bowl.cpp: 2,032 bytes, complete</title><path d="M584.0 293.5h16.0v19.4h-16.0Z" fill="#e8705c"/><path d="M584.0 293.5h16.0v19.4h-16.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Toss.cpp: 1,984 bytes, 37 % match</title><path d="M498.6 312.9h18.2v16.7h-18.2Z" fill="#e6d9cc"/><path d="M498.6 312.9h6.9v16.7h-6.9Z" fill="#f6c3a4"/><path d="M498.6 312.9h18.2v16.7h-18.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>CDataFile.cpp: 1,968 bytes, complete</title><path d="M498.6 329.5h18.2v16.5h-18.2Z" fill="#e8705c"/><path d="M498.6 329.5h18.2v16.5h-18.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XSprite.cpp: 1,968 bytes, 100 % match</title><path d="M498.6 346.1h18.2v16.5h-18.2Z" fill="#e6d9cc"/><path d="M498.6 346.1h18.2v16.5h-18.2Z" fill="#f6c3a4"/><path d="M498.6 346.1h18.2v16.5h-18.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdsample.cpp: 1,920 bytes, complete</title><path d="M498.6 362.6h18.2v16.1h-18.2Z" fill="#e8705c"/><path d="M498.6 362.6h18.2v16.1h-18.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>SurfaceMap.cpp: 1,872 bytes, complete</title><path d="M498.6 378.7h18.2v15.7h-18.2Z" fill="#e8705c"/><path d="M498.6 378.7h18.2v15.7h-18.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdmaster.cpp: 1,856 bytes, complete</title><path d="M498.6 394.4h18.2v15.6h-18.2Z" fill="#e8705c"/><path d="M498.6 394.4h18.2v15.6h-18.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Stol.cpp: 1,840 bytes, 78 % match</title><path d="M516.8 312.9h17.3v16.2h-17.3Z" fill="#e6d9cc"/><path d="M516.8 312.9h13.6v16.2h-13.6Z" fill="#f6c3a4"/><path d="M516.8 312.9h17.3v16.2h-17.3Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdmainct.cpp: 1,760 bytes, 73 % match</title><path d="M534.1 312.9h16.6v16.2h-16.6Z" fill="#e6d9cc"/><path d="M534.1 312.9h12.2v16.2h-12.2Z" fill="#f6c3a4"/><path d="M534.1 312.9h16.6v16.2h-16.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_WCan.cpp: 1,760 bytes, complete</title><path d="M550.7 312.9h16.6v16.2h-16.6Z" fill="#e8705c"/><path d="M550.7 312.9h16.6v16.2h-16.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XAbstractDraw.cpp: 1,744 bytes, 0 % match</title><path d="M567.3 312.9h16.4v16.2h-16.4Z" fill="#e6d9cc"/><path d="M567.3 312.9h0.2v16.2h-0.2Z" fill="#f6c3a4"/><path d="M567.3 312.9h16.4v16.2h-16.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>SliderWindow.cpp: 1,728 bytes, complete</title><path d="M583.7 312.9h16.3v16.2h-16.3Z" fill="#e8705c"/><path d="M583.7 312.9h16.3v16.2h-16.3Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Balloon.cpp: 1,696 bytes, complete</title><path d="M516.8 329.1h15.0v17.3h-15.0Z" fill="#e8705c"/><path d="M516.8 329.1h15.0v17.3h-15.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdcolor.cpp: 1,648 bytes, complete</title><path d="M516.8 346.4h15.0v16.8h-15.0Z" fill="#e8705c"/><path d="M516.8 346.4h15.0v16.8h-15.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jidctred.cpp: 1,568 bytes, complete</title><path d="M516.8 363.2h15.0v16.0h-15.0Z" fill="#e8705c"/><path d="M516.8 363.2h15.0v16.0h-15.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jidctint.cpp: 1,520 bytes, complete</title><path d="M516.8 379.2h15.0v15.5h-15.0Z" fill="#e8705c"/><path d="M516.8 379.2h15.0v15.5h-15.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Area_Playpen.cpp: 1,504 bytes, complete</title><path d="M516.8 394.7h15.0v15.3h-15.0Z" fill="#e8705c"/><path d="M516.8 394.7h15.0v15.3h-15.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdmerge.cpp: 1,488 bytes, complete</title><path d="M531.7 329.1h14.4v15.8h-14.4Z" fill="#e8705c"/><path d="M531.7 329.1h14.4v15.8h-14.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>StochasticsManager.cpp: 1,488 bytes, 100 % match</title><path d="M546.1 329.1h14.4v15.8h-14.4Z" fill="#e6d9cc"/><path d="M546.1 329.1h14.4v15.8h-14.4Z" fill="#f6c3a4"/><path d="M546.1 329.1h14.4v15.8h-14.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_TBox.cpp: 1,424 bytes, complete</title><path d="M560.5 329.1h13.7v15.8h-13.7Z" fill="#e8705c"/><path d="M560.5 329.1h13.7v15.8h-13.7Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdapimin.cpp: 1,344 bytes, complete</title><path d="M574.2 329.1h13.0v15.8h-13.0Z" fill="#e8705c"/><path d="M574.2 329.1h13.0v15.8h-13.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Relationships.cpp: 1,328 bytes, 66 % match</title><path d="M587.2 329.1h12.8v15.8h-12.8Z" fill="#e6d9cc"/><path d="M587.2 329.1h8.5v15.8h-8.5Z" fill="#f6c3a4"/><path d="M587.2 329.1h12.8v15.8h-12.8Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Lair.cpp: 1,328 bytes, complete</title><path d="M531.7 344.9h15.0v13.5h-15.0Z" fill="#e8705c"/><path d="M531.7 344.9h15.0v13.5h-15.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>PetGoals.cpp: 1,312 bytes, 100 % match</title><path d="M531.7 358.4h15.0v13.4h-15.0Z" fill="#e6d9cc"/><path d="M531.7 358.4h15.0v13.4h-15.0Z" fill="#f6c3a4"/><path d="M531.7 358.4h15.0v13.4h-15.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>File 35: 1,280 bytes, 0 % match</title><path d="M531.7 371.7h15.0v13.0h-15.0Z" fill="#e6d9cc"/><path d="M531.7 371.7h15.0v13.0h-15.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Area_Fullscreen.cpp: 1,264 bytes, complete</title><path d="M531.7 384.8h15.0v12.9h-15.0Z" fill="#e8705c"/><path d="M531.7 384.8h15.0v12.9h-15.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jidctfst.cpp: 1,216 bytes, complete</title><path d="M531.7 397.6h15.0v12.4h-15.0Z" fill="#e8705c"/><path d="M531.7 397.6h15.0v12.4h-15.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XBrain.cpp: 1,104 bytes, complete</title><path d="M546.7 344.9h14.0v12.0h-14.0Z" fill="#e8705c"/><path d="M546.7 344.9h14.0v12.0h-14.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jidctflt.cpp: 1,088 bytes, complete</title><path d="M560.7 344.9h13.8v12.0h-13.8Z" fill="#e8705c"/><path d="M560.7 344.9h13.8v12.0h-13.8Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdapistd.cpp: 1,056 bytes, complete</title><path d="M574.5 344.9h13.4v12.0h-13.4Z" fill="#e8705c"/><path d="M574.5 344.9h13.4v12.0h-13.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>CMouseTrap.cpp: 960 bytes, complete</title><path d="M587.8 344.9h12.2v12.0h-12.2Z" fill="#e8705c"/><path d="M587.8 344.9h12.2v12.0h-12.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>LoadInfo.cpp: 944 bytes, complete</title><path d="M546.7 356.9h12.4v11.6h-12.4Z" fill="#e8705c"/><path d="M546.7 356.9h12.4v11.6h-12.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdpostct.cpp: 880 bytes, complete</title><path d="M546.7 368.6h12.4v10.9h-12.4Z" fill="#e8705c"/><path d="M546.7 368.6h12.4v10.9h-12.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XStack.cpp: 864 bytes, 75 % match</title><path d="M546.7 379.4h12.4v10.7h-12.4Z" fill="#e6d9cc"/><path d="M546.7 379.4h9.4v10.7h-9.4Z" fill="#f6c3a4"/><path d="M546.7 379.4h12.4v10.7h-12.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>UActions.cpp: 816 bytes, complete</title><path d="M546.7 390.1h12.4v10.1h-12.4Z" fill="#e8705c"/><path d="M546.7 390.1h12.4v10.1h-12.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Ball.cpp: 800 bytes, complete</title><path d="M546.7 400.1h12.4v9.9h-12.4Z" fill="#e8705c"/><path d="M546.7 400.1h12.4v9.9h-12.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XStateMachine.cpp: 768 bytes, complete</title><path d="M559.1 356.9h10.4v11.3h-10.4Z" fill="#e8705c"/><path d="M559.1 356.9h10.4v11.3h-10.4Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XSecure.cpp: 752 bytes, complete</title><path d="M569.5 356.9h10.2v11.3h-10.2Z" fill="#e8705c"/><path d="M569.5 356.9h10.2v11.3h-10.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Fthr.cpp: 752 bytes, complete</title><path d="M579.7 356.9h10.2v11.3h-10.2Z" fill="#e8705c"/><path d="M579.7 356.9h10.2v11.3h-10.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_HotC.cpp: 752 bytes, complete</title><path d="M589.8 356.9h10.2v11.3h-10.2Z" fill="#e8705c"/><path d="M589.8 356.9h10.2v11.3h-10.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Stic.cpp: 752 bytes, complete</title><path d="M559.1 368.2h10.9v10.5h-10.9Z" fill="#e8705c"/><path d="M559.1 368.2h10.9v10.5h-10.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jddctmgr.cpp: 704 bytes, complete</title><path d="M570.0 368.2h10.2v10.5h-10.2Z" fill="#e8705c"/><path d="M570.0 368.2h10.2v10.5h-10.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Brus.cpp: 688 bytes, 34 % match</title><path d="M580.2 368.2h10.0v10.5h-10.0Z" fill="#e6d9cc"/><path d="M580.2 368.2h3.5v10.5h-3.5Z" fill="#f6c3a4"/><path d="M580.2 368.2h10.0v10.5h-10.0Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Foot.cpp: 672 bytes, complete</title><path d="M590.2 368.2h9.8v10.5h-9.8Z" fill="#e8705c"/><path d="M590.2 368.2h9.8v10.5h-9.8Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Tugs.cpp: 672 bytes, complete</title><path d="M559.1 378.7h9.6v10.7h-9.6Z" fill="#e8705c"/><path d="M559.1 378.7h9.6v10.7h-9.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Pill.cpp: 656 bytes, complete</title><path d="M559.1 389.4h9.6v10.4h-9.6Z" fill="#e8705c"/><path d="M559.1 389.4h9.6v10.4h-9.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Dirt.cpp: 640 bytes, complete</title><path d="M559.1 399.8h9.6v10.2h-9.6Z" fill="#e8705c"/><path d="M559.1 399.8h9.6v10.2h-9.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Food.cpp: 576 bytes, complete</title><path d="M568.7 378.7h7.9v11.1h-7.9Z" fill="#e8705c"/><path d="M568.7 378.7h7.9v11.1h-7.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Bone.cpp: 544 bytes, complete</title><path d="M568.7 389.7h7.9v10.4h-7.9Z" fill="#e8705c"/><path d="M568.7 389.7h7.9v10.4h-7.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Milk.cpp: 512 bytes, complete</title><path d="M568.7 400.2h7.9v9.8h-7.9Z" fill="#e8705c"/><path d="M568.7 400.2h7.9v9.8h-7.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jerror.cpp: 480 bytes, complete</title><path d="M576.6 378.7h8.1v9.1h-8.1Z" fill="#e8705c"/><path d="M576.6 378.7h8.1v9.1h-8.1Z" fill="none" stroke="#ffffff"/></g>
+<g><title>File 80: 464 bytes, 0 % match</title><path d="M584.7 378.7h7.8v9.1h-7.8Z" fill="#e6d9cc"/><path d="M584.7 378.7h7.8v9.1h-7.8Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Hoop.cpp: 448 bytes, complete</title><path d="M592.5 378.7h7.5v9.1h-7.5Z" fill="#e8705c"/><path d="M592.5 378.7h7.5v9.1h-7.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Bttl.cpp: 416 bytes, complete</title><path d="M576.6 387.8h7.6v8.4h-7.6Z" fill="#e8705c"/><path d="M576.6 387.8h7.6v8.4h-7.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Ledge.cpp: 352 bytes, complete</title><path d="M576.6 396.1h7.6v7.1h-7.6Z" fill="#e8705c"/><path d="M576.6 396.1h7.6v7.1h-7.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jdatasrc.cpp: 336 bytes, complete</title><path d="M576.6 403.2h7.6v6.8h-7.6Z" fill="#e8705c"/><path d="M576.6 403.2h7.6v6.8h-7.6Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Post.cpp: 336 bytes, complete</title><path d="M584.2 387.8h8.3v6.2h-8.3Z" fill="#e8705c"/><path d="M584.2 387.8h8.3v6.2h-8.3Z" fill="none" stroke="#ffffff"/></g>
+<g><title>VoiceRecWordToken.cpp: 304 bytes, complete</title><path d="M592.5 387.8h7.5v6.2h-7.5Z" fill="#e8705c"/><path d="M592.5 387.8h7.5v6.2h-7.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Util.cpp: 272 bytes, complete</title><path d="M584.2 393.9h7.9v5.2h-7.9Z" fill="#e8705c"/><path d="M584.2 393.9h7.9v5.2h-7.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Chew.cpp: 272 bytes, complete</title><path d="M592.1 393.9h7.9v5.2h-7.9Z" fill="#e8705c"/><path d="M592.1 393.9h7.9v5.2h-7.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jutils.cpp: 208 bytes, complete</title><path d="M584.2 399.2h5.9v5.4h-5.9Z" fill="#e8705c"/><path d="M584.2 399.2h5.9v5.4h-5.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>Sprite_Shel.cpp: 208 bytes, complete</title><path d="M584.2 404.6h5.9v5.4h-5.9Z" fill="#e8705c"/><path d="M584.2 404.6h5.9v5.4h-5.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>BannerAble.cpp: 176 bytes, complete</title><path d="M590.1 399.2h5.2v5.2h-5.2Z" fill="#e8705c"/><path d="M590.1 399.2h5.2v5.2h-5.2Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jcomapi.cpp: 160 bytes, complete</title><path d="M595.3 399.2h4.7v5.2h-4.7Z" fill="#e8705c"/><path d="M595.3 399.2h4.7v5.2h-4.7Z" fill="none" stroke="#ffffff"/></g>
+<g><title>x_jmemnobs.cpp: 144 bytes, complete</title><path d="M590.1 404.4h3.9v5.6h-3.9Z" fill="#e8705c"/><path d="M590.1 404.4h3.9v5.6h-3.9Z" fill="none" stroke="#ffffff"/></g>
+<g><title>XGUID.cpp: 128 bytes, complete</title><path d="M594.0 404.4h3.5v5.6h-3.5Z" fill="#e8705c"/><path d="M594.0 404.4h3.5v5.6h-3.5Z" fill="none" stroke="#ffffff"/></g>
+<g><title>PetPlans.cpp: 96 bytes, complete</title><path d="M597.4 404.4h2.6v5.6h-2.6Z" fill="#e8705c"/><path d="M597.4 404.4h2.6v5.6h-2.6Z" fill="none" stroke="#ffffff"/></g>
 </svg>

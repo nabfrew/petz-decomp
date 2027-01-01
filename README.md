@@ -50,13 +50,13 @@ Of the 315 set aside more than 12 hours before this update, 47 match now (15%).
 <!-- files -->
 120 of 220 files are complete.
 <!-- /files -->
-Each ball is one file, in the order the original has them. A red ball is complete: every function, all data and their
-order are right. A half-red one has everything right except the order of a few small pieces the compiler makes by itself,
-and is not counted.
+Each rectangle is one file, and its area is the size of the file. The filled part is the share of its bytes that match.
+Red means complete: every function, all data and their order are right, so a file can be filled and still not be complete.
+Files without code of their own to count are not drawn.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/progress/files-dark.svg">
-  <img src="docs/progress/files-light.svg" alt="The 220 source files as balls, the complete ones in red" width="100%">
+  <img src="docs/progress/files-light.svg" alt="The source files as rectangles by size, filled by the share that matches, the complete ones in red" width="100%">
 </picture>
 
 The numbers come from a script that compiles everything and compares it with the original, and are brought up to date
