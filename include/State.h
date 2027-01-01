@@ -13,7 +13,7 @@ public:
 	State(const State &other);
 	virtual ~State() {}
 	virtual void Execute(CharacterSprite &sprite, bool isNew, bool isLeaving);
-	virtual State *Clone() const;
+	virtual State *Clone() const { return new State(*this); }
 	bool operator==(const State &other) const { return m_number == other.m_number && m_pack == other.m_pack; }
 	short GetNumber() const { return m_number; }			// guessed name
 	void SetRegistryIndex(int index) { m_registryIndex = index; }	// guessed name

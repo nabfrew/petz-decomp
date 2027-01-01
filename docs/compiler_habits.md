@@ -427,6 +427,17 @@ In a file with two or more classes of several bases the groups of thunks (`??_E.
 - A function for a field can lose what the field gives: `GoalManager::GetPet()` loses `EmotionFear`, `m_pet` read from outside matches. [P]
 - `~InteractionToken`, forms tried on 2027-01-01 with the 14 witnesses of 85 and 98 (ten of them in reach of the trial): a bare `m_index;`, `(void)m_index;` and `(void)(this != 0);` give all ten, and `m_index >= 0;` too; every question that a programmer would write (`(void)(m_index >= 0)`, `!= -1`, `m_first != 0`, `if (m_index) { }`, `if (!m_index) return;`) is too dear and gives one and loses one or two; `do { } while (0);` is too cheap. The same statement in `~BehaviorToken` gives the ten but loses two; in `~PlanToken` and `~GoalToken` two at most. A store (`m_index = 0`) is excluded by the bytes of `~InteractionToken` itself. So the place is likely, the form still without support: left out.
 
+## From `StatesLocomote.cpp` (92)
+- `bool isHit = rect.DoesIsect(other); if (isHit)` makes the value first (`xor eax, eax` / `mov eax, 1`, `sete al`), the call inside the condition jumps at once. [P: `BumpAnyToys`]
+- `if (rect.Contains(f()))` reads through the pointer that `f` gives back; with `XTPoint<int> ball = f();` before it both values are loaded first. The same for a point that is handed on (`SetDrawPoint(ball)`), where it also decides the places of the temporaries. [P: `CheckForBlendAlign`; in `StatePerformLocomote::Execute` four places]
+- `*to = a ? b ? 1 : 2 : c ? f() : 3;` as one expression goes through eax in each branch; four assignments, or two with `?:`, do not. [P: `ComputeCatchToyStuff`]
+- A `switch` with every number as a case of its own, those with the value of `default` too, gets a table of addresses; with the few that differ it gets a table of bytes and a second one. [P: `GetNumFramesInJumpOrSkid`]
+- `way -= place;` on a copy made before the question, and `here.x += way.x * -3;` for each field: `here - place` and `here + way * -3` need other registers. [P: `StateNewbornCrawl::Execute`]
+- A flag set to `false` far from the other flags may take a register that the original gives to another flag. Where its declaration stands is worth a try before anything else: 143 different lines to 49 in `StatePerformLocomote::Execute` (8,190 bytes).
+- `if (!x) a; else b;` puts other blocks in line than `if (x) b; else a;`. [the same function]
+- One accessor more (`GetID()`) **behind** a temporary `GoalToken` decides how its destructor is taken apart. To find the number: empty calls behind it, in a trial copy.
+- `Execute` of `StateSleepWalk` and `StateLocomote` have the riddle of the `Filter`s too; both have a frame for exceptions.
+
 ## Macros without code: what hangs on each
 
 Each was made to expand to nothing, alone, in copies, and all files compiled (`functions` counts those made by the compiler too, each once; against 7,061 matched; 2027-01-01). Names, conditions and what is called are guessed in all of them.
