@@ -93,7 +93,7 @@ bool PetSprite::AmILoyalToSomeoneElse(PetSprite *pet)
 	if (!m_petzInfo->m_5bbcc.GetSize())
 		return false;
 	HistoryType last = m_petzInfo->m_5bbcc[m_petzInfo->m_5bbcc.GetSize() - 1];
-	if (pet->m_loadInfo.m_guid == last.m_id)
+	if (last.m_id == pet->m_loadInfo.m_guid)
 		return false;
 	if (loyalty == 100)
 		return true;
@@ -168,7 +168,7 @@ bool PetSprite::AmIYourFather(PetSprite *pet)
 	if (!pet || !IsThisAPet(pet))
 		return false;
 	AncestryInfo *father = pet->m_petzInfo->m_5bba4->m_father;
-	return father && m_loadInfo.m_guid == father->m_id;
+	return father && father->m_id == m_loadInfo.m_guid;
 }
 
 bool PetSprite::AmIYourMother(PetSprite *pet)
@@ -176,7 +176,7 @@ bool PetSprite::AmIYourMother(PetSprite *pet)
 	if (!pet || !IsThisAPet(pet))
 		return false;
 	AncestryInfo *mother = pet->m_petzInfo->m_5bba4->m_mother;
-	return mother && m_loadInfo.m_guid == mother->m_id;
+	return mother && mother->m_id == m_loadInfo.m_guid;
 }
 
 bool PetSprite::AmIYourSibling(PetSprite *pet)

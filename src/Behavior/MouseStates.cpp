@@ -650,7 +650,7 @@ bool MouseSprite::TechnicalConstraintsOkay()
 	bool isOnlyDogz = !m_isCockroach && g_ShlGlobals->m_runMode == 1;
 	bool isPoisoned = m_isCockroach && (g_MouseSprite[2]->m_3dac || g_MouseSprite[3]->m_3dac || g_MouseSprite[4]->m_3dac);
 	time_t now = time(0);
-	int days = (int)(difftime(now, g_ShlGlobals->m_firstLaunched) * (1.0 / 86400.0));
+	int days = (int)(difftime(now, g_ShlGlobals->m_firstLaunched.m_time) * (1.0 / 86400.0));
 	bool isTooEarly = m_isCockroach && (g_ShlGlobals->m_360 < 16800 || days < 7);
 	return !isCovered && !noMice && !noRoaches && !isOnlyDogz && !isPoisoned && !isTooEarly;
 }

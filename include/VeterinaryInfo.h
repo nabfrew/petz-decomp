@@ -78,6 +78,11 @@ public:
 	void SetAdopter(const char *adopter);
 	void StreamOut(ostream &stream) const;
 	void StreamIn(istream &stream);
+	// guessed names: GetMother by DoReturnPetDialog, the three others by DrawNextNode, which reads all three at once
+	AncestryInfo *GetMother() const { return m_mother; }
+	char *GetName() const { return m_name; }
+	char *GetBreed() const { return m_breed; }
+	char *GetAdopter() const { return m_adopter; }
 	unsigned int GetGenerations() const { return m_generations; }	// guessed name; the inliner needs it
 
 	AncestryInfo *m_mother;			// 0x00

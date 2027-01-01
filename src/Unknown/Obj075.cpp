@@ -4,9 +4,23 @@
 #include <stdlib.h>
 #include "XStruct.h"
 #include "Sprites.h"
+#include "Affinity.h"
 #include "ShlGlobals.h"
 #include "GoalManager.h"
 #include "Goal.h"
+#include "Match.h"
+#include "Oberon.h"
+#include "XBrain.h"
+#include "LnzInfo.h"
+
+// guessed, as in StatesBasic.cpp: the ledge tells this one when it moves
+static inline void AddInterested(Ledge &ledge, AlpoSprite *sprite)
+{
+	for (int i = 0; i < ledge.m_interested.GetSize(); i++)
+		if (ledge.m_interested[i] == sprite)
+			return;
+	ledge.m_interested.Append(sprite);
+}
 
 void PetSprite::BeContactedBySprite4(AlpoSprite *other, int how, UAction action, bool flag)
 {
@@ -231,6 +245,20 @@ void PetSprite::JumpToLedge2(const XTSmartPtr<Ledge *> &ledge, EdgeName edge)
 	NewState((PetState)43);
 }
 
+void PetSprite::JumpToSpriteLedge2(AlpoSprite *other, EdgeName edge)
+{
+	m_other = other;
+	m_activities.m_onLedge = XTSmartPtr<Ledge *>(other->m_ledge);
+	if (m_activities.m_onLedge->m_bounds.IsValid()) {
+		AddInterested(*m_activities.m_onLedge, this);
+		PutUtilityAtJumpOnEdge(m_activities.m_onLedge, edge);
+		m_activities.m_edge = edge;
+		m_4b98 = false;
+		ResetStack((ResetType)0, 5);
+		NewState((PetState)43);
+	}
+}
+
 void PetSprite::LeanOnLedge2(const XTSmartPtr<Ledge *> &, AlpoSprite *other)
 {
 	m_other = other;
@@ -391,7 +419,7 @@ void PetSprite::SitOnSpriteLedge1(AlpoSprite *other)
 {
 	m_other = other;
 	m_activities.m_onLedge = XTSmartPtr<Ledge *>(other->m_ledge);
-	if (m_activities.m_onLedge->GetRect().IsValid()) {
+	if (m_activities.m_onLedge->m_bounds.IsValid()) {
 		ResetStack((ResetType)0, 5);
 		NewState((PetState)0x30);
 	}
@@ -547,6 +575,135 @@ void PetSprite::ResetPickUpVariables0()
 {
 	m_3cc4 = 0;
 	m_3cc8 = MapFromUBall((UBall)3);
+}
+
+PetState PetSprite::GetPetCurrentState1(AlpoSprite *pet) const
+{
+	return (PetState)((PetSprite *)pet)->m_state;
+}
+
+int PetSprite::GetPetBiorhythm2(const AlpoSprite *sprite, PetBiorhythm which) const
+{
+	if (!sprite->GetIsPetz())
+		return 50;
+	return ((PetSprite *)sprite)->m_petzInfo->m_biorhythms[which].GetVal();
+}
+
+void PetSprite::SetPetBiorhythm3(AlpoSprite *sprite, PetBiorhythm which, int value) const
+{
+	if (sprite->GetIsPetz())
+		((PetSprite *)sprite)->m_petzInfo->m_biorhythms[which].SetVal(value);
+}
+
+// unlike the two before, this does not ask whether it is a pet
+void PetSprite::IncrementPetBiorhythm3(AlpoSprite *sprite, PetBiorhythm which, int by) const
+{
+	((PetSprite *)sprite)->m_petzInfo->m_biorhythms[which].Increment(by);
+}
+
+void PetSprite::SetPetIAmCarrying(PetSprite *pet)
+{
+	if (m_internals.m_carrying) {
+		m_internals.m_carrying->m_internals.m_carriedBy = 0;
+		m_internals.m_carrying->m_recentFlags.m_0000 = true;
+		m_internals.m_carrying->SetGrabbing(0, 0);
+	}
+	if (pet) {
+		m_internals.m_carrying = pet;
+		m_internals.m_carrying->m_internals.m_carriedBy = this;
+		m_internals.m_carrying->SetGrabbing(this, 0);
+		m_fudgers[4].SetLowerLim(30);
+	} else {
+		m_internals.m_carrying = 0;
+		m_fudgers[4].SetLowerLim(m_petzInfo->m_lnzInfo.m_now.m_headTiltMin);
+	}
+}
+
+// Where to go to come in over an edge, and how far off it starts and ends. Edge 1 is the left one of the screen, 2 the
+// right one, 5 the lower one; 8 is a side of the ledge, 6 left or 7 right, whichever has room. 0: there is none.
+EdgeName PetSprite::TryToTargetAnEdge6(EdgeName edge, bool isHighToo, XTPoint<int> *point, int *from, int *to, const XTSmartPtr<Ledge *> &ledge)
+{
+	bool isCat;	// guessed: that the answer is kept is proven for edge 5, and only there
+	switch (edge) {
+	case 1:
+		point->x = g_ShlGlobals->m_screen.left + m_internals.m_0000;
+		point->y = GetSpriteLocation1(this).y;
+		*from = 0;
+		*to = 128;
+		break;
+	case 2:
+		point->x = g_ShlGlobals->m_screen.right - m_internals.m_0000;
+		point->y = GetSpriteLocation1(this).y;
+		*from = -128;
+		*to = 0;
+		break;
+	case 5:
+		point->x = GetSpriteLocation1(this).x;
+		isCat = GetAdjValue((EAdj)1) == 1;
+		point->y = GetSpriteLocation1(this).y + (isCat ? 50 : 150);
+		if (point->y > g_ShlGlobals->m_screen.bottom - m_internals.m_0004 / 2 * 2)
+			point->y = g_ShlGlobals->m_screen.top + m_internals.m_0004 / 2 * 2;
+		*from = -32;
+		*to = 32;
+		break;
+	case 8:
+		if (ledge) {
+		XTRect<int, long> rect;
+		rect = ledge->GetRect();
+		int half = m_internals.m_0000 / 2;
+		bool isLeftFree = rect.left - half > g_ShlGlobals->m_screen.left + half
+			&& (rect.top > g_ShlGlobals->m_screen.top + 20 || !isHighToo);
+		bool isRightFree = half + rect.right < g_ShlGlobals->m_screen.right - half
+			&& (rect.top > g_ShlGlobals->m_screen.top + 20 || !isHighToo);
+		if (isLeftFree && isRightFree)
+			edge = percentChance(50) ? (EdgeName)6 : (EdgeName)7;
+		else if (!isLeftFree && !isRightFree)
+			return (EdgeName)0;
+		else
+			edge = isLeftFree ? (EdgeName)6 : (EdgeName)7;
+		if (edge == 6) {
+			point->x = rect.left - m_internals.m_0000;
+			point->y = rect.top + (GetAdjValue((EAdj)1) == 1 ? 50 : 150);
+			*from = -128;
+			*to = 0;
+		} else {
+			point->x = rect.right + m_internals.m_0000;
+			point->y = rect.top + (GetAdjValue((EAdj)1) == 1 ? 50 : 150);
+			*from = 0;
+			*to = 128;
+		}
+		} else
+			return (EdgeName)0;
+		break;
+	}
+	return edge;
+}
+
+// guessed name; that it is a function of its own is likely: the value stays on the stack of the processor only so
+static inline double Absolute(double x) { return x < 0 ? -x : x; }
+
+void PetSprite::PotatoBug2(int action, int length)
+{
+	double angle = Absolute(sin(GetSpriteRotation1(this) * (pi / 128.0) + halfpi));
+	m_4b9c = MapBiorhythmToRange((PetBiorhythm)8, 90, 100) * (length / (angle + 0.75)) * 0.01;
+	m_action = (UAction)action;
+	NewState((PetState)65);
+}
+
+// how many toys lie where it takes them to
+int PetSprite::CountHoardedObjects(XTPoint<int>)
+{
+	pfvector<AlpoSprite *, const char *> toys;
+	AdjMatch match(eMatchAll);
+	match.Append((EAdj)0, eTestEqual, 6);
+	match.Append((EAdj)8, eTestAtMost, 99);
+	match.Append((EAdj)2, eTestNotEqual, 27);
+	int n = GetAlpoList(toys, match, 0);
+	int count = 0;
+	for (int i = 0; i < n; i++)
+		if (DetermineDistance(GetSpriteLocation1(toys[i]), m_internals.m_0b00) <= cHaulDistance)
+			count++;
+	return count;
 }
 
 void PetSprite::SnootyNose()

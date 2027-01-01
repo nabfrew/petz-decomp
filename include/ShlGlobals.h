@@ -10,6 +10,7 @@ enum EShlMode;
 enum ERunMode;
 
 #include "XSystem.h"
+#include "XTimestamp.h"
 
 class CMouseTrap;
 
@@ -77,7 +78,7 @@ public:
 	bool m_searchDefault;		// 0x01b  "Search Default"
 	bool m_firstTimeRun;		// 0x01c  "First Time Run"
 	int m_conceptions;		// 0x020  "Number Conceptions"
-	time_t m_firstLaunched;		// 0x024  "Time First Launched"
+	XTimestamp m_firstLaunched;		// 0x024  "Time First Launched"
 	bool m_28;			// 0x028
 	bool m_29;			// 0x029  minimized
 	bool m_2a;			// 0x02a

@@ -466,3 +466,13 @@ The number of source lines decides for none of them: a check that leaves no code
 - In a comparison the order of the two loads shows that one side is an inline function. [P: `GetWidth()` in `CreateSplashScreen`]
 - All locals of a dialog procedure stood at the level of the function: nothing shares a place on the stack between cases. [P: `PrefsDlgProc`, `BirthDlgProc`, `TreeWndProc`, `PetProfileDlgProc`]
 - **Data**: the order of an object's own symbols in the symbol table is the order of declaration backwards, and shows what stood in which header, before or behind another. Variables with `= 0` or `= ""` stand in `.bss` in the order of the source, those without a value come before them in an order that the source does not decide. [P: 173 functions and all data of object 73]
+
+## From `DrawNextNode` (73), `Obj097.cpp` and `Obj075.cpp`
+- `local * s_global` loads the global first; `(expression) * s_global` with the expression written out twice gives `imul reg, [global]`. [P: `DrawNextNode`]
+- Several fields of one object all in registers before a call is made: they come through functions in place. [likely: `DrawNextNode`]
+- A cheap function that is called beside an equal one in place: a small function stands round the called one. [P: `pfvector_unsafe<int>::Remove` in `AssociationMatrix::Cleanup`]
+- A temporary handed straight to an inline function, or a named local first: this decides base and index in `lea`. [P: `GetAssociation(sprite)`] In the same way `int x = f(); return g(y, x);` and `return g(y, f());` give other registers. [P: `MatchAttitude(sprite)`]
+- `|x|` of a `double`: a function in place `x < 0 ? -x : x` keeps it on the floating-point stack (`fcom`, `fchs`), a local with an `if` stores it first. [P: `PotatoBug2`]
+- A field set through a function in place, for a plain assignment: the calls before it have less to share, and the registers after it change. An empty function gives the first and not the second, so the two can be told apart. [P: `DoBirthDialog`, `DoOnHisOwnPetDialog`]
+- `xor edx, edx; test bl, bl; setne dl; add edx, 186`: `b ? 187 : 186`. `186 + b` gives `xor cx, cx; mov cl, bl; and ecx, 0xffff`. [P: `DoOnHisOwnPetDialog`]
+- `test al, al` turned into a number that waits over a call (`sete bl`, later `neg`, `sbb`): the answer was kept in a `bool` before the other side was asked. [P: `TryToTargetAnEdge6`, edge 5]

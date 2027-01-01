@@ -42,7 +42,6 @@ void DramaVariableToken::Clear()
 void DramaVariableToken::SetJustOccured()
 {
 	if (m_times.GetSize() == 0) {
-		// the field is a long in the original, ShlGlobals.h has an int yet
 		m_times.Append(g_ShlGlobals->m_360);
 		return;
 	}

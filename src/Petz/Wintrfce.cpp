@@ -1180,7 +1180,7 @@ void DoReturnPetDialog(int petID)
 	if (PetzInfo::s_AdoptedPetPetzInfo[petID]->m_5bbf4) {
 		for (i = 0; i < PetzInfo::s_AdoptedPetPetzInfo.GetSize(); i++)
 			if (PetzInfo::s_AdoptedPetPetzInfo[i]->GetIsDependent()
-					&& PetzInfo::s_AdoptedPetLoadInfo[petID].m_guid == PetzInfo::s_AdoptedPetPetzInfo[i]->m_5bba4->m_mother->m_id)
+					&& PetzInfo::s_AdoptedPetPetzInfo[i]->m_5bba4->GetMother()->m_id == PetzInfo::s_AdoptedPetLoadInfo[petID].m_guid)
 				break;
 		if (i < PetzInfo::s_AdoptedPetPetzInfo.GetSize()) {
 			PetzInfo::s_AdoptedPetLoadInfo.Remove(i);
@@ -2103,6 +2103,11 @@ BOOL CALLBACK OnHisOwnDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARA
 	return FALSE;
 }
 
+// Names guessed. That both are set through functions in place is likely: with them DoBirthDialog matches, and with
+// as many calls elsewhere in it the registers stay wrong. Their place would be PetSprite.h.
+static inline void SetFlag000b(PetSprite *pet, bool value) { pet->m_recentFlags.m_000b = value; }
+static inline void SetFlag0c(PetSprite *pet, bool value) { pet->m_recentFlags.m_0c = value; }
+
 void DoOnHisOwnPetDialog(int petID)
 {
 	if (petID < PetzInfo::s_AdoptedPetLoadInfo.GetSize() && g_ShlGlobals->m_dialogs == 0) {
@@ -2111,8 +2116,9 @@ void DoOnHisOwnPetDialog(int petID)
 			if (i != petID && _stricmp(PetzInfo::s_AdoptedPetLoadInfo[petID].m_file, PetzInfo::s_AdoptedPetLoadInfo[i].m_file) == 0)
 				break;
 		bool needsName = i < PetzInfo::s_AdoptedPetLoadInfo.GetSize();
+		int param = (needsName << 16) + petID;
 		BeginDialog();
-		RunDialog(MAKEINTRESOURCE(186 + needsName), OnHisOwnDialogProc, (needsName << 16) + petID);
+		RunDialog(needsName ? MAKEINTRESOURCE(187) : MAKEINTRESOURCE(186), OnHisOwnDialogProc, param);
 		EndDialogs();
 		if (needsName) {
 			PetzInfo::s_AdoptedPetPetzInfo[petID]->m_5bba4->SetName(s_TrialSName);
@@ -2128,8 +2134,8 @@ void DoOnHisOwnPetDialog(int petID)
 		for (i = 0; i < pets.GetSize(); i++)
 			if (pets[i]->m_loadInfo.m_id == PetzInfo::s_AdoptedPetLoadInfo[petID].m_id)
 				break;
-		((PetSprite *)pets[i])->m_recentFlags.m_000b = false;
-		((PetSprite *)pets[i])->m_recentFlags.m_0c = true;
+		SetFlag000b((PetSprite *)pets[i], false);
+		SetFlag0c((PetSprite *)pets[i], true);
 	}
 }
 
@@ -2268,8 +2274,8 @@ void DoBirthDialog(int petID)
 		for (i = 0; i < pets.GetSize(); i++)
 			if (pets[i]->m_loadInfo.m_id == PetzInfo::s_AdoptedPetLoadInfo[petID].m_id)
 				break;
-		((PetSprite *)pets[i])->m_recentFlags.m_000b = false;
-		((PetSprite *)pets[i])->m_recentFlags.m_0c = true;
+		SetFlag000b((PetSprite *)pets[i], false);
+		SetFlag0c((PetSprite *)pets[i], true);
 	}
 }
 
@@ -2459,7 +2465,7 @@ void DrawNextNode(AncestryInfo *node, PAINTSTRUCT &paint, POINT at, int generati
 {
 	int petID;
 	for (petID = 0; petID < PetzInfo::s_AdoptedPetLoadInfo.GetSize(); petID++)
-		if (PetzInfo::s_AdoptedPetLoadInfo[petID].m_guid == node->m_id)
+		if (node->m_id == PetzInfo::s_AdoptedPetLoadInfo[petID].m_guid)
 			break;
 	time_t time = node->m_0014.m_time;
 	if (!time)
@@ -2470,7 +2476,7 @@ void DrawNextNode(AncestryInfo *node, PAINTSTRUCT &paint, POINT at, int generati
 	if (petID != PetzInfo::s_AdoptedPetLoadInfo.GetSize())
 		sprintf(text, format, PetzInfo::s_AdoptedPetLoadInfo[petID].m_file, PetzInfo::GetBreedText(petID), date, PetzInfo::s_AdoptedPetPetzInfo[petID]->m_5bba8->GetText());
 	else {
-		sprintf(text, format, node->m_name, DownloadInfo::GetVisualBreedFromBreedName(node->m_breed, (ELoadType)-1), date, node->m_adopter);
+		sprintf(text, format, node->GetName(), DownloadInfo::GetVisualBreedFromBreedName(node->GetBreed(), (ELoadType)-1), date, node->GetAdopter());
 		petID = -1;
 	}
 	DrawPetzInfo(petID, paint, at, text, node->m_female, picture);
@@ -2478,12 +2484,10 @@ void DrawNextNode(AncestryInfo *node, PAINTSTRUCT &paint, POINT at, int generati
 		DrawPetzGrid(paint, at, generations);
 		POINT next;
 		next.x = at.x + 209;
-		generations--;
-		int half = 1 << generations;
-		next.y = at.y - half * c_HalfGenY;
-		DrawNextNode(node->m_mother, paint, next, generations, format, picture);
-		next.y = at.y + half * c_HalfGenY;
-		DrawNextNode(node->m_father, paint, next, generations, format, picture);
+		next.y = at.y - (1 << (generations - 1)) * c_HalfGenY;
+		DrawNextNode(node->m_mother, paint, next, generations - 1, format, picture);
+		next.y = at.y + (1 << (generations - 1)) * c_HalfGenY;
+		DrawNextNode(node->m_father, paint, next, generations - 1, format, picture);
 	}
 }
 
@@ -4590,11 +4594,8 @@ void PaintDIBToDlgItemHANDLE(HANDLE dib, HWND dialog, HDC dc, int id, int isFill
 	if (dib) {
 		BITMAPINFOHEADER info;
 		DibInfo(dib, &info);
-		RECT whole;
-		whole.left = 0;
-		whole.top = 0;
-		whole.right = (short)info.biWidth;
-		whole.bottom = (short)info.biHeight;
+		XTRect<int, long> whole;
+		whole.Set(0, 0, (short)info.biWidth, (short)info.biHeight);
 		RECT rect;
 		GetWindowRect(GetDlgItem(dialog, id), &rect);
 		POINT origin = { 0, 0 };
@@ -4603,35 +4604,35 @@ void PaintDIBToDlgItemHANDLE(HANDLE dib, HWND dialog, HDC dc, int id, int isFill
 		InflateRect(&rect, -2, -2);
 		if (isFilled)
 			FillRect(dc, &rect, (HBRUSH)GetStockObject(WHITE_BRUSH));
+		XTRect<int, long> from = whole;
 		RECT to = rect;
-		RECT from = whole;
 		int half;
 		switch (stretch) {
 		case StretchNone:
-			if ((whole.right - whole.left) < rect.right - rect.left) {
-				half = (rect.right - rect.left - (whole.right - whole.left)) / 2;
-				to.left += half;
-				to.right += half;
+			if ((whole.right) < rect.right - rect.left) {
+				half = (rect.right - rect.left - (whole.right)) / 2;
+				to.left = rect.left + half;
+				to.right = rect.right + half;
 			}
-			if ((whole.right - whole.left) > to.right - to.left)
-				from.left = ((whole.right - whole.left) - (to.right - to.left)) / 2;
-			if ((whole.bottom - whole.top) < rect.bottom - rect.top) {
-				half = (rect.bottom - rect.top - (whole.bottom - whole.top)) / 2;
-				to.top += half;
-				to.bottom += half;
+			if ((whole.right) > to.right - to.left)
+				from.left = ((whole.right) - (to.right - to.left)) / 2;
+			if ((whole.bottom) < rect.bottom - rect.top) {
+				half = (rect.bottom - rect.top - (whole.bottom)) / 2;
+				to.top = rect.top + half;
+				to.bottom = rect.bottom + half;
 			}
-			if ((whole.bottom - whole.top) > to.bottom - to.top)
-				from.top = ((whole.bottom - whole.top) - (to.bottom - to.top)) / 2;
+			if ((whole.bottom) > to.bottom - to.top)
+				from.top = ((whole.bottom) - (to.bottom - to.top)) / 2;
 			break;
 		case StretchInside:
-			if ((rect.right - rect.left) * 1000 / (whole.right - whole.left) < (rect.bottom - rect.top) * 1000 / (whole.bottom - whole.top)) {
-				half = ((rect.right - rect.left) * (whole.bottom - whole.top) / (whole.right - whole.left) - (rect.bottom - rect.top) + 1) / 2;
-				to.top -= half;
-				to.bottom += half;
+			if ((rect.bottom - rect.top) * 1000 / (whole.bottom) < (rect.right - rect.left) * 1000 / (whole.right)) {
+				half = ((whole.right) * (rect.bottom - rect.top) / (whole.bottom) - (rect.right - rect.left) + 1) / 2;
+				to.left = rect.left - half;
+				to.right = rect.right + half;
 			} else {
-				half = ((whole.right - whole.left) * (rect.bottom - rect.top) / (whole.bottom - whole.top) - (rect.right - rect.left) + 1) / 2;
-				to.left -= half;
-				to.right += half;
+				half = ((rect.right - rect.left) * (whole.bottom) / (whole.right) - (rect.bottom - rect.top) + 1) / 2;
+				to.top = rect.top - half;
+				to.bottom = rect.bottom + half;
 			}
 			break;
 		}

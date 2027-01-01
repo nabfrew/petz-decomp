@@ -17,11 +17,12 @@ class SpriteChromosome;
 enum EType;
 struct P2AttitudeType;
 
-// guessed form: that it stands in place is proven, XGUID has no function for it in the exe
+// guessed form: that it stands in place is proven, XGUID has no function for it in the exe. b before a is likely: only so
+// does DirSpyTask::UpdateAdoptedPets match, and SpriteIdentifier compares "m_guid == other.m_guid" like its other field.
 inline bool operator==(const XGUID &a, const XGUID &b)
 {
 	RPC_STATUS status;
-	return UuidEqual((UUID *)&a, (UUID *)&b, &status) != 0;
+	return UuidEqual((UUID *)&b, (UUID *)&a, &status) != 0;
 }
 
 // The names of the values are those of the tables in Affinity.h.
@@ -38,6 +39,8 @@ public:
 	AffinityDescriptor(const AffinityDescriptor &);
 	~AffinityDescriptor() {}
 	AffinityDescriptor &operator=(const AffinityDescriptor &);
+	AffinityType GetType() const { return m_type; }		// guessed names; that they are there: PetSprite::GetSpriteRelationship
+	AffinityModifier GetModifier() const { return m_modifier; }
 	void StreamOut(ostream &) const;
 	void StreamIn(istream &);
 

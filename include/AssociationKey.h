@@ -32,12 +32,17 @@ public:
 	virtual ~AssociationKey();
 	AssociationKey &operator=(const AssociationKey &);
 	bool FindIntersection(const AssociationKey &, int &) const;
+	int GetSize() const { return m_numbers.GetSize(); }
+	int GetNumber(int i) const { return m_numbers[i]; }
+	int &GetNumber(int i) { return m_numbers[i]; }
+	void SetNumber(int i, int number) { m_numbers[i] = number; }
+	void Remove(int i) { m_numbers.Remove(i); }
+	void Append(int number) { m_numbers.Append(number); }
 	void StreamOut(ostream &) const;
 	void StreamIn(istream &);
 
-	// pfvector_safe or pfvector_unsafe: the assignment is one step deeper than that of pfvector, proven by
-	// the two calls of max in ?_copy@?$pfvector_base@VGoalKey@@
-	pfvector_safe<int> m_numbers;	// 0x4
+	// by AssociationMatrix::Cleanup, which calls Remove of pfvector_unsafe
+	pfvector_unsafe<int> m_numbers;	// 0x4
 };
 
 class SpriteKey : public AssociationKey {
@@ -63,6 +68,7 @@ public:
 	void StreamOut(ostream &) const;
 	void StreamIn(istream &);
 
+	short GetGoal() const { return m_goal; }
 	short m_goal;		// 0x10
 };
 

@@ -129,7 +129,12 @@ class Parts(LinkCase):
                     remainder(split, n, compiled)
 
     def test_variables_that_nothing_sets_are_named(self):
+        """Object 75 without the one function that uses pi: the stand-in brings it, and the variables with it."""
+        text = (ROOT / 'src' / 'Unknown' / 'Obj075.cpp').read_text('utf-8')
+        function = '\nvoid PetSprite::PotatoBug2(' + text.split('\nvoid PetSprite::PotatoBug2(')[1].split('\n}\n')[0] + '\n}\n'
         r = self.compile('Unknown/Obj075.cpp')
+        self.assertEqual(unset(remainder(self.work.split, 75, r.object), r.object), [])
+        r = self.compile('Unknown/Obj075.cpp', (function, '\n'))
         self.assertEqual(unset(remainder(self.work.split, 75, r.object), r.object),
                          ['_M_ANG_PER_RAD', '_M_DEG_PER_RAD', '_M_RAD_PER_ANG', '_M_RAD_PER_DEG', '_halfpi', '_pi', '_twoPi'])
         good, said = self.work.usable({75: r})

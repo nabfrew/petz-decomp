@@ -9,9 +9,6 @@
 #include "Oberon.h"
 #include "Area.h"
 
-static inline AffinityType GetType(const AffinityDescriptor &affinity) { return affinity.m_type; }
-static inline AffinityModifier GetModifier(const AffinityDescriptor &affinity) { return affinity.m_modifier; }
-
 void PetSprite::GetSpriteRelationship(AlpoSprite *sprite, RelationshipType &relation, bool isQuiet)
 {
 	relation.m_4 = m_personality->DoIKnowOfSprite(sprite);
@@ -20,8 +17,8 @@ void PetSprite::GetSpriteRelationship(AlpoSprite *sprite, RelationshipType &rela
 		if (IsThisAPet(sprite)) {
 			AffinityDescriptor affinity;
 			GetPersonality()->GetAffinity(sprite->m_loadInfo.m_guid, affinity);
-			relation.m_8 = GetType(affinity);
-			relation.m_c = GetModifier(affinity);
+			relation.m_8 = affinity.GetType();
+			relation.m_c = affinity.GetModifier();
 		} else {
 			relation.m_8 = eAffinityNeutral;
 			relation.m_c = eAffinityNone;

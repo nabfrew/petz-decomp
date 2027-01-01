@@ -647,7 +647,7 @@ bool PetSprite::AmIYourChild(PetSprite &pet) const
 {
 	AncestryInfo *parent = pet.m_petzInfo->m_5bba0 ? m_petzInfo->m_5bba4->m_mother : m_petzInfo->m_5bba4->m_father;
 	if (parent)
-		return pet.m_petzInfo->m_5bba4->m_id == parent->m_id;
+		return parent->m_id == pet.m_petzInfo->m_5bba4->m_id;
 	return false;
 }
 
@@ -655,7 +655,7 @@ bool PetSprite::AmIYourParent(PetSprite &pet) const
 {
 	AncestryInfo *parent = m_petzInfo->m_5bba0 ? pet.m_petzInfo->m_5bba4->m_mother : pet.m_petzInfo->m_5bba4->m_father;
 	if (parent)
-		return m_petzInfo->m_5bba4->m_id == parent->m_id;
+		return parent->m_id == m_petzInfo->m_5bba4->m_id;
 	return false;
 }
 

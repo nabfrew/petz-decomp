@@ -432,7 +432,7 @@ bool PetzInfo::LoadAnAdoptedPet(const char *file, LoadInfo &info, PetzInfo &pet,
 void PetzInfo::FixUpGuids(LoadInfo &info, PetzInfo *pet, long &time, pfvector<long, const char *> &times)
 {
 	for (int i = 0; i < s_AdoptedPetLoadInfo.GetSize(); i++) {
-		if (s_AdoptedPetLoadInfo[i].m_guid == info.m_guid) {
+		if (info.m_guid == s_AdoptedPetLoadInfo[i].m_guid) {
 			LARGE_INTEGER counter;
 			QueryPerformanceCounter(&counter);
 			if (time < times[i]) {

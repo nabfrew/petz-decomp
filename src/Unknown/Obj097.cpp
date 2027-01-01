@@ -1,6 +1,4 @@
 // Personality, AssociationMatrix, the descriptors and their keys. The name of the file is not known.
-// Not written yet: Personality::GetFavoriteSprite, AssociationMatrix::Cleanup,
-// DeleteSpriteKey, StreamOut and StreamIn, and the descriptors made of chromosomes or of a sprite.
 #include "PetzCommon.h"
 #include "XStruct.h"
 #include "Sprites.h"
@@ -8,6 +6,8 @@
 #include "NullString.h"
 #include "Personality.h"
 #include "Goal.h"
+#include "Genome.h"
+#include "Oberon.h"
 #include "SBehaviorRegistry.h"
 
 const int AssociationMatrix::cMaxAssociation = 100;
@@ -19,6 +19,15 @@ static inline short GetGoalClassID(int goal)
 	if (goal != -1)
 		return SBehaviorRegistry::GetGoal(goal)->GetNumber();
 	return 20000;
+}
+
+// guessed name and place: the first one on screen of this class
+static inline AlpoSprite *FindSpriteOfClass(short classID)
+{
+	for (int i = 0; i < g_Oberon.m_sprites.GetSize(); i++)
+		if (g_Oberon.m_sprites[i]->GetClassID() == classID)
+			return g_Oberon.m_sprites[i];
+	return 0;
 }
 
 Personality::Personality()
@@ -76,7 +85,8 @@ int Personality::GetAttitudeTowardsSprite(const XTSmartPtr<AlpoSprite *> &sprite
 		return Allele::cMidDataValueValue;
 	int attitude = sprite->IsThisAPet(sprite) ? Allele::cMidDataValueValue
 		: GetSpriteAttitudes()->Similarity(SpriteDescriptor(sprite));
-	return CalcAttitudeTowardsSprite(attitude, GetMatrix()->GetAssociation(sprite, time));
+	int learned = GetMatrix()->GetAssociation(sprite, time);
+	return CalcAttitudeTowardsSprite(attitude, learned);
 }
 
 int Personality::GetAttitudeTowardsGoal(const GoalToken &goal) const
@@ -91,13 +101,33 @@ int Personality::GetAttitudeTowardsGoal(const GoalToken &goal, XTimestamp &time)
 	return CalcAttitudeTowardsGoal(attitude, GetMatrix()->GetAssociation(goal, time));
 }
 
+// the one it likes best, of those on screen that are of this type; no pets, and none of the kinds 3 and 5
+AlpoSprite *Personality::GetFavoriteSprite(EType type) const
+{
+	AlpoSprite *favorite = 0;
+	int best = 0;
+	AssociationMatrix *matrix = GetMatrix();
+	for (int i = 0; i < matrix->m_spriteKeys.GetSize(); i++) {
+		AlpoSprite *sprite = dynamic_cast<AlpoSprite *>(FindSpriteOfClass(matrix->m_spriteKeys[i].m_sprite.m_id));
+		if (sprite && !sprite->IsThisAPet(sprite) && sprite->GetAdjValue((EAdj)0) == type
+			&& sprite->GetAdjValue((EAdj)2) != 5 && sprite->GetAdjValue((EAdj)2) != 3) {
+			int attitude = GetAttitudeTowardsSprite(sprite);
+			if (attitude > best) {
+				best = attitude;
+				favorite = sprite;
+			}
+		}
+	}
+	return favorite;
+}
+
 bool Personality::DoIKnowOfSprite(const XTSmartPtr<AlpoSprite *> &sprite) const
 {
 	if (sprite) {
 		AssociationMatrix *matrix = GetMatrix();
 		for (int i = 0; i < matrix->m_spriteKeys.GetSize(); i++) {
 			if (sprite->IsThisAPet(sprite)) {
-				if (sprite->m_loadInfo.m_guid == matrix->m_spriteKeys[i].m_sprite.m_guid)
+				if (matrix->m_spriteKeys[i].m_sprite.m_guid == sprite->m_loadInfo.m_guid)
 					return true;
 			} else {
 				short classID = matrix->m_spriteKeys[i].m_sprite.m_id;
@@ -175,10 +205,12 @@ void Personality::ReinforceAssociation(const GoalToken &goal, bool positive, boo
 	GoalToken token(goal);
 	if (token.m_first && (token.m_first == g_EmptySprite || token.m_first->m_loadInfo.m_id == m_sprite->m_loadInfo.m_id))
 		token.m_first = 0;
-	GetMatrix()->ReinforceAssociation(token.m_first, GetGoalClassID(token.m_index), CalcReinforcementStrength(positive, weak));
+	short goalID = GetGoalClassID(token.m_index);
+	GetMatrix()->ReinforceAssociation(token.m_first, goalID, CalcReinforcementStrength(positive, weak));
 	if (token.m_second && (token.m_second == g_EmptySprite || token.m_second->m_loadInfo.m_id == m_sprite->m_loadInfo.m_id))
 		token.m_second = 0;
-	GetMatrix()->ReinforceAssociation(token.m_second, GetGoalClassID(token.m_index), CalcReinforcementStrength(positive, weak));
+	goalID = GetGoalClassID(token.m_index);
+	GetMatrix()->ReinforceAssociation(token.m_second, goalID, CalcReinforcementStrength(positive, weak));
 }
 
 bool Personality::GetAffinity(const XGUID &guid, AffinityDescriptor &affinity) const
@@ -274,14 +306,14 @@ void AssociationMatrix::ReinforceAssociation(XTSmartPtr<AlpoSprite *> sprite, sh
 			m_associations[found] = 100;
 		m_times[found] = XTimestamp();
 	} else {
-		m_spriteKeys[spriteKey].m_numbers.Append(m_associations.GetSize());
-		m_goalKeys[goalKey].m_numbers.Append(m_associations.GetSize());
+		m_spriteKeys[spriteKey].Append(m_associations.GetSize());
+		m_goalKeys[goalKey].Append(m_associations.GetSize());
 		if (strength < -100)
 			strength = -100;
 		else if (strength > 100)
 			strength = 100;
 		m_associations.Append(strength);
-		m_times.Append(XTimestamp());
+		m_times.AppendAllocate() = XTimestamp();
 	}
 }
 
@@ -295,7 +327,7 @@ void AssociationMatrix::RelaxAssociations()
 bool AssociationMatrix::GetAffinity(const XGUID &guid, AffinityDescriptor &affinity) const
 {
 	for (int i = 0; i < m_affinities.GetSize(); i++)
-		if (guid == m_affinities[i].m_guid) {
+		if (m_affinities[i].m_guid == guid) {
 			m_affinities[i].GetRelations(affinity);
 			return true;
 		}
@@ -306,7 +338,7 @@ bool AssociationMatrix::GetAffinity(const XGUID &guid, AffinityDescriptor &affin
 void AssociationMatrix::SetAffinity(const XGUID &guid, const AffinityDescriptor &affinity)
 {
 	for (int i = 0; i < m_affinities.GetSize(); i++)
-		if (guid == m_affinities[i].m_guid) {
+		if (m_affinities[i].m_guid == guid) {
 			m_affinities[i].SetRelations(affinity);
 			return;
 		}
@@ -316,7 +348,7 @@ void AssociationMatrix::SetAffinity(const XGUID &guid, const AffinityDescriptor 
 void AssociationMatrix::SetTemporaryAffinity(const XGUID &guid, const AffinityDescriptor &affinity)
 {
 	for (int i = 0; i < m_affinities.GetSize(); i++)
-		if (guid == m_affinities[i].m_guid) {
+		if (m_affinities[i].m_guid == guid) {
 			m_affinities[i].SetTemporaryRelations(affinity);
 			return;
 		}
@@ -325,7 +357,7 @@ void AssociationMatrix::SetTemporaryAffinity(const XGUID &guid, const AffinityDe
 void AssociationMatrix::ResetAffinity(const XGUID &guid, const AffinityDescriptor &affinity)
 {
 	for (int i = 0; i < m_affinities.GetSize(); i++)
-		if (guid == m_affinities[i].m_guid) {
+		if (m_affinities[i].m_guid == guid) {
 			m_affinities[i].ResetRelations(affinity);
 			return;
 		}
@@ -344,7 +376,7 @@ int AssociationMatrix::LookUpGoalKey(short goal) const
 {
 	int count = m_goalKeys.GetSize();
 	for (int i = 0; i < count; i++)
-		if (m_goalKeys[i].m_goal == goal)
+		if (m_goalKeys[i].GetGoal() == goal)
 			return i;
 	return -1;
 }
@@ -354,7 +386,8 @@ int AssociationMatrix::GetAssociation(const XTSmartPtr<AlpoSprite *> &sprite, XT
 {
 	int association = 0;
 	time = XTimestamp(0);
-	int spriteKey = LookUpSpriteKey(SpriteIdentifier(sprite->IsThisAPet(sprite) ? sprite->m_loadInfo.m_guid : XGUID(), sprite->GetClassID()));
+	SpriteIdentifier identifier(sprite->IsThisAPet(sprite) ? sprite->m_loadInfo.m_guid : XGUID(), sprite->GetClassID());
+	int spriteKey = LookUpSpriteKey(identifier);
 	if (spriteKey >= 0) {
 		int count = m_spriteKeys[spriteKey].m_numbers.GetSize();
 		for (int i = 0; i < count; i++) {
@@ -375,7 +408,8 @@ int AssociationMatrix::GetAssociation(const GoalToken &goal, XTimestamp &time) c
 	int association = 0;
 	time = XTimestamp(0);
 	if (goal.m_first && goal.m_first != g_EmptySprite) {
-		int spriteKey = LookUpSpriteKey(SpriteIdentifier(goal.m_first->IsThisAPet(goal.m_first) ? goal.m_first->m_loadInfo.m_guid : XGUID(), goal.m_first->GetClassID()));
+		SpriteIdentifier identifier(goal.m_first->IsThisAPet(goal.m_first) ? goal.m_first->m_loadInfo.m_guid : XGUID(), goal.m_first->GetClassID());
+		int spriteKey = LookUpSpriteKey(identifier);
 		if (spriteKey >= 0) {
 			int goalKey = LookUpGoalKey(GetGoalClassID(goal.m_index));
 			if (goalKey >= 0) {
@@ -398,6 +432,64 @@ int AssociationMatrix::GetAssociation(const GoalToken &goal, XTimestamp &time) c
 		}
 	}
 	return association;
+}
+
+// Takes out the numbers that have come back to nothing, and the keys that have none left.
+void AssociationMatrix::Cleanup()
+{
+	for (int number = m_associations.GetSize() - 1; number >= 0; number--)
+		if (m_associations[number] == 0) {
+			int i;
+			for (i = m_spriteKeys.GetSize() - 1; i >= 0; i--) {
+				for (int j = m_spriteKeys[i].GetSize() - 1; j >= 0; j--)
+					if (m_spriteKeys[i].GetNumber(j) == number)
+						m_spriteKeys[i].Remove(j);
+					else if (m_spriteKeys[i].GetNumber(j) > number)
+						m_spriteKeys[i].GetNumber(j)--;
+				if (m_spriteKeys[i].GetSize() == 0)
+					m_spriteKeys.Remove(i);
+			}
+			for (i = m_goalKeys.GetSize() - 1; i >= 0; i--) {
+				for (int j = m_goalKeys[i].GetSize() - 1; j >= 0; j--)
+					if (m_goalKeys[i].GetNumber(j) == number)
+						m_goalKeys[i].Remove(j);
+					else if (m_goalKeys[i].GetNumber(j) > number)
+						m_goalKeys[i].GetNumber(j)--;
+				if (m_goalKeys[i].GetSize() == 0)
+					m_goalKeys.Remove(i);
+			}
+			m_associations.Remove(number);
+			m_times.Remove(number);
+		}
+}
+
+// What was learned from this sprite goes to the key without a sprite. Where that key has a number for the same goal
+// already, the original adds the places of the two in the list instead of what stands there.
+void AssociationMatrix::DeleteSpriteKey(const SpriteIdentifier &sprite)
+{
+	for (int i = 0; i < m_spriteKeys.GetSize(); i++)
+		if (m_spriteKeys[i].m_sprite == sprite) {
+			SpriteIdentifier nobody;
+			int key = LookUpSpriteKey(nobody);
+			if (key < 0) {
+				key = m_spriteKeys.GetSize();
+				m_spriteKeys.Append(SpriteKey(nobody));
+			}
+			for (int j = 0; j < m_spriteKeys[i].GetSize(); j++) {
+				int number = m_spriteKeys[i].GetNumber(j);
+				int goal = FindGoalKeyFor(number);
+				int k;
+				for (k = 0; k < m_spriteKeys[key].GetSize(); k++)
+					if (FindGoalKeyFor(m_spriteKeys[key].GetNumber(k)) == goal)
+						break;
+				if (k < m_spriteKeys[key].GetSize())
+					m_spriteKeys[key].GetNumber(k) += number;
+				else
+					m_spriteKeys[key].Append(number);
+			}
+			m_spriteKeys.Remove(i);
+			return;
+		}
 }
 
 int AssociationMatrix::FindGoalKeyFor(int number) const
@@ -466,8 +558,30 @@ SpriteDescriptor::SpriteDescriptor() : BehaviorDescriptor(41)
 {
 }
 
+SpriteDescriptor::SpriteDescriptor(const SpriteChromosome &first, const SpriteChromosome &second) : BehaviorDescriptor(41)
+{
+	for (int i = 0; i < m_values.GetSize(); i++)
+		m_values[i] = Chromosome::MapToPhenotype(first, second, i);
+}
+
 SpriteDescriptor::SpriteDescriptor(const pfvector<DataValue, const char *> &values) : BehaviorDescriptor(values)
 {
+}
+
+// the first eight are kinds, of which it is one; the others are measures
+SpriteDescriptor::SpriteDescriptor(const XTSmartPtr<AlpoSprite *> &sprite) : BehaviorDescriptor(41)
+{
+	for (int i = 0; i < 37; i++) {
+		if (i < 8) {
+			DataValue value(true);
+			if (sprite->GetAdjValue((EAdj)i) != -1)
+				value.AddState(sprite->GetAdjValue((EAdj)i));
+			m_values[i] = value;
+		} else if (sprite->GetAdjValue((EAdj)i) != -1)
+			m_values[i] = DataValue(sprite->GetAdjValue((EAdj)i), 0);
+		else
+			m_values[i] = DataValue();
+	}
 }
 
 SpriteDescriptor::SpriteDescriptor(const SpriteDescriptor &other) : BehaviorDescriptor(other)
@@ -482,6 +596,12 @@ SpriteDescriptor::~SpriteDescriptor()
 
 GoalDescriptor::GoalDescriptor() : BehaviorDescriptor(22)
 {
+}
+
+GoalDescriptor::GoalDescriptor(const BehaviorChromosome &first, const BehaviorChromosome &second) : BehaviorDescriptor(22)
+{
+	for (int i = 0; i < 22; i++)
+		m_values[i] = Chromosome::MapToPhenotype(first, second, i);
 }
 
 GoalDescriptor::GoalDescriptor(const pfvector<DataValue, const char *> &values) : BehaviorDescriptor(values)
@@ -529,7 +649,7 @@ SpriteIdentifier &SpriteIdentifier::operator=(const SpriteIdentifier &other)
 
 bool SpriteIdentifier::operator==(const SpriteIdentifier &other) const
 {
-	return other.m_guid == m_guid && m_id == other.m_id;
+	return m_guid == other.m_guid && m_id == other.m_id;
 }
 
 AffinityDescriptor::AffinityDescriptor() : m_type(eAffinityNeutral), m_modifier(eAffinityNone)
@@ -746,6 +866,56 @@ void SpriteIdentifier::StreamIn(istream &in)
 {
 	in.read((char *)&m_guid, sizeof(m_guid));
 	in.read((char *)&m_id, sizeof(m_id));
+}
+
+void AssociationMatrix::StreamOut(ostream &out) const
+{
+	int i;
+	int n = m_spriteKeys.GetSize();
+	out.write((const char *)&n, sizeof(n));
+	for (i = 0; i < n; i++)
+		m_spriteKeys[i].StreamOut(out);
+	n = m_goalKeys.GetSize();
+	out.write((const char *)&n, sizeof(n));
+	for (i = 0; i < n; i++)
+		m_goalKeys[i].StreamOut(out);
+	n = m_associations.GetSize();
+	out.write((const char *)&n, sizeof(n));
+	for (i = 0; i < n; i++)
+		out.write((const char *)&m_associations[i], sizeof(int));
+	n = m_times.GetSize();
+	out.write((const char *)&n, sizeof(n));
+	for (i = 0; i < n; i++)
+		out.write((const char *)&m_times[i], sizeof(XTimestamp));
+	n = m_affinities.GetSize();
+	out.write((const char *)&n, sizeof(n));
+	for (i = 0; i < n; i++)
+		m_affinities[i].StreamOut(out);
+}
+
+void AssociationMatrix::StreamIn(istream &in)
+{
+	int i, n;
+	in.read((char *)&n, sizeof(n));
+	m_spriteKeys.SetN(n);
+	for (i = 0; i < n; i++)
+		m_spriteKeys[i].StreamIn(in);
+	in.read((char *)&n, sizeof(n));
+	m_goalKeys.SetN(n);
+	for (i = 0; i < n; i++)
+		m_goalKeys[i].StreamIn(in);
+	in.read((char *)&n, sizeof(n));
+	m_associations.SetN(n);
+	for (i = 0; i < n; i++)
+		in.read((char *)&m_associations[i], sizeof(int));
+	in.read((char *)&n, sizeof(n));
+	m_times.SetN(n);
+	for (i = 0; i < n; i++)
+		in.read((char *)&m_times[i], sizeof(XTimestamp));
+	in.read((char *)&n, sizeof(n));
+	m_affinities.SetN(n);
+	for (i = 0; i < n; i++)
+		m_affinities[i].StreamIn(in);
 }
 
 void AffinityDescriptor::StreamOut(ostream &out) const
