@@ -1,7 +1,6 @@
 // Object 50 of the original. The file's real name is not known: it stands between XLinez.cpp and
 // XPhenotype.cpp.
 #include "PetzCommon.h"
-#pragma hdrstop
 #include "XRotation.h"
 #include "XPointRot3_16.h"
 #include "XBallz.h"

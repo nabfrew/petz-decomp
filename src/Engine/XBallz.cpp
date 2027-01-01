@@ -1988,7 +1988,7 @@ void XBallz::DrawEyeball(XDrawPort *port, const BallFrameEx *frame, const BallSt
 		int more = (turn + 27) * lidTilt / 27 - turn / 3;
 		angle += more;
 		if (more > 0)
-			lid = _fround(lid * (1.0f + abs(more * 3) * open * open * 1.5625e-6f));
+			lid = _fround(lid * (1.0f + abs(more * 3) * open * open / 640000.0f));
 	} else
 		angle += lidTilt;
 	lid = minmax(lid + (100 - lid) * tilt / 256, 1, 100);
@@ -1996,7 +1996,7 @@ void XBallz::DrawEyeball(XDrawPort *port, const BallFrameEx *frame, const BallSt
 	double nx = sin(angle * M_RAD_PER_ANG);
 	double ny = -cos(angle * M_RAD_PER_ANG);
 	int cut = (eye.m_rect.bottom - eye.m_rect.top) * lid / 100;
-	double room = -(look.x * nx + look.y * ny + (cut - radius));
+	double room = -(look.x * nx + look.y * ny + ((double)cut - radius));
 	if (room < 0) {
 		// the lid pushes the iris down
 		look.x += _fround(room * nx);

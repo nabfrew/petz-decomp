@@ -100,24 +100,42 @@ With `/YX` functions and initialisers are sorted by the place of their intermedi
 
 Ruled out: `XPolyRegion.h` in front of the constants (30 units, but object 62 puts the functions of `XRegion` behind `_$E39`); `typeinfo.h` (30 on paper; with it object 18 does not come out). `XStruct.h` cannot stand there, it needs `twoPi`. `Exceptf.h` before or among the constants (3 units) and `myistrstream.h` before `_$E18` (14, 13 of them between) do not bring object 18 out.
 
-A second finding: the precompiled header of some files ends behind `PetzCommon.h` and not at the last `#include`. Object 2 shows it: `Exceptf` is put out at its first use, not at the end. `/YXPetzCommon.h` does the same as `#pragma hdrstop` behind the include, and could be one flag for all instead of the pragma in `XBrain.cpp` and `XRotation.cpp`; tried, it matches the same functions but makes object 65 incomplete (`StateMachine` would have to be in the common header then). Not decided. `/YX` with the name of a header that is not included does **not** explain the files without `/YX`: it acts like `/YX`.
+A second finding: the precompiled header of some files ends behind `PetzCommon.h` and not at the last `#include`. Object 2 shows it: `Exceptf` is put out at its first use, not at the end. `/YXPetzCommon.h` does the same as `#pragma hdrstop` behind the include, and could be one flag for all instead of the pragma in `XBrain.cpp` and `XRotation.cpp`; tried, it matches the same functions but makes object 65 incomplete (`StateMachine` would have to be in the common header then). Decided since, see below. `/YX` with the name of a header that is not included does **not** explain the files without `/YX`: it acts like `/YX`.
 
 Object 60 (`XSkeleton.cpp`, all 36 functions match) is the second with this gap, and object 18's units do not close it: with 2e's in the common header, 222 to 254 units (steps of 4) of code are missing in the source part, before the first function. The cause is that of object 2, code of its own headers. With `/YX` only code behind the last `#include` counts there; with `/YXPetzCommon.h` 184 to 216 units may stand in the headers behind `PetzCommon.h`. That fits the precompiled header ending behind `PetzCommon.h`. Its places in `.bss` are right, by the guessed name of one static.
 
-**Four objects miss a like amount in the source part** (part 3a). Pads of `za[1] = 2;` behind the last `#include`, in steps of 2, only to measure:
+**Decided in part 3a: the precompiled header ends behind `PetzCommon.h` in every file (`/YXPetzCommon.h`), and `XSprite.h` (with `XPolyRegion.h`), `XStateMachine.h` and `XLinez.h` stand in the common header.** The two belong together; each alone spoils something.
 
-| Object | Missing before the first function | Order then |
+- The flag [likely, by many objects]: with it alone 18 comes out whole, and 1, 2, 36, 44, 46, 49, 51 and 59 get nearer to the order of the exe, without a pad. `~XBallz` and `~XBallzQuick` match. The pragma in `XBrain.cpp` and `XRotation.cpp` has gone.
+- What the flag alone spoils names the headers [likely, by the order in the exe]: the inline functions of `XSprite` (62), `XRegion` (55) and `StateMachine` (65) stand at the very end of their objects, as only those of the common header do.
+- `XLinez.h` [supported]: 36 goes from 133 to 143 functions in place, 1 from 128 to 135, 60 from 24 to 27; `~XBallzDataBase` and `~XSex` match only with it. Against it: 49 goes from 98 to 90 and 59 from 80 to 77, see below.
+- None of the three has a static member, so the 33 stay.
+- In all: 3 functions and 2 compiler-made ones won, none lost, and all four functions of `config/names.csv` that hang on names match as it stands. Each of those does so for about half of all numbers, so they are weak evidence.
+
+`ScriptSprite.h` is **not** in: with it 56 would have all its constants in place, but the whole loses `~XBallzDataBase` or three of the four functions that hang on names. Open. `XStage.h` is not in: with it `GoalRunAwayFromSprite::Filter`, `StateUserTugToyTugging::Execute` and `LooksChromosome()` are lost.
+
+**What is still missing**, in units in front of the first function (steps of 10, measured with `ScriptSprite.h` in):
+
+| Object | Missing | Remark |
 |---|---|---|
-| 62 `XSprite.cpp` | 278 to 300 | wholly as in the exe; from 0 to 218 the 11 differences stay the same |
-| 55 `XPolyRegion.cpp` | about 290 | nearest, 3 functions of 19 still off (`RealAppend` is not matched) |
-| 60 `XSkeleton.cpp` | 222 to 254 | see above |
-| 36 `XBallz.cpp` | 120 to 144 | 144 of 167 functions in their place at 132, 132 without a pad; the rest are inline functions and templates of the headers |
+| 2 `DxSound.cpp` | 70 | as before |
+| 44 `Xflmstrp.cpp` | 20 | |
+| 1 `Clothing.cpp` | 30 to 60 | |
+| 46, 49, 51, 59 | 80 to 90, 70, 110, 110 to 120 | all four include `XFurInfo.h`, no other measured object does; so look for what that header lacks. `XLinez.h` itself weighs about 65 |
+| 36, 43, 56 | 0 | |
 
-For 62 and 55 `#pragma hdrstop` behind `PetzCommon.h` is ruled out as it stands: the inline functions of `XSprite` and `XRegion`, which the exe has at the very end, then come first. So the missing code is not that of these two headers. What it is, is open: code of further headers that count as source, or less code before the constants than ours has with another weight. 68 shows the same sign (template functions before the initialisers), not measured.
+**Functions behind the constants come from unused inline functions** [P: trial]. In 55, 60, 62 and 68 only template functions stand wrong, at the end. If a header has an inline function that nobody uses but that itself uses a class template (`pfvector<...>`: its constructor, `SetN`, `operator=`), the template is instantiated all the same, and that counts at the end of the source part. Members of a template type alone do nothing. With 6 such functions in the common header 62 is wholly in order, 55 to 24 of 25; 18, 36 and 2 do not change. So 62, 55, 60 and 68 lack such inline functions in a header. Every header of `include/` was tried for it at the end of the common one: the effect is greatest with `XFurInfo.h` and `LinezCache.h` together (62 whole, 55 24 of 25, 60 27 of 29), but this was without the flag and is no proof; with it `XFurInfo.h` makes 46 and 59 worse. Those with static members are ruled out by the 33.
 
-**In 36 the amount decides matches** [P: trial]: with the pad `~XBallz` and `~XBallzQuick` match, for only then is `~XDLink` compiled before them and known not to throw. `#pragma hdrstop` behind `PetzCommon.h` does not do it. So do not look for the cause in the two destructors.
+**In 36 the amount decides matches** [P: trial]: with the pad `~XBallz` and `~XBallzQuick` match, for only then is `~XDLink` compiled before them and known not to throw. (Since the flag they match without a pad.)
 
-**`_fround` is a template** [likely, by 36]: the exe has it among the templates at the end of the object, between `_construct` and `SafeDelete`, as `minmax` and `Average`, which are templates since this stage. A name without template arguments is no objection: `SafeDelete` has none either. With `template <class T> long _fround(T)` the order of 36 is nearer by one, but over all files 3 functions are lost (`GoalGiveGiftSolo::Filter`, `GoalRunAwayFromSprite::Filter`, `StateUserTugToyTugging::Execute`) and none won, so it is not in. It would also take its units out of the code before the constants.
+**`_fround` is a template** [proven]: `DrawEyeball` (36) compares the rounded value with a 4-byte `0.0f`, so the parameter is a `float` there, while everywhere else it is a `double`; and 36 has it among the templates at the end of the object. As a template it no longer counts in front of the constants, and 18 then lacks exactly 6 or 7 units. What would fill them was found without regard to the amount, and stands on the branch `hold/distance-center`:
+
+- `Distance(const XTPoint<int> &, const XTPoint<int> &)`: thirteen files had the same function of their own, most with `a - b`, `y * y + x * x` and `_fround`. One form in `XPoint.h` serves all there: the root stands in a local (`MouseSprite::IsMouseInDanger` needs it), and `CharacterSprite.cpp` names its two points in the other order. 3 units.
+- `Center(rect, in)`: three files had it. With `Move` instead of `+=`, which `Sprite_Hart::Draw` needs. 3 units.
+
+With both, 18 is whole; with neither, or with one alone, it is not. Supported: that they stand in this header. Against `main` of 23:00 on 2027-01-01 the two cost `GoalGiveGiftSolo::Filter` and `StateUserTugToyTugging::Execute`, so they are not in: the source here has the template alone, which loses nothing. Guessed: their names. With one more small function (`IsEmpty`, which two files have; 2 units) 18 falls out again. 
+
+**Functions that turn with the number of inline functions in front** (further ones, 0 to 31, with the two in the header; a trial, like `tools/names.py`): `StateUserTugToyTugging::Execute` matches with 3, 5 to 12, 14, 15 and 26 to 31; `GoalGiveGiftSolo::Filter` with all but 0 and 21; `GoalHairball::Filter` with all but 1 to 3 and 22 to 25. Any of them can fall with the next true function in a common header. `GetIdealColor` (four files of the engine have it) in `XDrawPort.h` costs `GoalHairball::Filter` and `StateUserTugToyTugging::Execute`.
 
 What would decide the rest:
 - Object 2 needs about 68 units more (from the distances between its functions, about 6 units each) between the common header and its first function: which header of its own is missing.

@@ -1,5 +1,4 @@
 #include "PetzCommon.h"
-#pragma hdrstop
 #include "XStruct.h"
 #include "XBrain.h"
 

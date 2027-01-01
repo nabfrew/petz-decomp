@@ -3,12 +3,13 @@
 A common list. Add what you learn, short, with the function where it was seen. **[P]** proven by a match or a test, **[L]** likely, **[G]** guess. All with build 8447.
 
 ## Flags
-`/MD /W3 /GX /GR /O2 /Ob2 /YX /Zi /D WIN32 /D NDEBUG /D _WINDOWS`
+`/MD /W3 /GX /GR /O2 /Ob2 /YXPetzCommon.h /Zi /D WIN32 /D NDEBUG /D _WINDOWS`
 
 - `/O2` [P]: matched functions; `/O1` gives others. `/Ob2` [P]: with `/O2` alone the initialiser `_$E18` is a jump to `_$E17`; in the exe it stands alone.
 - `/Oy-`, `/Oa`, `/Op`, `/G6` are **not** used [P]: each breaks functions of `XStack.cpp` that match without. `/G5` makes no difference there.
 - `/MD` [P]: imports from MSVCRT are called through `__imp__`. `/GX` [P]: exception parts. `/GR` [P]: class descriptions (RTTI) in the exe.
 - `/Zi` [L]: line numbers were recorded and the exe names a pdb.
+- Since part 3a the flag is `/YXPetzCommon.h` [likely]: the precompiled header ends behind `PetzCommon.h`, and every other header counts as source (docs/common_header.md, section 3). What is said of `/YX` here holds for it too. Files without it have `-/YXPetzCommon.h` in `config/files.csv`.
 - `/YX` [P]: with an automatic precompiled header the initialisers from headers come after the file's functions; without, before. In about 110 objects (most of Petz, Behavior and Toyz, and 18, 42, 54, 57, 59, 64) they come **first**: these were compiled without it. Take `/YX` away for them (`-/YX`). Shown on whole objects: 143 `SliderWindow` and 179 `Sprite_HotC` are complete without `/YX` and have the wrong order with it, 116 likewise in all but one function; 154 `SurfaceMap` has them last and is complete with it. Still not known: why the authors did so. `/Yu` does not fit: then only one object would have the initialisers.
 - `/Ob1` and `/Ob2` gave the same for every function of part 1b.
 - `/W3` and the three `/D` [G].
@@ -27,7 +28,7 @@ A common list. Add what you learn, short, with the function where it was seen. *
 - A copy of an inline function in a later object was thrown away by the linker; only the first object's is in the exe. The goals' and plans' `Clone` and destructors in the exe are those of object 87, where the copy constructor is not visible. In object 99 our own `Clone` differs, and that means nothing.
 - Overloaded virtual functions go into the vtable in the opposite order of declaration; `tools/frames.py` takes care. [P]
 
-- With `/YX` functions and initialisers come out in the order of the place of their intermediate code; the headers (up to the last `#include`) and the source each count from their own start and are then merged. Only bodies of functions that are no templates count, inline ones too, declarations do not. An inline function comes at its own place or at its first use, whichever is later. So an initialiser that stands among the file's functions tells how much inline code the headers have before it, and an inline function used early but put out late tells between which constants its header stands. `tools/header_measure.py`; `docs/common_header.md`. [P by experiments]
+- With `/YX` functions and initialisers come out in the order of the place of their intermediate code; the headers (up to the last `#include`, with `/YXPetzCommon.h` up to that one) and the source each count from their own start and are then merged. Only bodies of functions that are no templates count, inline ones too, declarations do not. An inline function comes at its own place or at its first use, whichever is later. So an initialiser that stands among the file's functions tells how much inline code the headers have before it, and an inline function used early but put out late tells between which constants its header stands. `tools/header_measure.py`; `docs/common_header.md`. [P by experiments]
 - `$T` numbers count the declarations before; modulo 64 they can swap two loads. [P: objects 17 and 31]
 
 ## How code comes out

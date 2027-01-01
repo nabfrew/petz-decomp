@@ -4398,8 +4398,6 @@ int DoIntroExitDialogs(EIntroExitDialogMode mode, bool mustSwap, bool isDisabled
 			if (answer == -1)
 				break;
 			result = answer;
-			if (answer == 10002)
-				break;
 			switch (answer) {
 			case 1:
 			case 2:
@@ -4409,8 +4407,11 @@ int DoIntroExitDialogs(EIntroExitDialogMode mode, bool mustSwap, bool isDisabled
 			case 10000:
 				step--;
 				break;
+			case 10002:		// a case as in the exe; how it leaves the loop is guessed
+				goto done;
 			}
 		}
+done:
 		EndDialogs();
 		return result;
 	}
