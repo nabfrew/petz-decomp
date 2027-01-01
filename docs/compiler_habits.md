@@ -471,6 +471,9 @@ In a file with two or more classes of several bases the groups of thunks (`??_E.
   - `_deallocate` called where the exe calls `_destruct` and `SafeDeleteVector`: the code stands one inline function too deep; the guessed function around it goes.
   - `and ecx, 0xff` behind a `setl cl`: a `bool` made `int` for an argument. `setge al; test al, al`: a `bool` variable. [L: `StateGimmeSpace`]
 
+- `double d = sqrt(...); return _fround(d);` in the inline `Distance()` leaves `fstp qword ptr [esp+n]` and two pushes where `_fround` is called; with the root as the argument it is `sub esp, 8; fstp [esp]`. The stack is 8 bytes larger with it. [P: `MouseStates.cpp`; L: `StateDropped`, 269 to 71 lines]
+- `while (true) { n++; if (n >= size || list[n]) break; }` costs the inliner something else than `do n++; while (n < size && !list[n]);`, with the same code for the loop: a constructor far behind it is in place only with the first. Try the forms of a loop before adding an accessor. [L: `StateLookAroundAtToys`, two guessed accessors less]
+
 ## Macros without code: what hangs on each
 
 Each was made to expand to nothing, alone, in copies, and all files compiled (`functions` counts those made by the compiler too, each once; against 7,061 matched; 2027-01-01). Names, conditions and what is called are guessed in all of them.

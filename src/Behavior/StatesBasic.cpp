@@ -52,7 +52,8 @@ static inline int Distance(const XTPoint<int> &a, const XTPoint<int> &b)
 {
 	int x = a.x - b.x;
 	int y = a.y - b.y;
-	return _fround(sqrt((double)(y * y + x * x)));
+	double d = sqrt((double)(y * y + x * x));
+	return _fround(d);
 }
 
 AlpoSprite *GetAlpoBySessionID(short id);
@@ -60,13 +61,20 @@ AlpoSprite *GetAlpoBySessionID(short id);
 // guessed: whom a young pet belongs to, asked for before the list of the pets
 static inline short GetMotherID(const PetSprite &pet) { return pet.m_internals.m_0afe; }
 
-// guessed: GetCenter() is called there, so it stands in one more function that is put in place
+// fitted, StateWaitBehindPetDoor does not match yet: GetCenter() is called there, so it may stand in one more
+// function that is put in place
 static inline void SetPlace(PetSprite &pet, const Sprite_Door &door) { pet.m_4b80 = door.GetHole().GetCenter(); }
 
+// guessed: how far the cursor moved last; x stands first here, unlike in Distance()
+static inline int Speed()
+{
+	int x = g_ShlGlobals->m_mouse[0].x - g_ShlGlobals->m_mouse[1].x;
+	int y = g_ShlGlobals->m_mouse[0].y - g_ShlGlobals->m_mouse[1].y;
+	return _fround(sqrt((double)(x * x + y * y)));
+}
 static const float cScruffCursorGain = 0.8f;
 
 static inline bool IsDoing(const PetSprite &pet, int action) { return pet.m_action == action; }
-static inline const UAction &GetAction(const PetSprite &pet) { return pet.m_action; }	// guessed; StateLookAroundAtToys needs such a call
 
 StateMetascript::StateMetascript() : State(1, 'DEF ')
 {
@@ -1095,7 +1103,7 @@ void StateDropped::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 			pet.m_goalManager->DeleteAllGoalsBeyondIndex(-1, false);
 			pet.m_goalManager->AddGoal(GoalToken(10, 99, g_EmptySprite, GetAlpoBySessionID(pet.GetDependentID()), 1, -1, -1));
 		}
-		int speed = Distance(g_ShlGlobals->m_mouse[0], g_ShlGlobals->m_mouse[1]);
+		int speed = Speed();
 		int push = speed;
 		bool isToWall = pet.AmICatlike() && g_ShlGlobals->m_30 && !pet.GetIsNewborn();
 		if (isToWall) {
@@ -1201,7 +1209,7 @@ void StateDropped::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 		}
 	}
 	if (result & 1) {
-		if (IsDoing(pet, 0x84)) {
+		if (pet.m_action == 0x84) {
 			int height = Height(pet.GetDrawRect());
 			XTPoint<int> point = pet.GetDrawPoint();
 			if (g_Oberon.m_0004->GetHorizonAt(point) - point.y <= height / 3 && !isAtShelf && pet.GetSpeed() <= 10) {
@@ -1253,6 +1261,7 @@ void StateGimmeSpace::Execute(CharacterSprite &sprite, bool isNew, bool isLeavin
 			pet.PushTransitionToNeutralPos(pet.MapFromUNeutral((UNeutral)9));
 		} else if (isFree) {
 			if (pet.m_internals.m_0104 && pet.m_goalManager->GetActiveGoalToken()->m_38 <= 98) {
+				// fitted, this function does not match yet: the cast, for an `and ecx, 0xff` in the exe
 				pet.m_goalManager->AddGoal(GoalToken(0x57, 98, pet.m_internals.m_0104, g_EmptySprite, (bool)(pet.GetPetBiorhythm2(&pet, (PetBiorhythm)0) < 40), 0, 1));
 				pet.m_internals.m_0104 = 0;
 				pet.ResumeAfterHeld(isFree);
@@ -1411,7 +1420,7 @@ void StateLookAroundAtToys::Execute(CharacterSprite &sprite, bool isNew, bool is
 		pet.m_4b78 = 0;
 		pet.m_internals.m_009c = false;
 		if (pet.m_action)
-			pet.PushUAction(GetAction(pet));
+			pet.PushUAction(pet.m_action);
 		if (pet.m_internals.m_0adc.GetSize() > 0 && pet.m_internals.m_0adc[pet.m_4ba0])
 			pet.SetHeadTracking(true, pet.m_internals.m_0adc[pet.m_4ba0], (HeadTrackMode)0, 2500, false);
 		else
@@ -1426,9 +1435,11 @@ void StateLookAroundAtToys::Execute(CharacterSprite &sprite, bool isNew, bool is
 	if (pet.PopScript(&result))
 		return;
 	if (++pet.m_4b78 > 8 && PercentChance(10)) {
-		do
+		while (true) {
 			pet.m_4ba0++;
-		while (pet.m_4ba0 < pet.m_internals.m_0adc.GetSize() && !pet.m_internals.m_0adc[pet.m_4ba0]);
+			if (pet.m_4ba0 >= pet.m_internals.m_0adc.GetSize() || pet.m_internals.m_0adc[pet.m_4ba0])
+				break;
+		}
 		if (pet.m_4ba0 < pet.m_internals.m_0adc.GetSize())
 			pet.SetHeadTracking(true, pet.m_internals.m_0adc[pet.m_4ba0], (HeadTrackMode)0, 2500, false);
 		pet.m_4b78 = 0;
@@ -1436,7 +1447,7 @@ void StateLookAroundAtToys::Execute(CharacterSprite &sprite, bool isNew, bool is
 	if (result & 1) {
 		int chance = Min(100, pet.m_4ba0 * 3 + 5);
 		if (pet.m_4ba0 < pet.m_internals.m_0adc.GetSize() && !PercentChance(chance)) {
-			pet.PushUAction(GetAction(pet));
+			pet.PushUAction(pet.m_action);
 			pet.PopScript(&result);
 		} else {
 			XTSmartPtr<AlpoSprite *> toy(0);
