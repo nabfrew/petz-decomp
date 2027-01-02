@@ -47,8 +47,9 @@ struct ImportConfirm {
 };
 
 // Guessed name, as in Oberon.cpp: a menu is to come up at a place of the screen.
-inline void PopUpMenu(HMENU menu, const XTPoint<int> &at)
+inline void PopUpMenu(const XTPoint<int> &at)
 {
+	HMENU menu = g_ShlGlobals->m_popupMenu;
 	ShellRequest request(9);
 	g_ShlGlobals->m_48c = at;
 	g_ShlGlobals->m_494 = true;
@@ -121,8 +122,11 @@ const char *Sprite_Case::GetMainDisplayGroup()
 	Area *here = GetHostArea(*this);
 	if (here) {
 		DownloadArea *area = dynamic_cast<DownloadArea *>(here);
-		if (area && area->GetIsTravelEnv())
-			return c_CaseSizeCmnt[m_size + 2];
+		if (area) {
+			bool travel = area->GetIsTravelEnv();
+			if (travel)
+				return c_CaseSizeCmnt[m_size + 2];
+		}
 	}
 	return c_CaseSizeCmnt[m_size];
 }
@@ -408,6 +412,21 @@ found:
 		return true;
 }
 
+// Guessed, as in Between in AlpoSprite.cpp. The y difference is taken first.
+static inline XTPoint<int> Difference(const XTPoint<int> &a, const XTPoint<int> &b)
+{
+	XTPoint<int> p;
+	p.y = a.y - b.y;
+	p.x = a.x - b.x;
+	return p;
+}
+
+// Guessed. The four sides of a spot are stored in Set order.
+static inline void SetSpot(XTRect<int, long> &spot, const XTRect<int, long> &bounds)
+{
+	spot.Set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+}
+
 void Sprite_Case::FixRects(bool force)
 {
 	pfvector<AlpoSprite *, const char *> list;
@@ -415,7 +434,7 @@ void Sprite_Case::FixRects(bool force)
 	if (GetMoved() || force) {
 		XTRect<int, long> rect;
 		SetMoved(false);
-		XTPoint<int> offset = TopLeft(GetDrawRect()) - TopLeft(m_filmstrip->GetBounds(m_filmstrip->GetIndex()));
+		XTPoint<int> offset = Difference(TopLeft(GetDrawRect()), TopLeft(m_filmstrip->GetBounds(m_filmstrip->GetIndex())));
 		for (i = 0; i < 5; i++) {
 			m_buttons[i] = m_filmstrip->GetBounds(GetButtIndex(i));
 			m_buttons[i].Move(offset);
@@ -433,8 +452,8 @@ void Sprite_Case::FixRects(bool force)
 		m_place = m_filmstrip->GetBounds("ToyzA");
 		m_place.Move(offset);
 		for (i = 0; i < m_spots.GetSize(); i++)
-			m_spots[i] = MakeRect(GetColumn(i) * m_columnWidth + m_place.left, GetRow(i) * m_rowHeight + m_place.top,
-				(GetColumn(i) + 1) * m_columnWidth + m_place.left, (GetRow(i) + 1) * m_rowHeight + m_place.top);
+			SetSpot(m_spots[i], MakeRect(GetColumn(i) * m_columnWidth + m_place.left, GetRow(i) * m_rowHeight + m_place.top,
+				(GetColumn(i) + 1) * m_columnWidth + m_place.left, (GetRow(i) + 1) * m_rowHeight + m_place.top));
 		if (m_0008) {
 			GetHostList(list, ToyzMatch(eMatchAll), 1);
 			for (i = 0; i < m_count; i++)
@@ -584,7 +603,7 @@ void Sprite_Case::PickPetz(int which)
 	at.x = m_buttons[m_pick ? 1 : 0].right;
 	at.y = m_buttons[m_pick ? 1 : 0].top;
 	ClientToScreen(g_ShlGlobals->m_window, (POINT *)&at);
-	PopUpMenu(g_ShlGlobals->m_popupMenu, at);
+	PopUpMenu(at);
 }
 
 
