@@ -56,15 +56,6 @@ inline void PopUpMenu(HMENU menu, const XTPoint<int> &at)
 	g_PetzApp.m_commands.Push(request);
 }
 
-// guessed, as in AlpoSprite.cpp and Sprite_Door.cpp
-inline XTPoint<int> TopLeft(const XTRect<int, long> &r)
-{
-	XTPoint<int> p;
-	p.y = r.top;
-	p.x = r.left;
-	return p;
-}
-
 Sprite_Case::Sprite_Case()
 {
 	int i;
@@ -415,7 +406,7 @@ void Sprite_Case::FixRects(bool force)
 	if (GetMoved() || force) {
 		XTRect<int, long> rect;
 		SetMoved(false);
-		XTPoint<int> offset = TopLeft(GetDrawRect()) - TopLeft(m_filmstrip->GetBounds(m_filmstrip->GetIndex()));
+		XTPoint<int> offset = GetDrawRect().GetTL() - m_filmstrip->GetBounds(m_filmstrip->GetIndex()).GetTL();
 		for (i = 0; i < 5; i++) {
 			m_buttons[i] = m_filmstrip->GetBounds(GetButtIndex(i));
 			m_buttons[i].Move(offset);

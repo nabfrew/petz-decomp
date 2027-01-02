@@ -14,14 +14,6 @@
 #include "Sprite_Door.h"
 #include "XCursor.h"
 
-// guessed, as in AlpoSprite.cpp
-inline XTPoint<int> TopLeft(const XTRect<int, long> &r)
-{
-	XTPoint<int> p;
-	p.y = r.top;
-	p.x = r.left;
-	return p;
-}
 inline void SetClip(AlpoSprite &s, const XTRect<int, long> &r) { s.m_nextBallState.m_clipRect = r; }
 inline EOpen GetOpen(const Host *host) { return host->m_open; }
 inline bool IsHostOpen(const AlpoSprite *sprite) { return sprite->m_host && GetOpen(sprite->m_host) == 3; }
@@ -125,7 +117,7 @@ void Sprite_Door::FixRects(bool force)
 	pfvector<AlpoSprite *, const char *> list;
 	if (GetMoved() || force) {
 		SetMoved(false);
-		XTPoint<int> offset = TopLeft(GetDrawRect()) - TopLeft(m_filmstrip->GetBounds(m_filmstrip->GetIndex()));
+		XTPoint<int> offset = GetDrawRect().GetTL() - m_filmstrip->GetBounds(m_filmstrip->GetIndex()).GetTL();
 		XTPoint<int> center = m_3c70.GetCenter();
 		m_3c70 = m_filmstrip->GetBounds("DoorA");
 		m_3c70.Move(offset);

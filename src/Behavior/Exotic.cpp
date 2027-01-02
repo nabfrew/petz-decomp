@@ -209,7 +209,7 @@ void StatePotatoBug::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving
 				pet.PushCatLayeredAction(0x414, 1, 0);
 			}
 		}
-		const XTRect<int, long> &bounds = pet.GetDrawRect();
+		const XTRect<int, long> &bounds = pet.GetDrawRect();	// guessed: with GetTL() three lines differ
 		corner = MakePoint(bounds.left, bounds.top);
 		int top = corner.y;
 		if (pet.GetGrabbing() == g_CursorSprite && !g_ShlGlobals->m_2da[0] && !g_ShlGlobals->m_2d0[0]) {

@@ -2,7 +2,7 @@
 
 Made by `python tools/work/lines.py` (the rule is explained there); not written by hand.
 
-274 parked: 96 have the recorded number, 20 have more than layout can explain (`below`), 71 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 47 can be layout, 27 are made from templates or macros and were not read, 10 have no record.
+269 parked: 94 have the recorded number, 18 have more than layout can explain (`below`), 71 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 47 can be layout, 27 are made from templates or macros and were not read, 9 have no record.
 
 `least`: ours with every statement without braces on the line of its `if`. `near`: matched functions of the file with such lines that have the recorded number, of how many.
 
@@ -28,20 +28,18 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `DownloadInfo::GetVisualBreedFromBreedName` | 128 | 17 | 24 | +7 | +41 | 24 | 5/5 | ? |
 | `PetSprite::InitPetSprite` | 139 | 196 | 203 | +7 | +4 | 189 | 7/9 | layout |
 | `PetSprite::TryToTargetAnEdge6` | 75 | 38 | 45 | +7 | +18 | 41 | 6/8 | below |
-| `XDrawPort::XDrawLine` | 43 | 85 | 78 | -7 | -8 | 75 | 12/18 | above |
-| `??0ScriptSprite` | 56 | 30 | 36 | +6 | +20 | 33 | 5/9 | below |
+| `XDrawPort::XDrawLine` | 43 | 85 | 78 | -7 | -8 | 75 | 12/19 | above |
 | `EnableStartupShellLink` | 73 | 66 | 72 | +6 | +9 | 62 | 23/50 | layout |
 | `GoalChaseSprite::Filter` | 99 | 27 | 33 | +6 | +22 | 23 | 43/126 | layout |
 | `PetSprite::HandleDisciplined` | 112 | 47 | 53 | +6 | +13 | 41 | 3/5 | layout |
 | `Linez::StreamOut` | 49 | 113 | 119 | +6 | +5 | 94 | 26/38 | layout |
-| `XDrawPort::XDrawClipCircle` | 43 | 98 | 104 | +6 | +6 | 92 | 12/18 | layout |
-| `XDrawPort::XFillRotatedCircle` | 43 | 57 | 63 | +6 | +11 | 57 | 12/18 | layout |
+| `XDrawPort::XDrawClipCircle` | 43 | 98 | 104 | +6 | +6 | 92 | 12/19 | layout |
+| `XDrawPort::XFillRotatedCircle` | 43 | 57 | 63 | +6 | +11 | 57 | 12/19 | layout |
 | `StateDropped::Execute` | 86 | 170 | 165 | -5 | -3 | 150 | 11/18 | above |
 | `XBallz::GetCartesianCoordinates` | 36 | 92 | 97 | +5 | +5 | 97 | 13/15 | ? |
 | `Area::LoadAreaLoc` | 118 | 14 | 19 | +5 | +36 | 15 | 22/29 | below |
 | `XDrawPort::MakePictureFromRect` | 6 | 45 | 40 | -5 | -11 | 40 | 0/2 | above |
-| `XDrawPort::XFillOutlineCircle` | 43 | 62 | 67 | +5 | +8 | 65 | 12/18 | below |
-| `XDrawPort::_initStaticCircleLookup` | 43 | 31 | 36 | +5 | +16 | 33 | 12/18 | below |
+| `XDrawPort::_initStaticCircleLookup` | 43 | 31 | 36 | +5 | +16 | 33 | 12/19 | below |
 | `PetSprite::DeliverOffspring` | 115 | 49 | 53 | +4 | +8 | 51 | 9/19 | below |
 | `XSex::DoMixSpot` | 59 | 68 | 64 | -4 | -6 | 64 | 14/19 | above |
 | `PlanInsanity::Execute` | 101 | 43 | 47 | +4 | +9 | 44 | 28/75 | below |
@@ -65,16 +63,16 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `GoalWatchObject::Filter` | 99 | 30 | 33 | +3 | +10 | 25 | 43/126 | layout |
 | `XBallz::GenerateBlendFrame` | 36 | 27 | 24 | -3 | -11 | 24 | 13/15 | above |
 | `XBallz::GetRawOffset` | 36 | 15 | 12 | -3 | -20 | 12 | 13/15 | above |
-| `ScriptSprite::LoadScripts` | 56 | 118 | 121 | +3 | +3 | 121 | 5/9 | ? |
+| `ScriptSprite::LoadScripts` | 56 | 118 | 121 | +3 | +3 | 121 | 5/10 | ? |
 | `Sprite_Prop::RemDependency` | 151 | 25 | 28 | +3 | +12 | 24 | 5/8 | layout |
 | `PetSprite::RunClicks` | 139 | 39 | 36 | -3 | -8 | 34 | 7/9 | above |
 | `XSystem::StripTrailingBlanksAndNonLegalChars` | 7 | 11 | 8 | -3 | -27 | 6 | 3/5 | above |
 | `ScriptSprite::UpdateFudgers` | 57 | 34 | 37 | +3 | +9 | 37 | 2/5 | below |
-| `XDrawPort::XDrawLine` | 43 | 69 | 66 | -3 | -4 | 59 | 12/18 | above |
+| `XDrawPort::XDrawLine` | 43 | 69 | 66 | -3 | -4 | 59 | 12/19 | above |
 | `XResizeDib` | 40 | 37 | 40 | +3 | +8 | 40 | 3/3 | ? |
 | `??1PetzInfo` | 142 | 16 | 18 | +2 | +12 | 18 | 19/27 | below |
-| `??1ScriptSprite` | 56 | 11 | 13 | +2 | +18 | 10 | 5/9 | layout |
-| `Vertex4List::CalcBounds` | 43 | 16 | 18 | +2 | +12 | 14 | 12/18 | layout |
+| `??1ScriptSprite` | 56 | 11 | 13 | +2 | +18 | 10 | 5/10 | layout |
+| `Vertex4List::CalcBounds` | 43 | 16 | 18 | +2 | +12 | 14 | 12/19 | layout |
 | `PetSprite::CanISoundAdult` | 115 | 16 | 14 | -2 | -12 | 12 | 9/19 | above |
 | `XBallzData::CatzExtendLegLength` | 38 | 101 | 99 | -2 | -2 | 99 | 1/2 | above |
 | `Filmstrip::Check8BitBMPNormal` | 44 | 51 | 53 | +2 | +4 | 53 | 9/11 | ? |
@@ -115,7 +113,7 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `??0SpriteDescriptor` | 97 | 5 | 4 | -1 | -20 | 3 | 34/42 | above |
 | `Area::AdjustMaximizedOrigin` | 118 | 14 | 13 | -1 | -7 | 9 | 22/29 | above |
 | `XBallz::AreRawFramesEquivalent` | 36 | 17 | 18 | +1 | +6 | 18 | 13/15 | ? |
-| `ScriptSprite::BuildTransition` | 56 | 67 | 66 | -1 | -1 | 66 | 5/9 | above |
+| `ScriptSprite::BuildTransition` | 56 | 67 | 66 | -1 | -1 | 66 | 5/10 | above |
 | `XSystem::CheckACMAvail` | 7 | 30 | 29 | -1 | -3 | 29 | 3/5 | above |
 | `Sprite_Case::CleanUpPlaypen` | 146 | 24 | 23 | -1 | -4 | 17 | 14/19 | above |
 | `PetSprite::ConstructGenome` | 130 | 142 | 141 | -1 | -1 | 131 | 15/21 | above |

@@ -29,8 +29,6 @@ public:
 	int CountMatch(const pfvector<AlpoSprite *, const char *> &) const;
 	int CountMatch(const pfvector<XTSmartPtr<AlpoSprite *>, const char *> &) const;
 
-	// Guessed name and form. With this setter in ChrzMatch and DoorMatch the calls to ~XDLink match.
-	void SetMatch(EMatch match) { m_match = match; }
 	EMatch m_match;	// 0x000c
 };
 
