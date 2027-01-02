@@ -226,18 +226,21 @@ void XFurInfo::Init()
 void XFurInfo::FixupBalls(int index)
 {
 	MarkingGroup &group = m_groups[index];
+	pfvector<int, const char *> &markings = group.m_10;
 	group.m_34 = -1;
-	group.m_10.SetNull();
+	markings.SetNull();
 	for (int i = 0; i < group.m_balls.GetSize(); i++) {
 		int ball = group.m_balls[i];
 		int color = GetBaseFurColor(ball);
 		if (!ColorRamps::SameRamp(color, m_linez.m_ballColor[ball])) {
 			group.m_34 = ColorRamps::BaseRampColorFromColor(m_linez.m_ballColor[ball]);
-			group.m_10.Append(ball);
+			markings.AppendAllocate() = ball;
 		} else
 			m_a0[ball] = -1;
 	}
-	group.m_10.Trim();
+	int size = markings.GetSize();
+	if (size < markings.GetAllocated())
+		markings.SetSize(size);
 }
 
 void XFurInfo::FixupPaintBalls(int index)
