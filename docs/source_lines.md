@@ -2,7 +2,7 @@
 
 Made by `python tools/work/lines.py` (the rule is explained there); not written by hand.
 
-285 parked: 102 have the recorded number, 21 have more than layout can explain (`below`), 74 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 47 can be layout, 28 are made from templates or macros and were not read, 10 have no record.
+285 parked: 102 have the recorded number, 21 have more than layout can explain (`below`), 75 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 47 can be layout, 27 are made from templates or macros and were not read, 10 have no record.
 
 `least`: ours with every statement without braces on the line of its `if`. `near`: matched functions of the file with such lines that have the recorded number, of how many.
 
@@ -36,7 +36,6 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `Linez::StreamOut` | 49 | 113 | 119 | +6 | +5 | 94 | 26/38 | layout |
 | `XDrawPort::XDrawClipCircle` | 43 | 98 | 104 | +6 | +6 | 92 | 12/18 | layout |
 | `XDrawPort::XFillRotatedCircle` | 43 | 57 | 63 | +6 | +11 | 57 | 12/18 | layout |
-| `XBallz::ZOrder` | 36 | 43 | 49 | +6 | +14 | 49 | 13/15 | ? |
 | `ToySprite3D::AlignToPoints` | 155 | 55 | 60 | +5 | +9 | 48 | 6/11 | layout |
 | `StateDropped::Execute` | 86 | 170 | 165 | -5 | -3 | 150 | 11/18 | above |
 | `XBallz::GetCartesianCoordinates` | 36 | 92 | 97 | +5 | +5 | 97 | 13/15 | ? |
@@ -179,5 +178,6 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `XDrawPort::XCopyBitsTransparent` | 6 | 20 | 19 | -1 | -5 | 19 | 0/2 | above |
 | `XOpenDIB` | 40 | 35 | 34 | -1 | -3 | 34 | 3/3 | above |
 | `XMemory::XReallyLoadFromResource` | 7 | 36 | 37 | +1 | +3 | 37 | 3/5 | ? |
+| `XBallz::ZOrder` | 36 | 43 | 42 | -1 | -2 | 42 | 13/15 | above |
 | `LinezCache::_parseFile` | 3 | 61 | 62 | +1 | +2 | 62 | 11/11 | ? |
 | `_WinMain@16` | 71 | 17 | 16 | -1 | -6 | 13 | 3/4 | above |

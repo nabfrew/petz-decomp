@@ -1578,6 +1578,15 @@ inline bool ApplyTexture(RenderBlock &block, XTexture *texture)
 	return false;
 }
 
+// Guessed: ZOrder has one small call more here than without it, and fewer source lines.
+template <class T> inline void Limit(T &value, const T &low, const T &high)
+{
+	if (value > high)
+		value = high;
+	if (value < low)
+		value = low;
+}
+
 // Sorts the balls: those behind first. Two change places only if they lie further apart than limit. The balls of
 // the head get darker with the distance.
 inline int ZShade(int z, double slope, int depth) { return _fround(z * 6 * slope / depth); }
@@ -1598,10 +1607,9 @@ void XBallz::ZOrder(const BallFrameEx *frame, int limit)
 	do {
 		swapped = false;
 		for (i = 1; i < count; i++) {
-			int a = m_zOrder[i - 1];
-			int b = m_zOrder[i];
-			if (frame->m_balls[b].z - frame->m_balls[a].z > limit) {
-				m_zOrder[i] = a;
+			if (frame->m_balls[m_zOrder[i]].z - frame->m_balls[m_zOrder[i - 1]].z > limit) {
+				int b = m_zOrder[i];
+				m_zOrder[i] = m_zOrder[i - 1];
 				m_zOrder[i - 1] = b;
 				swapped = true;
 			}
@@ -1611,15 +1619,9 @@ void XBallz::ZOrder(const BallFrameEx *frame, int limit)
 	for (i = 0; i < count; i++) {
 		if (IsShown(i) && shaded) {
 			int z = frame->m_balls[i].z - middle;
-			int change = z - m_depth[i];
-			if (change < 0)
-				change = -change;
-			if (change > 10) {
+			if (Abs(z - m_depth[i]) > 10) {
 				m_zShade[i] = ZShade(z, slope, depth);
-				if (m_zShade[i] > 6)
-					m_zShade[i] = 6;
-				if (m_zShade[i] < -6)
-					m_zShade[i] = -6;
+				Limit(m_zShade[i], -6, 6);
 				m_depth[i] = z;
 			}
 		}

@@ -797,3 +797,16 @@ Every parked function, each place alone: a field put for its small function and 
 | `PetSprite::EventCursor` | 85 | 12 calls |
 | `PetSprite::HandleSocialAwareness` | 108 | 20 statements |
 | `GoalNewbornWriggle`, `GoalSpraySprite`, `GoalTugOnSprite::Filter` | 99 | 20 statements |
+
+## `ZOrder` (36): nearly solved (2027-01-02)
+
+- **Few lines and a call too few point to the same place.** The exe records 43 source lines, ours had 49, and one small inline call more behind `ZShade` was enough to make `_fround` a call, as it is there. `Abs(z - m_depth[i])` and one function for the two limits (`Limit`, name guessed) give the call and take seven lines. In the source since then.
+- **With three changes more it matches** [P: trial]:
+  1. the exchange in the last loop is the macro of `XPolyRegion.cpp`, `((a) ^= (b), (b) ^= (a), (a) ^= (b))`. The three assignments in an inline function with the same order give other registers (91 lines against 66);
+  2. `balls[j]` and `balls[j + 1]` are written out, `place[balls[j]]` first; in the sorting loop only `int b = m_zOrder[i];` is a local;
+  3. two small inline calls more stand behind `ZShade`. Tried with empty functions; what they are is open.
+- **Likely next:** a function that changes both tables at once, with the macro in it and two `int` by value, used by the last loop, makes all calls right and leaves 22 lines. The two blocks with the eyes cannot be that function: there the exe loads `m_linez` anew after each store, so their text stands written out, or in a macro. The line count speaks neither way: ours has 42 now, one below the exe, and such a function would take some lines more away, unless the two missing calls are statements of their own. Number 3 may also stand in those two blocks.
+
+## Texts that no code uses (object by object, 2027-01-02)
+
+None of the 1,825 named texts of the exe is unused, and our compiler drops a text in `if (0 && ...)`, `while (0)` or given to an empty inline function. So texts neither show nor rule out switched-off messages (measured by piece C).

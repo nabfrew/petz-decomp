@@ -50,6 +50,15 @@ python tools/header_measure.py [--add H] [--drop H] [--scan 64]   traces of the 
 ```
 In TEXT: `@@ path`, the text as it stands, then each other way after a line `====`. About 4 to 10 variants a second. It changes nothing in the source. It helps for the last few lines, seldom before the statements are right.
 
+**Trial scripts in `tools/work/`** (each begins with how to run it; those that change a file put it back, so let them end and run one at a time):
+
+- `way_calls.py`, `way_take.py`: beside `tools/vary.py`. For each combination of ways the **calls** that differ, and putting a chosen combination into the source. Look at the calls first: lines only count once the calls agree.
+- `order_one.py`, `order_all.py`, `template_order.py`: the order of functions in the objects against the exe; a witness for headers.
+- `pad_source.py`, `pad_header.py`: how much inline code is missing in front of the source, or at a place in `PetzCommon.h`.
+- `names_all.py`: whether a file hangs on the number of names alone. **Every "this header order makes it right" must pass this**: one of 24 counts of names gives the right order by chance (`CursorSprite.h` in `Baskets.cpp`).
+
+Traps: `name_order.py` reads `build/link_all`, which may be old; after a change run `python tools/link_exe.py --links` and give `--folder build/link_check`. Merging `main` doubles rows in `config/parked.csv` without a conflict: `cut -d, -f2 config/parked.csv | sort | uniq -d`, keep the row with the newer marks. No source file may change while `run_tests.py` runs. `git checkout -- FILE` after a trial takes your own edits with it; keep a copy. Git Bash turns an argument that begins with `//` into `/`.
+
 ## Adding a file
 1. `docs/map/objects.csv` gives the object's number, folder (`run`) and file name: object 47 is `src/Engine/XGUID.cpp`. If the name is not known: `src/Unknown/ObjNNN.cpp` and a row with the number in `config/files.csv`.
 2. Begin with `#include "PetzCommon.h"`, then the class's own header. That alone gives the eight initialisers `_$E18` to `_$E39`. A header that others need goes into `include/`.
