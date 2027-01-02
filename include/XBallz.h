@@ -76,6 +76,7 @@ class XBallzData : public XDLink {
 public:
 	virtual bool _AmIChild() const { return true; }
 	XBallGroupMaster *GetMaster() const;	// guessed name
+	int GetBallCount() const { return m_ballCount; }	// guessed name; XBallz::SetupBallzCache asks for it after operator new
 	void ModifyRawBallzData(int);
 	void ProjectBallz(int);
 	void MoveBallz(int);
@@ -239,7 +240,7 @@ public:
 	void CopyToWorkFrame(const BallFrame *frame);
 
 	struct PaintCache {		// guessed name: how a ball stood when its spots were last worked out
-		void Clear() { m_step.x = m_step.y = m_scroll.x = m_scroll.y = 0; m_rotation.SetToIdentity(); }
+		void Clear() { m_step.Set(0, 0); m_scroll.Set(0, 0); m_rotation.SetToIdentity(); }
 		XTPoint<int> m_step;		// 0x00  by how much the texture moved since the picture before
 		XTPoint<int> m_scroll;		// 0x08  and altogether
 		XIntRotation m_rotation;	// 0x10

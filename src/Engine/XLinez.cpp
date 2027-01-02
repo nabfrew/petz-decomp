@@ -934,7 +934,7 @@ void Linez::ReallyLoadLinezFile(const char *name, unsigned int seed, XBallz *bal
 		while ((line = cache.GetNextLine()) != 0) {
 			myistrstream in(line);
 			in >> i >> commaOptional;
-			i -= GetBalls();
+			i -= m_balls;
 			in >> m_added[i].m_offset >> commaOptional;
 		}
 	if (cache.SetFilePosition("[Whiskers]")) {

@@ -581,7 +581,7 @@ void XBallz::LoadTextures(bool clothes)
 void XBallz::SetupBallzCache()
 {
 	for (int i = 0; i < 4; i++)
-		{ int balls = m_ballCount; m_frames[i] = new BallFrameEx(balls + 445); }
+		m_frames[i] = new BallFrameEx(GetBallCount() + 445);
 	m_workMemory = new XMemory;
 	m_workMemory->XAllocate(WORK_FRAME_SIZE, 0);
 	m_workFrame = (BallFrame *)m_workMemory->XLock(false, true);
@@ -1208,9 +1208,8 @@ void XBallz::SetFatness(int fatness, bool always)
 	m_fatDelta.Copy(m_linez->m_ballSize, count);
 	if (fatness != 50) {
 		for (i = 0; i < count; i++) {
-			int size = fatness < 50 ? m_linez->m_fatPercent[i] : m_linez->m_fatAdd[i];
-			int part = fatness < 50 ? size * fatness : (100 - fatness) * size;
-			m_fatDelta[i] += size - part / 50;
+			m_fatDelta[i] += fatness < 50 ? m_linez->m_fatPercent[i] - m_linez->m_fatPercent[i] * fatness / 50 :
+				m_linez->m_fatAdd[i] - (100 - fatness) * m_linez->m_fatAdd[i] / 50;
 		}
 	}
 }

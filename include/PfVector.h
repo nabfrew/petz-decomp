@@ -112,10 +112,10 @@ public:
 	int m_size;		// 0x4
 	int m_allocated;	// 0x8
 
-	pfvector(int allocate = 0)
+	pfvector(int allocate = 0) : m_data(0), m_size(0), m_allocated(allocate)
 	{
-		m_data = 0; m_size = 0; m_allocated = allocate;
-		m_data = (T *)new char[allocate * sizeof(T)];
+		PFVECTOR_ASSERT(allocate >= 0);
+		m_data = _allocate(m_allocated);
 	}
 	pfvector(const pfvector &other) : m_data(0), m_size(other.m_size), m_allocated(other.m_size)
 	{
