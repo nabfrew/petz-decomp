@@ -64,7 +64,11 @@ public:
 		ClearCache();
 	}
 	~LinezCache() { ClearCache(); }
-	bool SetFilePosition(const char *name) { return m_lines.SetFilePosition(name); }	// guessed name
+	bool SetFilePosition(const char *name)	// guessed name
+	{
+		LinezDict &lines = m_lines;
+		return lines.SetFilePosition(name);
+	}
 	const char *GetNextLine() { return m_lines.GetNextLine(); }
 	void ClearCache();
 	LinezCache &Set(const LinezCache &other);

@@ -109,11 +109,18 @@ Linez &Linez::ClearExtraFuzz()
 	return *this;
 }
 
+// Guessed name and signature. Each section ends at the first null line.
+static inline bool ReadLine(LinezCache &cache, const char *&line)
+{
+	line = cache.GetNextLine();
+	return line != 0;
+}
+
 void Linez::ParseTexture(LinezCache &cache, pfvector<TextureLookup, const char *> &textures, const XLibraryList *libraries)
 {
 	textures.SetNull();
 	const char *line;
-	while ((line = cache.m_lines.GetNextLine()) != 0) {
+	while (ReadLine(cache, line)) {
 		int width = 0x100;
 		int height = 0x100;
 		myistrstream in(line);
@@ -796,7 +803,7 @@ void Linez::ReallyLoadLinezFile(const char *name, unsigned int seed, XBallz *bal
 		m_addedBalls = 0;
 		m_addedCount = 0;
 		m_1510c = 0;
-		while ((line = cache.GetNextLine()) != 0) {
+		while (ReadLine(cache, line)) {
 			myistrstream in(line);
 			BallAdd &ball = m_added[m_addedBalls];
 			ball.SetDefaults();
@@ -826,7 +833,7 @@ void Linez::ReallyLoadLinezFile(const char *name, unsigned int seed, XBallz *bal
 	if (cache.SetFilePosition("[Thin/Fat]")) {
 		m_fatPercent.SetNull();
 		m_fatAdd.SetNull();
-		while ((line = cache.GetNextLine()) != 0) {
+		while (ReadLine(cache, line)) {
 			myistrstream in(line);
 			in >> i >> commaOptional;
 			in >> m_fatPercent[i] >> commaOptional >> m_fatAdd[i];
@@ -839,7 +846,7 @@ void Linez::ReallyLoadLinezFile(const char *name, unsigned int seed, XBallz *bal
 	}
 	if (cache.SetFilePosition("[Move]")) {
 		m_moveCount = 0;
-		while ((line = cache.GetNextLine()) != 0) {
+		while (ReadLine(cache, line)) {
 			myistrstream in(line);
 			BallMove &move = m_moves[m_moveCount];
 			in >> move.m_ball >> commaOptional >> move.m_offset >> commaOptional;
@@ -853,7 +860,7 @@ void Linez::ReallyLoadLinezFile(const char *name, unsigned int seed, XBallz *bal
 	if (cache.SetFilePosition("[Project Ball]")) {
 		m_1b268 = false;
 		m_projectCount = 0;
-		while ((line = cache.GetNextLine()) != 0) {
+		while (ReadLine(cache, line)) {
 			myistrstream in(line);
 			BallProject &project = m_projects[m_projectCount];
 			in >> project.m_base >> commaOptional >> project.m_ball >> commaOptional >> project.m_percent;
@@ -872,7 +879,7 @@ void Linez::ReallyLoadLinezFile(const char *name, unsigned int seed, XBallz *bal
 		m_37d0 = m_lineCount = 0;
 		m_lines.SetNull();
 		m_linesOfBall.SetNull();
-		for (i = 0; (line = cache.GetNextLine()) != 0; i++) {
+		for (i = 0; ReadLine(cache, line); i++) {
 			myistrstream in(line);
 			LinezInfo &info = m_lines[i];
 			ParseALineSpec(info, in, m_drawLinezBeforeBallz == 0, thickness);
@@ -888,7 +895,7 @@ void Linez::ReallyLoadLinezFile(const char *name, unsigned int seed, XBallz *bal
 	}
 	if (cache.SetFilePosition("[Ballz Info]")) {
 		SetBallInfoDefaults();
-		for (i = 0; (line = cache.GetNextLine()) != 0; i++) {
+		for (i = 0; ReadLine(cache, line); i++) {
 			myistrstream in(line);
 			int notUsed;
 			in >> m_color[i] >> commaOptional >> m_outlineColor[i] >> commaOptional >> notUsed >> commaOptional >> m_fuzz[i] >> commaOptional
@@ -901,7 +908,7 @@ void Linez::ReallyLoadLinezFile(const char *name, unsigned int seed, XBallz *bal
 	if (cache.SetFilePosition("[Color Info Override]")) {
 		int color;
 		int area, texture;
-		for (area = texture = 0x80000000; (line = cache.GetNextLine()) != 0; area = texture = 0x80000000) {
+		for (area = texture = 0x80000000; ReadLine(cache, line); area = texture = 0x80000000) {
 			myistrstream in(line);
 			in >> i >> commaOptional >> color >> commaOptional;
 			ColorRamps::FixupColor(color);
@@ -931,7 +938,7 @@ void Linez::ReallyLoadLinezFile(const char *name, unsigned int seed, XBallz *bal
 	DoGenOverride("[Fuzz Override]", cache, m_fuzz, BallAddRef_fuzz());
 	DoGenOverride("[Outline Color Override]", cache, m_outlineColor, BallAddRef_outlineColor());
 	if (cache.SetFilePosition("[Add Ball Override]"))
-		while ((line = cache.GetNextLine()) != 0) {
+		while (ReadLine(cache, line)) {
 			myistrstream in(line);
 			in >> i >> commaOptional;
 			i -= m_balls;
@@ -941,7 +948,7 @@ void Linez::ReallyLoadLinezFile(const char *name, unsigned int seed, XBallz *bal
 		m_whiskers.SetNull();
 		m_ballsOfBall.SetNull();
 		i = 0;
-		while ((line = cache.GetNextLine()) != 0) {
+		while (ReadLine(cache, line)) {
 			myistrstream in(line);
 			WhiskerInfo &whisker = m_whiskers[i];
 			in >> whisker.m_start >> commaOptional >> whisker.m_end;
@@ -960,7 +967,7 @@ void Linez::ReallyLoadLinezFile(const char *name, unsigned int seed, XBallz *bal
 	SetBodyAreaDefaults();
 	ParseBodyAreas(cache);
 	if (cache.SetFilePosition("[Paint Ballz]")) {
-		while ((line = cache.GetNextLine()) != 0) {
+		while (ReadLine(cache, line)) {
 			myistrstream in(line);
 			in >> i >> commaOptional;
 			PaintBallInfo &paint = m_textureInfo[i].m_paint.AppendAllocate().Parse(in);
@@ -1208,7 +1215,7 @@ void Linez::DoGenOverride(const char *name, LinezCache &cache, pfarray<int, 512>
 {
 	if (cache.SetFilePosition(name)) {
 		const char *line;
-		while ((line = cache.m_lines.GetNextLine()) != 0) {
+		while (ReadLine(cache, line)) {
 			myistrstream in(line);
 			int ball, value;
 			in >> ball >> commaOptional >> value >> commaOptional;
