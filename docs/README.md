@@ -5,6 +5,7 @@
 | [The function checker](checker.md) | how to compile and compare, and what each result means |
 | [What the compiler does](compiler_habits.md) | how Visual C++ 6.0 turns source into code, and how the game's authors wrote |
 | [The original compiler](toolchain.md) | which one it was, and how that is known |
+| [Source lines](source_lines.md) | how many source lines the original had for each function that does not match yet, and how many ours has: a list of what to try |
 | [Symbols and objects](symbols.md) | what the game still says about its source: names, checksums, files |
 | [Classes](classes.md) | the 974 classes, their sizes, members and virtual tables |
 | [Calls](calls.md) | who calls whom |
