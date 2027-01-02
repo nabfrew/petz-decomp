@@ -2,7 +2,7 @@
 
 Made by `python tools/work/lines.py` (the rule is explained there); not written by hand.
 
-277 parked: 97 have the recorded number, 20 have more than layout can explain (`below`), 73 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 47 can be layout, 27 are made from templates or macros and were not read, 10 have no record.
+275 parked: 96 have the recorded number, 20 have more than layout can explain (`below`), 72 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 47 can be layout, 27 are made from templates or macros and were not read, 10 have no record.
 
 `least`: ours with every statement without braces on the line of its `if`. `near`: matched functions of the file with such lines that have the recorded number, of how many.
 
@@ -127,7 +127,6 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `FlatClothingInfo::DoPutOn` | 1 | 64 | 63 | -1 | -2 | 62 | 46/51 | above |
 | `DoRestorePetColor` | 73 | 23 | 24 | +1 | +4 | 22 | 23/50 | layout |
 | `PetzApp::DoWndProc` | 71 | 124 | 125 | +1 | +1 | 125 | 3/4 | ? |
-| `Sprite_CClo::Draw` | 147 | 27 | 26 | -1 | -4 | 22 | 9/11 | above |
 | `Sprite_Case::Draw` | 146 | 29 | 30 | +1 | +3 | 27 | 14/19 | layout |
 | `Filmstrip::DrawFilmstripImageScaled` | 44 | 69 | 70 | +1 | +1 | 68 | 9/11 | layout |
 | `DrawPetzInfo` | 73 | 22 | 21 | -1 | -5 | 21 | 23/50 | above |
@@ -162,8 +161,8 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `Clothing::RemoveItemFromPet` | 1 | 30 | 31 | +1 | +3 | 27 | 46/51 | real |
 | `XSex::ResetBeforeMixTraits` | 59 | 28 | 29 | +1 | +4 | 27 | 14/19 | layout |
 | `Stack::RestoreState` | 63 | 7 | 8 | +1 | +14 | 8 | 3/4 | below |
-| `Sprite_CClo::RunClicks` | 147 | 97 | 96 | -1 | -1 | 87 | 9/11 | above |
-| `Sprite_TClo::RunClicks` | 152 | 97 | 96 | -1 | -1 | 87 | 10/13 | above |
+| `Sprite_CClo::RunClicks` | 147 | 97 | 96 | -1 | -1 | 87 | 10/12 | above |
+| `Sprite_TClo::RunClicks` | 152 | 97 | 96 | -1 | -1 | 87 | 11/14 | above |
 | `Sprite_Toss::RunUpdate` | 193 | 53 | 52 | -1 | -2 | 49 | 2/4 | above |
 | `PetSprite::SetFreshPetAffinity` | 106 | 23 | 22 | -1 | -4 | 19 | 2/2 | above |
 | `XBallz::SetStackedSprite` | 36 | 6 | 7 | +1 | +17 | 7 | 13/15 | ? |

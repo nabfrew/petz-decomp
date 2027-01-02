@@ -939,7 +939,7 @@ void AlpoSprite::DoDefaultPhysics(bool relaunch)
 	XTPoint<double> move;
 	int x, y;
 	pfvector<XTSmartPtr<Ledge *>, const char *> ledges;
-	ledges.m_size = 0;
+	Ledge *ledge = 0;
 	XTRect<int, long> rect, old, screen;
 restart:
 	rect = GetDrawRect();
@@ -1121,7 +1121,6 @@ restart:
 		bool above = false;
 		XTRect<int, long> landing;
 		landing.SetNull();
-		Ledge *ledge;
 		if (m_3663) {
 			int width = Width(rect) / 3;
 			g_Oberon.m_0004->GetLedgeList(ledges, false, true);

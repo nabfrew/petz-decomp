@@ -717,7 +717,7 @@ Five parked functions match and one goes from 189 lines to 2 by the same look at
 
 - A reference to a member inside a small function taken in place can exchange two registers in the function around it. Measured, not in the source: `pfvector &second = m_18;` from the middle of `DualArray2D::SetSecondN` on gives `LoadScripts` its esi and edi; at the head of the function two others differ.
 - If any small inline call, whichever it is, gives the same gain, it is no witness for the one tried. `ScriptSprite()` goes from 48 lines to 9 with `Set3310(-1)`, `SetTargetSprite(0)`, `SetHeft(6)` or another loop variable alike. Try several unrelated ones before believing one.
-- One loop variable for the first two loops takes `Sprite_CClo::Draw` from 25 to 16 lines.
+- One `i`, one `piece` and one `place`, declared at the top and used by all three loops, give base and index of `m_spots[i]` in both `Draw`: declared anew in each loop, they change places. [P: `Sprite_CClo::Draw`, `Sprite_TClo::Draw`]
 - A table copied from a twin can have other numbers: `c_TClo_SpotOffs` is 7, 8, 10, 10, 10. All functions matched with the wrong one; only the line `data` of `check.py --all` showed it.
 ## Base or index: `[eax + edx]` or `[edx + eax]` (2027-01-02)
 

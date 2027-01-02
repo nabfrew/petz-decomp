@@ -2,22 +2,29 @@
 stack apart, so two locals can be exchanged at one use and both are silent (gravity and weight in DoDefaultPhysics).
   python tools/origins.py FILE [NAME]    each difference, with the places in the code: first ours, then the original's
   python tools/origins.py --parked       the rows `works` of config/parked.csv that have any
-A tool for reading, not in the full check: see docs/checker.md for what it finds and what it misses.
+  ... FILE NAME --read                   each line is explained in both listings: writes `origins read` and a hash into the row
+  python tools/origins.py --check [1/2]  fails for a row with lines that were not read, or that have changed since
+Not in the full check before all rows are read: see docs/checker.md for what it finds and what it misses.
 
 Every value carries the set of what it was made from: the call whose result it is, the field, the parameter, the global,
 the number, or the call that was given its address ({?Get@X.1}: written by the second argument of Get). Registers and the
 stack are treated alike, calculating joins the sets, and where ways meet the sets are joined too. Compared is what reaches
 each use: a question (with its constant), an argument, the object of a call, what is stored in a field, what is returned.
+A flag that is set to 1 carries what was asked last before (?[this+0x10]); without that two flags could not be told apart.
 &{a} is the address of a place on the stack that holds a; [a+0x8] is what stands 8 bytes behind a.
 Reported are only uses that both sides have, and only if each side has an origin there more often than the other.
+WAY: a jump that both sides have, where behind its target one side first stores or calls something that is not among the
+next things of the other: a statement jumped over, or not.
 """
 import argparse
 import collections
 import csv
+import difflib
 import functools
 import re
 import sys
 
+import funcdiff
 import jumps
 import slots
 from demangle import parse
@@ -113,6 +120,40 @@ def words(name):
     return f, out, hidden
 
 
+@functools.lru_cache(None)
+def at_slot():
+    """{offset in a table of virtual functions: [(words pushed, type given back through a hidden argument or None)]}"""
+    out = collections.defaultdict(set)
+    with open(ROOT / 'docs' / 'classes' / 'slots.csv', newline='', encoding='utf-8') as h:
+        for r in csv.DictReader(h):
+            if r['name'] and r['slot'].isdigit():
+                f, types, hidden = words(r['name'])
+                if f and f.conv == '__thiscall':
+                    out[4 * int(r['slot'])].add((len(types), types[0][2] if hidden else None))
+    return out
+
+
+def virtual(text):
+    """The offset in the table for a call through one, or None"""
+    m = re.fullmatch(r'call dword ptr \[(e[a-ds][a-z])(?: \+ (0x[0-9a-f]+|\d+))?\]', text)
+    return int(m[2] or '0', 0) if m and m[1] != 'esp' else None
+
+
+def heights(o, lines):
+    """As slots.heights, but first with what the tables of the classes say about the calls through them."""
+    known = {}
+    for at, _, t in lines:
+        v = virtual(t)
+        n = {w for w, _ in at_slot().get(v, ())} if v is not None else ()
+        if len(n) == 1:
+            known[at] = 4 * n.copy().pop()
+    if known:
+        seen, bad, *_ = slots.walk(o, lines, known)
+        if not bad:
+            return seen, bad
+    return slots.heights(o, lines, 1_000_000)
+
+
 def size_of(t):
     t = strip(t) if t else None
     if is_class(t):
@@ -126,13 +167,13 @@ def is_const(t):
 
 
 class State:
-    __slots__ = 'regs', 'slots', 'fpu', 'flags'
+    __slots__ = 'regs', 'slots', 'fpu', 'flags', 'last'
 
-    def __init__(self, regs, slots_, fpu, flags):
-        self.regs, self.slots, self.fpu, self.flags = regs, slots_, fpu, flags
+    def __init__(self, regs, slots_, fpu, flags, last=NONE):
+        self.regs, self.slots, self.fpu, self.flags, self.last = regs, slots_, fpu, flags, last
 
     def copy(self):
-        return State(dict(self.regs), dict(self.slots), list(self.fpu), self.flags)
+        return State(dict(self.regs), dict(self.slots), list(self.fpu), self.flags, self.last)
 
     def meet(self, other):
         change = False
@@ -154,13 +195,16 @@ class State:
         w = join(self.flags, other.flags)
         if w != self.flags:
             self.flags, change = w, True
+        w = self.last | other.last if len(self.last | other.last) <= MOST else frozenset({'?'})
+        if w != self.last:
+            self.last, change = w, True
         return change
 
 
 class Origins:
-    def __init__(self, o, lines):
-        self.o = o
-        self.seen, self.lost = slots.heights(o, lines, 1_000_000)
+    def __init__(self, o, lines, alike=()):
+        self.o, self.alike = o, alike
+        self.seen, self.lost = heights(o, lines)
         r = jumps.Reader.__new__(jumps.Reader)      # only its blocks
         self.lines = r.lines = lines
         r.index = {x[0]: i for i, x in enumerate(lines)}
@@ -246,10 +290,15 @@ class Origins:
             return self.load(st, self.address(st, x, h))
         if x == 'esp':
             return frozenset({('&', h)})
-        return frozenset({(x, 0)})
+        return LOST if x.startswith('{@') else frozenset({(x, 0)})      # {@0x496}: where a catch block goes on
 
     def store(self, st, x, v, h):
         a = self.address(st, x, h)
+        self.put(st, a, v)
+        if 'qword' in x and any(t == '&' for t, _ in a):    # both halves of a double
+            self.put(st, moved(a, 4), v)
+
+    def put(self, st, a, v):
         at = [n for t, n in a if t == '&']
         if at:
             for n in at:
@@ -275,6 +324,9 @@ class Origins:
         return frozenset(out)
 
     def use(self, st, how, v, *more):
+        if how.startswith('asked'):
+            st.last = frozenset('?' + t for t in frozenset().union(self.plain(st, v), *(self.plain(st, m) for m in more))
+                                if t[0] not in '?#' and t not in WEAK and '~' not in t and len(t) < 60)
         if self.used is not None and not how.endswith('taken in place'):
             self.used[how, frozenset().union(self.plain(st, v), *(self.plain(st, m) for m in more))].append(self.at)
 
@@ -315,16 +367,22 @@ class Origins:
         inner = name and INNER.search(name)
         if inner:
             label = 'taken in place'
+        if name in self.alike and self.as_in_place(st, name, args, st.regs['ecx']):
+            return
+        back = None
+        if not name and rest not in WIDE:       # a table of virtual functions: is there a place for the result?
+            back = next((t for n, t in at_slot().get(virtual('call ' + rest), ()) if t and n == len(args)), None)
+            hidden = bool(back)
         member = f.conv == '__thiscall' if f else name is None and rest not in WIDE
         this = st.regs['ecx']
         if member:
             self.use(st, f'this of {label}', this)
         for k, v in enumerate(args):
-            if types and k < len(types) and hidden and k == 0:
+            if hidden and k == 0:
                 continue
             self.use(st, f'argument {k} of {label}', v)
         # what it may write
-        targets = [(v, types[k] if types and k < len(types) else None, k) for k, v in enumerate(args)]
+        targets = [(v, types[k] if types and k < len(types) else ('ptr', '', back) if back and k == 0 else None, k) for k, v in enumerate(args)]
         for v, t, k in targets:
             if t is not None and is_const(t):
                 continue
@@ -341,6 +399,31 @@ class Origins:
         st.flags = NONE
         if self.returns_float(i):
             st.fpu = [out]
+
+    def as_in_place(self, st, name, args, this):
+        """Small functions that one side calls and the other has in place: what they do, so that both look the same"""
+        part = lambda v, k: self.load(st, moved(v, 4 * k))
+        if name.startswith('??Y?$XTRect@HJ@@') and len(args) == 1:
+            d = part(args[0], 0), part(args[0], 1)
+            for k in range(4):
+                self.put(st, moved(this, 4 * k), plus(part(this, k), d[k % 2]))
+            out = this
+        elif name.startswith('??G?$XTPoint@H@@') and len(args) == 2:
+            for k in range(2):
+                self.put(st, moved(args[0], 4 * k), both(part(this, k), part(args[1], k)))
+            out = args[0]
+        elif name.startswith('?GetCenter@?$XTRect@HJ@@') and len(args) == 1:
+            for k, v in enumerate([plus(part(this, k), part(this, k + 2)) for k in range(2)]):
+                self.put(st, moved(args[0], 4 * k), frozenset((t, None) for t, _ in v))
+            out = args[0]
+        elif name.startswith('?GrowSize@') and len(args) == 1:
+            grown = frozenset((t, n and 2 * n) for t, n in part(this, 2))
+            out = join(join(args[0], grown), const(1))
+        else:
+            return False
+        st.regs.update(eax=out, edx=frozenset({('left', 0)}), ecx=frozenset({('left', 0)}))
+        st.fpu, st.flags = [], NONE
+        return True
 
     def returns_float(self, i):
         for _, _, t in self.lines[i + 1:i + 6]:
@@ -373,6 +456,8 @@ class Origins:
                 self.float(st, op, args, h)
             elif op in ('mov', 'movsx', 'movzx'):
                 v = self.value(st, args[1], h)
+                if args[1] == '1' and (args[0] in WIDE and args[0][-1] in 'lh' or args[0].startswith('byte')):
+                    v |= self.why(st)
                 if args[0] in WIDE:
                     st.regs[WIDE[args[0]]] = v
                 elif '[' in args[0]:
@@ -385,7 +470,9 @@ class Origins:
                 st.regs[WIDE[args[0]]] = frozenset({('#', 0), ('#', -1)})
             elif op.startswith('set'):
                 if args[0] in WIDE:
-                    st.regs[WIDE[args[0]]] = frozenset({('#', 0), ('#', 1)})
+                    st.regs[WIDE[args[0]]] = frozenset({('#', 0), ('#', 1)}) | self.why(st)
+                else:
+                    self.store(st, args[0], frozenset({('#', 0), ('#', 1)}) | self.why(st), h)
             elif op in ('idiv', 'div', 'mul') or op == 'imul' and len(args) == 1:
                 b = self.value(st, rest, h)
                 st.regs['eax'] = st.regs['edx'] = both(st.regs['eax'], b)
@@ -448,6 +535,10 @@ class Origins:
             elif op == 'xchg' and all(x in WIDE for x in args):
                 a, b = (WIDE[x] for x in args)
                 st.regs[a], st.regs[b] = st.regs[b], st.regs[a]
+
+    def why(self, st):
+        """Two flags are both made of 0 and 1: what was asked last before tells them apart"""
+        return frozenset((t, 0) for t in st.last)
 
     def copy(self, st, op, rest, h):
         whole = op if not rest else op + ' ' + rest
@@ -554,15 +645,88 @@ def differ(x, y):
     return out
 
 
+EFFECT = re.compile(r'(?:mov|fi?stp?|add|sub|inc|dec|and|or|xor|shl|shr|sar|neg|not|set\w+|adc|sbb) (\w+ ptr (?!\[esp)\[[^,]*\])')
+
+
+FIELD = re.compile(r'\[(?!esp)e\w\w \+ 0x[0-9a-f]{2,}\]')
+
+
+def next_things(lines, index, at, most=4):
+    """What is stored or called next behind a place, as far as no question is asked; registers do not count"""
+    out, i, seen = [], index.get(at), set()
+    while i is not None and i < len(lines) and i not in seen and len(out) < most:
+        seen.add(i)
+        t = lines[i][2]
+        m = EFFECT.match(t)
+        if t.startswith('jmp @'):
+            i = index.get(int(t[5:], 0))
+            continue
+        if t.startswith(('j', 'ret')):
+            asked = next((m[0] for k in range(i - 1, max(-1, i - 6), -1) for m in [FIELD.search(lines[k][2])] if m and lines[k][2].startswith(('cmp', 'test', 'mov'))), None)
+            if t[0] == 'j' and asked:
+                out.append('question ' + funcdiff._blind(asked, 'reg'))
+            break
+        if t.startswith('call') and not INNER.search(t):
+            out.append('a call' if re.fullmatch(r'call e\w\w', t) or 'imp_' in t else funcdiff._blind(t, 'reg'))
+        elif t.startswith('rep') or t.startswith(('movsd ', 'stosd ')):
+            out.append(t.split(' dword')[0].split(' byte')[0])
+        elif m and 'fs:' not in t:
+            out.append('store ' + funcdiff._blind(m[1].split(' ptr ')[1], 'reg'))
+        i += 1
+    return out
+
+
+
+def ways(ours, theirs):
+    """Jumps that both have, whose targets are not the same place and do not do the same next"""
+    blind = lambda l: [funcdiff._blind(slots.SLOT.sub('[S', t), 'target', 'reg', 'number') for _, _, t in l]
+    a, b = blind(ours), blind(theirs)
+    twin = {i + k: j + k for i, j, n in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks() for k in range(n)}
+    p, q = ({x[0]: i for i, x in enumerate(l)} for l in (ours, theirs))
+    out = []
+    for i, j in sorted(twin.items()):
+        t, u = (re.fullmatch(r'(j\w+) @(0x[0-9a-f]+|\d+)', x[2]) for x in (ours[i], theirs[j]))
+        if not t or not u or t[1] != u[1]:
+            continue
+        to, goal = int(t[2], 0), int(u[2], 0)
+        if to not in p or goal not in q or twin.get(p[to]) == q[goal]:
+            continue
+        x, y = next_things(ours, p, to), next_things(theirs, q, goal)
+        if x and y and 'a call' not in (x[0], y[0]) and (x[0] not in y or y[0] not in x):
+            out.append(f'WAY      a jump leads to: {"; ".join(x)} (at {ours[i][0]:x}) | original {"; ".join(y)} (at {theirs[j][0]:x})')
+    return out
+
+
+def gives_back(name):
+    """Whether the function gives something back in eax; True if the name does not say so"""
+    f = words(name or '')[0]
+    return not f or not (f.special in ('ctor', 'dtor') or strip(f.ret) in (None, ('void',), ('double',), ('float',)))
+
+
 def compare(o, ours, theirs):
-    a, b = Origins(o, ours), Origins(o, theirs)
+    small = alike(ours, theirs)
+    a, b = Origins(o, ours, small), Origins(o, theirs, small)
     x, y = summary(a), summary(b)
+    for s in x, y:          # one `ret` or several: all together
+        if 'returned' in s:
+            s['returned'] = {frozenset(t for v in s['returned'] for t in v if t[0] != '?'): sorted(n for l in s['returned'].values() for n in l)}
     return ['LOST     the height of the stack'] * bool(a.lost or b.lost) + \
-        [f'ORIGIN   {how}: {text(p, x[how])} | original {text(q, y[how])}' for how, p, q in differ(x, y)]
+        [f'ORIGIN   {how}: {text(p, x[how])} | original {text(q, y[how])}' for how, p, q in differ(x, y)] + \
+        ways(ours, theirs)
 
 
 def text(sets, by):
     return '; '.join('{' + ', '.join(sorted(v)) + '} (at ' + ' '.join(f'{n:x}' for n in by[v]) + ')' for v in sorted(sets, key=sorted))
+
+
+SMALL = '??Y?$XTRect@HJ@@', '??G?$XTPoint@H@@', '?GetCenter@?$XTRect@HJ@@', '?GrowSize@'
+
+
+def alike(ours, theirs):
+    """The small functions that one side calls more often than the other. Only these are followed as if they were in place:
+    what they do joins the corners of a rectangle, and then top for bottom (Draw of both closets, 2027-01-02) is not seen."""
+    a, b = (collections.Counter(m[1] for _, _, t in l for m in [re.match(r'call \{([^}]*)\}', t)] if m and m[1].startswith(SMALL)) for l in (ours, theirs))
+    return frozenset(n for n in a.keys() | b.keys() if a[n] != b[n])
 
 
 def verdict(o, ours, theirs, caught=None):
@@ -571,7 +735,12 @@ def verdict(o, ours, theirs, caught=None):
 
 
 def one_file(job):
-    return jumps.one_file(job, 'origins', verdict)
+    path, out = jumps.one_file(job, 'origins', verdict)
+    for name, (_, notes) in (out or {}).items():    # not in compare(), which does not know the name
+        if not gives_back(name):
+            notes = [n for n in notes if not n.startswith('ORIGIN   returned:')]
+        out[name] = 'other' if notes else 'same', notes
+    return path, out
 
 
 def main():
@@ -579,18 +748,24 @@ def main():
     ap.add_argument('file', nargs='?')
     ap.add_argument('name', nargs='?', default='')
     ap.add_argument('--parked', nargs='?', const='works', choices=('works', 'open'))
+    ap.add_argument('--read', action='store_true', help='mark the row in config/parked.csv: each line is explained in both listings')
+    ap.add_argument('--check', nargs='?', const=(1, 1), type=jumps.part_of, metavar='1/2', help='fail if a `works` row has lines that are not marked as read')
     ap.add_argument('--jobs', type=int, help='side by side; else what is free now, 8 at most')
     a = ap.parse_args()
+    if a.check:
+        return jumps.check(a.check, a.jobs, 'origins', one_file)
     if a.parked:
         results = jumps.all_parked((a.parked,), a.jobs, one=one_file)
     else:
         if not a.file:
-            ap.error('a file, or --parked')
+            ap.error('a file, or --parked, or --check')
         path, out = one_file((jumps.relative_to_root(a.file), [a.name + '*']))
         if out is None:
             print(f'{path}: not compiled')
             return 2
         results = {(path[4:], n): r for n, r in out.items()}
+        if a.read:
+            jumps.read(path, a.name, 'origins', one_file)
     for (path, name), r in sorted(results.items(), key=lambda r: r[0]):
         if r is None:
             print(f'{path} {name}: not compiled, or not in the source')

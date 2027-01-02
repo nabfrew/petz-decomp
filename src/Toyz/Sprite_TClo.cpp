@@ -207,8 +207,8 @@ void Sprite_TClo::RunClicks()
 				if (first != m_first) {
 					PlayClosetSound(0);
 					SetDirty(m_clip, true);
-					m_waits.SetZero();
 				}
+				m_waits.SetZero();
 			}
 			m_holdTime++;
 		}
@@ -223,8 +223,8 @@ void Sprite_TClo::RunClicks()
 				if (first != m_first) {
 					PlayClosetSound(0);
 					SetDirty(m_clip, true);
-					m_waits.SetZero();
 				}
+				m_waits.SetZero();
 			}
 			m_holdTime++;
 		}
@@ -384,12 +384,13 @@ void Sprite_TClo::NukeToyz()
 
 void Sprite_TClo::Draw(XTRect<int, long> *clip, XTRect<int, long> *, XDrawPort *port, EStackDraw)
 {
-	for (int i = 0; i < m_spots.GetSize(); i++) {
-		int piece = m_first * m_rows + i;
+	int i, piece;
+	XTRect<int, long> place;
+	for (i = 0; i < m_spots.GetSize(); i++) {
+		piece = m_first * m_rows + i;
 		if (piece >= 0 && piece < m_toys.GetSize() && m_pictures[piece] && m_pictures[piece]->GetFilmstripLoaded()
 			&& m_waits[i] == 0) {
 			short frame = m_pictures[piece]->GetCommentIndex("AwayA") + i % m_rows;
-			XTRect<int, long> place;
 			place = m_pictures[piece]->GetBounds(frame);
 			place.CenterOn(m_spots[i]);
 			place.Offset(0, m_spots[i].bottom - c_TClo_SpotOffs[i % m_rows] - place.bottom);
@@ -397,23 +398,22 @@ void Sprite_TClo::Draw(XTRect<int, long> *clip, XTRect<int, long> *, XDrawPort *
 				m_pictures[piece]->DrawFilmstripImage(frame, port, &place, &m_clip, 0xfd, false);
 		}
 	}
-	for (int j = 0; j < m_spots.GetSize(); j++) {
-		if (j < m_rows || j >= m_spots.GetSize() - m_rows)
+	for (i = 0; i < m_spots.GetSize(); i++) {
+		if (i < m_rows || i >= m_spots.GetSize() - m_rows)
 			continue;
-		int piece = m_first * m_rows + j;
+		piece = m_first * m_rows + i;
 		if (piece >= 0 && piece < m_toys.GetSize() && m_isNew[piece]) {
-			short frame = m_filmstrip->GetCommentIndex("NewsA") + j % m_rows;
-			XTRect<int, long> place;
+			short frame = m_filmstrip->GetCommentIndex("NewsA") + i % m_rows;
 			place = m_filmstrip->GetBounds(frame);
-			place.CenterOn(m_spots[j]);
-			place.Offset(0, m_spots[j].bottom - c_TClo_SpotOffs[j % m_rows] - place.bottom);
+			place.CenterOn(m_spots[i]);
+			place.Offset(0, m_spots[i].bottom - c_TClo_SpotOffs[i % m_rows] - place.top);
 			if (place.DoesIsect(*clip))
 				m_filmstrip->DrawFilmstripImage(frame, port, &place, &m_clip, 0xfd, false);
 		}
 	}
-	for (int k = 0; k < 2; k++)
-		if (m_buttons[k].DoesIsect(*clip)) {
-			short frame = m_filmstrip->GetCommentIndex(c_TClo_ButtCmnt[k]) + m_buttonFrames[k];
-			m_filmstrip->DrawFilmstripImage(frame, port, &m_buttons[k], &m_buttons[k], 0xfd, false);
+	for (i = 0; i < 2; i++)
+		if (m_buttons[i].DoesIsect(*clip)) {
+			short frame = m_filmstrip->GetCommentIndex(c_TClo_ButtCmnt[i]) + m_buttonFrames[i];
+			m_filmstrip->DrawFilmstripImage(frame, port, &m_buttons[i], &m_buttons[i], 0xfd, false);
 		}
 }

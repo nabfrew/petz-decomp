@@ -190,7 +190,7 @@ void Sprite_Danc::RunUpdate()
 		SetWay(end, m_ppomSpeed, m_ppomAngle);
 		AddWay(end, LengthTo(m_place, m_goal) / 3.0f, AngleTo(m_place, m_goal));
 		m_ppomSpeed = LengthOf(end.x, end.y) * m_damping;
-		m_ppomAngle = end.y == 0 && end.x == 0 ? 0 : atan2f(end.y, end.x);
+		m_ppomAngle = end.x == 0 && end.y == 0 ? 0 : atan2f(end.y, end.x);
 		if (m_ppomSpeed < 0.25)
 			m_ppomSpeed = 0;
 		else {
