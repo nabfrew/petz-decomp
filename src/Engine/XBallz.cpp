@@ -1221,6 +1221,9 @@ void XBallz::ShowOrHideBall(int ball, bool show)
 	m_owner->m_linez->m_omitted[ball] = !show;
 }
 
+// Guessed accessor. As with GetBallCount, the calls leave CalcHalfWidth out of line.
+static inline Linez *GetLinez(const XBallz *ballz) { return ballz->m_linez; }
+
 // Guessed; proven that DoDynamicBallSizeMods does not call CalcHalfWidth itself: it would be put in place there.
 inline long XBallz::GetHalfWidth(const BallState *state, long size) const
 {
@@ -1229,21 +1232,21 @@ inline long XBallz::GetHalfWidth(const BallState *state, long size) const
 
 void XBallz::DoDynamicBallSizeMods(const BallState *state, const BallFrame *frame, pfarray<short, 512> &radius)
 {
-	int count = m_ballCount + m_addCount;
+	int count = GetBallCount() + m_addCount;
 	int i;
-	const BallSizeMod *mod = frame->GetSizeMods(m_ballCount);
-	int mods = frame->GetSizeModCount(m_ballCount);
+	const BallSizeMod *mod = frame->GetSizeMods(GetBallCount());
+	int mods = frame->GetSizeModCount(GetBallCount());
 	for (i = 0; i < mods; i++, mod++)
 		radius[mod->m_ball] = GetHalfWidth(state, m_fatDelta[mod->m_ball] + m_ballSizes[mod->m_ball] + mod->m_delta);
-	if (m_linez->m_eye1 >= 0)
-		radius[m_linez->m_eye1] += (short)state->m_eyeSizeRight;
-	if (m_linez->m_eye2 >= 0)
-		radius[m_linez->m_eye2] += (short)state->m_eyeSizeLeft;
-	if (m_linez->m_15108) {
+	if (GetLinez(this)->m_eye1 >= 0)
+		radius[GetLinez(this)->m_eye1] += (short)state->m_eyeSizeRight;
+	if (GetLinez(this)->m_eye2 >= 0)
+		radius[GetLinez(this)->m_eye2] += (short)state->m_eyeSizeLeft;
+	if (GetLinez(this)->m_15108) {
 		for (i = 0; i < m_addCount; i++) {
-			int like = m_linez->m_added[i].m_likeBall;
+			int like = GetLinez(this)->m_added[i].m_likeBall;
 			if (like >= 0)
-				radius[m_ballCount + i] = radius[like] + (short)((m_ballSizes[m_ballCount + i] * state->m_ballScale) >> 8);
+				radius[GetBallCount() + i] = radius[like] + (short)((m_ballSizes[GetBallCount() + i] * state->m_ballScale) >> 8);
 		}
 	}
 	for (i = 0; i < count; i++)
@@ -1885,6 +1888,15 @@ void XBallz::DisplayBallzFrame(XDrawPort *port, const XTRect<int, long> *rect, B
 	}
 }
 
+// Half the width of a ball or line in dots. Defined behind DoDynamicBallSizeMods, which calls it.
+inline long XBallz::CalcHalfWidth(int scale, long size, bool drawSmall)
+{
+	long half = (scale * size) >> 9;
+	if (drawSmall && half <= 0 && size > 0)
+		half = 1;
+	return half;
+}
+
 // The place of the head in the picture
 void XBallz::GetHeadRectBounds(const XTRect<int, long> *rect, XTRect<int, long> *bounds, BallState *state)
 {
@@ -2120,14 +2132,4 @@ void *XBallz::Snapshot(const BallState *state, const XTRect<int, long> *rect, co
 	}
 	delete port;
 	return picture;
-}
-
-
-// Half the width of a ball or line in dots. Defined behind DoDynamicBallSizeMods, which calls it.
-inline long XBallz::CalcHalfWidth(int scale, long size, bool drawSmall)
-{
-	long half = (scale * size) >> 9;
-	if (drawSmall && half <= 0 && size > 0)
-		half = 1;
-	return half;
 }

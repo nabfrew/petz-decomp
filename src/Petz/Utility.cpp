@@ -910,8 +910,46 @@ bool PetSprite::CarryBaby()
 	return false;
 }
 
-// RemoveSpritesWeDontKnowAbout and RemoveRootedSprites stand here; they wait on the branch hold/pfvector-setn
-// for the cost of pfvector::SetN
+// Guessed names. Both filters call SetN but inline _copy, including the link assignments.
+// With ordinary vector assignment VC6 does the opposite and emits _copy here ahead of Match.cpp.
+typedef pfvector<XTSmartPtr<AlpoSprite *>, const char *> SpriteList;
+
+static inline void ResizeSprites(SpriteList &to, int size)
+{
+	to.SetN(size);
+}
+
+static inline void CopySprites(SpriteList &to, const SpriteList &from)
+{
+	ResizeSprites(to, from.GetSize());
+	to._copy(to.m_data, from.m_data, to.m_size);
+}
+
+int PetSprite::RemoveSpritesWeDontKnowAbout(SpriteList &sprites)
+{
+	SpriteList keep;
+	bool removed = false;
+	for (int i = 0; i < sprites.GetSize(); i++)
+		if (m_personality->DoIKnowOfSprite(sprites[i]))
+			keep.Append(sprites[i]);
+		else
+			removed = true;
+	if (removed) CopySprites(sprites, keep);
+	return sprites.GetSize();
+}
+
+int PetSprite::RemoveRootedSprites(SpriteList &sprites)
+{
+	SpriteList keep;
+	bool removed = false;
+	for (int i = 0; i < sprites.GetSize(); i++)
+		if (!sprites[i]->GetRooted())
+			keep.Append(sprites[i]);
+		else
+			removed = true;
+	if (removed) CopySprites(sprites, keep);
+	return sprites.GetSize();
+}
 
 bool PetSprite::GetOkToBeGrabbed()
 {
