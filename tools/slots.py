@@ -31,6 +31,8 @@ from original import original
 
 SLOT = re.compile(r'\[esp(?: \+ ([^\]]*?))?(?: ([+-]) (0x[0-9a-f]+|\d+))?\]')
 MOST = 3_000_000    # lines walked through in the search for the heights of one function
+VIRTUAL_BASE = re.compile(r'\?\?0(i|o|io|istr|ostr|str|if|of|f)stream(_withassign)?@@')
+HOLDS = re.compile(r'mov (e[a-ds][xip]), (?:dword ptr \[\{(__imp_[^}]+)\}\]|\{(\?[^?][^}]*Z|_\w+)\})$')
 SAVED = 'ebx', 'ebp', 'esi', 'edi'
 
 
@@ -55,33 +57,62 @@ def popped(o, name):
     if not n or n.kind != 'function':
         return None
     pop = by_name(n)
+    if VIRTUAL_BASE.match(name):    # one argument more: whether to make the base, which stands once in the whole object
+        pop += 4
     return pop + 4 if pop is not None and n.conv != '__cdecl' and n.ret and is_class(strip(n.ret)) else pop
 
 
 def walk(o, lines, known):
-    """({offset: height before it}, problems, {offset: bytes pending} of calls through tables or pointers).
+    """({offset: height before it}, problems, {offset: bytes pending} of calls through tables or pointers,
+    {number of a problem: the calls of that kind that it can hang on}).
     0 is the height at the start, below it negative. known: what such a call takes, where that is settled."""
     index = {x[0]: i for i, x in enumerate(lines)}
-    seen, bad, open_, work = {}, [], {}, [(0, 0, 0, frozenset(), True)]
-    tables = []
+    seen, bad, open_, work = {}, [], {}, [(0, 0, 0, frozenset(), True, frozenset(), ())]
+    tables, ways, suspects = [], {}, []
+    kept = 0        # the height that a function with try has kept for its catch blocks
+    settled = {}    # what a call through a pointer took, by what was needed behind it
+    frame = None    # the height in ebp: functions that set the stack straight for a double (and esp, -8) end with mov esp, ebp
     while work or tables:
-        if not work:    # the cases of a switch: whatever stands behind a jump and was not reached otherwise
-            h, pend, written = tables[-1]
+        if not work:    # a catch block: whatever stands behind a jump and was not reached otherwise
+            h, pend, written, way, held = tables[-1]
             i = next((i for i in range(1, len(lines)) if lines[i][0] not in seen and lines[i - 1][2].startswith(('jmp', 'ret'))
                       and not lines[i][2].startswith('.')), None)
             if i is None:
                 break
-            work.append((i, h, pend, written, False))
-        i, h, pend, written, start = work.pop()
+            work.append((i, h, pend, written, False, way, held))
+        i, h, pend, written, start, way, held = work.pop()
+        trail, took = [], []    # the lines since the way began; the calls with unknown arguments in it: [place, line, bytes taken, pending before]
+        def missing(n):
+            """n bytes more are needed than are pending: the last such call did not take them."""
+            nonlocal h, pend
+            while n > 0 and took:
+                c = took[-1]
+                less = min(n, c[2])
+                if c[0] in known:
+                    return
+                if less:
+                    for x in trail[c[1]:]:
+                        seen[x] -= less
+                    h, pend, n, c[2] = h - less, pend + less, n - less, c[2] - less
+                    settled[c[0]] = c[2]
+                if n > 0:
+                    took.pop()
         while i < len(lines):
             at, _, text = lines[i]
             if at in seen:
                 if seen[at] != h:
                     bad.append(f'{at:#x}: reached with {h:#x} and {seen[at]:#x}')
+                    suspects.append(way ^ ways[at])
                 break
-            seen[at] = h
+            seen[at], ways[at] = h, way
+            trail.append(at)
             op, _, rest = text.partition(' ')
             i += 1
+            m = HOLDS.match(text)       # mov esi, dword ptr [{__imp__rand}]: later on call esi
+            if held and (op == 'pop' or m or op not in ('cmp', 'test', 'push', 'call')):
+                held = tuple(x for x in held if x[0] != rest[:3])
+            if m:
+                held += (m[1], m[2] or m[3]),
             if op == 'push':
                 h -= 4
                 if (rest not in SAVED or rest in written) and not (start and rest == 'ecx'):  # room for a local
@@ -91,11 +122,23 @@ def walk(o, lines, known):
                 pend = max(0, pend - 4)
             elif op in ('sub', 'add') and rest.startswith('esp, '):
                 n = int(rest[5:], 0) * (1 if op == 'add' else -1)
+                if n > pend and i < len(lines) and not lines[i][2].startswith('ret'):
+                    missing(n - pend)
                 h, pend = h + n, max(0, pend - n) if n > 0 else pend if start else pend - n   # room for an object given by value
+            elif text == 'mov dword ptr [ebp - 0x10], esp':
+                kept = h
+            elif text == 'mov ebp, esp':
+                frame = h
+            elif text == 'mov esp, ebp' and frame is not None:
+                h, pend = frame, 0
+            elif op == 'call' and rest in ('{__chkstk}', '{__alloca_probe}'):   # room for more than a page, the number in eax
+                m = next((m for _, _, t in reversed(lines[max(0, i - 6):i]) for m in [re.match(r'mov eax, (0x[0-9a-f]+|\d+)$', t)] if m), None)
+                h -= int(m[1], 0) if m else 0
             elif op == 'call':
                 start = False
                 m = re.search(r'\{([^}]*)\}', rest)
-                pop = popped(o, m[1]) if m else None
+                name = m[1] if m else dict(held).get(rest)
+                pop = popped(o, name) if name else None
                 if pop is None:     # takes all, unless we do it here or the heights later on say otherwise
                     nxt = lines[i][2] if i < len(lines) else ''
                     ours = nxt.startswith('add esp, ') and int(nxt[9:], 0) >= pend or nxt == 'pop ecx' and pend == 4
@@ -109,29 +152,43 @@ def walk(o, lines, known):
                             ours |= bool(m and pend and popped(o, m[1]) == pend and lines[q - 1][2] == 'mov ecx, eax')
                             break
                     open_[at] = pend
-                    pop = known.get(at, 0 if ours else pend)
+                    way |= {at}
+                    pop = known.get(at, settled.get(at, 0 if ours else pend))
+                    took.append([at, len(trail), pop])
+                elif pop > pend:
+                    missing(pop - pend)
                 h, pend = h + pop, max(0, pend - pop)
             elif text.startswith('mov') and 'fs:[' in text and text.endswith(', esp'):
                 pend = 0    # what was pushed is the record for exceptions, no argument
             elif op == 'ret':
-                if h:
+                m = re.match(r'mov eax, \{@(0x[0-9a-f]+|\d+)\}$', lines[i - 2][2])
+                if m and int(m[1], 0) in index:     # the end of a catch block: eax says where it goes on
+                    work.append((index[int(m[1], 0)], kept, 0, written, False, frozenset(), ()))
+                elif h:
                     bad.append(f'{at:#x}: returns with {h:#x}')
+                    suspects.append(way)
                 break
             elif op[0] == 'j':
                 start = False
                 m = re.search(r'@(0x[0-9a-f]+|\d+)$', rest)
                 to = index.get(int(m[1], 0)) if m else None
                 if to is not None:
-                    work.append((to, h, pend, written, False))
+                    work.append((to, h, pend, written, False, way, held))
                 if op == 'jmp':
                     if to is None and '[' in rest:
-                        tables.append((h, pend, written))
+                        m = re.search(r'\{@(0x[0-9a-f]+|\d+)\}$', rest)
+                        k = index.get(int(m[1], 0)) if m else None
+                        while k is not None and k < len(lines) and (m := re.match(r'dd \{@(0x[0-9a-f]+|\d+)', lines[k][2])):
+                            if int(m[1], 0) in index:
+                                work.append((index[int(m[1], 0)], h, pend, written, False, way, held))
+                            k += 1
+                        tables.append((h, pend, written, way, held))
                     break
             elif rest[:3] in SAVED and op not in ('cmp', 'test'):
                 written |= {rest[:3]}
             elif rest.startswith('ecx') and op not in ('cmp', 'test'):
                 start = False
-    return seen, bad, open_
+    return seen, bad, open_, suspects
 
 
 def heights(o, lines, most=None):
@@ -139,20 +196,22 @@ def heights(o, lines, most=None):
     all branches meet at the same height and every return is right. most: so many lines are walked through in the
     search for it, then it ends, and the last problem says so. A count and no time: what comes out must not hang on how busy the computer is."""
     known, walked = {}, 0
-    seen, bad, open_ = walk(o, lines, known)
+    seen, bad, open_, suspects = walk(o, lines, known)
     better = True
     while bad and better:
         better = False
-        one = [{at: n} for at, pend in sorted(open_.items()) for n in range(0, pend + 4, 4)]
-        two = ({**x, **y} for x, y in itertools.combinations(one, 2) if x.keys() != y.keys())
-        for change in itertools.chain(one, two):
+        # the calls that only one of two meeting ways has, or all on the way to a return that is not right: the shortest list
+        # first, and of each the last call first
+        lists = [[{at: n} for at in sorted(l, reverse=True) for n in range(0, open_[at] + 4, 4)] for l in sorted(dict.fromkeys(suspects), key=len)]
+        two = ({**x, **y} for l in lists for x, y in itertools.combinations(l, 2) if x.keys() != y.keys())
+        for change in itertools.chain(*lists, two):
             if most and walked > most:
                 return seen, bad + [f'search given up after {walked:,} lines: too many calls whose arguments are not known']
             walked += len(lines)
             r = walk(o, lines, {**known, **change})
             if len(r[1]) < len(bad):
                 known.update(change)
-                seen, bad, open_ = r
+                seen, bad, open_, suspects = r
                 better = True
                 break
     return seen, bad

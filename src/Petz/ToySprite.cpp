@@ -482,9 +482,7 @@ void ToySprite3D::AlignToPoints(const BallState *, const XTPoint<int> &first, co
 		m_nextBallState.m_scaleZ = 0;
 		int y = second.y - first.y;
 		int x = second.x - first.x;
-		if (y || x) {
-			m_nextBallState.m_rotation.m_roll = ArcTan(y, x);
-		}
+		m_nextBallState.m_rotation.m_roll = y || x ? ArcTan(y, x) : 0;
 		XTRect<int, long> rect;
 		for (int i = 0; i < 2; i++) {
 			m_ballz->GetCartesianCoordinates(&m_nextBallState);
@@ -492,8 +490,8 @@ void ToySprite3D::AlignToPoints(const BallState *, const XTPoint<int> &first, co
 			XTPoint<int> a = m_ballz->GetBallPoint(&m_nextBallState, rect, firstBall);
 			XTPoint<int> b = m_ballz->GetBallPoint(&m_nextBallState, rect, secondBall);
 			if (canShrink || canStretch) {
-				int length = Distance(b, a);
-				int wanted = GetLength(first, second);
+				int length = Distance(a, b);
+				int wanted = GetLength(second, first);
 				if (wanted > maxLength)
 					wanted = maxLength;
 				if (length) {
