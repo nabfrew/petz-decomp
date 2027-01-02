@@ -4,7 +4,7 @@
 
 Every statement carries its reasons. Certain are: the number given to `operator new` for a class that is
 constructed there, the element size given to the compiler's array helpers, what pfvector<T> asks for per
-element, the place of a virtual base, bytes taken from the stack for an argument by value. Likely: a gap
+element, the place of a virtual base. A by-value argument bounds the size to a four-byte range. Likely: a gap
 that leaves room for one answer only. Otherwise a lower limit (last byte touched) and an upper one.
 """
 import collections
@@ -23,10 +23,23 @@ Part = collections.namedtuple('Part', 'offset name why where count')
 
 class Size:
     """value (None if not known), certainty ('proven', 'likely', ''), low and high limits, reasons."""
-    __slots__ = 'value certainty low high reasons conflict'.split()
+    __slots__ = 'value certainty low high reasons conflict slot'.split()
 
     def __init__(self):
+        self.slot = None
         self.value, self.certainty, self.low, self.high, self.reasons, self.conflict = None, '', 0, None, [], ''
+
+
+def argument_bounds(size, slot, function):
+    """VC6 x86 rounds a class argument up to a multiple of four, even for a packed struct."""
+    if slot <= 0 or slot % 4:
+        return
+    size.slot = slot
+    size.low = max(size.low, slot - 3)
+    size.high = min(size.high, slot) if size.high is not None else slot
+    size.reasons.append((slot, f'argument slot of {function} (including padding)'))
+    if size.low > size.high or size.value is not None and not slot - 3 <= size.value <= slot:
+        size.conflict = size.conflict or f'argument slot of {slot} bytes disagrees with class size'
 
 
 class Field:
@@ -89,6 +102,11 @@ class Evidence:
         self._fields()  # finds the last sizes, from what stands around
         self._parts()
         self._fields()
+        # Apply after field inference. Its small-gap heuristic would promote the padded
+        # upper bound straight back to a likely size.
+        for c in self.cm.classes.values():
+            for _, n in c.methods:
+                self._by_value(n)
 
     # -- templates: the same source for every instance
     def _template_types(self):
@@ -160,9 +178,6 @@ class Evidence:
                     exact[t[1]][k].add(f'new[] in {n}')
         for f, at, cls, n in ev['copy']:
             weak[cls][n].add(f'copied whole in {where(f)}')
-        for c in cm.classes.values():
-            for _, n in c.methods:
-                self._by_value(n, exact)
         for a, (n, gap) in self.code.globals.items():
             t = strip(n.type)
             if is_class(t):
@@ -274,8 +289,8 @@ class Evidence:
                 if s.value is None:
                     s.value, s.certainty = x.offset + b.value, b.certainty
 
-    def _by_value(self, n, exact):
-        """A function that takes away its arguments itself tells how large they are."""
+    def _by_value(self, n):
+        """A function that takes away its arguments itself tells how much stack space they occupy."""
         if n.kind != 'function' or n.conv not in ('__thiscall', '__stdcall') or n.special in ('ctor',):
             return
         udt = [strip(a)[1] for a in n.args if is_class(strip(a))]
@@ -292,8 +307,8 @@ class Evidence:
         if n.ret and is_class(strip(n.ret)):
             rest += 4  # hidden address of the result
         k, r = divmod(pops.pop() - rest, len(udt))
-        if not r and k > 0:
-            exact[udt[0]][k].add(f'argument by value of {n.text}')
+        if not r and udt[0] in self.size:
+            argument_bounds(self.size[udt[0]], k, n.text)
 
     def part_size(self, name):
         """Without virtual bases: what a derived class puts its own fields behind."""

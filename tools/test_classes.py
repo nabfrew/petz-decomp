@@ -42,6 +42,24 @@ class Tables(unittest.TestCase):
     def setUpClass(cls):
         cls.rows = {r['class']: r for r in classes.rows('classes')}
 
+    def test_padded_argument(self):
+        from evidence import Size, argument_bounds
+        for slot in (4, 8, 16):
+            s = Size()
+            argument_bounds(s, slot, 'f')
+            self.assertEqual((s.low, s.high, s.value), (slot - 3, slot, None))
+        s = Size()
+        s.low, s.high, s.value = 3, 3, 3
+        argument_bounds(s, 4, 'f')
+        self.assertEqual((s.low, s.high, s.value, s.conflict), (3, 3, 3, ''))
+        argument_bounds(s, 8, 'g')
+        self.assertTrue(s.conflict)
+        for name in ('CXRGBColor', 'XRGBColor_tag'):
+            r = self.rows[name]
+            self.assertLessEqual(int(r['at_least']), 3)
+            self.assertEqual(r['at_most'], '4')
+            self.assertFalse(r['size'])
+
     def test_sizes_known_from_matched_objects(self):
         for name, size in (('XBrain', 44), ('StateMachine', 68), ('SliderWindow', 924), ('WatchWindow', 532)):
             self.assertEqual(int(self.rows[name]['size']), size, name)

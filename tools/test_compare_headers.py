@@ -47,6 +47,19 @@ class CompareHeaders(unittest.TestCase):
         self.assertEqual((got, text), ([('XLibraryListSmall::Instances', 12, [('m_list', 0, 12)]),
                                         ('XLibraryListLarge', 28, [('m_lists', 4, 12), ('m_instances', 16, 12)])], ''))
 
+    def test_door_match_with_its_dependencies(self):
+        got, text = ch.measure_header(ch.INCLUDE / 'DoorMatch.h')
+        self.assertEqual((got, text), ([('DoorMatch', 16, [])], ''))
+
+    def test_argument_limits(self):
+        from evidence import Size, argument_bounds
+        s = Size()
+        argument_bounds(s, 4, 'f')
+        ev = mock.Mock(size={'Color': s}, fields={})
+        for n in (3, 4):
+            self.assertEqual(ch.judge(ev, 'Color', n, [])[0], [])
+        self.assertIn('upper bound', ch.judge(ev, 'Color', 5, [])[0][0])
+
     def test_header_that_cannot_be_measured_is_an_error(self):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / 'Broken.h').write_text('class Broken { NoSuchType m_x; };')
