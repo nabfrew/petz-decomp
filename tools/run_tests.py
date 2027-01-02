@@ -36,8 +36,8 @@ from room import Processors, free_memory, lack_of_resources, turn
 HERE = ROOT / 'tools'
 JUMPS = tuple(f'jumps --check {i}/3 --jobs 2' for i in (1, 2, 3))  # each parked row in exactly one of them
 TOUCHES = tuple(f'touches --check {i}/2 --jobs 2' for i in (1, 2))  # the same
-ORIGINS = tuple(f'origins --check {i}/2 --jobs 2' for i in (1, 2))  # ready, but not in CHECKS until every row `works` has its mark (docs/checker.md)
-CHECKS = (*JUMPS, *TOUCHES, 'link_exe --links', 'make_calls --check', 'make_classes --check', 'make_map --check', 'progress --fresh')
+ORIGINS = tuple(f'origins --check {i}/2 --jobs 2' for i in (1, 2))  # the same
+CHECKS = (*JUMPS, *TOUCHES, *ORIGINS, 'link_exe --links', 'make_calls --check', 'make_classes --check', 'make_map --check', 'progress --fresh')
 TOGETHER = [('make_classes --check', 'test_classes.WrongFacts')]
 # The longest first, so that none is left over at the end. Only the time depends on this list.
 FIRST = ('progress --fresh', *JUMPS, *TOUCHES, *ORIGINS, 'make_classes --check', 'make_calls --check', 'test_names.Mistake', 'test_names.Caught', 'test_link.Whole',
