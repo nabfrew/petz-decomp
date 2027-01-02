@@ -4,6 +4,7 @@ The original linker, fed with the original's 220 objects in the right order, giv
 
 ```
 python tools/link_exe.py                               stand-ins only, compared with the original (8 s)
+python tools/link_exe.py --no-standins                 all game objects from source, in build/link_src
 python tools/link_exe.py src/Unknown/Obj196.cpp        with this object of ours in place
 python tools/link_exe.py --all --out build/link_all    with every file of src/ that can stand in
 python tools/link_compare.py "build/link/Petz 4.exe"   the comparison alone
@@ -11,6 +12,12 @@ python tools/link_run.py "build/link_all/Petz 4.exe" build/run/ours.png     star
 python -m unittest test_link                           (in tools/) the checks; part of run_tests.py
 ```
 In Git Bash, `export MSYS_NO_PATHCONV=1` before `--option "/OPT:REF"` or `--without "/FIXED:NO"`.
+
+## Linking without stand-in objects
+
+`--no-standins` compiles all sources and links the objects in the original order. It fails on a missing object or an unresolved external. It neither splits the original into objects nor fills in missing functions. To check the inputs, look at `build/link_src/link.rsp` and `Petz 4.map` in the same folder. The game is still needed for resources, exports and import libraries. Keep the resulting exe private, as with the other builds.
+
+The last three unresolved symbols were the exported inline function `XBallz::CalcHalfWidth` and the virtual functions `PetSprite::RemoveSpritesWeDontKnowAbout` and `PetSprite::RemoveRootedSprites`. A successful link alone says nothing about which copy of each inline function was kept, byte equality or gameplay.
 
 ## Stand-ins are scaffolding
 For the objects without source, `tools/link_split.py` cuts the original into 220 object files. They are pieces of the player's copy: only in `build/`, named `NNN.whole.standin.obj` or `NNN.rest.standin.obj`, their `.file` symbol says STANDIN, a `READ ME.txt` lies beside the exe, and the output begins with `MADE WITH STAND-INS: 219 of 220`. Nothing in them counts as matched. Resources, the list of exports and the import libraries of `SMAPI.dll`, `UVocab.dll` and `verbassert.dll` are made from the original too (`tools/link_inputs.py`). All other libraries are the compiler's own.
@@ -136,7 +143,7 @@ Started in turns with the original, one at a time, the boxes answered as above, 
 The likely cause is in `CDxSound::doStream`, which matches byte for byte: on its stop or die event the sound thread returns without `LeaveCriticalSection`, so it ends owning `s_CS`, and the next sound waits for ever. (`CreateStreamSound` can also end such a thread with `TerminateThread`.) Which of these happened was not watched, and neither was why it goes well most times. As a bug of the original it stays.
 
 ## The trial link in the full check
-`run_tests.py` links all our files (`link_exe.py --links`, into `build/link_check`) and fails if the compiler or linker does; differences do not matter there. Files that cannot stand in are named with the reason. A file whose data is complete but whose initialisers are not is one of them.
+`run_tests.py` runs `link_exe.py --links`. It first links without stand-ins in `build/link_src`, then with stand-ins in `build/link_check` for the name order check. It fails if the compiler or either link fails; differences do not matter there. Files that cannot stand in are named with the reason. A file whose data is complete but whose initialisers are not is one of them.
 - Initialisers have numbered names (`_$E221`), and ours have other numbers. `link_split.remainder` tells them by the variables they build or destroy, not by name.
 - Known gap: if a file lacks functions, the rest from the stand-in can bring its own copy of the variables they use (`pi` and others), and nothing sets that copy: the initialisers set ours. Those functions then compute with 0. It is no matter for linking, but such an exe is not for playing on; `link_exe.py` names the files (`NOT FOR PLAYING`).
 

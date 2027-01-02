@@ -2,11 +2,12 @@
 
     python tools/link_exe.py                                    stand-ins only
     python tools/link_exe.py src/Unknown/Obj196.cpp ...         these objects compiled from source
+    python tools/link_exe.py --no-standins                     link all sources with no whole or partial stand-ins
     python tools/link_exe.py --all                              every source file of ours that compiles
     ... --out FOLDER        in build/, default build/link
     ... --option "/FIXED"   more options for the linker;  --without "/FIXED:NO"  or fewer, to try
-    python tools/link_exe.py --links                            as --all, only whether it can be linked (a part of
-                                                                run_tests.py); in build/link_check, not compared
+    python tools/link_exe.py --links                           run_tests.py checks both links, in build/link_src
+                                                               and build/link_check, without comparing bytes
     ... --windows-runtime   the linker with today's msvcrt.dll instead of its own (see docs/linking.md)
 
 SCAFFOLDING: the stand-ins are pieces of the original exe (tools/link_split.py). An exe made with
@@ -14,8 +15,8 @@ them shows how linking works and that our objects fit. It is never a decompiled 
 in it is counted. A source file that lacks functions of its object gets them from a stand-in of the
 remainder; the output says so, and `Petz 4.map` names the object each function came from.
 
-Exit code: as tools/link_compare.py, 2 if it could not be linked; with --links 0 if it was linked
-and no complete object has a long name in another place than the original (tools/name_order.py).
+Exit code: as tools/link_compare.py, 2 if it could not be linked; with --no-standins 0 on success,
+with --links 0 if both links and the long name order check pass (tools/name_order.py).
 """
 import argparse
 import re
@@ -78,14 +79,16 @@ def unset(rest, compiled):
 class Linking:
     """One folder with everything for the linker. link() may be called again with other objects."""
 
-    def __init__(self, folder=ROOT / 'build' / 'link'):
+    def __init__(self, folder=ROOT / 'build' / 'link', *, standins=True):
         self.folder = Path(folder).resolve()
         if ROOT / 'build' not in self.folder.parents:
             raise Failed('only in build/: made from the game')
-        self.split, objects = whole()
+        self.split, objects = whole() if standins else (None, {})
+        self.numbers = sorted(o.number for o in original().objects)
         f = self.folder
-        for d in ('standin', 'libs'):
-            (f / d).mkdir(parents=True, exist_ok=True)
+        (f / 'libs').mkdir(parents=True, exist_ok=True)
+        if standins:
+            (f / 'standin').mkdir(exist_ok=True)
         for n, data in objects.items():
             (f / self.standin(n)).write_bytes(data)
         im = with_symbols(original())
@@ -94,7 +97,9 @@ class Linking:
         for dll in OLD_LIBS:
             (f / 'libs' / (dll[:-4] + '.lib')).write_bytes(import_library(im, dll))
         self.linker = linker_with_its_runtime(f / 'linker')
-        (f / 'READ ME.txt').write_text('SCAFFOLDING: made from pieces of the original game. Not a decompiled '
+        (f / 'READ ME.txt').write_text('This build uses resources from the original game. '
+                                       'Never put it into git or give it away.\n' if not standins else
+                                       'SCAFFOLDING: made from pieces of the original game. Not a decompiled '
                                        'program. Never to be put into git or given away.\n')
 
     @staticmethod
@@ -104,15 +109,19 @@ class Linking:
     def objects(self, own):
         """own: {object number: compile.Result}. The list for the linker, and a line on each of ours."""
         files, said = [], []
-        for n in sorted(self.split.of):
+        for n in self.numbers:
             r = own.get(n)
             if r is None:
+                if self.split is None:
+                    raise Failed(f'object {n} has no source in a link without stand-ins')
                 files.append(self.standin(n))
                 continue
             mine = f'own\\{n:03}\\{r.path.name}'  # a copy: another process may replace the one in build/ now
             (self.folder / mine).parent.mkdir(parents=True, exist_ok=True)
             put(self.folder / mine, r.data)
             files.append(mine)
+            if self.split is None:
+                continue
             rest = remainder(self.split, n, r.object)
             if rest:
                 write(self.split, n, self.folder / self.standin(n, True), rest)
@@ -145,8 +154,14 @@ class Linking:
         for n in (NAME, 'Petz 4.pdb', 'Petz 4.map', 'Petz 4.lib', 'Petz 4.exp', 'Petz 4.ilk'):
             (f / n).unlink(missing_ok=True)
         files, said = self.objects(own)
-        self.said = [f'MADE WITH STAND-INS: {len(self.split.of) - len(own)} of {len(self.split.of)} objects are pieces '
-                     'of the original (scaffolding, not decompiled)', *said]
+        whole_count = sum(x.endswith('.whole.standin.obj') for x in files)
+        partial = sum(x.endswith('.rest.standin.obj') for x in files)
+        if whole_count or partial:
+            summary = (f'MADE WITH STAND-INS: {whole_count} of {len(self.numbers)} objects wholly from the original, '
+                       f'{partial} more supplemented (scaffolding, not decompiled)')
+        else:
+            summary = f'NO STAND-IN OBJECTS: {len(self.numbers)} objects from source, resources and library inputs still from the game'
+        self.said = [summary, *said]
         lines = ['/NOLOGO', *(o for o in OPTIONS if o not in without), *more, f'"/OUT:.\\{NAME}"', '"/PDB:Petz 4.pdb"',
                  '/DEF:petz4.def', '"/MAP:Petz 4.map"', *(f'"{x}"' for x in files), 'petz4.res', *LIBRARIES]
         (f / 'link.rsp').write_text('\n'.join(lines))
@@ -192,15 +207,27 @@ def main():
     ap.add_argument('files', nargs='*')
     ap.add_argument('--all', action='store_true')
     ap.add_argument('--links', action='store_true')
+    ap.add_argument('--no-standins', action='store_true', help='link every source without supplementing any object')
     ap.add_argument('--out')
     ap.add_argument('--option', action='append', default=[])
     ap.add_argument('--without', action='append', default=[])
     ap.add_argument('--windows-runtime', action='store_true')
     a = ap.parse_args()
-    every = a.all or a.links
+    if a.no_standins and (a.files or a.links):
+        ap.error('--no-standins takes all sources and cannot be combined with --links or a file list')
+    every = a.all or a.links or a.no_standins
     try:
         with read_once():
             own = compiled(sources() if every else a.files)
+        if a.no_standins or a.links:
+            folder = a.out if a.no_standins and a.out else ROOT / 'build' / 'link_src'
+            direct = Linking(folder, standins=False)
+            path = direct.link(own, a.option, a.without, a.windows_runtime)
+            print(direct.said[0], path, sep='\n')
+            if direct.output:
+                print(direct.output)
+            if a.no_standins:
+                return 0
         work = Linking(a.out or ROOT / 'build' / ('link_check' if a.links else 'link'))
         own, bad = work.usable(own)
         if not every and len(own) < len(a.files):
@@ -210,7 +237,7 @@ def main():
         print(e)
         return 2
     if a.links:
-        print(f'linked: {len(own)} objects from src/, the other {len(work.split.of) - len(own)} from stand-ins',
+        print(work.said[0],
               *(l if len(l) < 200 else l[:200] + ' ...' for l in bad), *([work.output] if work.output else []), sep='\n')
         said, wrong = check(work.folder, own)
         print(*said, *wrong, sep='\n')
