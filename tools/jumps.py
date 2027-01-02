@@ -1160,10 +1160,10 @@ def own_labels(lines):
     return [(*l[:2], re.sub(r'\$L\d+', lambda m: seen.setdefault(m[0], f'$L{len(seen) + 1}'), l[2]), *l[3:]) for l in lines]
 
 
-def one_file(job):
+def one_file(job, word='jumps', compare=compare):
     """{name: result} for a file and the names wanted; None for a name that is not there.
     Found again by the source with its headers, flags and compiler, or, if only other things in them have changed,
-    by the two listings of each function."""
+    by the two listings of each function. touches.py comes here with its own word and comparison."""
     path, names = job
     r = build(ROOT / path)
     if not r.ok:
@@ -1177,16 +1177,16 @@ def one_file(job):
             if v.theirs is not None and (v.name in names or any(n.endswith('*') and n[:-1] in v.name for n in names)):
                 lines = own_labels(funcdiff.ours(c, v.ours)), funcdiff.theirs(o, v.theirs)
                 caught = catches.ours(c, v.ours), catches.theirs(o, v.theirs)
-                out[v.name] = shared('jumps', (lines, caught), lambda: compare(o, *lines, caught))
+                out[v.name] = shared(word, (lines, caught), lambda: compare(o, *lines, caught))
         return out
-    return path, {n: tuple(x) for n, x in shared('jumps_file', (r.key, number, sorted(names)), make).items()}
+    return path, {n: tuple(x) for n, x in shared(word + '_file', (r.key, number, sorted(names)), make).items()}
 
 
-def mark(notes):
+def mark(notes, word='jumps'):
     """What stands in config/parked.csv when the findings have been read: it changes with the findings, not with places in the code."""
-    notes = [re.sub(r' \(at [0-9a-f ]+\)', '', n) for n in notes]
+    notes = [re.sub(r' \(at [0-9a-f |-]+\)', '', n) for n in notes]
     text = '\n'.join(re.sub(r'^(\S+(?: SIDE)? +(?:ours|original)) +[0-9a-f]+ ', r'\1 ', n) for n in notes)
-    return 'jumps read ' + hashlib.sha1(text.encode()).hexdigest()[:6]
+    return word + ' read ' + hashlib.sha1(text.encode()).hexdigest()[:6]
 
 
 def table():
@@ -1216,7 +1216,7 @@ def part_of(text):
     return int(m[1]), int(m[2])
 
 
-def all_parked(states, jobs=None, rows=None):
+def all_parked(states, jobs=None, rows=None, one=one_file):
     """{(file, name): result or None}, side by side"""
     of_file = collections.defaultdict(list)
     for r in table() if rows is None else rows:
@@ -1226,11 +1226,11 @@ def all_parked(states, jobs=None, rows=None):
     parts = [(p, n[i:i + 8]) for p, n in of_file.items() for i in range(0, len(n), 8)]
     parts.sort(key=lambda j: -len(j[1]))
     with ProcessPoolExecutor(jobs or free_places()) as pool:
-        results = list(pool.map(one_file, parts))
+        results = list(pool.map(one, parts))
     return {(p[4:], n): (out or {}).get(n) for (p, names), (_, out) in zip(parts, results) for n in names}
 
 
-def wrong_rows(rows, results):
+def wrong_rows(rows, results, word='jumps'):
     """[what is wrong]: a `works` row that is not `same` needs the mark of these very findings;
     with another `catch` it is wrong in any case."""
     out = []
@@ -1242,26 +1242,26 @@ def wrong_rows(rows, results):
             out.append(f'{where}: not compiled, or not in the source')
         elif any(n.startswith('CATCH') for n in result[1]):
             out.append(f'{where}: catches something else than the original')
-        elif result[0] != 'same' and mark(result[1]) not in r['tried']:
-            why = 'its findings have changed since they were read' if 'jumps read' in r['tried'] else 'its findings were not read'
+        elif result[0] != 'same' and mark(result[1], word) not in r['tried']:
+            why = 'its findings have changed since they were read' if word + ' read' in r['tried'] else 'its findings were not read'
             out.append(f'{where}: {result[0]}, and {why}')
     return out
 
 
-def read(path, name):
+def read(path, name, word='jumps', one=one_file):
     """Writes the mark into the row, whatever else stands there stays."""
     rows = table()
     found = [r for r in rows if r['file'] == path[4:] and name in r['function']]
     if len(found) != 1:
         raise SystemExit(f'{len(found)} rows of config/parked.csv fit')
     r = found[0]
-    result = one_file((path, [r['function']]))[1][r['function']]
+    result = one((path, [r['function']]))[1][r['function']]
     with open(PARKED, newline='', encoding='utf-8') as h:
         lines = h.read().splitlines(keepends=True)
     at = [i for i, l in enumerate(lines) if l.startswith(f'{r["file"]},{r["function"]},')]
-    text = re.sub(r'[ .]*jumps read [0-9a-f]{6}', '', r['tried']).rstrip(' .')
+    text = re.sub(rf'[ .]*{word} read [0-9a-f]{{6}}', '', r['tried']).rstrip(' .')
     if result[0] != 'same':
-        text += ('. ' if text else '') + mark(result[1])
+        text += ('. ' if text else '') + mark(result[1], word)
     end = lines[at[0]][len(lines[at[0]].rstrip('\r\n')):]
     lines[at[0]] = f'{r["file"]},{r["function"]},{r["state"]},"' + text.replace('"', '""') + '"' + end
     with open(PARKED, 'w', newline='', encoding='utf-8') as h:
@@ -1276,6 +1276,16 @@ def free_places():
     return max(1, min(8, int(idle) - 1 if idle is not None else 4, (memory - 2048) // 300 if memory is not None else 4))
 
 
+def check(part, jobs, word='jumps', one=one_file):
+    rows = share([r for r in table() if r['state'] == 'works'], *part)
+    results = all_parked(('works',), jobs or 4, rows, one)
+    wrong = wrong_rows(rows, results, word)
+    print('\n'.join(wrong + [f'{len(results)} rows `works`, {sum(r is not None and r[0] == "same" for r in results.values())} the same, {len(wrong)} wrong']))
+    if wrong:
+        print(f'Look: python tools/{word}.py FILE NAME, and read both listings; then the same with --read, or make the row `open`.')
+    return int(bool(wrong))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('file', nargs='?')
@@ -1287,13 +1297,7 @@ def main():
     ap.add_argument('--jobs', type=int, help='side by side; else what is free now, 8 at most')
     a = ap.parse_args()
     if a.check:
-        rows = share([r for r in table() if r['state'] == 'works'], *a.check)
-        results = all_parked(('works',), a.jobs or 4, rows)
-        wrong = wrong_rows(rows, results)
-        print('\n'.join(wrong + [f'{len(results)} rows `works`, {sum(r is not None and r[0] == "same" for r in results.values())} the same, {len(wrong)} wrong']))
-        if wrong:
-            print('Look: python tools/jumps.py FILE NAME, and read both listings; then the same with --read, or make the row `open`.')
-        return int(bool(wrong))
+        return check(a.check, a.jobs)
     if a.parked:
         results, full = all_parked((a.parked,), a.jobs), a.full
     else:

@@ -91,7 +91,8 @@ public:
 	char *m_breed;				// 0x0c
 	char *m_adopter;			// 0x10
 	XTimestamp m_0014;			// 0x14
-	// Guessed names. That there are two is shown by PetzInfo::FixUpVersionIIPetz, which matches only with both.
+	// Guessed names. That SetAdopted and SetFemale are two is shown by PetzInfo::FixUpVersionIIPetz, which matches only with both.
+	void SetBorn(const XTimestamp &time) { m_0014 = time; }
 	void SetAdopted(const XTimestamp &time) { m_adopted = time; }
 	void SetFemale(bool isFemale) { m_female = isFemale; }
 

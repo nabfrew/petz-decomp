@@ -99,7 +99,7 @@ class Jumps(unittest.TestCase):
         seen = []
         for c in run_tests.JUMPS:  # as the full check starts them
             with mock.patch.object(sys, 'argv', c.split()), contextlib.redirect_stdout(io.StringIO()), \
-                    mock.patch.object(jumps, 'all_parked', lambda states, jobs, rows: seen.extend(rows) or {}):
+                    mock.patch.object(jumps, 'all_parked', lambda states, jobs, rows, one: seen.extend(rows) or {}):
                 self.assertEqual(jumps.main(), 1)  # a row without a result is wrong, in every part
         self.assertCountEqual([(r['file'], r['function']) for r in seen], [(r['file'], r['function']) for r in rows])
 

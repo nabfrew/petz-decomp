@@ -32,18 +32,19 @@ from room import Processors, free_memory
 
 HERE = ROOT / 'tools'
 JUMPS = tuple(f'jumps --check {i}/3 --jobs 2' for i in (1, 2, 3))  # each parked row in exactly one of them
-CHECKS = (*JUMPS, 'link_exe --links', 'make_calls --check', 'make_classes --check', 'make_map --check', 'progress --fresh')
+TOUCHES = tuple(f'touches --check {i}/2 --jobs 2' for i in (1, 2))  # the same
+CHECKS = (*JUMPS, *TOUCHES, 'link_exe --links', 'make_calls --check', 'make_classes --check', 'make_map --check', 'progress --fresh')
 TOGETHER = [('make_classes --check', 'test_classes.WrongFacts')]
 # The longest first, so that none is left over at the end. Only the time depends on this list.
-FIRST = ('progress --fresh', *JUMPS, 'make_classes --check', 'make_calls --check', 'test_names.Mistake', 'test_names.Caught', 'test_link.Whole',
+FIRST = ('progress --fresh', *JUMPS, *TOUCHES, 'make_classes --check', 'make_calls --check', 'test_names.Mistake', 'test_names.Caught', 'test_link.Whole',
          'test_link.Parts', 'link_exe --links', 'test_names.Excused', 'test_check.CacheAndProgress', 'test_check.WrongSource',
          'test_parallel.SideBySide', 'make_map --check', 'test_header_measure.HeaderMeasure', 'test_link.Compare',
          'test_make_header.Generated')
 PROGRESS = 'progress --fresh'
-AFTER = {'link_exe --links': PROGRESS, **dict.fromkeys(JUMPS, PROGRESS)}  # they take the objects just compiled anew instead of compiling the same again beside it
+AFTER = {'link_exe --links': PROGRESS, **dict.fromkeys(JUMPS + TOUCHES, PROGRESS)}  # they take the objects just compiled anew instead of compiling the same again beside it
 SHOWN = (PROGRESS, 'link_exe --links')  # what they say is shown even when all is well
 COMPILERS = (2, 8)  # at a time in that part, by the room there is; it counts as so many
-WEIGHT = {**dict.fromkeys(JUMPS, 2), 'test_names.Mistake': 2, 'test_names.Caught': 2, 'test_names.Excused': 2, 'test_names.InlineFunctions': 2, 'test_parallel.SideBySide': 3, 'test_thunk_order.ThunkOrder': 2}  # processes at work in a part, where not 1
+WEIGHT = {**dict.fromkeys(JUMPS + TOUCHES, 2), 'test_names.Mistake': 2, 'test_names.Caught': 2, 'test_names.Excused': 2, 'test_names.InlineFunctions': 2, 'test_parallel.SideBySide': 3, 'test_thunk_order.ThunkOrder': 2}  # processes at work in a part, where not 1
 MOST = 12  # processes at work in all
 MARK = '\0result '
 
