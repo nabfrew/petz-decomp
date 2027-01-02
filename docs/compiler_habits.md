@@ -773,3 +773,27 @@ About 250 forms of 98 small functions, each compiled over the files with parked 
 - Neither won nor lost: `return d.Set(...)` in `operator-`, `*this = other` in the copy constructor of `XTSmartPtr`. Left as they are.
 - `InitPetSprite` goes from 18 lines to 5 with about 35 quite different forms, and never below 5: it counts numbers there, and the forms say nothing about themselves.
 - **What did help was the same local put into all one-line getters at once (158).** It finds places where something small is missing, not where it belongs. In `XMemory::GetPointer` it made `DogzExtendLegLength` match (220 lines before). The likely source is not a local there but a second function: `(BallzHeader *)m_header->GetPointer()` stood in 16 places in three files, and as `GetHeader()` it does the same and loses nothing. So look for an expression that is written again and again, and give it a function. Two more such signs are not followed up: `AssociationKey::GetNumber` for `DeleteSpriteKey` (119 to 50), `XTimestamp::DaysSince` for `GenerateNewGoal` (48 to 38).
+
+## Field or its function, text or its function (2027-01-02)
+
+Every parked function, each place alone: a field put for its small function and the other way round (`tools/work/swaps.py`, 1,668 forms), the text of any other inline function put for its call and the call for the text (some 2,000), and 46 new functions for what stands written out four times or more (`tools/work/repeated.py`).
+
+- **Two win, and both are what the rest of the source does.** [P that they match] `GoalFierceInfant::Filter` asks `m_internals.m_dependentID == -1` directly, as the other `Filter`s do in their conditions; the function `GetDependentID()` stands there only inside `FindPet()`. `XBallz::DrawPaintBallz` asks `GetTexture()`, as `XLinez.cpp` and `XSex.cpp` do. So look first how the file's other functions ask the same thing.
+- **No new function wins.** `GetType()` for `GetAdjValue((EAdj)0)` loses `GoalBurySprite`, `GoalRollOnGround` and `GoalSleep::Filter` (with `int` for `EType` `GoalPushWithNose::Filter` would match, but eight others differ); a function for "type 4 or 5" loses 31 functions; `PercentChance` as a macro loses 47; through `Random()` or `Rand(100)` nothing changes.
+- **Calls of functions with an empty body** (`Personality::PrintAttitudes`, `Genome::Print`, `PetSprite::PrintAssociationMatrix`) between any two statements of the parked functions of 97, 112, 130 and 156: none wins.
+
+**Functions that lack nothing but an amount** (`tools/work/amounts.py`, every parked function but those of templates; `n` statements `x = 7;` switched off, or `n` empty calls, at the start; trial only). Their text is right as far as code can tell, so only what costs and leaves no code is missing:
+
+| function | object | matches with |
+|---|--:|---|
+| `Personality::GetBehavioralAttitude` | 97 | 1 to 20 statements |
+| `XBallz::CalcHalfWidth` (through `DoDynamicBallSizeMods`) | 36 | 7 to 20 statements, or 12 calls |
+| `PetzInfo::SaveAPet` | 142 | 9 to 20 statements, or 12 calls |
+| `ThisPetIsStillHere` | 73 | 7 to 12 statements, or 12 calls |
+| `ScriptSprite::CloneCopy` | 56 | 12 to 20 statements, or 12 calls |
+| `DoRestorePetColor` | 73 | 12 to 20 statements |
+| `CharacterSprite::GetAllToys` | 124 | 12 statements |
+| `PetSprite::HandleDisciplined` | 112 | 12 statements |
+| `PetSprite::EventCursor` | 85 | 12 calls |
+| `PetSprite::HandleSocialAwareness` | 108 | 20 statements |
+| `GoalNewbornWriggle`, `GoalSpraySprite`, `GoalTugOnSprite::Filter` | 99 | 20 statements |

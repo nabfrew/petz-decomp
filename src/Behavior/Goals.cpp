@@ -1854,7 +1854,7 @@ int GoalFierceInfant::Filter(CharacterSprite &sprite, GoalSearchContext context,
 		return 0;
 	if (!g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff())
 		return 0;
-	if (pet.GetDependentID() == -1)
+	if (pet.m_internals.m_dependentID == -1)
 		return 0;
 	if (first && first != g_EmptySprite)
 		return 0;

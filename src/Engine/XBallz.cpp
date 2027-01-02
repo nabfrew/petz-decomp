@@ -1701,8 +1701,8 @@ void XBallz::DrawPaintBallz(XDrawPort &port, int ball, const CircleRenderBlock &
 		if (paint.m_48 >= 0 && m_areaColor[paint.m_48] >= 0)
 			block->m_color = m_areaColor[paint.m_48];
 		AddShade(*block, m_zShade[ball]);
-		if (paint.m_34 >= 0) {
-			const TextureLookup *texture = &m_linez->m_textures[paint.m_34];
+		if (paint.GetTexture() >= 0) {
+			const TextureLookup *texture = &m_linez->m_textures[paint.GetTexture()];
 			if (texture) {
 				if (ApplyTexture(*block, texture->m_0) && circle.m_scroll && block->m_scroll)
 					*block->m_scroll += m_paintCache[ball].m_step;
