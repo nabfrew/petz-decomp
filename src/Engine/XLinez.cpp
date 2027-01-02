@@ -991,6 +991,15 @@ inline int Scale(int value, double factor)
 	return _fround(scaled);
 }
 
+// Guessed name. All three axes use the same factor, including y. The second
+// multiply is eight bytes further up the stack with the first double still on it.
+static inline void ScaleOffset(XTVector3<int, long> &v, double factor)
+{
+	v.x = Scale(v.x, factor);
+	v.y = Scale(v.y, factor);
+	v.z = Scale(v.z, factor);
+}
+
 void Linez::FixupAddBalls(const BallAttachInfo &attach, const pfvector<BallAdd, const char *> &balls, int first)
 {
 	int base = balls[0].m_base;
@@ -1007,9 +1016,7 @@ void Linez::FixupAddBalls(const BallAttachInfo &attach, const pfvector<BallAdd, 
 		m_omitted[m_balls + i + first] = false;
 		m_added[i + first] = balls[i];
 		m_linesOfBall[m_balls + i + first].Init();
-		m_added[i + first].m_offset[0] = Scale(m_added[i + first].m_offset[0], scaleX);
-		m_added[i + first].m_offset[1] = Scale(m_added[i + first].m_offset[1], scaleY);
-		m_added[i + first].m_offset[2] = Scale(m_added[i + first].m_offset[2], scaleX);
+		ScaleOffset(m_added[i + first].m_offset, scaleX);
 		if (m_adjustment && m_adjustment->m_points[attach.m_clothType].m_isSet)
 			m_added[i + first].m_offset += m_adjustment->m_points[attach.m_clothType].m_offset;
 		m_added[i + first].m_ballSize = Scale(m_added[i + first].m_ballSize, scaleY);
@@ -1414,9 +1421,18 @@ inline XTVector3<double, double> &operator*=(XTVector3<double, double> &v, const
 
 inline double GetLength(const XTVector3<double, double> &v) { return sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); }
 
-// Guessed names. That they are functions of their own: Average and Update of PaintBallInfo both come nearer with them,
-// and with them Update has about the number of source lines that the exe records.
-inline void SetLength(XTVector3<double, double> &v, double length) { v *= length / GetLength(v); }
+// Guessed. SetLength is used by Average and Update. Naming the squares here
+// gives the order of the floating point instructions in Average. Doing the same
+// in GetLength above loses Parse.
+static inline double LengthSquared(const XTVector3<double, double> &v)
+{
+	double xx = v[0] * v[0];
+	double yy = v[1] * v[1];
+	double zz = v[2] * v[2];
+	return xx + yy + zz;
+}
+
+inline void SetLength(XTVector3<double, double> &v, double length) { v *= length / sqrt(LengthSquared(v)); }
 
 inline void Round(XTVector3<double, double> &v)
 {
