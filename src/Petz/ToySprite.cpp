@@ -289,10 +289,7 @@ void ToySprite3D::RunUpdateTugging()
 				pet = FindClosestPet();
 				if (pet) {
 					AlignToyPoints points;
-					points.m_isFirstHeld = true;
 					points.m_canStretch = true;
-					points.m_canShrink = false;
-					points.m_isSecondHeld = false;
 					XTPoint<int> mouth;
 					pet->m_ballz->GetBallOffset(&mouth, &pet->m_nextBallState, pet->GetDrawRect(), pet->MapFromUBall(GetSnapToUBall()));
 					AlignToPoints(&pet->m_nextBallState, mouth, g_ShlGlobals->m_mouse[0], &points);
