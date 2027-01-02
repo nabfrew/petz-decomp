@@ -241,14 +241,6 @@ long PetSprite::HandleCallbacks(CallbackType type, long value)
 	return 0;
 }
 
-// guessed, guessed name
-static inline int GetPercent(int part, int whole)
-{
-	if (whole <= 0)
-		whole = 1;
-	return (int)(part * 100.0 / whole);
-}
-
 bool PetSprite::CanISoundAdult() const
 {
 	int age = BIORHYTHM(8).GetVal();
@@ -258,7 +250,11 @@ bool PetSprite::CanISoundAdult() const
 		return false;
 	if (age > to)
 		return true;
-	return percentChance(GetPercent(age - from, to - from))
+	age -= from;
+	to -= from;
+	if (to <= 0)
+		to = 1;
+	return percentChance((int)(age * 100.0 / to))
 		|| (AmICatlike() && g_ShlGlobals->m_30 && percentChance(50));
 }
 
@@ -773,14 +769,11 @@ AlpoSprite *PetSprite::GetHoardingSprite()
 	return good[Rand(count)];
 }
 
-// guessed: a place by chance, not nearer to the edge than that
-static inline int RandomX(const XTRect<int, long> &r, int margin) { return Random() % (Width(r) - 2 * margin) + r.left + margin; }
-static inline int RandomY(const XTRect<int, long> &r, int margin) { return Random() % (Height(r) - 2 * margin) + r.top + margin; }
-
+// a place by chance, not nearer to the edge than that
 XTPoint<int> PetSprite::GetHaulToPoint()
 {
-	int x = RandomX(g_ShlGlobals->m_screen, 50);
-	int y = RandomY(g_ShlGlobals->m_screen, 50);
+	int x = Random() % (Width(GetScreen()) - 100) + GetScreen().left + 50;
+	int y = Random() % (Height(GetScreen()) - 100) + GetScreen().top + 50;
 	return MakePoint(x, y);
 }
 

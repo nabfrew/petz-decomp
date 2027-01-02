@@ -2,7 +2,7 @@
 
 Made by `python tools/work/lines.py` (the rule is explained there); not written by hand.
 
-269 parked: 94 have the recorded number, 18 have more than layout can explain (`below`), 71 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 47 can be layout, 27 are made from templates or macros and were not read, 9 have no record.
+262 parked: 89 have the recorded number, 17 have more than layout can explain (`below`), 70 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 47 can be layout, 27 are made from templates or macros and were not read, 9 have no record.
 
 `least`: ours with every statement without braces on the line of its `if`. `near`: matched functions of the file with such lines that have the recorded number, of how many.
 
@@ -15,22 +15,21 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `PetzInfo::SaveAPet` | 142 | 31 | 15 | -16 | -52 | 13 | 19/27 | above |
 | `StateBeOnLedge::Execute` | 91 | 198 | 212 | +14 | +7 | 179 | 5/11 | layout |
 | `Filmstrip::InternalLoadPicture` | 44 | 86 | 100 | +14 | +16 | 100 | 9/11 | ? |
-| `GoalSpraySprite::Filter` | 99 | 34 | 46 | +12 | +35 | 34 | 43/126 | layout |
-| `GoalFollowSprite::Filter` | 99 | 35 | 46 | +11 | +31 | 35 | 43/126 | layout |
+| `GoalSpraySprite::Filter` | 99 | 34 | 46 | +12 | +35 | 34 | 43/127 | layout |
+| `GoalFollowSprite::Filter` | 99 | 35 | 46 | +11 | +31 | 35 | 43/127 | layout |
 | `ScriptSprite::PopScript` | 57 | 583 | 572 | -11 | -2 | 491 | 2/5 | above |
 | `XBallz::DisplayBallzFrame` | 36 | 67 | 77 | +10 | +15 | 77 | 13/15 | ? |
 | `StateMetascript::Execute` | 86 | 102 | 92 | -10 | -10 | 77 | 11/18 | above |
-| `GoalNewbornWriggle::Filter` | 99 | 17 | 25 | +8 | +47 | 18 | 43/126 | below |
+| `GoalNewbornWriggle::Filter` | 99 | 17 | 25 | +8 | +47 | 18 | 43/127 | below |
 | `XBallz::GenerateDiffFrame` | 36 | 61 | 69 | +8 | +13 | 69 | 13/15 | ? |
 | `XSex::CheckForExtraOffset` | 59 | 55 | 48 | -7 | -13 | 40 | 14/19 | above |
 | `PetSprite::CreateHeadShot` | 139 | 83 | 76 | -7 | -8 | 73 | 7/9 | above |
 | `MouseSprite::DoMouseLocomote` | 94 | 79 | 72 | -7 | -9 | 66 | 7/17 | above |
 | `DownloadInfo::GetVisualBreedFromBreedName` | 128 | 17 | 24 | +7 | +41 | 24 | 5/5 | ? |
 | `PetSprite::InitPetSprite` | 139 | 196 | 203 | +7 | +4 | 189 | 7/9 | layout |
-| `PetSprite::TryToTargetAnEdge6` | 75 | 38 | 45 | +7 | +18 | 41 | 6/8 | below |
 | `XDrawPort::XDrawLine` | 43 | 85 | 78 | -7 | -8 | 75 | 12/19 | above |
 | `EnableStartupShellLink` | 73 | 66 | 72 | +6 | +9 | 62 | 23/50 | layout |
-| `GoalChaseSprite::Filter` | 99 | 27 | 33 | +6 | +22 | 23 | 43/126 | layout |
+| `GoalChaseSprite::Filter` | 99 | 27 | 33 | +6 | +22 | 23 | 43/127 | layout |
 | `PetSprite::HandleDisciplined` | 112 | 47 | 53 | +6 | +13 | 41 | 3/5 | layout |
 | `Linez::StreamOut` | 49 | 113 | 119 | +6 | +5 | 94 | 26/38 | layout |
 | `XDrawPort::XDrawClipCircle` | 43 | 98 | 104 | +6 | +6 | 92 | 12/19 | layout |
@@ -60,10 +59,10 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `DoNameAndAdoptPetDialog` | 73 | 46 | 43 | -3 | -7 | 39 | 23/50 | above |
 | `AddClothingInfo::DoPutOn` | 1 | 40 | 43 | +3 | +8 | 40 | 46/51 | real |
 | `PlanMate::Execute` | 101 | 127 | 130 | +3 | +2 | 124 | 28/75 | layout |
-| `GoalWatchObject::Filter` | 99 | 30 | 33 | +3 | +10 | 25 | 43/126 | layout |
+| `GoalWatchObject::Filter` | 99 | 30 | 33 | +3 | +10 | 25 | 43/127 | layout |
 | `XBallz::GenerateBlendFrame` | 36 | 27 | 24 | -3 | -11 | 24 | 13/15 | above |
 | `XBallz::GetRawOffset` | 36 | 15 | 12 | -3 | -20 | 12 | 13/15 | above |
-| `ScriptSprite::LoadScripts` | 56 | 118 | 121 | +3 | +3 | 121 | 5/10 | ? |
+| `ScriptSprite::LoadScripts` | 56 | 118 | 121 | +3 | +3 | 121 | 5/9 | ? |
 | `Sprite_Prop::RemDependency` | 151 | 25 | 28 | +3 | +12 | 24 | 5/8 | layout |
 | `PetSprite::RunClicks` | 139 | 39 | 36 | -3 | -8 | 34 | 7/9 | above |
 | `XSystem::StripTrailingBlanksAndNonLegalChars` | 7 | 11 | 8 | -3 | -27 | 6 | 3/5 | above |
@@ -71,9 +70,8 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `XDrawPort::XDrawLine` | 43 | 69 | 66 | -3 | -4 | 59 | 12/19 | above |
 | `XResizeDib` | 40 | 37 | 40 | +3 | +8 | 40 | 3/3 | ? |
 | `??1PetzInfo` | 142 | 16 | 18 | +2 | +12 | 18 | 19/27 | below |
-| `??1ScriptSprite` | 56 | 11 | 13 | +2 | +18 | 10 | 5/10 | layout |
+| `??1ScriptSprite` | 56 | 11 | 13 | +2 | +18 | 10 | 5/9 | layout |
 | `Vertex4List::CalcBounds` | 43 | 16 | 18 | +2 | +12 | 14 | 12/19 | layout |
-| `PetSprite::CanISoundAdult` | 115 | 16 | 14 | -2 | -12 | 12 | 9/19 | above |
 | `XBallzData::CatzExtendLegLength` | 38 | 101 | 99 | -2 | -2 | 99 | 1/2 | above |
 | `Filmstrip::Check8BitBMPNormal` | 44 | 51 | 53 | +2 | +4 | 53 | 9/11 | ? |
 | `PetModule::CheckForPetToComeOut` | 159 | 63 | 61 | -2 | -3 | 51 | 6/10 | above |
@@ -83,8 +81,8 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `MouseSprite::DoMouseWaitInHole` | 94 | 88 | 86 | -2 | -2 | 75 | 7/17 | above |
 | `XBallz::DrawAllLines` | 36 | 9 | 7 | -2 | -22 | 7 | 13/15 | above |
 | `Filmstrip::DrawFilmstripImageScaled` | 44 | 69 | 71 | +2 | +3 | 68 | 9/11 | layout |
-| `GoalCatNap::Execute` | 99 | 123 | 125 | +2 | +2 | 118 | 43/126 | layout |
-| `GoalSleep::Execute` | 99 | 56 | 54 | -2 | -4 | 48 | 43/126 | above |
+| `GoalCatNap::Execute` | 99 | 123 | 125 | +2 | +2 | 118 | 43/127 | layout |
+| `GoalSleep::Execute` | 99 | 56 | 54 | -2 | -4 | 48 | 43/127 | above |
 | `PlanBattEyes::Execute` | 101 | 55 | 53 | -2 | -4 | 49 | 28/75 | above |
 | `StateGimmeSpace::Execute` | 86 | 56 | 54 | -2 | -4 | 49 | 11/18 | above |
 | `StateWrestler::Execute` | 116 | 51 | 53 | +2 | +4 | 44 | 3/4 | layout |
@@ -113,7 +111,7 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `??0SpriteDescriptor` | 97 | 5 | 4 | -1 | -20 | 3 | 34/42 | above |
 | `Area::AdjustMaximizedOrigin` | 118 | 14 | 13 | -1 | -7 | 9 | 22/29 | above |
 | `XBallz::AreRawFramesEquivalent` | 36 | 17 | 18 | +1 | +6 | 18 | 13/15 | ? |
-| `ScriptSprite::BuildTransition` | 56 | 67 | 66 | -1 | -1 | 66 | 5/10 | above |
+| `ScriptSprite::BuildTransition` | 56 | 67 | 66 | -1 | -1 | 66 | 5/9 | above |
 | `XSystem::CheckACMAvail` | 7 | 30 | 29 | -1 | -3 | 29 | 3/5 | above |
 | `Sprite_Case::CleanUpPlaypen` | 146 | 24 | 23 | -1 | -4 | 17 | 14/19 | above |
 | `PetSprite::ConstructGenome` | 130 | 142 | 141 | -1 | -1 | 131 | 15/21 | above |

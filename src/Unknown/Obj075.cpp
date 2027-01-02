@@ -641,10 +641,9 @@ EdgeName PetSprite::TryToTargetAnEdge6(EdgeName edge, bool isHighToo, XTPoint<in
 		if (ledge) {
 		XTRect<int, long> rect;
 		rect = ledge->GetRect();
-		int half = m_internals.m_0000 / 2;
-		bool isLeftFree = rect.left - half > g_ShlGlobals->m_screen.left + half
+		bool isLeftFree = rect.left - m_internals.m_0000 / 2 > g_ShlGlobals->m_screen.left + m_internals.m_0000 / 2
 			&& (rect.top > g_ShlGlobals->m_screen.top + 20 || !isHighToo);
-		bool isRightFree = half + rect.right < g_ShlGlobals->m_screen.right - half
+		bool isRightFree = rect.right + m_internals.m_0000 / 2 < g_ShlGlobals->m_screen.right - m_internals.m_0000 / 2
 			&& (rect.top > g_ShlGlobals->m_screen.top + 20 || !isHighToo);
 		if (isLeftFree && isRightFree)
 			edge = percentChance(50) ? (EdgeName)6 : (EdgeName)7;
