@@ -464,12 +464,10 @@ ECaseSize Sprite_Case::SetSize(ECaseSize size)
 	return m_size;
 }
 
-// guessed name
-inline XTPoint<int> RandomPoint(int n)
+// Guessed helper. The extra call after GetHostList affects how VC6 destroys the ToyzMatch.
+static inline void MoveHere(AlpoSprite &sprite)
 {
-	XTPoint<int> p;
-	p.Set(Random() % (2 * n + 1) - n, Random() % (2 * n + 1) - n);
-	return p;
+	g_Oberon.MoveAlpoToHere(sprite, -1);
 }
 
 void Sprite_Case::SetUsed(AlpoSprite *)
@@ -479,11 +477,11 @@ void Sprite_Case::SetUsed(AlpoSprite *)
 	if (m_size == 1 && Random() % 10 == 0) {
 		if (GetHostList(list, ToyzMatch(eMatchAll), 0)) {
 			AlpoSprite *toy = list[Random() % list.GetSize()];
-			g_Oberon.MoveAlpoToHere(*toy, -1);
-			toy->SetVelocity(RandomPoint(5));
+			MoveHere(*toy);
+			toy->SetVelocity(XTPoint<int>().Set(Random() % 11 - 5, Random() % 11 - 5));
 		}
 	}
-	SetVelocity(RandomPoint(1));
+	SetVelocity(XTPoint<int>().Set(Random() % 3 - 1, Random() % 3 - 1));
 }
 
 void Sprite_Case::CleanUpPlaypen(bool all)

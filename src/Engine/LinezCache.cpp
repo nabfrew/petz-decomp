@@ -48,7 +48,7 @@ const char *LinezDict::GetNextLine()
 {
 	const char *line = 0;
 	if (m_current) {
-		line = m_line < m_current->m_lines.GetSize() ? m_current->m_lines[m_line] : 0;
+		line = m_line < m_current->m_lines.m_size ? m_current->m_lines[m_line] : 0;
 		if (line && *line)
 			m_line++;
 		else

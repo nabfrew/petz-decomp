@@ -773,14 +773,10 @@ AlpoSprite *PetSprite::GetHoardingSprite()
 	return good[Rand(count)];
 }
 
-// guessed: a place by chance, not nearer to the edge than that
-static inline int RandomX(const XTRect<int, long> &r, int margin) { return Random() % (Width(r) - 2 * margin) + r.left + margin; }
-static inline int RandomY(const XTRect<int, long> &r, int margin) { return Random() % (Height(r) - 2 * margin) + r.top + margin; }
-
 XTPoint<int> PetSprite::GetHaulToPoint()
 {
-	int x = RandomX(g_ShlGlobals->m_screen, 50);
-	int y = RandomY(g_ShlGlobals->m_screen, 50);
+	int x = Random() % (Width(GetScreen()) - 100) + GetScreen().left + 50;
+	int y = Random() % (Height(GetScreen()) - 100) + GetScreen().top + 50;
 	return MakePoint(x, y);
 }
 

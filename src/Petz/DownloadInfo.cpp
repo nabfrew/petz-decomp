@@ -115,16 +115,23 @@ const LoadInfo &DownloadInfo::GetBreedClassLoadInfo(short id)
 	return *info;
 }
 
+// Guessed name and form. All three lookups return the display name only on success.
+static inline bool FindBreed(ELoadType type, const char *name, const LoadInfo *&info)
+{
+	info = DownloadInfo::FindLoadInfo(type, DownloadInfo::_MatchByName(name));
+	return info != 0;
+}
+
 // The breed as shown, from the name of the breed in the file; -1: of any kind.
 const char *DownloadInfo::GetVisualBreedFromBreedName(const char *breed, ELoadType type)
 {
 	const LoadInfo *info;
 	if (type == -1) {
-		if ((info = FindLoadInfo((ELoadType)1, _MatchByName(breed))) != 0)
+		if (FindBreed((ELoadType)1, breed, info))
 			return info->m_name;
-		if ((info = FindLoadInfo((ELoadType)0, _MatchByName(breed))) != 0)
+		if (FindBreed((ELoadType)0, breed, info))
 			return info->m_name;
-	} else if ((info = FindLoadInfo(type, _MatchByName(breed))) != 0)
+	} else if (FindBreed(type, breed, info))
 		return info->m_name;
 	return breed;
 }

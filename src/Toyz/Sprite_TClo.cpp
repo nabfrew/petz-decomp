@@ -376,7 +376,7 @@ void Sprite_TClo::KillToyzData()
 void Sprite_TClo::NukeToyz()
 {
 	pfvector<XTSmartPtr<AlpoSprite *>, const char *> sprites;
-	GetAlpoList(*(Area *)g_Oberon.m_0004, sprites, ToyzMatch(eMatchAll), 8);
+	GetAlpoList(sprites, ToyzMatch(eMatchAll), 8);
 	for (int i = 0; i < sprites.GetSize(); i++)
 		if (sprites[i] && sprites[i]->GetAdjValue((EAdj)4) == -1 && !sprites[i]->GetContainsPet())
 			MoveAlpoInside(*sprites[i], 0);

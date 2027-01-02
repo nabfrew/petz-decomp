@@ -390,9 +390,13 @@ int XSex::FindMyBallIndex(int ball, const Linez &linez, ETrait trait)
 	if (ball >= linez.m_balls) {
 		index = -1;
 		ball -= linez.m_balls;
-		for (int i = 10; i < m_addedBalls; i++)
-			if (&linez == m_adds[i].m_linez && ball == m_adds[i].m_add)
-				return m_balls + i;
+		int i = 10;
+		if (i < m_addedBalls) {
+			do {
+				if (&linez == m_adds[i].m_linez && ball == m_adds[i].m_add)
+					return m_balls + i;
+			} while (++i < m_addedBalls);
+		}
 	} else
 		index = ball;
 	return index;
