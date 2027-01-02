@@ -2387,33 +2387,33 @@ void DrawPetzInfo(int petID, PAINTSTRUCT &paint, POINT at, char *text, bool isFe
 	XTPoint<int> origin;
 	GetWindowOrgEx(paint.hdc, (POINT *)&origin);
 	area += origin;
-	int top = at.y - 40;
 	int left = at.x - 54;
-	int y = top - 5;
+	int top = at.y - 40;
 	int x = left - 5;
+	int y = top - 5;
 	XTRect<int, long> own;
 	own.Set(x, y, x + 118, y + c_HalfGenY * 2);
-	if (own.DoesIsect(area)) {
-		HBITMAP bitmap = petID >= 0 ? PetzInfo::s_AdoptedPetPetzInfo[petID]->GetPictureHandle() : picture;
-		if (bitmap) {
-			BITMAP info;
-			GetObject(bitmap, sizeof(info), &info);
-			WinMenu::s_Self->BitmapBlt(paint.hdc, left, top, bitmap, SRCCOPY, 0, false);
-		}
-		HGDIOBJ old = SelectObject(paint.hdc, CreatePen(PS_SOLID, 2, isFemale ? PALETTERGB(240, 158, 183) : PALETTERGB(130, 202, 255)));
-		MoveToEx(paint.hdc, x, y, 0);
-		LineTo(paint.hdc, x + 118, y);
-		LineTo(paint.hdc, x + 118, y + 90);
-		LineTo(paint.hdc, x, y + 90);
-		LineTo(paint.hdc, x, y);
-		DeleteObject(SelectObject(paint.hdc, old));
-		RECT place;
-		place.left = at.x - 500;
-		place.right = at.x + 500;
-		place.top = y + 95;
-		place.bottom = place.top + 200;
-		DrawText(paint.hdc, text, strlen(text), &place, DT_CENTER);
+	if (!own.DoesIsect(area))
+		return;
+	BITMAP info;
+	HBITMAP bitmap = petID >= 0 ? PetzInfo::s_AdoptedPetPetzInfo[petID]->GetPictureHandle() : picture;
+	if (bitmap) {
+		GetObject(bitmap, sizeof(info), &info);
+		WinMenu::s_Self->BitmapBlt(paint.hdc, left, top, bitmap, SRCCOPY, 0, false);
 	}
+	HGDIOBJ old = SelectObject(paint.hdc, CreatePen(PS_SOLID, 2, isFemale ? PALETTERGB(240, 158, 183) : PALETTERGB(130, 202, 255)));
+	MoveToEx(paint.hdc, x, y, 0);
+	LineTo(paint.hdc, x + 118, y);
+	LineTo(paint.hdc, x + 118, y + 90);
+	LineTo(paint.hdc, x, y + 90);
+	LineTo(paint.hdc, x, y);
+	DeleteObject(SelectObject(paint.hdc, old));
+	RECT place;
+	place.left = at.x - 500;
+	place.right = at.x + 500;
+	place.top = y + 95;
+	place.bottom = place.top + 200;
+	DrawText(paint.hdc, text, strlen(text), &place, DT_CENTER);
 }
 
 void DrawPetzGrid(PAINTSTRUCT &paint, POINT at, int generations)
@@ -4698,6 +4698,9 @@ void PreparePopupMenu(HMENU menu, unsigned int id, bool isAll)
 		RemoveMenu(menu, id + place, MF_BYCOMMAND);
 }
 
+// Guessed names. PreparePopupMenuOnStage shows them: three to five small calls are needed behind its second list.
+inline bool IsCockroach(const MouseSprite &mouse) { return mouse.m_isCockroach; }
+inline HBITMAP GetMouseIcon(const PetzIcons &icons) { return icons.m_8; }
 void PreparePopupMenuOnStage(HMENU menu, unsigned int id)
 {
 	pfvector<PetSprite *, const char *> pets(4);
@@ -4739,17 +4742,20 @@ void PreparePopupMenuOnStage(HMENU menu, unsigned int id)
 	int numMice = shown;
 	int m;
 	for (m = 0; m < numMice; m++)
-		if (mice[m]->m_isCockroach)
+		if (IsCockroach(*mice[m]))
 			shown--;
 	if (shown > 0) {
-		strcpy(text, shown == 1 ? "Mouse" : "Both Mice");
+		if (shown == 1)
+			strcpy(text, "Mouse");
+		else
+			strcpy(text, "Both Mice");
 #line 7667
 		if (!AppendMenu(menu, 0, id + place, text)) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
 
-		if (!SetMenuItemBitmaps(menu, id + place, MF_BYCOMMAND, PetzIcons::s_Self.m_8, PetzIcons::s_Self.m_8)) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
+		if (!SetMenuItemBitmaps(menu, id + place, MF_BYCOMMAND, GetMouseIcon(PetzIcons::s_Self), GetMouseIcon(PetzIcons::s_Self))) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
 	}
 	for (m = 0; m < numMice; m++)
-		if (!mice[m]->m_isCockroach)
+		if (!IsCockroach(*mice[m]))
 			s_RestorePetUniqueID[i++] = mice[m]->GetID();
 	s_NumPetsPossible = i;
 }

@@ -715,16 +715,16 @@ void XBallz::MoveFrameRectBall(XTRect<int, long> *rect, BallState *a, BallState 
 {
 	if (*a == *b)
 		return;
-	XTRect<int, long> old = *rect;
+	XTPoint<int> old = rect->GetTL();
 	const BallFrameEx *frameB = GetCartesianCoordinates(b);
-	XTPoint<int> to = MakePoint(frameB->m_balls[ball].x - frameB->m_bounds[0] + old.left,
-		frameB->m_balls[ball].y - frameB->m_bounds[1] + old.top);
+	XTPoint<int> to;
+	to.x = frameB->m_balls[ball].x - frameB->m_bounds[0] + old.x;
+	to.y = frameB->m_balls[ball].y - frameB->m_bounds[1] + old.y;
 	GetCartesianCoordinates(a);
 	XTRect<int, long> bounds;
 	bounds = a->m_bounds;
-	const BallFrameEx *frameA = GetCartesianCoordinates(a);
-	XTPoint<int> from = MakePoint(frameA->m_balls[ball].x - frameA->m_bounds[0] + bounds.left,
-		frameA->m_balls[ball].y - frameA->m_bounds[1] + bounds.top);
+	XTPoint<int> from;
+	const BallFrameEx *frameA = GetBallOffset(&from, a, bounds, ball);
 	rect->left = bounds.left + to.x - from.x;
 	rect->top = bounds.top - from.y + to.y;
 	rect->right = rect->left - bounds.left + bounds.right;
@@ -807,8 +807,12 @@ XTVector3<int, long> XBallz::GetRawOffset(int from, int to, int ball)
 	int angle = NormalizeAngleFunc(CheckAlignment(from, to));
 	XPointRot3_16 p2 = frame2->m_balls[ball];
 	XPointRot3_16 p1 = frame1->m_balls[ball];
-	if (angle)
-		p2.TurnY(angle);
+	if (angle) {
+		long z = (p2.z * theCosTable[angle + 128] - p2.x * theSinTable[angle + 128]) >> 8;
+		long x = (p2.x * theCosTable[angle + 128] + p2.z * theSinTable[angle + 128]) >> 8;
+		p2.x = x;
+		p2.z = z;
+	}
 	XTVector3<int, long> offset(p1.x - p2.x, p1.y - p2.y, p1.z - p2.z);
 	ReleaseRawFramePtr(from);
 	ReleaseRawFramePtr(to);
@@ -837,8 +841,12 @@ const BallFrame *XBallz::GenerateBlendFrame(const BallFrame *frame, const BallSt
 	for (int i = 0; i < m_ballCount; i++) {
 		XPointRot3_16 p1 = from->m_balls[i];
 		XPointRot3_16 p2 = to->m_balls[i];
-		if (angle)
-			p1.TurnY(angle);
+		if (angle) {
+			long z = (p1.z * theCosTable[angle + 128] - p1.x * theSinTable[angle + 128]) >> 8;
+			long x = (p1.x * theCosTable[angle + 128] + p1.z * theSinTable[angle + 128]) >> 8;
+			p1.x = x;
+			p1.z = z;
+		}
 		m_workFrame->m_balls[i].x = ((p1.x + offset.x) * blendWeight + p2.x * weight) / 100;
 		m_workFrame->m_balls[i].y = ((p1.y + offset.y) * blendWeight + p2.y * weight) / 100;
 		m_workFrame->m_balls[i].z = ((p1.z + offset.z) * blendWeight + p2.z * weight) / 100;
@@ -850,6 +858,19 @@ const BallFrame *XBallz::GenerateBlendFrame(const BallFrame *frame, const BallSt
 }
 
 // Adds to a frame what frame 2 has other than frame 1: so a smile, a yawn or a wag is put onto any frame.
+// Guessed names. GenerateDiffFrame shows them: the address of each ball is worked out once for all three values.
+inline void AddPoint(XPointRot3_16 &to, const XTVector3<long, long> &p)
+{
+	to.x += (short)p.x;
+	to.y += (short)p.y;
+	to.z += (short)p.z;
+}
+inline void GetDifference(XTVector3<long, long> &to, const XPointRot3_16 &a, const XPointRot3_16 &b)
+{
+	to.x = a.x - b.x;
+	to.y = a.y - b.y;
+	to.z = a.z - b.z;
+}
 const BallFrame *XBallz::GenerateDiffFrame(const BallFrame *frame, int from, int to, bool unturned)
 {
 	pfarray<int, 512> sizes;
@@ -888,15 +909,11 @@ const BallFrame *XBallz::GenerateDiffFrame(const BallFrame *frame, int from, int
 	}
 	for (i = 0; i < m_ballCount; i++) {
 		XTVector3<long, long> diff;
-		diff.x = frame2->m_balls[i].x - frame1->m_balls[i].x;
-		diff.y = frame2->m_balls[i].y - frame1->m_balls[i].y;
-		diff.z = frame2->m_balls[i].z - frame1->m_balls[i].z;
+		GetDifference(diff, frame2->m_balls[i], frame1->m_balls[i]);
 		if (diff.x || diff.y || diff.z) {
 			if (!unturned)
 				sRotatePoint(diff, m_workFrame->m_balls[i]);
-			m_workFrame->m_balls[i].x += (short)diff.x;
-			m_workFrame->m_balls[i].y += (short)diff.y;
-			m_workFrame->m_balls[i].z += (short)diff.z;
+			AddPoint(m_workFrame->m_balls[i], diff);
 		}
 	}
 	if (m_linez->m_89e && (sizes[m_linez->m_keyBalls[4]] > 0 || sizes[m_linez->m_keyBalls[5]] > 0)) {
@@ -905,12 +922,8 @@ const BallFrame *XBallz::GenerateDiffFrame(const BallFrame *frame, int from, int
 		int tongue = m_linez->m_keyBalls[4];
 		while (1) {
 			XTVector3<long, long> old, diff;
-			old.x = frame->m_balls[tongue].x - frame->m_balls[jaw].x;
-			old.y = frame->m_balls[tongue].y - frame->m_balls[jaw].y;
-			old.z = frame->m_balls[tongue].z - frame->m_balls[jaw].z;
-			diff.x = frame2->m_balls[tongue].x - frame1->m_balls[jaw].x;
-			diff.y = frame2->m_balls[tongue].y - frame1->m_balls[jaw].y;
-			diff.z = frame2->m_balls[tongue].z - frame1->m_balls[jaw].z;
+			GetDifference(old, frame->m_balls[tongue], frame->m_balls[jaw]);
+			GetDifference(diff, frame2->m_balls[tongue], frame1->m_balls[jaw]);
 			if (!unturned)
 				sRotatePoint(diff, m_workFrame->m_balls[jaw]);
 			int sum = tongueOld[tongue] + tongueNew[tongue];
@@ -921,9 +934,7 @@ const BallFrame *XBallz::GenerateDiffFrame(const BallFrame *frame, int from, int
 				diff.z = (diff.z - old.z) * percent / 100 + old.z;
 			}
 			m_workFrame->m_balls[tongue] = frame->m_balls[jaw];
-			m_workFrame->m_balls[tongue].x += (short)diff.x;
-			m_workFrame->m_balls[tongue].y += (short)diff.y;
-			m_workFrame->m_balls[tongue].z += (short)diff.z;
+			AddPoint(m_workFrame->m_balls[tongue], diff);
 			if (tongue == m_linez->m_keyBalls[5])
 				break;
 			tongue = m_linez->m_keyBalls[5];
@@ -1159,10 +1170,7 @@ const BallFrameEx *XBallz::GetCartesianCoordinates(BallState *state)
 			if (!isPlain)
 				sRotatePoint(p, state->m_preRotation);
 			sRotatePoint(p, state->m_rotation);
-			int size = m_fatDelta[i] + m_ballSizes[i];
-			radius = (state->m_ballScale * size) >> 9;
-			if (m_linez->m_drawSmallBalls && radius <= 0 && size > 0)
-				radius = 1;
+			radius = GetHalfWidth(state, m_fatDelta[i] + m_ballSizes[i]);
 		}
 		ex->m_radius[i] = radius;
 		PutPoint(ex->m_balls[i], p);
@@ -1170,9 +1178,7 @@ const BallFrameEx *XBallz::GetCartesianCoordinates(BallState *state)
 	DoDynamicBallSizeMods(state, frame, ex->m_radius);
 	for (i = 0; i < count; i++) {
 		if (IsShown(i) && !m_linez->m_omitted[i]) {
-			const XPointRot3_16 &p = ex->m_balls[i];
-			int radius = ex->m_radius[i];
-			AddToBounds(low, high, p, radius);
+			AddToBounds(low, high, ex->m_balls[i], ex->m_radius[i]);
 		}
 	}
 	low.x -= 5;
@@ -1781,24 +1787,31 @@ void XBallz::Clip(BallState &state, const XTRect<int, long> &rect, XDrawPort &fr
 	from.XCopyBits(&to, &r, &r, (BrushType)0);
 }
 
+// Guessed names. IsIris stands in XSex.cpp too; the last one is shown by the call of minmax in DisplayBallzFrame.
+inline bool IsEye(const XSpeciesInfo &info, int ball) { return ball == info.m_eye1 || ball == info.m_eye2; }
+inline bool IsIris(const XSpeciesInfo &info, int ball) { return ball == info.m_iris1 || ball == info.m_iris2; }
+inline int ShadedColor(int color, int shade) { return AddShade(color, shade); }
+
 void XBallz::DisplayBallzFrame(XDrawPort *port, const XTRect<int, long> *rect, BallState *state)
 {
 	CircleRenderBlock circle = CircleRenderBlock((RenderMode)m_linez->m_circleRenderMode);
-	int headBalls = 0;
 	bool isHeadBegun = false;
+	int headBalls = 0;
 	int count = m_addCount + m_ballCount;
 	const BallFrameEx *frame = GetCartesianCoordinates(state);
 	bool isClipDone = false;
 	XDrawPort *behind = 0;
 	if (rect->left < rect->right && rect->top < rect->bottom) {
 		if (state->m_isClipped) {
-			XTRect<int, long> r = MakeRect(0, 0, rect->right - rect->left, rect->bottom - rect->top);
+			XTRect<int, long> r = *rect;
+			r.ZeroBase();
 			behind = new XDrawPort;
 			behind->XInitPort(&r, 8, false, true, false);
 			behind->SetOrigin(-rect->left, -rect->top);
-			behind->XCopyBits(port, rect, rect, (BrushType)0);
+			port->XCopyBits(behind, rect, rect, (BrushType)0);
 		}
-		XTPoint<int> origin = MakePoint(rect->left - frame->m_bounds[0], rect->top - frame->m_bounds[1]);
+		XTPoint<int> origin;
+		origin.Set(rect->left - frame->m_bounds[0], rect->top - frame->m_bounds[1]);
 		pfarray<bool, 512> isLineDrawn;
 		isLineDrawn.SetNull();
 		m_isDrawn.SetNull(count);
@@ -1821,8 +1834,8 @@ void XBallz::DisplayBallzFrame(XDrawPort *port, const XTRect<int, long> *rect, B
 			}
 			if (!IsShown(ball))
 				continue;
-			bool isEye = ball == m_linez->m_eye1 || ball == m_linez->m_eye2;
-			if (ball == m_linez->m_iris1 || ball == m_linez->m_iris2)
+			bool isEye = IsEye(*m_linez, ball);
+			if (IsIris(*m_linez, ball))
 				continue;
 			if (m_linez->m_omitted[ball]) {
 				if (ball < state->m_stacked->m_sprites.GetSize() && state->m_stacked->m_sprites[ball])
@@ -1839,20 +1852,14 @@ void XBallz::DisplayBallzFrame(XDrawPort *port, const XTRect<int, long> *rect, B
 			XTPoint<int> center = origin;
 			center.x += frame->m_balls[ball].x;
 			center.y += frame->m_balls[ball].y;
-			circle.m_rect = MakeRect(center.x - radius, center.y - radius, center.x + radius, center.y + radius);
+			circle.m_rect.Set(center.x - radius, center.y - radius, center.x + radius, center.y + radius);
 			if (m_linez->m_linesOfBall[ball].m_count > 0)
 				DrawAllLines(port, state, frame, isLineDrawn, ball, origin);
 			if (state->m_eyeGrow && isEye) {
-				circle.m_rect.left -= state->m_eyeGrow;
-				circle.m_rect.top -= state->m_eyeGrow;
-				circle.m_rect.right += state->m_eyeGrow;
-				circle.m_rect.bottom += state->m_eyeGrow;
+				circle.m_rect.Size(state->m_eyeGrow, state->m_eyeGrow);
 			}
 			circle.m_type = m_linez->m_outline[ball];
-			if (isEye)
-				circle.m_color = m_linez->m_color[ball];
-			else
-				circle.m_color = AddShade(m_linez->m_color[ball], m_zShade[ball]);
+			circle.m_color = isEye ? m_linez->m_color[ball] : ShadedColor(m_linez->m_color[ball], m_zShade[ball]);
 			circle.m_outline = m_linez->m_outlineColor[ball];
 			circle.m_fuzz = m_linez->m_extraFuzz[ball] + m_linez->m_fuzz[ball];
 			SetBallTextureInfo(circle, *state, frame->m_balls, ball);
