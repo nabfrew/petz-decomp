@@ -376,6 +376,15 @@ void PetzApp::HandleShlRequests()
 	}
 }
 
+// Guessed. Returning the client rectangle by value puts its four zero stores
+// before the two for the corner in GetClientRectGlobal.
+static inline RECT ClientBounds(const PetzApp &app, HWND window)
+{
+	RECT rect = { 0, 0, 0, 0 };
+	app.GetClientRectGlobal(window, &rect, false);
+	return rect;
+}
+
 void PetzApp::PrepareDrawFrame(bool isNew)
 {
 	if (isNew) {
@@ -405,9 +414,7 @@ void PetzApp::PrepareDrawFrame(bool isNew)
 	}
 	POINT mouse;
 	GetCursorPos(&mouse);
-	HWND window = g_ShlGlobals->m_window;
-	RECT rect = { 0, 0, 0, 0 };
-	GetClientRectGlobal(window, &rect, false);
+	RECT rect = ClientBounds(*this, g_ShlGlobals->m_window);
 	g_ShlGlobals->m_mouse[0].x = mouse.x - g_ShlGlobals->m_2bc.x - rect.left;
 	g_ShlGlobals->m_mouse[0].y = mouse.y - g_ShlGlobals->m_2bc.y - rect.top;
 }
