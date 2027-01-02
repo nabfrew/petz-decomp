@@ -10,6 +10,12 @@
 #include "EmotionManager.h"
 #include "GoalManager.h"
 
+// The names of the emotions by their number; nothing in the game uses them (GetEmotionStringName below gives a number).
+// That it is this file: it stands behind the tables the headers bring here and before those of Goals.cpp.
+char *PetEmotionNameStrings[] = {
+	"NOTANEMOTIONNAME", "happy", "sad", "gratitude", "anger", "crave", "fear", "generous", "jealous", "pride", "shame"
+};
+
 int PetSprite::GetMaxPetEmotionName() const
 {
 	return 11;

@@ -1,4 +1,6 @@
 #include "PetzCommon.h"
+#include "Traits.h"
+#include "Affinity.h"
 #include "Area_ScreenSaver.h"
 #include "DlgGlobals.h"
 #include "Oberon.h"

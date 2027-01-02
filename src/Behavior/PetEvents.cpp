@@ -332,7 +332,11 @@ void PetSprite::EventCursor(EventToken &token, int)
 		if (AmICatlike() && !isLively && m_internals.m_dependentID == -1 && place.y < g_Oberon.m_0004->GetHorizonAt(place))
 			m_goalManager->AddGoal(GoalToken(5, 99, g_EmptySprite, g_EmptySprite, 0, -1, -1));
 		else if (!(m_other == token.m_second || m_second == token.m_second)) {
-			int priority = !HasGoal(this, 29, token.m_second) && isLively ? 75 : 98;
+			int priority;
+			if (!HasGoal(this, 29, token.m_second) && isLively)
+				priority = 75;
+			else
+				priority = 98;
 			m_goalManager->AddGoal(GoalToken(29, priority, g_EmptySprite, token.m_second, m_internals.m_0000, percentChance(AmICatlike() ? 50 : 80) ? 1 : 27, 0));
 		}
 		break;
@@ -347,7 +351,7 @@ void PetSprite::EventCursor(EventToken &token, int)
 			if (ticks <= 0)
 				ticks = 1;
 			ticks *= 840;
-			if (g_CursorSprite->m_3cc4 >= ticks && g_CursorSprite->m_3cc4 % ticks == 0 && !(g_ShlGlobals && g_ShlGlobals->m_2b) && g_ShlGlobals->m_30) {
+			if (g_CursorSprite->m_3cc4 >= ticks && g_CursorSprite->m_3cc4 % ticks == 0 && !IsSaverOn() && g_ShlGlobals->m_30) {
 				XTSmartPtr<CharacterSprite *> other;
 				if (!GetOtherSuitablePet(other, (EChrz)-1) || !IsDoing(Pet(other), 51)) {
 					if (percentChance(25))

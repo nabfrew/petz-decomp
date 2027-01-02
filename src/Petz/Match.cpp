@@ -1,5 +1,7 @@
 // Which sprites are meant when a host is asked for some.
 #include "PetzCommon.h"
+#include "Traits.h"
+#include "Affinity.h"
 #include "Match.h"
 #include "PetSprite.h"
 

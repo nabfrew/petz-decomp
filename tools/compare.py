@@ -25,6 +25,10 @@ KIND = {DIR32: 'abs', REL32: 'rel'}
 THUNK = re.compile(r'\?\?_[EG]\w+@@W')  # of a virtual destructor, for a base that does not stand first
 
 Problem = collections.namedtuple('Problem', 'kind text')  # kind: one word, for counting
+# One piece of data. kind: what tools/data_check.py sorts by; counted: its name has a number of the compiler, and that the
+# original has the same number may be chance.
+DataProblem = collections.namedtuple('DataProblem', 'kind name text counted')
+CONTENT, PLACE, EXTRA, ABSENT, UNDECIDED = 'wrong content', 'another place', 'not in the original', 'missing', 'owner not decided'
 
 
 class Verdict:
@@ -260,22 +264,35 @@ class Comparison:
         out += [p.text for p in self.file_problems]
         if not self.in_order and not self.missing and not any(p.kind == 'order' for p in self.file_problems):
             out.append('functions in another order')
-        o, places = self.o, {}
+        out += [p.text for p in self.data_problems(owned_data)]
+        ours, theirs = self._static_order()
+        if ours != theirs:
+            out.append('static symbols: other ones or in another order')
+        return out
+
+    def data_problems(self, owned_data):
+        """[DataProblem] of the named data of this object, in the order of its sections."""
+        out, o, places = [], self.o, {}
+        self.placed = []  # (section, symbol, its place in the original)
+
+        def say(kind, name, text):
+            out.append(DataProblem(kind, name, text, bool(COUNTED.match(name))))
         self.data_ok = 0
         for s in self.c.sections:
             if s.code or s.name in ('.drectve',) or s.name.startswith('.debug') or not s.size:
                 continue
             if not s.symbols:
-                out.append(f'section {s.number} ({s.name}) has no names')
+                say(EXTRA, '', f'section {s.number} ({s.name}) has no names')
                 continue
             for y in s.symbols:
                 rva = self._data_place(y)
                 if rva is None and COUNTED.match(y.name):
                     continue  # compared from where it is used, or by its neighbours
                 if rva is None:
-                    out.append(f'data {y.name}: not in the original' + (' or not in this object' if y.static else ''))
+                    say(EXTRA, y.name, f'data {y.name}: not in the original' + (' or not in this object' if y.static else ''))
                     continue
                 places[y.name] = rva
+                self.placed.append((s, y, rva))
                 end = min([z.value for z in s.symbols if z.value > y.value] + [s.size])
                 if s.flags & BSS:
                     sec = o.image.section_of(rva)
@@ -283,23 +300,21 @@ class Comparison:
                         else 'zero at the start, in the original not'
                 else:
                     why = self.block(s, y.value, end, rva, set())
+                kind = CONTENT
                 first = s.symbols[0]
                 base = places.get(first.name)
                 if why is None and base is not None and rva - y.value != base - first.value:
-                    why = 'at another place among its neighbours'
+                    kind, why = PLACE, 'at another place among its neighbours'
                 if why:
-                    out.append(f'data {y.name}: {why}')
+                    say(kind, y.name, f'data {y.name}: {why}')
                 else:
                     self.data_ok += 1
         for row in owned_data:
             name = row[6]
             if not row[4]:
-                out.append(f'data {name}: owner not decided, may be of any object from {row[2]} to {row[3]} (config/data_owners.csv)')
+                say(UNDECIDED, name, f'data {name}: owner not decided, may be of any object from {row[2]} to {row[3]} (config/data_owners.csv)')
             elif not COUNTED.match(name) and name not in places:
-                out.append(f'data {name}: missing')
-        ours, theirs = self._static_order()
-        if ours != theirs:
-            out.append('static symbols: other ones or in another order')
+                say(ABSENT, name, f'data {name}: missing')
         return out
 
     def _data_place(self, y):

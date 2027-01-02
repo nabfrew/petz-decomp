@@ -10,6 +10,8 @@
 #include "DownloadInfo.h"
 #include "Area_Download.h"
 #include "Area_Fullscreen.h"
+#include "Traits.h"
+#include "Affinity.h"
 #include "Area_Playpen.h"
 #include "Area_ScreenSaver.h"
 #include "BannerSprite.h"

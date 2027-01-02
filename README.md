@@ -37,7 +37,7 @@ The compiler writes 2,662 more small functions by itself. They are checked too, 
 Set aside means that a function behaves the same, as far as we can tell, but its bytes differ, or that it is parked with
 open questions. [`config/parked.csv`](config/parked.csv) lists each of them, with what was tried.
 <!-- set-aside -->
-Of the 442 set aside more than 12 hours before this update, 177 match now (40%).
+Of the 443 set aside more than 12 hours before this update, 177 match now (40%).
 <!-- /set-aside -->
 
 <picture>

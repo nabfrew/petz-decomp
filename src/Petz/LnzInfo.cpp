@@ -1,6 +1,8 @@
 // The looks of a pet: how they are loaded, kept in its file, and mixed from those of its parents.
 #include "PetzCommon.h"
 #include "XStruct.h"
+#include "Traits.h"
+#include "Affinity.h"
 #include "XSystem.h"
 #include "XLinez.h"
 #include "XSex.h"

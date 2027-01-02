@@ -650,6 +650,13 @@ Whole program, number of `((void)0);` in `~InteractionToken`, against the source
 - The four lost at three all want 3 to 8 nodes more of their own, and each has one ordinary form that gives it: `HandleCatnipped` `int state = attitude.PickState(); switch (state)`, `StateDroppedOntoLedge::Execute` `target.y = target.y + 1000` (or two nested `if`s further down), `GoalInsanity::Execute` `token.m_3c = token.m_3c + 1`, `MaybeAddPauseGoal` its first condition as two nested `if`s. Each of these matches with and without the checks. [P for the effect, L for the forms]
 - `GoalRunAround::Filter` turns with the number of inline functions: on the main of these measurements it was lost at three and matched with 15 to 21 further ones; with the next state of main it matches as it stands, so nothing is lost. [P]
 
+**The number of source lines and what the inliner lacks** (objects 85, 99, 101, 2027-01-02)
+- **Use the recorded number to choose between forms that make the same bytes, and only then look for the cost.** `EventCursor`: an `if`/`else` for the priority gives 40 lines as recorded (37 with `?:`) and the same code; only with it do two small calls and some own cost give the match. Before, the same additions had been tried on the wrong text. [S]
+- For the Filters the number does not decide how the conditions stand. In 50 of them every way of joining the first conditions (up to 200 each) was built with each `return 0` on the line of its `if`: 42 can match, mostly in many ways and with different numbers of lines; 610 of 6,211 matched functions have another number than recorded. With `return 0` on its own line others fit. [P for the counts]
+- No common cost is missing in the Filters: with 15 empty statements more in all 50 only 16 can match. `NewbornWriggle`, `SpraySprite`, `TugOnSprite` and `ChaseSprite` want 30 to 60 nodes of their own. [P]
+- After `TOKEN_ASSERT` an old finding "n small calls missing" in a function with tokens has to be measured again: `EventPet` no longer matches with the two it wanted. `PlanMate`, `PlanClimbWall`, `PlanBattEyes`, `PlanLonely`, `PlanInsanity` and `PlanSuckleSprite` do not change with 0 to 31 further inline functions. [P]
+- `PlanClimbWall::Execute`: 126 sets of empty cases give no jump table, a test without effect in case 1 or 5 does, and nothing shows such a test. [P]
+
 **The six long states of `StatesBasic.cpp`** (object 86, 2027-01-02, none matches)
 - **A difference of two points with y first is a function of its own in a third object**: `Dropped` needs it twice, once for the same two points of the cursor as `RunClicks` (`PointOf`, `Between` in `AlpoSprite.cpp`; 42 to 20 lines). It writes `p.y` first: with `Set(x, y)` (`GetWay` in `Sprite_Bask.cpp` and `Sprite_Pres.cpp`) the cursor is right and the rectangle is not. **`operator-` itself has x first:** with y first 18 functions are lost over all files, `operator-` among them. [P that it is not `operator-`; S for the form; names guessed]
 - A field read only behind the calculation of an argument: the argument was a local. [S: the digging angle in `Metascript`, as in the branch for filling up]
@@ -658,6 +665,17 @@ Whole program, number of `((void)0);` in `~InteractionToken`, against the source
 - **A `WAY` of `jumps.py` was a wrong program once more**: `if (!p) p = f(); if (p && g())` against `if (!p) { p = f(); if (p && g()) }`. The compiler leads the first question past the second in both, only to another place. [P: `Metascript`, 0x453]
 - **`_destruct` in place and `SafeDeleteVector` called, or the other way round, has no single cause in `PfVector.h`.** Measured over all files: `PFVECTOR_ASSERT` for the check in `_destruct` loses 152, two of them 149, the loop as `while` 312, the assert in `_deallocate` 31, in both 182. Each function has to be looked at for itself. [P for the counts]
 
+## Which order of x and y a function supports
+
+- **y written first** (`PointOf(x, y)`, `Between(from, to)` over it): `AlpoSprite::RunClicks`, `StateDropped::Execute` (twice), and by its source `MouseSprite.cpp`, which has a `PointOf` of its own. **y worked out first, by `Set(a.x - b.x, a.y - b.y)`**: `Sprite_Bask::FixRects`, `Sprite_Pres`. **x first**: `operator-` itself (18 functions are lost otherwise). Whether the first two belong in `XPoint.h` is to be settled over all files at once.
+- **No witness:** `RunClicks` of `Sprite_CClo`, one line off with each of them.
+
+## Measured on 147, 152 and 56
+
+- A reference to a member inside a small function taken in place can exchange two registers in the function around it. Measured, not in the source: `pfvector &second = m_18;` from the middle of `DualArray2D::SetSecondN` on gives `LoadScripts` its esi and edi; at the head of the function two others differ.
+- If any small inline call, whichever it is, gives the same gain, it is no witness for the one tried. `ScriptSprite()` goes from 48 lines to 9 with `Set3310(-1)`, `SetTargetSprite(0)`, `SetHeft(6)` or another loop variable alike. Try several unrelated ones before believing one.
+- One loop variable for the first two loops takes `Sprite_CClo::Draw` from 25 to 16 lines.
+- A table copied from a twin can have other numbers: `c_TClo_SpotOffs` is 7, 8, 10, 10, 10. All functions matched with the wrong one; only the line `data` of `check.py --all` showed it.
 ## Base or index: `[eax + edx]` or `[edx + eax]` (2027-01-02)
 
 For a sum of a pointer and an offset the compiler sorts the two by a number it gives each; the greater one is the base, and with equal ones the offset is. That is a model that fits all measurements, not read from the compiler. Measured in small files and in the functions named:

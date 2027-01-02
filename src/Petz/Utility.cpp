@@ -5,6 +5,7 @@
 #include "XStruct.h"
 #include "DxSound.h"
 #include "Sprites.h"
+#include "Affinity.h"
 #include "PetSprite.h"
 #include "LnzInfo.h"
 #include "Genome.h"

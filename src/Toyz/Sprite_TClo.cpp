@@ -2,7 +2,16 @@
 #include "PetzCommon.h"
 #include <stdlib.h>
 #include "XStruct.h"
-#include "Sprites.h"
+#include "PfVector.h"
+#include "XLibraryList.h"
+#include "XStateMachine.h"
+#include "XDLink.h"
+#include "PetSprite.h"
+#include "MouseSprite.h"
+#include "CursorSprite.h"
+#include "ToySprite.h"
+#include "Sprite_Util.h"
+#include "Sprite_Case.h"
 #include "CDataFile.h"
 #include "ToyzMatch.h"
 #include "DLLName.h"
@@ -19,7 +28,7 @@
 static const char c_TClo_ListSizeKey[] = "Toy Closet's ListSize";
 static const char c_TClo_NameInfoKey[] = "Toy Closet's NameInfo";
 // how far above the lower end of its spot a thing hangs, by row
-static const int c_TClo_SpotOffs[] = { 10, 10, 10, 11, 12 };
+static const int c_TClo_SpotOffs[] = { 7, 8, 10, 10, 10 };
 static const char *c_TClo_ButtCmnt[] = { "ButtA", "ButtB" };
 
 Sprite_TClo *g_TClo = 0;

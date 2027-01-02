@@ -17,7 +17,7 @@ public:
 		m_cc = -1;
 	}
 	virtual const char *GetTag() const = 0;
-	virtual bool Parse(LinezCache &, const XLibraryList *);
+	virtual bool Parse(LinezCache &, const XLibraryList *) = 0;	// pure and with a body: the virtual table says so
 	virtual void DoPutOn() = 0;
 	virtual void DoTakeOff() = 0;
 	virtual int DoGetBaseBall() const = 0;

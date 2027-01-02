@@ -23,8 +23,10 @@ that the same source gives the original's order too (tools/thunk_order.py). It i
 was complete and stands there now, or the other way round, has moved; one that stands in neither line any more is a loss.
 --against also names each object in which more functions than before stand in another place than in the original. That
 is a notice and no failure: a header can turn it, but it may also speak against the change.
-Exit code: 0 fine; 1 a file does not compile, is refused, something was lost, or config/parked.csv has a row for a
-function that is matched; 2 not the right compiler.
+Data is compared too, also where a function over it matches or is parked (tools/data_check.py): wrong content fails
+unless config/data_wrong.csv has a row for it.
+Exit code: 0 fine; 1 a file does not compile, is refused, something was lost, data is wrong, or config/parked.csv or
+config/data_wrong.csv has a row for something that is right now; 2 not the right compiler.
 """
 import argparse
 import collections
@@ -36,6 +38,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 import compile as compiling
+import data_check
 import names
 import thunk_order
 from check import object_number
@@ -85,6 +88,7 @@ class Progress:
         self.failed, self.complete, self.unfinished, self.states = [], [], {}, collections.Counter()
         self.but_thunks = {}  # {object, complete but for the order of thunks: a length of the folder that gives the right one}
         self.out_of_place = {}  # {object: functions that stand in another place than in the original}
+        self.data = []  # what tools/data_check.py finds
         objects = collections.Counter()
         for r in results:
             if isinstance(r, str):
@@ -126,6 +130,7 @@ class Progress:
                 objects[c.obj] += 1
                 self.out_of_place[c.obj] = c.out_of_place
                 why = c.incomplete(o.owed_data(c.obj))
+                self.data += data_check.survey(o, c)
                 if not why:
                     self.complete.append(c.obj)
                 elif (length := thunk_order.shown(o, r, c, WORKERS)):
@@ -223,12 +228,20 @@ def main():
               + ('; not counted, nor these objects as complete: ' + ', '.join(map(str, up)) if up else ''))
         for name in now:
             print(f'  matches with {p.hanging[name]} further {what}, not as it stands: {name}')
+    new, old = data_check.judge(p.data, data_check.excused())
+    wrong = [f for f in p.data if f.kind in data_check.WRONG]
+    print(f'data       {len(wrong):9,} pieces with wrong content, {len(new)} of them without a row in config/data_wrong.csv'
+          + (f' (objects {", ".join(map(str, sorted({f.obj for f in wrong})))})' if wrong else ''))
+    for f in new:
+        print(f'  WRONG DATA: object {f.obj}: {f.kind}: {f.name}: {f.text}')
+    for k in old:
+        print('  STALE ROW in config/data_wrong.csv, this is right now:', *k)
     park = parked()
     print(f'parked     {sum(r["state"] == "open" for r in park):9,}, and {sum(r["state"] == "works" for r in park)} that work the same but do not match')
     gone = stale(park, {f.name for f in p.matched}, p.excused)
     for name in gone:
         print(f'  STALE ROW: matched now, take it off config/parked.csv: {name}')
-    code = int(bool(p.failed or gone and tc.right))
+    code = int(bool(p.failed or (gone or new or old) and tc.right))
     if a.save:
         if not tc.right:
             print('not saved: another compiler')
