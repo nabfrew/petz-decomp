@@ -159,8 +159,8 @@ int Personality::CalcAttitudeTowardsSprite(int inborn, int learned)
 
 void Personality::GetBehavioralAttitude(int index, DataValue &value) const
 {
-	const GoalDescriptor *attitudes = GetGoalAttitudes();
-	value = attitudes ? attitudes->m_values[index] : DataValue(50, 0);
+	const GoalDescriptor *attitudes;
+	value = (attitudes = GetGoalAttitudes()) ? attitudes->m_values[index] : DataValue(50, 0);
 }
 
 void Personality::GetSpriteAttitude(int index, DataValue &value) const

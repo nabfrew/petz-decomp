@@ -6,7 +6,7 @@
 
 class DoorMatch : public Match {
 public:
-	DoorMatch(EMatch match) : Match(match) { m_match = match; }
+	DoorMatch(EMatch match) : Match(match) { SetMatch(match); }
 	virtual Match *Clone() const { return new DoorMatch(*this); }
 	virtual bool Test(AlpoSprite *, int) const;
 };

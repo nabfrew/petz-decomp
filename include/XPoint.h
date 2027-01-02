@@ -174,8 +174,7 @@ template <class T, class S> struct XTRect {
 	XTPoint<T> GetTL() const
 	{
 		XTPoint<T> p;
-		p.x = left;
-		p.y = top;
+		p.Set(left, top);
 		return p;
 	}
 	bool Contains(const XTPoint<T> &p) const

@@ -313,12 +313,26 @@ Each form was compiled with all 100 sources in a copy; a form counts only if fun
 - **A table that the original has and ours has not is a sign of a case we missed.** Four functions (`DoIDM_FILE_ACTIVATESSV` and its like) were parked as "only the switch": value 32, the last byte of the table, belongs with 2 and 3. With it all four match. Listings used to leave out the last one to three bytes of a table. [P]
 ## From `CharacterSprite.cpp` (124)
 - **The temporary match whose destructor is a call in the exe and in place in ours is not one pattern** (seven rows, each amount measured with nodes that do nothing, over the whole tree where a guard did not already fall) [P: trials]:
-  - `IsSpriteBeingHeldByAPetOrMouse1` and `Sprite_Brus::RunUpdate` belong together: both match with 4 or more nodes in the constructors of `ChrzMatch` and `PetzMatch`, or with a little more in `~XSmartObject`. In the constructors of the seven simple classes 4 or 6 nodes lose only `DoPhotoDialog` in the whole tree (its form is fitted, the working notes). No ordinary form of the constructor has that amount: default argument, `this->`, a cast, the base's name, a reference, a local change nothing that helps; a setter in `Match` loses `PhotoDlgProc` and `StateExitPetDoor::Execute`. So it is a lead, not in.
+  - `IsSpriteBeingHeldByAPetOrMouse1` and `Sprite_Brus::RunUpdate` belong together: both match with 4 or more nodes in the constructors of `ChrzMatch` and `PetzMatch`, or with a little more in `~XSmartObject`. In the constructors of the seven simple classes 4 or 6 nodes lose only `DoPhotoDialog` in the whole tree (its form is fitted, the working notes). No ordinary form of the constructor has that amount: default argument, `this->`, a cast, the base's name, a reference, a local change nothing that helps; a setter in `Match` loses `PhotoDlgProc` and `StateExitPetDoor::Execute`. The narrower trial below tests the constructors separately.
   - **`DoPhotoDialog` is no witness for or against those 4 nodes** [P: 174 forms]. What it hangs on is its own cost: without the nodes it matches with 0 to 10 more of it, with 4 nodes with 3 to 16. With every small expression an accessor (`GetSize()` at the end, `IsTrial()` in both places) it lacks about 30 without and about 45 with the nodes. Of 19 ordinary forms (`order[count] = i; count++;`, five ways to step `i`, three of the rectangle, a local for the background) two more match without the nodes, in several combinations, and none with them; each way the freeing of the picture as a function makes it worse.
   - `ManyMatch` and `AdjMatch` cannot be dearer: 4 nodes lose `FindChewToy`, `FindSweetKindToy`, `FindRomanticToy`, `Sprite_PBru::AddInHostExtraCode`.
   - `~XSmartObject` cannot be dearer: `GetNext()->Detach()` turns the two and `GetPillowWeWereDroppedOn`, and brings `GetHoleToDigUp` from 80 lines to 31, but loses `FindRomanticToy`, `AddInHostExtraCode` and `~XBallzDataBase`. Five other forms of the first two do not bring them back; `~XBallzDataBase` comes back if `~XRefCountSmartObject` is not written, but the exe records that one as written by hand.
   - `GetAlpoList` cannot be dearer: one node in the form without a host loses `StateExitPetDoor::Execute`, 4 in the form with one lose `MyGet1AlpoByAdj`.
   - `GetDoor` comes to one line with 12 nodes in the form with a host or 50 in `DoorMatch`; `Sprite_Case::SetUsed`, `Sprite_Case::Draw` and `StateBeOnLedge::Execute` do not move with any amount up to 100. Their cause is in the functions themselves.
+- A narrower trial of the setter above worked. Using `SetMatch` in just `ChrzMatch` and `DoorMatch` gives the calls to `~XDLink` in `IsSpriteBeingHeldByAPetOrMouse1` and `GetDoor`. The recorded line counts stay at 9 and 7 respectively, the same as in the exe. The setter and its name are guesses.
+- To separate the cost of the call from the presence of one more inline, leave the definition in `Match.h` and change one constructor at a time between direct assignment and the setter, passing the enum by value in both. In 37 pairs of a header and a source file including it directly, counting recorded functions in their own objects, the setter gives the following changes from direct assignment.
+
+| Constructor | Gained | Lost |
+|---|---|---|
+| `ChrzMatch` | `IsSpriteBeingHeldByAPetOrMouse1` | none |
+| `DoorMatch` | `GetDoor` | none |
+| `PetzMatch` | `Sprite_Brus::RunUpdate` | `IsSpriteTooCloseForComfort`, `StateExitPetDoor::Execute`, `DoPhotoDialog`, `PhotoDlgProc`, `DontSavePetsInPetSpriteDestructor` |
+| `ToyzMatch` | none | `Sprite_Cabn::Draw`, `Sprite_Case::DestroyAllToys` |
+| `ClotMatch` | none | `NukeClot` |
+| `MiceMatch`, `BaskMatch` | none | none |
+
+These results depend on the caller. In particular, this trial uses the lookup with a host in `NukeToyz` and the original grab test in `Sprite_Brus::RunUpdate`.
+
 - `GetAlpoList(list, match, flags)` has no host: it asks the scene of `g_Oberon`. The exe has two copies of it, for doors in object 86 and for sprites in 94. [P] With it the order in which the scene and the flags are loaded is right in `GetAllToys` and `MyGet1AlpoByAdj`. The local `n` in it is fitted [L: `GetOtherPetSprites` matches with it and not without]. The form with a host (`Host.h`) stays guessed; it is used for the scene of a sprite.
 - `while (true) { ... break; }` is not turned round by the compiler, `for (;;)` with the same body is. [P for the difference: `MyGet1AlpoByAdj`]
 - `if (!p) return false; bool is = f(); return is;` loads the table of virtual functions early and keeps it (`mov edi, [esi]`, `mov edx, edi`); `return f();` does not. [P: `IsSpriteAboveHorizon1`]
@@ -757,7 +771,7 @@ So for the last kind a wrong order says: something else in this function is not 
 
 About 250 forms of 98 small functions, each compiled over the files with parked functions whose code it changes: `XPoint.h`, `PfVector.h`, `XDLink.h`, `XStruct.h`, and the most used ones of `XTimestamp.h`, `DualArray.h`, `XDrawPort.h`, `Oberon.h`, `AlpoSprite.h`, `Stack.h`, `XTColorRamps.h`, `XBallz.h`, `ShlGlobals.h`, `Filmstrip.h`, `PetzCommon.h`. Varied: a local or none, where it stands, the result through `Set`, two stores or a list, by value or by reference, the order. The forms that won something were then measured over all files.
 
-- **No form of these functions wins without losing.** So their text is as good as the present witnesses can make it. What was won and lost:
+- **Changing the shared functions alone always lost a match.** These were the results before trying changes in the callers.
 
 | form | won | lost |
 |---|---|---|
@@ -771,6 +785,9 @@ About 250 forms of 98 small functions, each compiled over the files with parked 
 | `_allocate` with a local | 9 | 160 |
 | `GetNext()->Detach()` in `~XSmartObject` | 4 | 3 (known before) |
 
+- With `GetTL` using `Set`, `StatePotatoBug::Execute` keeps its match by taking the corner with `MakePoint` from the draw bounds. This costs one more recorded line (135, before 134, exe 128), so the count does not support this spelling. A second use of `GetTL` is in the carpet. With `CurrentBounds` and `Set` together, `CheckForUnroll` calls the 17-byte copy of `GetTL` in object 171. Both match. Taking either change away loses that call. The caller has 16 lines as in the exe, the callee 2 against 1.
+- The trial with two returns in `Max` needed a countdown function to keep `Sprite_Seed::RunAlways`. Both changes can be left out. The same three table lookups and the same calculation of the left outline width occur twice in `XFillOutlineCircle` and once in `XDrawClipCircle`. With `InitOutline` and `LeftOutlineWidth` shared by all three, `XFillOutlineCircle` matches with 63 recorded lines (before 67, exe 62). The clipped circle still differs. The grouping is inferred.
+- `~XLibraryListSmall` matches with `AppendAllocate() = item` in place of `Append(item)`, leaving `GrowSize` alone. The instructions already agreed. The offset in the exception data moved from `ebp-0x44` to `ebp-0x3c`.
 - Neither won nor lost: `return d.Set(...)` in `operator-`, `*this = other` in the copy constructor of `XTSmartPtr`. Left as they are.
 - `InitPetSprite` goes from 18 lines to 5 with about 35 quite different forms, and never below 5: it counts numbers there, and the forms say nothing about themselves.
 - **What did help was the same local put into all one-line getters at once (158).** It finds places where something small is missing, not where it belongs. In `XMemory::GetPointer` it made `DogzExtendLegLength` match (220 lines before). The likely source is not a local there but a second function: `(BallzHeader *)m_header->GetPointer()` stood in 16 places in three files, and as `GetHeader()` it does the same and loses nothing. So look for an expression that is written again and again, and give it a function. Two more such signs are not followed up: `AssociationKey::GetNumber` for `DeleteSpriteKey` (119 to 50), `XTimestamp::DaysSince` for `GenerateNewGoal` (48 to 38).

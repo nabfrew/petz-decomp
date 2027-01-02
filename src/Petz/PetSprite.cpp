@@ -200,7 +200,7 @@ PetzInternals &PetzInternals::Init()
 	m_003c = 70;
 	m_0040 = -1;
 	m_0044 = -1;
-	m_0048.SetNull();
+	m_0048.Clear();
 	m_0070 = 0;
 	m_0074 = (UAction)0;
 	m_0078 = (UAction)0;

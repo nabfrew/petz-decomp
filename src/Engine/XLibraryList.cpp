@@ -15,7 +15,7 @@ XLibraryListSmall::~XLibraryListSmall()
 	if (!IsLinked()) {
 		for (int i = 0; i < 2; i++)
 			if (m_instances.m_list[i])
-				s_DLLsToFree.Append(m_instances.m_list[i]);
+				s_DLLsToFree.AppendAllocate() = m_instances.m_list[i];
 	}
 }
 
