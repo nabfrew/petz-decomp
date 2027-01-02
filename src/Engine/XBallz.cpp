@@ -1493,28 +1493,28 @@ long XBallz::HitTestDistance(int ball, const XTRect<int, long> &rect, BallState 
 }
 
 // The group of colours under the point: that of a spot, or else that of the ball
+// A mistake of the original: each round of the loop asks the last spot, the others never.
 int XBallz::HitColorGroupTest(const XTRect<int, long> &rect, BallState &state, const XTPoint<int> &point)
 {
 	int ball = HitTest(rect, state, point);
 	if (ball >= 0) {
-	int i = m_linez->m_textureInfo[ball].m_paint.GetSize() - 1;
-	if (i >= 0) {
+	int last = m_linez->m_textureInfo[ball].m_paint.GetSize() - 1;
+	if (last >= 0) {
 		const BallFrameEx *frame = GetCartesianCoordinates(&state);
 		XTPoint<int> origin = MakePoint(rect.left - frame->m_bounds[0], rect.top - frame->m_bounds[1]);
-		for (; i >= 0; i--) {
-			PaintBallInfo &paint = m_linez->m_textureInfo[ball].m_paint[i];
+		for (int i = last; i >= 0; i--) {
+			PaintBallInfo &paint = m_linez->m_textureInfo[ball].m_paint[last];
 			int radius = frame->m_radius[ball];
 			XTRect<int, long> bounds;
 			bounds.Set(-radius, -radius, radius, radius);
-			bounds += MakePoint(frame->m_balls[ball].x + origin.x, frame->m_balls[ball].y + origin.y);
+			bounds.Offset(frame->m_balls[ball].x + origin.x, frame->m_balls[ball].y + origin.y);
 			XTVector3<long, long> offset;
 			CircleRenderBlock *block = paint.Update(bounds.right - bounds.left - 1, offset);
 			sRotatePoint(offset, frame->m_balls[ball]);
 			if (IsAHeadBall(ball))
 				DoHeadRotation(offset, state.m_head, 0);
 			sRotatePoint(offset, state.m_rotation);
-			if (paint.CalcBounds(offset, bounds) && point.x >= block->m_rect.left && point.x < block->m_rect.right
-				&& point.y >= block->m_rect.top && point.y < block->m_rect.bottom)
+			if (paint.CalcBounds(offset, bounds) && block->m_rect.Contains(point))
 				return paint.m_48;
 		}
 	}
@@ -1911,20 +1911,10 @@ void XBallz::CalcEyeDir(XTVector3<long, long> &dir, const BallState &state, cons
 	dir = Average(dir2, dir1);
 }
 
-// The iris and the lid of an eye
-// Guessed names. That there are two functions, one with the turned axis of both eyes and one with the tilt of an axis,
-// shows in what DrawEyeball calls: with them all its calls and the size of its stack are right.
-// Not a member only because a new name in XBallz.h, which all files see, makes object 133 incomplete.
-inline XTVector3<long, long> EyeAxis(const XBallz &ballz, long x, long y, long z, const BallFrameEx *frame, const BallState &state)
-{
-	XTVector3<long, long> second(x, y, z), first(x, y, z);
-	ballz.RotateBallPoint(second, state, ballz.m_linez->m_eye2, frame->m_balls[ballz.m_linez->m_eye2]);
-	ballz.RotateBallPoint(first, state, ballz.m_linez->m_eye1, frame->m_balls[ballz.m_linez->m_eye1]);
-	return Average(second, first);
-}
-
+// Guessed name; that there is such a function shows in what DrawEyeball calls
 inline int Tilt(const XTVector3<long, long> &p) { return ArcTan(_fround(sqrt(p.x * p.x + p.y * p.y)), p.z); }
 
+// The iris and the lid of an eye
 void XBallz::DrawEyeball(XDrawPort *port, const BallFrameEx *frame, const BallState *state, int ball, const CircleRenderBlock &eye,
 	int radius, const XTPoint<int> &center)
 {
@@ -1953,7 +1943,7 @@ void XBallz::DrawEyeball(XDrawPort *port, const BallFrameEx *frame, const BallSt
 	CircleRenderBlock circle((RenderMode)m_linez->m_circleRenderMode);
 	int irisRadius = frame->m_radius[iris];
 	circle.m_rect = MakeRect(-irisRadius, -irisRadius, irisRadius, irisRadius);
-	circle.m_rect += MakePoint(center.x + look.x, center.y + look.y);
+	circle.m_rect.Offset(center.x + look.x, center.y + look.y);
 	circle.m_type = m_linez->m_outline[iris];
 	circle.m_color = m_linez->m_color[iris];
 	circle.m_outline = m_linez->m_outlineColor[iris];
@@ -1963,8 +1953,10 @@ void XBallz::DrawEyeball(XDrawPort *port, const BallFrameEx *frame, const BallSt
 		port->XFillCircleEx(&circle);
 		return;
 	}
-	XTVector3<long, long> up = EyeAxis(*this, 0, 256, 0, frame, *state);
-	XTVector3<long, long> side = EyeAxis(*this, 256, 0, 0, frame, *state);
+	XTVector3<long, long> up(0, 256, 0);
+	CalcEyeDir(up, *state, frame->m_balls);
+	XTVector3<long, long> side(256, 0, 0);
+	CalcEyeDir(side, *state, frame->m_balls);
 	int tilt = Tilt(up) * 4;
 	int part = abs(tilt);
 	int angle;
@@ -1976,19 +1968,19 @@ void XBallz::DrawEyeball(XDrawPort *port, const BallFrameEx *frame, const BallSt
 		int upAngle = ArcTan(up.y, up.x);
 		angle = (ArcTan(side.x, side.y) * part - upAngle * (256 - part)) / 256;
 	}
+	int lidTilt = ball == m_linez->m_eye2 ? state->m_eyelidTiltLeft : -state->m_eyelidTiltRight;
 	int open = 100 - lid;
-	int lidTilt = (ball == m_linez->m_eye2 ? state->m_eyelidTiltLeft : -state->m_eyelidTiltRight) * open / 100;
+	lidTilt = lidTilt * open / 100;
 	if (abs(lidTilt) <= 9) {
 		int turn = Tilt(side);
-		if (lidTilt <= 0)
-			turn = -turn;
-		int more = (turn + 27) * lidTilt / 27 - turn / 3;
+		int more = ((lidTilt > 0 ? turn : -turn) + 27) * lidTilt / 27 - turn / 3;
 		angle += more;
 		if (more > 0)
 			lid = _fround(lid * (1.0f + abs(more * 3) * open * open / 640000.0f));
 	} else
 		angle += lidTilt;
-	lid = minmax(lid + (100 - lid) * tilt / 256, 1, 100);
+	lid += (100 - lid) * tilt / 256;
+	lid = minmax(lid, 1, 100);
 	angle = NormalizeAngleFunc(angle);
 	double nx = sin(angle * M_RAD_PER_ANG);
 	double ny = -cos(angle * M_RAD_PER_ANG);
@@ -1996,8 +1988,11 @@ void XBallz::DrawEyeball(XDrawPort *port, const BallFrameEx *frame, const BallSt
 	double room = -(look.x * nx + look.y * ny + ((double)cut - radius));
 	if (room < 0) {
 		// the lid pushes the iris down
-		look.x += _fround(room * nx);
-		look.y += _fround(room * ny);
+		nx *= room;
+		ny *= room;
+		int x = _fround(nx);
+		int y = _fround(ny);
+		look += MakePoint(x, y);
 		circle.m_rect = MakeRect(-irisRadius, -irisRadius, irisRadius, irisRadius);
 		circle.m_rect += center;
 		circle.m_rect += MakePoint(look.x, look.y);

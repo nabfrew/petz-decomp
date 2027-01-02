@@ -424,9 +424,9 @@ void Filmstrip::DrawFilmstripImage(short index, XAbstractDraw *port, const XTRec
 		skip.y -= port->GetOrigin().y + r.top;
 		r.top = -port->GetOrigin().y;
 	}
-	if (Width(port->GetBounds()) < port->GetOrigin().x + r.right)
+	if (port->GetOrigin().x + r.right > Width(port->GetBounds()))
 		r.right = Width(port->GetBounds()) - port->GetOrigin().x;
-	if (Height(port->GetBounds()) < port->GetOrigin().y + r.bottom)
+	if (port->GetOrigin().y + r.bottom > Height(port->GetBounds()))
 		r.bottom = Height(port->GetBounds()) - port->GetOrigin().y;
 	if (r.left >= r.right || r.top >= r.bottom)
 		return;
@@ -463,7 +463,7 @@ void Filmstrip::DrawFilmstripImage(short index, XAbstractDraw *port, const XTRec
 		} else {
 			unsigned char *mark = port->GetBits();
 			int markSkip = port->GetRowBytes() - across;
-			mark += (Height(port->GetBounds()) - port->GetOrigin().y - r.bottom) * port->GetRowBytes() + port->GetOrigin().x + r.left;
+			mark += port->GetOrigin().x + r.left + (Height(port->GetBounds()) - port->GetOrigin().y - r.bottom) * port->GetRowBytes();
 			if (color >= 0 && color < 256)
 				color = CXRGBColor(color);
 			if (m_depth == 16) {
@@ -549,7 +549,7 @@ void Filmstrip::DrawFilmstripImage(short index, XAbstractDraw *port, const XTRec
 	unsigned char *from = GetBits(index);
 	if (color < -2)
 		color = CXRGBColor(color).GetPaletteIndex();
-	unsigned char key = color < 0 ? 0 : XDrawPort::MapColor(color);
+	unsigned char key = color >= 0 ? XDrawPort::MapColor(color) : 0;
 	if (color == -2)
 		key = from[(down - 1) * fromRow];
 	if (color < 0 && color != -2) {
@@ -605,8 +605,10 @@ void Filmstrip::DrawFilmstripImageScaled(XAbstractDraw &port, const XTRect<int, 
 	XTRect<int, long> bounds = GetBounds(index);
 	int width = Width(bounds), height = Height(bounds);
 	XTRect<int, long> r = GetScaledRect(place, index);
+	int bytes = 1;
 	XDrawPort *draw = dynamic_cast<XDrawPort *>(&port);
-	int bytes = m_depth > 8 ? m_depth / 8 : 1;
+	if (m_depth > 8)
+		bytes = m_depth / 8;
 	int fromRow = (width * bytes + 3) & ~3;
 	int toRow = port.GetRowBytes();
 	int offset = (Height(port.GetBounds()) - port.GetOrigin().y - r.bottom) * toRow + port.GetOrigin().x + r.left;
@@ -664,7 +666,7 @@ void Filmstrip::DrawFilmstripImageScaled(XAbstractDraw &port, const XTRect<int, 
 			to += skip;
 		}
 	} else {
-		unsigned char key = color < 0 ? 0 : XDrawPort::MapColor(color);
+		unsigned char key = color >= 0 ? XDrawPort::MapColor(color) : 0;
 		for (int y = 0; y < down; y++) {
 			unsigned char *row = from + y * height / down * fromRow;
 			for (int x = 0; x < across; x++) {

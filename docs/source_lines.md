@@ -2,7 +2,7 @@
 
 Made by `python tools/work/lines.py` (the rule is explained there); not written by hand.
 
-275 parked: 96 have the recorded number, 20 have more than layout can explain (`below`), 72 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 47 can be layout, 27 are made from templates or macros and were not read, 10 have no record.
+274 parked: 96 have the recorded number, 20 have more than layout can explain (`below`), 71 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 47 can be layout, 27 are made from templates or macros and were not read, 10 have no record.
 
 `least`: ours with every statement without braces on the line of its `if`. `near`: matched functions of the file with such lines that have the recorded number, of how many.
 
@@ -33,7 +33,6 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `EnableStartupShellLink` | 73 | 66 | 72 | +6 | +9 | 62 | 23/50 | layout |
 | `GoalChaseSprite::Filter` | 99 | 27 | 33 | +6 | +22 | 23 | 43/126 | layout |
 | `PetSprite::HandleDisciplined` | 112 | 47 | 53 | +6 | +13 | 41 | 3/5 | layout |
-| `XBallz::HitColorGroupTest` | 36 | 19 | 25 | +6 | +32 | 25 | 13/15 | ? |
 | `Linez::StreamOut` | 49 | 113 | 119 | +6 | +5 | 94 | 26/38 | layout |
 | `XDrawPort::XDrawClipCircle` | 43 | 98 | 104 | +6 | +6 | 92 | 12/18 | layout |
 | `XDrawPort::XFillRotatedCircle` | 43 | 57 | 63 | +6 | +11 | 57 | 12/18 | layout |
@@ -62,7 +61,6 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `XDrawPort::CreateVGAITable` | 6 | 23 | 26 | +3 | +13 | 26 | 0/2 | ? |
 | `DoNameAndAdoptPetDialog` | 73 | 46 | 43 | -3 | -7 | 39 | 23/50 | above |
 | `AddClothingInfo::DoPutOn` | 1 | 40 | 43 | +3 | +8 | 40 | 46/51 | real |
-| `XBallz::DrawEyeball` | 36 | 75 | 72 | -3 | -4 | 72 | 13/15 | above |
 | `PlanMate::Execute` | 101 | 127 | 130 | +3 | +2 | 124 | 28/75 | layout |
 | `GoalWatchObject::Filter` | 99 | 30 | 33 | +3 | +10 | 25 | 43/126 | layout |
 | `XBallz::GenerateBlendFrame` | 36 | 27 | 24 | -3 | -11 | 24 | 13/15 | above |
@@ -86,6 +84,7 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `DoIntroExitDialogs` | 73 | 48 | 50 | +2 | +4 | 45 | 23/50 | layout |
 | `MouseSprite::DoMouseWaitInHole` | 94 | 88 | 86 | -2 | -2 | 75 | 7/17 | above |
 | `XBallz::DrawAllLines` | 36 | 9 | 7 | -2 | -22 | 7 | 13/15 | above |
+| `Filmstrip::DrawFilmstripImageScaled` | 44 | 69 | 71 | +2 | +3 | 68 | 9/11 | layout |
 | `GoalCatNap::Execute` | 99 | 123 | 125 | +2 | +2 | 118 | 43/126 | layout |
 | `GoalSleep::Execute` | 99 | 56 | 54 | -2 | -4 | 48 | 43/126 | above |
 | `PlanBattEyes::Execute` | 101 | 55 | 53 | -2 | -4 | 49 | 28/75 | above |
@@ -128,7 +127,7 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `DoRestorePetColor` | 73 | 23 | 24 | +1 | +4 | 22 | 23/50 | layout |
 | `PetzApp::DoWndProc` | 71 | 124 | 125 | +1 | +1 | 125 | 3/4 | ? |
 | `Sprite_Case::Draw` | 146 | 29 | 30 | +1 | +3 | 27 | 14/19 | layout |
-| `Filmstrip::DrawFilmstripImageScaled` | 44 | 69 | 70 | +1 | +1 | 68 | 9/11 | layout |
+| `XBallz::DrawEyeball` | 36 | 75 | 76 | +1 | +1 | 76 | 13/15 | ? |
 | `DrawPetzInfo` | 73 | 22 | 21 | -1 | -5 | 21 | 23/50 | above |
 | `XStage::DrawSprites` | 64 | 58 | 57 | -1 | -2 | 48 | 6/7 | above |
 | `PetSprite::EventCursor` | 85 | 40 | 39 | -1 | -2 | 31 | 8/12 | above |
