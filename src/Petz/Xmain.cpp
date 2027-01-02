@@ -131,28 +131,10 @@ inline mystring &Append(mystring &a, char c)
 	return a += text;
 }
 
-// Names guessed, and which class it is: one of the functions called below sets these fields, of an object at 0.
+// Guessed name. The class with the store at 0x14 is still unknown.
 struct ThunkTarget {
-	void Init()
-	{
-		m_14 = 0;
-		m_a8 = 0;
-		m_04 = 0;
-		m_08 = 0;
-		m_10 = true;
-		m_11 = true;
-		m_0c = 0;
-		m_2c = 0;
-		m_30 = 0;
-	}
-
-	int m_00, m_04, m_08, m_0c;
-	bool m_10, m_11;
+	int m_00[5];
 	int m_14;
-	int m_18[5];
-	int m_2c, m_30;
-	int m_34[29];
-	int m_a8;
 };
 
 void PetModule::ThunkInlines()
@@ -186,8 +168,25 @@ void PetModule::ThunkInlines()
 	AlpoSprite *alpo = 0;
 	dprintf("foo string is %s", alpo->GetInHostName());
 	alpo->GetInHostName();
+
+	// Guessed targets of the inline calls. The first two stores need separate pointers.
 	ThunkTarget *target = 0;
-	target->Init();
+	target->m_14 = 0;
+	XDrawPort *port = 0;	// guessed from the store at 0xa8 alone
+	port->m_a8 = 0;
+
+	// The three ports and two flags have the same offsets as in XStage::XStage.
+	XStage *stage = 0;
+	stage->m_0004 = 0;
+	stage->m_0008 = 0;
+	stage->m_0010 = true;
+	stage->m_0011 = true;
+	stage->m_000c = 0;
+
+	XRegion *area = 0;
+	area->m_query = 0;
+	area->m_number = 0;
+
 	Thunk_XPolyRegionQuerry region;
 	region.Thunk();
 	region.Thunk_Virtual();
@@ -199,8 +198,7 @@ void PetModule::ThunkInlines()
 	query->GetRandomContainedRect(0);
 	query->Thunk();
 	query->Thunk_Virtual();
-	query = new XPolyRegionQuerry;
-	query->GetN(0);
+	(new XPolyRegionQuerry)->GetN(0);
 }
 
 void PetModule::InitPetModule()
