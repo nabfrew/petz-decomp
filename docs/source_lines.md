@@ -2,7 +2,7 @@
 
 Made by `python tools/work/lines.py` (the rule is explained there); not written by hand.
 
-282 parked: 101 have the recorded number, 20 have more than layout can explain (`below`), 74 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 47 can be layout, 27 are made from templates or macros and were not read, 10 have no record.
+277 parked: 97 have the recorded number, 20 have more than layout can explain (`below`), 73 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 47 can be layout, 27 are made from templates or macros and were not read, 10 have no record.
 
 `least`: ours with every statement without braces on the line of its `if`. `near`: matched functions of the file with such lines that have the recorded number, of how many.
 
@@ -67,7 +67,6 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `GoalWatchObject::Filter` | 99 | 30 | 33 | +3 | +10 | 25 | 43/126 | layout |
 | `XBallz::GenerateBlendFrame` | 36 | 27 | 24 | -3 | -11 | 24 | 13/15 | above |
 | `XBallz::GetRawOffset` | 36 | 15 | 12 | -3 | -20 | 12 | 13/15 | above |
-| `CharacterSprite::GetStrongestTerritoryMarking` | 124 | 17 | 14 | -3 | -18 | 14 | 25/48 | above |
 | `ScriptSprite::LoadScripts` | 56 | 118 | 121 | +3 | +3 | 121 | 5/9 | ? |
 | `Sprite_Prop::RemDependency` | 151 | 25 | 28 | +3 | +12 | 24 | 5/8 | layout |
 | `PetSprite::RunClicks` | 139 | 39 | 36 | -3 | -8 | 34 | 7/9 | above |
@@ -153,7 +152,7 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `PetzInfo::LoadAV2Pet` | 142 | 57 | 56 | -1 | -2 | 52 | 19/27 | above |
 | `Filmstrip::LoadBMPFilmstrip` | 44 | 9 | 10 | +1 | +11 | 10 | 9/11 | ? |
 | `PaintDIBToDlgItemHANDLE` | 73 | 45 | 46 | +1 | +2 | 46 | 23/50 | ? |
-| `CustomDictionary::ParseDictionaryConceptTokenFile` | 127 | 28 | 27 | -1 | -4 | 26 | 10/12 | above |
+| `CustomDictionary::ParseDictionaryConceptTokenFile` | 127 | 28 | 27 | -1 | -4 | 26 | 10/13 | above |
 | `Sprite_Case::PickPetz` | 146 | 28 | 29 | +1 | +4 | 27 | 14/19 | layout |
 | `PetzApp::PrepareDrawFrame` | 71 | 25 | 26 | +1 | +4 | 26 | 3/4 | ? |
 | `CommandList::Push` | 71 | 6 | 7 | +1 | +17 | 7 | 3/4 | ? |
