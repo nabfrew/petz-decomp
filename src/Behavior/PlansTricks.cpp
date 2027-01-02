@@ -590,7 +590,7 @@ void PlanNaughtyHideAllToys::Execute(CharacterSprite &sprite, PlanToken &token)
 	int index = token.m_index;
 	if (!token.m_state) {
 		token.m_state = 1;
-		if (g_ShlGlobals && g_ShlGlobals->m_2b) {
+		if (IsSaverOn()) {
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
@@ -763,7 +763,7 @@ void PlanNaughtyMakeAMess::Execute(CharacterSprite &sprite, PlanToken &token)
 	int index = token.m_index;
 	if (!token.m_state) {
 		token.m_state = 1;
-		if (g_ShlGlobals && g_ShlGlobals->m_2b) {
+		if (IsSaverOn()) {
 			pet.m_goalManager->PlanFailure();
 			return;
 		}

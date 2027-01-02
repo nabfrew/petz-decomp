@@ -5790,6 +5790,8 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_3cc4 = token.m_28;
 		XTSmartPtr<AlpoSprite *> sprite(token.m_first);
 		if (token.m_2c == 1) {
+			// isChrz, here and in case 20, and neutral are guessed: only the inliner's cost supports them. Of 75 simple
+			// forms nine match, all with neutral; isChrz may as well be a pointer to the sprite or `!= 0`.
 			bool isChrz = token.m_first->GetIsChrz();
 			if (isChrz)
 				token.m_2c = 0;

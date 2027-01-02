@@ -19,14 +19,14 @@ AlpoSprite *GetAlpoBySessionID(short id);
 
 void PetSprite::GenerateNewGoal()
 {
-	if (g_ShlGlobals && g_ShlGlobals->m_2b) {
+	if (IsSaverOn()) {
 		AlpoSprite *sprite = MyGet1AlpoByAdj(false, 0, 0, 0, 6, -1);
 		GoalToken *active = m_goalManager->GetActiveGoalToken();
 		bool isOnIt = active && active->m_index == 0x5f;
 		if ((!sprite || percentChance(30)) && !isOnIt)
 			m_goalManager->AddGoal(GoalToken(0x5f, 99, g_EmptySprite, g_EmptySprite, sprite == 0, -1, -1));
 	}
-	if (g_ShlGlobals->m_shellMode && !(g_ShlGlobals && g_ShlGlobals->m_2b)) {
+	if (g_ShlGlobals->m_shellMode && !IsSaverOn()) {
 		int neglect = GetPetBiorhythm2(this, (PetBiorhythm)7);
 		if (neglect >= m_petzInfo->m_001c) {
 			XTimestamp now;

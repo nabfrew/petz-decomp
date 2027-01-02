@@ -169,9 +169,9 @@ void PetSprite::EmotionFear(EmotionToken &token)
 		}
 	}
 	if (token.m_amount > 75) {
-		if (g_ShlGlobals->m_shellMode && !(g_ShlGlobals && g_ShlGlobals->m_2b) && GetPetBiorhythm2(this, (PetBiorhythm)7) >= m_petzInfo->m_001c) {
+		if (g_ShlGlobals->m_shellMode && !IsSaverOn() && GetPetBiorhythm2(this, (PetBiorhythm)7) >= m_petzInfo->m_001c) {
 			XTimestamp now;
-			if (now.DaysSince(m_petzInfo->m_0044) > 0 && !(g_ShlGlobals && g_ShlGlobals->m_2b)) {
+			if (now.DaysSince(m_petzInfo->m_0044) > 0 && !IsSaverOn()) {
 				if (AmIHostChar()) {
 					GetAnyOffEdgePoint(*m_goalManager->m_pet, m_4b80);
 					m_4ae4->SetDrawPoint(m_4b80);
