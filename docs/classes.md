@@ -17,7 +17,7 @@ fields. `python tools/make_classes.py` makes it again (half a minute), `--check`
 | of these with a class description (RTTI) | 533 | bases, their order, places, virtual or not: proven |
 | only through functions / only named in signatures | 339 / 102 | bases of these are not described; a guess where given |
 | virtual tables | 742 | every slot: function, name and declaring class proven |
-| sizes | 733 proven, 47 likely, 194 unknown | see below; without templates 495, 42, 165 |
+| sizes | 728 proven, 48 likely, 198 unknown | see below; without templates 492, 42, 168 |
 | fields | about 2,650 | place proven for 2,450; type proven for 290, likely 220, guess 430, else only the width |
 | enums | 101 | names true; values known for 7 |
 
@@ -29,10 +29,13 @@ single fields (filling there), and a size is proven by it only as far as another
 Left out are the library's streams and the classes made from them (`chksum_ostream`, `chksum_streambuf`,
 `myistrstream`, `ostrstream`) and `type_info`: their real headers come with the compiler.
 
-**Sizes.** Proven: the number given to `operator new`, the step of arrays and of vectors, the bytes of an
-argument passed by value, the place of a virtual base plus its size. Likely: a base or member with no room for
+**Sizes.** Proven: the number given to `operator new`, the step of arrays and of vectors, the place of a virtual base plus its size. Likely: a base or member with no room for
 more between the last byte used and what follows. Unknown: `at_least` and `at_most` give the limits. No two
 sources contradict each other.
+
+VC6 rounds a class argument passed by value up to a multiple of four bytes. Two test structs of
+three and four bytes both give `ret 4`. An argument occupying n bytes bounds the size to n−3 through n.
+The three-byte color declarations in the headers satisfy that bound.
 
 **Fields** come from the machine code: each access through `this`, or through a pointer whose class is known, is
 put down to the class it belongs to. `type` is proven for members with a constructor or destructor of
@@ -81,15 +84,14 @@ hand. `tools/test_make_header.py` keeps their vtables equal to those of the exe.
 ## Against the headers of part 1b
 
 Whole matched objects agree: `XBrain` (10 fields, 44 bytes), `StateMachine` (68), `SliderWindow` (924), `WatchWindow` (532).
-`tools/compare_headers.py` measures every header of `include/` (279 classes, 666 of their fields are found in the code
+`tools/compare_headers.py` measures every header of `include/` (374 classes, 924 of their fields are found in the code
 too) and ends with an error if one cannot be measured. Nested classes are measured as `Outer::Inner`; static members,
-references and bit fields have no place to ask for and are left out. Contradictions on 2027-01-01, 6 classes; a size that the exe settled against the map
+references and bit fields have no place to ask for and are left out. Current differences follow. A size that the exe settled against the map
 stands with its reason in `config/class_sizes.csv` and counts there:
 
 | header | written | map | |
 |---|---|---|---|
-| Sprite_Danc.h `Sprite_Danc` | 15,484 | 15,564, proven | no fields written yet |
-| CXRGBColor.h `CXRGBColor`, XDrawPort.h `XRGBColor_tag` | 3 | 4, proven | and two bytes are used at 0x0 at once |
+| XDrawPort.h `XRGBColor_tag` | 3 | 1 to 4 | a two-byte read at 0x0 overlaps green at 0x1 |
 | Stack.h `DebugStackInfo`, XLibraryList.h `DebugInfo` | 1 | 0, likely | empty classes: no contradiction in fact, as a base they take no room |
 
 `XBallzDataBase` and `XBallzQuick` are 2,440 (0x988) bytes, proven by the exe, the map is wrong:
@@ -102,8 +104,8 @@ stands with its reason in `config/class_sizes.csv` and counts there:
 Why the map took 0x188 for the end is guessed: it follows plain places, not an array behind a `lea`, and its next
 sign was the first field of `XBallz`.
 
-41 more only have no name in the exe: 26 of the JPEG library (jpeglib.h, jpegint.h), which is C and leaves none, and made-up
-names: Filmstrip.h `FilmRect`, `FilmFrame`, `FilmHead`; FindFiles.h `FindFiles::FoundFile`; PetzCommon.h `StackTraceInit`;
+43 more only have no name in the exe: 26 of the JPEG library (jpeglib.h, jpegint.h), which is C and leaves none, and made-up
+names: Filmstrip.h `FilmRect`, `FilmFrame`, `FilmHead`; PetzInternals.h `NoticedSprite`; XBallGroup.h `BallzHeader`, `BallzData`; PetzCommon.h `StackTraceInit`;
 ScriptSprite.h `ScriptPlace`; Stack.h `StackState`; ViaVoice.h `SmArg`, `SmVocabWord`, `SmHeardWord`; XBallz.h `AddOffset`,
 `BallSizeMod`, `XBallz::PaintCache`, `XBallz::AddGroupMask`; XLibraryList.h `XLibraryListSmall::Instances`.
 

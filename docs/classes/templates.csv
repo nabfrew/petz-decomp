@@ -12,7 +12,7 @@ StSaveValue,1,,,~StSaveValue,StSaveValue<int>
 TReverseIndex,1,,,,TReverseIndex<8>
 XTColorRamps,1,,,BaseRampColorFromColor FixupColor IndexInRamp RampIndexFromColor,"XTColorRamps<10,14,10,1,2>"
 XTLibraryListPtr,1,,,~XTLibraryListPtr,XTLibraryListPtr<class XLibraryListLarge>
-XTPoint,2,8 16,,Speed operator-,XTPoint<double>; XTPoint<int>
+XTPoint,2,8,,Speed operator-,XTPoint<double>; XTPoint<int>
 XTRect,1,16,,Accumulate Contains DoesIsect GetBL GetBR GetCenter GetTL GetTR IsNull Isect Offset Set SetNull Size Union ZeroBase operator+= operator=,"XTRect<int,long>"
 XTRefCountSmartPtr,4,16,XTSmartPtr,XTRefCountSmartPtr `scalar dtor' `vector dtor' operator= ~XTRefCountSmartPtr,XTRefCountSmartPtr<class XBallz *>; XTRefCountSmartPtr<class XBallzDataBase *>; XTRefCountSmartPtr<class XTexture::XTiled *>; XTRefCountSmartPtr<struct XPhenotype::AncestorList *>
 XTSize,1,,,,"XTSize<int,long>"

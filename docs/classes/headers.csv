@@ -15,7 +15,7 @@ order,header,name_is,classes,objects,objects_waiting,needs,ring,sizes,holds
 14,BannerAble.h,likely,1,17,115,,,likely 1,BannerAble
 15,Host.h,likely,1,60,115,PfVector.h XDLink.h,,proven 1,Host
 16,AlpoSprite.h,likely,1,98,113,BannerAble.h Host.h LoadInfo.h PfVector.h ScriptSprite.h XDLink.h,,proven 1,AlpoSprite
-17,XPoint.h,guess,5,97,97,,,proven 3 unknown 2,"CXTRect<int,long>; XTPoint<double>; XTPoint<int>; XTRect<int,long>; XTSize<int,long>"
+17,XPoint.h,guess,5,97,97,,,likely 1 proven 1 unknown 3,"CXTRect<int,long>; XTPoint<double>; XTPoint<int>; XTRect<int,long>; XTSize<int,long>"
 18,CShlGlobals.h,guess,1,94,94,PfVector.h,,proven 1,CShlGlobals
 19,mystring.h,guess,1,13,77,,,proven 1,mystring
 20,Oberon.h,likely,1,73,73,PfVector.h XDLink.h,,unknown 1,Oberon
@@ -134,7 +134,7 @@ order,header,name_is,classes,objects,objects_waiting,needs,ring,sizes,holds
 133,WatchWindow.h,guess,1,4,4,,,proven 1,WatchWindow
 134,XFurInfo.h,likely,5,4,4,PfVector.h,,proven 4 unknown 1,XFurInfo; XFurInfo::AreaInfo; XFurInfo::BallFurInfo; XFurInfo::MarkingGroup; XFurInfo::PBInfo
 135,XPointRot3_16.h,guess,1,4,4,,,unknown 1,XPointRot3_16
-136,XRGBColor_tag.h,guess,1,4,4,,,proven 1,XRGBColor_tag
+136,XRGBColor_tag.h,guess,1,4,4,,,unknown 1,XRGBColor_tag
 137,Xtexture.h,likely,3,4,4,XAbstractDraw.h XDLink.h XMemory.h,,likely 1 proven 1 unknown 1,XTexture; XTexture::XTiled; XTextureSpec
 138,Area_ScreenSaver.h,likely,1,3,3,Area_Transitory.h,,proven 1,Area_ScreenSaver
 139,CachedEntry.h,guess,1,3,3,,,proven 1,CachedEntry
@@ -158,7 +158,7 @@ order,header,name_is,classes,objects,objects_waiting,needs,ring,sizes,holds
 157,CDxSoundFX.h,guess,1,2,2,,,unknown 1,CDxSoundFX
 158,CharacterDebugManager.h,guess,1,2,2,,,proven 1,CharacterDebugManager
 159,ChrzMatch.h,guess,1,2,2,Match.h,,proven 1,ChrzMatch
-160,CXRGBColor.h,guess,1,2,2,,,proven 1,CXRGBColor
+160,CXRGBColor.h,guess,1,2,2,,,unknown 1,CXRGBColor
 161,DiaryInfo.h,guess,1,2,2,TextInfo.h,,proven 1,DiaryInfo
 162,DictionaryConceptToken.h,guess,1,2,2,PfVector.h,,unknown 1,DictionaryConceptToken
 163,DictionaryWordToken.h,guess,1,2,2,PfVector.h,,proven 1,DictionaryWordToken
@@ -229,7 +229,7 @@ order,header,name_is,classes,objects,objects_waiting,needs,ring,sizes,holds
 228,PetzFindFiles.h,guess,1,1,1,FindFiles.h,,unknown 1,PetzFindFiles
 229,PetzFindStruct.h,guess,1,1,1,,,unknown 1,PetzFindStruct
 230,RampInfo.h,guess,1,1,1,,,unknown 1,RampInfo
-231,RelationshipRange.h,guess,1,1,1,,,proven 1,RelationshipRange
+231,RelationshipRange.h,guess,1,1,1,,,unknown 1,RelationshipRange
 232,RelationshipType.h,guess,1,1,1,,,unknown 1,RelationshipType
 233,RotateParams.h,guess,1,1,1,,,unknown 1,RotateParams
 234,Sprite_Ball.h,likely,1,1,1,ToySprite.h,,proven 1,Sprite_Ball

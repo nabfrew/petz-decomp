@@ -154,8 +154,10 @@ def measure_header(path):
     def of_text(before):
         return path.read_text('latin1')
 
+    # GetDoor calls the three-argument GetAlpoList and needs the complete sprite type.
+    contexts = (('Oberon.h', 'Sprite_Door.h'),) if path.name == 'DoorMatch.h' else BEFORE
     for read in of_text, lambda before: preprocessed(path.name, before):
-        for before in BEFORE:
+        for before in contexts:
             try:
                 classes = declared(read(before))
             except (ValueError, IndexError) as e:
@@ -194,6 +196,8 @@ def judge(ev, cls, size, fields, settled=None):
         out.append(f'sizeof {size}, the map says {s.value} ({s.certainty})')
     elif s.value is None and size < s.low:
         out.append(f'sizeof {size}, but byte {s.low - 1:#x} is used')
+    elif s.value is None and s.slot is not None and size > s.slot:
+        out.append(f'sizeof {size}, argument slot upper bound is {s.slot}')
     seen = 0
     for name, off, width in fields:
         own, rel, kind = ev.owner(cls, off)
