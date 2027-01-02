@@ -35,6 +35,15 @@ class Verdict:
         self.problems, self.notes = [], []
 
 
+def out_of_place(places):
+    """How many have to be taken out so that the others stand in rising order."""
+    ends = []  # ends[k]: the lowest end of a rising row of k + 1
+    for x in places:
+        i = bisect.bisect_left(ends, x)
+        ends[i:i + 1] = [x]
+    return len(places) - len(ends)
+
+
 class Comparison:
     """The whole file. `obj`: the object's number in the original, or None if not known."""
 
@@ -231,6 +240,7 @@ class Comparison:
             if a[1].rva > b[1].rva:
                 self.file_problems.append(Problem('order', f'{b[0].name} stands after {a[0].name}, in the original before it'))
         self.in_order = all(a[1].rva < b[1].rva for a, b in zip(own, own[1:]))
+        self.out_of_place = out_of_place([t.rva for f, t in own])
         rest = [t.rva for f, t in own if not THUNK.match(f.name)]  # for tools/thunk_order.py
         self.in_order_but_thunks = rest == sorted(rest)
         if not self.in_order and not any(p.kind == 'order' for p in self.file_problems):

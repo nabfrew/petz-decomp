@@ -735,7 +735,7 @@ bool XDrawPort::XDrawClipCircle(const CircleRenderBlock &circle)
 				start = 0;
 			}
 			if (count > 0)
-				FillRow(row + start, count, circle.m_type != -1 ? outline : color);
+				FillRow(row + start, count, circle.m_type == -1 ? color : outline);
 			clipWidth++;
 			clipOffset++;
 		}
@@ -964,7 +964,7 @@ class DrawPixel {
 public:
 	unsigned char *m_bits;
 	int m_rowBytes;
-	int m_color;
+	unsigned char m_color;
 
 	DrawPixel(XDrawPort &port, int color) : m_bits(port.GetBits()), m_rowBytes(port.GetRowBytes()), m_color(color) {}
 	void operator()(int x, int y) const { m_bits[y * m_rowBytes + x] = m_color; }
@@ -1032,11 +1032,11 @@ public:
 		m_points[1] = from;
 		m_points[2] = to;
 		m_points[3] = to;
+		m_fuzz = fuzz;
 		m_place.x = 0;
 		m_place.y = 0;
 		m_size.x = 0;
 		m_size.y = 0;
-		m_fuzz = fuzz;
 	}
 	bool CalcBounds();
 	void Normalize();
@@ -1167,8 +1167,10 @@ void XDrawPort::XDrawLine(LineRenderBlock *line)
 	corners.m_points[2] += side;
 	corners.m_points[3] -= side;
 	for (int i = 0; i < 4; i++) {
-		corners.m_points[i].x = Clamp<int>(corners.m_points[i].x, line->m_fuzz / 2 - m_origin.x, line->m_fuzz / 2 - line->m_fuzz + (m_size.x - m_origin.x) - 1);
-		corners.m_points[i].y = Clamp<int>(corners.m_points[i].y, -m_origin.y, m_size.y - m_origin.y - 1);
+		XTPoint<int> &p = corners.m_points[i];
+		int fuzz = line->m_fuzz;
+		p.x = Clamp<int>(p.x, line->m_fuzz / 2 - m_origin.x, fuzz / 2 - fuzz + EndInside(m_size.x, m_origin.x) - 1);
+		p.y = Clamp<int>(p.y, -m_origin.y, m_size.y - m_origin.y - 1);
 	}
 	if (!corners.CalcBounds())
 		return;
@@ -1191,8 +1193,8 @@ void XDrawPort::XDrawLine(LineRenderBlock *line)
 		return;
 	}
 	corners.CalcOffsetTable();
-	int bottom = m_size.y - corners.m_place.y - corners.m_size.y - m_origin.y;
-	int offset = bottom * GetRowBytes() + m_origin.x + corners.m_place.x;
+	int step = GetRowBytes();
+	int offset = (m_size.y - corners.m_place.y - corners.m_size.y - m_origin.y) * step + m_origin.x + corners.m_place.x;
 	unsigned char *to = GetBits() + offset;
 	unsigned char color = MapColor(line->m_color);
 	unsigned char left;
@@ -1210,10 +1212,9 @@ void XDrawPort::XDrawLine(LineRenderBlock *line)
 	Vertex4List::VertexInfo *row = &Vertex4List::s_vinfo[height - 1];
 	XTexture *texture = line->m_texture;
 	if (texture) {
-		int width = corners.m_size.x;
 		unsigned char *bits = texture->GetBits();
 		int difference = texture->GetRowBytes();
-		int x = (Width(texture->GetBounds()) - width) / 2;
+		int x = (Width(texture->GetBounds()) - corners.m_size.x) / 2;
 		int y = (Height(texture->GetBounds()) - height) / 2;
 		const unsigned char *from = texture->GetRowBytes() * y + x + bits;
 		switch (line->m_kind) {
@@ -1273,9 +1274,11 @@ void XDrawPort::XDrawLine(LineRenderBlock *line)
 	if (line->m_kind == 1) {
 		for (int i = 0; i < 4; i++) {
 			XTPoint<int> &p = corners.m_points[i];
-			p += m_origin;
-			p += corners.m_place;
-			p.y = m_size.y - p.y - 1;
+			p.x += m_origin.x;
+			p.y += m_origin.y;
+			p.x += corners.m_place.x;
+			p.y += corners.m_place.y;
+			p.y = Flip(p.y, m_size.y);
 		}
 		WalkLine(corners.m_points[0], corners.m_points[3], DrawPixel(*this, left));
 		WalkLine(corners.m_points[1], corners.m_points[2], DrawPixel(*this, right));

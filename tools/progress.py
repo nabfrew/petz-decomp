@@ -21,6 +21,8 @@ failure and a loss like any other.
 An object in which only the thunks of several classes stand in another order has a line of its own, if it is shown
 that the same source gives the original's order too (tools/thunk_order.py). It is never counted as complete. One that
 was complete and stands there now, or the other way round, has moved; one that stands in neither line any more is a loss.
+--against also names each object in which more functions than before stand in another place than in the original. That
+is a notice and no failure: a header can turn it, but it may also speak against the change.
 Exit code: 0 fine; 1 a file does not compile, is refused, something was lost, or config/parked.csv has a row for a
 function that is matched; 2 not the right compiler.
 """
@@ -82,6 +84,7 @@ class Progress:
         good, bad, owners, later = {}, {}, set(), {}
         self.failed, self.complete, self.unfinished, self.states = [], [], {}, collections.Counter()
         self.but_thunks = {}  # {object, complete but for the order of thunks: a length of the folder that gives the right one}
+        self.out_of_place = {}  # {object: functions that stand in another place than in the original}
         objects = collections.Counter()
         for r in results:
             if isinstance(r, str):
@@ -121,6 +124,7 @@ class Progress:
                     bad.setdefault(t.rva, (t, r.rel))
             if c.obj:
                 objects[c.obj] += 1
+                self.out_of_place[c.obj] = c.out_of_place
                 why = c.incomplete(o.owed_data(c.obj))
                 if not why:
                     self.complete.append(c.obj)
@@ -230,7 +234,8 @@ def main():
             print('not saved: another compiler')
         else:
             with open(a.save, 'w') as h:
-                json.dump({'functions': p.keys, 'objects': sorted(p.complete), 'but_thunks': sorted(p.but_thunks)}, h, indent=0)
+                json.dump({'functions': p.keys, 'objects': sorted(p.complete), 'but_thunks': sorted(p.but_thunks),
+                           'out_of_place': {str(n): k for n, k in sorted(p.out_of_place.items())}}, h, indent=0)
     if a.against:
         with open(a.against) as h:
             before = json.load(h)
@@ -254,6 +259,12 @@ def main():
         for what, some in zip(('from complete to complete but for the order of thunks', 'from there to complete'), moved):
             for n in some:
                 print(f'  moved, not lost: object {n}: {what}')
+        if 'out_of_place' not in before:
+            print('  order of the functions not known, saved by an older version')
+        for n, was in before.get('out_of_place', {}).items():
+            now = p.out_of_place.get(int(n), was)
+            if now > was:
+                print(f'  notice, functions in a worse order: object {n}: {now} out of place, before {was}')
         for k in apart:
             print(f'  not lost, but not matched now, hangs on the number of {names.kind(k.split(" ", 1)[1])}:', k)
         for n in held_up:

@@ -9,6 +9,7 @@ object file as it was read, where one thing alone can be wrong and nothing else.
 import contextlib
 import io
 import json
+import re
 import os
 import shutil
 import sys
@@ -551,6 +552,32 @@ class CacheAndProgress(Case):
         self.assertGreater(len(json.loads(saved.read_text())['functions']), 20)
         for p in (self.top / 'src').rglob('*.cpp'):
             p.unlink()
+
+    def test_a_worse_order_is_a_notice(self):
+        from compare import out_of_place
+        for places, n in (([], 0), ([1, 2, 3], 0), ([2, 1, 3], 1), ([3, 1, 2], 1), ([3, 2, 1], 2), ([1, 5, 2, 3, 4], 1)):
+            self.assertEqual(out_of_place(places), n, places)
+        text = (SOURCES / STRUCT).read_text('utf-8')
+        first, second = re.findall(r'^\w[^\n;]*\)\n\{\n.*?^\}\n', text, re.M | re.S)[:2]
+        saved, turned = self.top / 'saved.json', self.top / 'turned.json'
+        self.put(STRUCT)
+        self.assertEqual(self.main(progress, '--save', saved)[0], 0)
+        self.assertNotIn('worse order', self.main(progress, '--against', saved)[1])
+        self.put(STRUCT, (first, '@'), (second, first), ('@', second))
+        code, out = self.main(progress, '--against', saved, '--save', turned)
+        self.assertRegex(out, r': 0 lost')
+        self.assertRegex(out, r'notice, functions in a worse order: object 66: 1 out of place, before 0')
+        self.put(STRUCT)  # better is not worth a notice
+        code, out = self.main(progress, '--against', turned)
+        self.assertEqual(code, 0)
+        self.assertNotIn('worse order', out)
+        was = json.loads(saved.read_text())
+        del was['out_of_place']
+        saved.write_text(json.dumps(was))  # as an older version saved it
+        code, out = self.main(progress, '--against', saved)
+        self.assertEqual(code, 0)
+        self.assertIn('order of the functions not known', out)
+        (self.top / 'src' / STRUCT).unlink()
 
     def test_an_object_no_longer_complete_is_a_loss(self):
         self.put(STRUCT)
