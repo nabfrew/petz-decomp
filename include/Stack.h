@@ -59,9 +59,14 @@ public:
 	void Push(long value) { m_now.m_elements[m_now.m_size++] = value; }
 	long GetNext()
 	{
+		long element;
 		if (m_now.m_elements[m_now.m_position] == 0x4000002f)
-			return ResolveRand();
-		return m_now.m_elements[m_now.m_position++];
+			element = ResolveRand();
+		else {
+			element = m_now.m_elements[m_now.m_position];
+			m_now.m_position++;
+		}
+		return element;
 	}
 
 private:

@@ -32,16 +32,18 @@ inline int GetFrameFlags(XBallz *ballz, int frame)
 // Guessed name.
 inline int GetHeight(const XTRect<int, long> &rect) { return rect.bottom - rect.top; }
 
-// Guessed name: the place a sprite is in, if it is in none of the toys.
-// Guessed name. In six places the number goes through one more step than GetNext() gives; what the author wrote there is not known.
-inline long Next(Stack *s) { return s->GetNext(); }
 // Guessed names.
-inline void TurnAngle(int &angle, int by) { angle = NormalizeAngleFunc(angle + by); }
+inline void TurnAngle(int &angle, int by)
+{
+	int turned = angle;
+	turned += by;
+	angle = NormalizeAngleFunc(turned);
+}
 inline void StopAim(Fudger &fudger) { fudger.m_isAimOff = true; }
-// Guessed names and form. That these two are assigned by one more function is shown by XDLink::Detach, which the exe calls
-// there and has in place at the assignments further down.
+// Guessed name and form. At two of the places where m_3378 becomes 0 two more parameters than elsewhere bring the whole
+// of PopScript nearer to the exe; not proven, the exe has the assignment itself in place there.
 inline void LookAt(XTSmartPtr<XSprite *> &target, XSprite *sprite) { target = sprite; }
-inline void SwingOn(XTSmartPtr<ScriptSprite *> &swing, ScriptSprite *sprite) { swing = sprite; }
+
 void ScriptSprite::UpdateSwing()
 {
 	if (m_3358) {
@@ -82,7 +84,7 @@ int ScriptSprite::PopScript()
 	m_3068 = 0;
 	m_306c = 0;
 	for (;;) {
-		while (m_stack->GetSize() <= m_stack->GetPosition()) {
+		while (m_stack->IsDone()) {
 			if (!m_2d64)
 				goto shown;
 			PopStackList();
@@ -149,7 +151,7 @@ int ScriptSprite::PopScript()
 						|| IsFrameOf(*m_ballz, m_ballState.m_frame) || IsFrameOf(*m_ballz, m_nextBallState.m_frame)
 						? false : true;
 					if (safe && m_3388) {
-						if (!m_2d64 && m_stack->GetSize() <= m_stack->GetPosition()) {
+						if (!m_2d64 && m_stack->IsDone()) {
 							dprintf("#NOTE: calling UnloadDownloadedScripts because of m_HasRemoveDownloadActionReqest");
 							UnloadDownloadedScripts();
 						} else
@@ -168,7 +170,7 @@ int ScriptSprite::PopScript()
 				long count;
 				switch (element) {
 				case VERB_START_BLOCK_LOOP:
-					count = Next(m_stack);
+					count = m_stack->GetNext();
 					break;
 				case VERB_START_BLOCK_CHANCE: {
 					long chance = m_stack->GetNext();
@@ -260,7 +262,7 @@ int ScriptSprite::PopScript()
 				long no = m_stack->GetNext();
 				long count = m_stack->GetNext();
 				long layer = m_stack->GetNext();
-				long baseFrame = element == VERB_PLAY_LAYERED_ACTION_CALLBACK6 ? Next(m_stack) : NO_FRAME;
+				long baseFrame = element == VERB_PLAY_LAYERED_ACTION_CALLBACK6 ? m_stack->GetNext() : NO_FRAME;
 				if (HandleCallbacks((CallbackType)type, 0))
 					PushLayeredAction(yes, -1, count, layer, baseFrame);
 				else
@@ -269,7 +271,7 @@ int ScriptSprite::PopScript()
 			}
 			case VERB_SET_MOTION_SCALE1:
 			case VERB_SET_MOTION_SCALE2: {
-				long frame = element == VERB_SET_MOTION_SCALE1 ? m_nextBallState.m_frame : Next(m_stack);
+				long frame = element == VERB_SET_MOTION_SCALE1 ? m_nextBallState.m_frame : m_stack->GetNext();
 				long scale = m_stack->GetNext();
 				m_2f8c = frame;
 				m_2f90 = scale;
@@ -314,7 +316,7 @@ int ScriptSprite::PopScript()
 					m_stack->RestorePosition();
 				else {
 					if (following == VERB_DONE_TALKING1)
-						before = Next(m_stack);
+						before = m_stack->GetNext();
 					m_stack->ForgetPosition();
 				}
 				if (count > 0) {
@@ -352,8 +354,8 @@ int ScriptSprite::PopScript()
 						if (next < VERB(0))
 							break;
 						m_stack->Skip(theVerbInfo[next - VERB(0)].m_arguments);
-					} while (m_stack->GetSize() > m_stack->GetPosition());
-					if (m_stack->GetSize() <= m_stack->GetPosition()) {
+					} while (!m_stack->IsDone());
+					if (m_stack->IsDone()) {
 						dprintf("*****************************************************");
 						dprintf("**                                                 **");
 						dprintf("**  WARNING:  doneTalking1 IGNORED\t\t\t\t    **");
@@ -503,12 +505,12 @@ int ScriptSprite::PopScript()
 				break;
 			}
 			case VERB_ENABLE_SWING:
-				SwingOn(m_3358, (ScriptSprite *)GetSpritePtrFromGenericType((EScriptSpriteToken)m_stack->GetNext()));
+				m_3358 = (ScriptSprite *)GetSpritePtrFromGenericType((EScriptSpriteToken)m_stack->GetNext());
 				if (m_2d3a)
 					m_2d3c = GetHeight(GetDrawRect()) / 2;
 				break;
 			case VERB_DISABLE_SWING:
-				SwingOn(m_3358, 0);
+				m_3358 = 0;
 				break;
 			case VERB_THROW_ME:
 				throwIt = true;
@@ -533,20 +535,16 @@ int ScriptSprite::PopScript()
 			}
 			case VERB_LOOK_AT_RANDOM_PT: {
 				ResetHeadEyes();
-				p.x = Random();
-				p.x = p.x % (g_ShlGlobals->m_screen.right - g_ShlGlobals->m_screen.left) + g_ShlGlobals->m_screen.left;
-				p.y = Random();
-				p.y = p.y % (g_ShlGlobals->m_screen.bottom - g_ShlGlobals->m_screen.top) + g_ShlGlobals->m_screen.top;
+				p.x = GetScreen().left + Random() % (GetScreen().right - GetScreen().left);
+				p.y = GetScreen().top + Random() % (GetScreen().bottom - GetScreen().top);
 				m_3378 = 0;
 				SetHeadTarget(&p, 0);
 				break;
 			}
 			case VERB_LOOK_AT_RANDOM_PT_EYES: {
 				ResetEyes();
-				p.x = Random();
-				p.x = p.x % (g_ShlGlobals->m_screen.right - g_ShlGlobals->m_screen.left) + g_ShlGlobals->m_screen.left;
-				p.y = Random();
-				p.y = p.y % (g_ShlGlobals->m_screen.bottom - g_ShlGlobals->m_screen.top) + g_ShlGlobals->m_screen.top;
+				p.x = GetScreen().left + Random() % (GetScreen().right - GetScreen().left);
+				p.y = GetScreen().top + Random() % (GetScreen().bottom - GetScreen().top);
 				m_3378 = 0;
 				SetEyesTarget(&p);
 				break;
@@ -689,7 +687,7 @@ int ScriptSprite::PopScript()
 shown:
 	m_2f94++;
 	m_nextBallState.m_stackedBall = m_304c;
-	if (m_stack->GetSize() <= m_stack->GetPosition()) {
+	if (m_stack->IsDone()) {
 		result = 1;
 		m_3028 = m_neutral;
 	}
@@ -737,96 +735,98 @@ shown:
 	if (m_3358)
 		UpdateSwing();
 	for (i = 0; i < m_2d54; i++) {
-		if (m_2d68[i] < 0)
-			continue;
-		if (m_layers[i]->GetSize() <= m_layers[i]->GetPosition()) {
+		if (m_2d68[i] >= 0) {
+			if (m_layers[i]->IsDone()) {
+				if (--m_2d90[i] > 0) {
+					if (m_2d90[i] == FOREVER - 1)
+						m_2d90[i] = FOREVER;
+					PushLayeredAction(m_2d7c[i], -1, m_2d90[i], i, NO_FRAME);
+				} else {
+					m_2d7c[i] = m_2d68[i] = m_nextBallState.m_diffFrom[i] = m_nextBallState.m_diffTo[i] = NO_FRAME;
+					m_2db8[i] = false;
+				}
+				continue;
+			}
+			do {
+				long verb = m_layers[i]->GetNext();
+				if (verb >= VERB(0)) {
+					switch (verb) {
+					case VERB_CUE_CODE:
+						m_306c |= 1 << m_layers[i]->GetNext();
+						break;
+					case VERB_START_BLOCK_CALLBACK: {
+						long type = m_layers[i]->GetNext();
+						long argument = m_layers[i]->GetNext();
+						m_2da4[i] = HandleCallbacks((CallbackType)type, argument);
+						if (!m_2da4[i])
+							SkipToEndOfLoop(m_layers[i]);
+						break;
+					}
+					case VERB_START_BLOCK_ELSE:
+						if (m_2da4[i])
+							SkipToEndOfLoop(m_layers[i]);
+						break;
+					case VERB_SET_LAYERED_BASE_FRAME: {
+						long frame = m_layers[i]->GetNext();
+						long layer = m_layers[i]->GetNext();
+						if (layer == -1)
+							layer = i;
+						if (frame == NO_FRAME) {
+							m_layers[layer]->SavePosition();
+							int left = m_layers[layer]->GetSize() - m_layers[layer]->GetPosition();
+							while (left) {
+								if (!m_layers[layer]->IsDone()) {
+									frame = m_layers[layer]->GetNext();
+									if (frame < VERB(0))
+										break;
+									int index = frame - VERB(0);
+									m_layers[layer]->Skip(theVerbInfo[index].m_arguments);
+									left -= theVerbInfo[index].m_arguments + 1;
+								} else {
+									left = 0;
+									break;
+								}
+							}
+							m_layers[layer]->RestorePosition();
+							if (!left)
+								frame = 0;
+						}
+						m_2d68[layer] = frame;
+						break;
+					}
+					case VERB_RESUME_LAYER_ROTATION:
+					case VERB_SUSPEND_LAYER_ROTATION: {
+						long layer = m_stack->GetNext();
+						if (layer == -1)
+							layer = i;
+						m_2db8[layer] = verb == VERB_SUSPEND_LAYER_ROTATION;
+						break;
+					}
+					default:
+						if (!HandleSoundVerb(verb, m_layers[i]))
+							m_layers[i]->Skip(theVerbInfo[verb - VERB(0)].m_arguments);
+						break;
+					}
+				} else {
+					m_nextBallState.m_diffFrom[i] = m_2d68[i];
+					m_nextBallState.m_diffTo[i] = verb;
+					goto nextLayer;
+				}
+			} while (!m_layers[i]->IsDone());
 			if (--m_2d90[i] > 0) {
 				if (m_2d90[i] == FOREVER - 1)
 					m_2d90[i] = FOREVER;
 				PushLayeredAction(m_2d7c[i], -1, m_2d90[i], i, NO_FRAME);
-			} else {
+			} else
 				m_2d7c[i] = m_2d68[i] = m_nextBallState.m_diffFrom[i] = m_nextBallState.m_diffTo[i] = NO_FRAME;
-				m_2db8[i] = false;
-			}
-			continue;
 		}
-		do {
-			long verb = m_layers[i]->GetNext();
-			if (verb >= VERB(0)) {
-				switch (verb) {
-				case VERB_CUE_CODE:
-					m_306c |= 1 << m_layers[i]->GetNext();
-					break;
-				case VERB_START_BLOCK_CALLBACK: {
-					long type = m_layers[i]->GetNext();
-					long argument = m_layers[i]->GetNext();
-					m_2da4[i] = HandleCallbacks((CallbackType)type, argument);
-					if (!m_2da4[i])
-						SkipToEndOfLoop(m_layers[i]);
-					break;
-				}
-				case VERB_START_BLOCK_ELSE:
-					if (m_2da4[i])
-						SkipToEndOfLoop(m_layers[i]);
-					break;
-				case VERB_SET_LAYERED_BASE_FRAME: {
-					long frame = m_layers[i]->GetNext();
-					long layer = Next(m_layers[i]);
-					if (layer == -1)
-						layer = i;
-					if (frame == NO_FRAME) {
-						m_layers[layer]->SavePosition();
-						int left = m_layers[layer]->GetSize() - m_layers[layer]->GetPosition();
-						while (left) {
-							if (m_layers[layer]->GetSize() > m_layers[layer]->GetPosition()) {
-								frame = Next(m_layers[layer]);
-								if (frame < VERB(0))
-									break;
-								int index = frame - VERB(0);
-								m_layers[layer]->Skip(theVerbInfo[index].m_arguments);
-								left -= theVerbInfo[index].m_arguments + 1;
-							} else
-								left = 0;
-						}
-						m_layers[layer]->RestorePosition();
-						if (!left)
-							frame = 0;
-					}
-					m_2d68[layer] = frame;
-					break;
-				}
-				case VERB_RESUME_LAYER_ROTATION:
-				case VERB_SUSPEND_LAYER_ROTATION: {
-					long layer = m_stack->GetNext();
-					if (layer == -1)
-						layer = i;
-					m_2db8[layer] = verb == VERB_SUSPEND_LAYER_ROTATION;
-					break;
-				}
-				default:
-					if (!HandleSoundVerb(verb, m_layers[i]))
-						m_layers[i]->Skip(theVerbInfo[verb - VERB(0)].m_arguments);
-					break;
-				}
-			} else {
-				m_nextBallState.m_diffFrom[i] = m_2d68[i];
-				m_nextBallState.m_diffTo[i] = verb;
-				goto nextLayer;
-			}
-		} while (m_layers[i]->GetSize() > m_layers[i]->GetPosition());
-		if (--m_2d90[i] > 0) {
-			if (m_2d90[i] == FOREVER - 1)
-				m_2d90[i] = FOREVER;
-			PushLayeredAction(m_2d7c[i], -1, m_2d90[i], i, NO_FRAME);
-		} else
-			m_2d7c[i] = m_2d68[i] = m_nextBallState.m_diffFrom[i] = m_nextBallState.m_diffTo[i] = NO_FRAME;
 nextLayer:	;
 	}
 	for (i = 0; i < m_2d54; i++)
 		m_nextBallState.m_diffUnturned[i] = m_2db8[i];
 	UpdateFudgers();
-	m_nextBallState.m_0124 = NormalizeAngleFunc(m_nextBallState.m_rotation.m_angle
-		- m_ballz->GetAlignment(m_nextBallState.m_frame) + 64);
+	int angle = m_nextBallState.m_rotation.m_angle;
+	m_nextBallState.m_0124 = NormalizeAngleFunc(angle - m_ballz->GetAlignment(m_nextBallState.m_frame) + 64);
 	if (glueBall >= 0 && glueBall < m_ballz->m_ballCount) {
 		int turn = m_ballz->CheckAlignment(m_nextBallState.m_frame, m_ballState.m_frame);
 		if (turn > 6 || turn < -6) {
