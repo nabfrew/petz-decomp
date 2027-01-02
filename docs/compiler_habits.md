@@ -743,7 +743,11 @@ So for the last kind a wrong order says: something else in this function is not 
 - `a + b * f` and `b * f + a`: the exe works out the first term first when both are calls in place. [S]
 - `(rand() >> 2) % n` in one function or with `rand() >> 2` in a function inside it: another register for the result. [S]
 - **A name for a value that is used once can take a place on the stack away.** `GetHoldPoint` matches with the middle of the picture written into the sum; with it in a local first the frame is 8 bytes smaller. [P]
-- In the exe a factor of 1.0 is really multiplied: the compiler makes it of two times -1.0, a 1.0 in the source is left out. [P for the second, S for the first]
+- In the exe a factor of 1.0 is really multiplied, and a 1.0 in the source is left out. **The compiler makes it of several plain steps**: `a += pi * 0.5; a *= -1.0; a -= pi * 0.5;` is worked together to `pi * -0.5 - a * 1.0` and then the last step, byte for byte. So an expression that looks like nobody wrote it may be three statements. 1,700 forms compiled; only this one and its like (`a = -a` in the middle with a second -1.0) give it. [P]
+- **A register kept for a value over a long stretch can hang on one difference of points.** `rect.Move(Between(m_3680.GetTL(), ledge.GetTL()))`, y first, makes all bytes from 0x156 to 0x510 right but the double numbers between; with the two differences written out, 50 lines there were wrong, and trying at those lines themselves led nowhere. [S]
+- **An int that is stored although it stays in a register is a variable whose address is taken.** Here x is kept in the place of `gravity`, which `GetInstData` is given by address: one variable for both. [S]
+- **A place on the stack that two tools called "the same" was another variable**: the exe compares the weight with 50 and not the gravity. `jumps.py` does not tell places on the stack apart, and `touches.py` does not look at them; so after a frame has become right, go through `slots.py` once more. [P]
+- **Empty calls as a measure, then forms against it**: with so many empty calls in front of a place that the calls are right, every other difference can be tried by itself; without them the same forms show nothing. [S]
 
 ## Small functions of the shared headers, form by form (2027-01-02)
 

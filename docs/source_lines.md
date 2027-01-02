@@ -2,7 +2,7 @@
 
 Made by `python tools/work/lines.py` (the rule is explained there); not written by hand.
 
-288 parked: 102 have the recorded number, 22 have more than layout can explain (`below`), 74 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 48 can be layout, 29 are made from templates or macros and were not read, 10 have no record.
+287 parked: 102 have the recorded number, 21 have more than layout can explain (`below`), 74 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 48 can be layout, 29 are made from templates or macros and were not read, 10 have no record.
 
 `least`: ours with every statement without braces on the line of its `if`. `near`: matched functions of the file with such lines that have the recorded number, of how many.
 
@@ -10,7 +10,7 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 |---|--:|--:|--:|--:|--:|--:|--:|---|
 | `XAbstractDraw::CreatePetzPalette` | 34 | 46 | 71 | +25 | +54 | 68 | 0/0 | below |
 | `Filmstrip::DrawFilmstripImage` | 44 | 140 | 161 | +21 | +15 | 141 | 9/11 | below |
-| `AlpoSprite::DoDefaultPhysics` | 117 | 291 | 308 | +17 | +6 | 282 | 22/35 | layout |
+| `AlpoSprite::DoDefaultPhysics` | 117 | 291 | 309 | +18 | +6 | 283 | 22/36 | layout |
 | `PetSprite::HandleEvents` | 85 | 100 | 117 | +17 | +17 | 89 | 8/12 | layout |
 | `PetzInfo::SaveAPet` | 142 | 31 | 15 | -16 | -52 | 13 | 19/27 | above |
 | `XDrawPort::XDrawLine` | 43 | 85 | 100 | +15 | +18 | 91 | 12/18 | below |
@@ -24,7 +24,6 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `GoalNewbornWriggle::Filter` | 99 | 17 | 25 | +8 | +47 | 18 | 43/125 | below |
 | `XBallz::GenerateDiffFrame` | 36 | 61 | 69 | +8 | +13 | 69 | 13/15 | ? |
 | `XSex::CheckForExtraOffset` | 59 | 55 | 48 | -7 | -13 | 40 | 15/20 | above |
-| `AlpoSprite::ClipToPlaypen` | 117 | 21 | 28 | +7 | +33 | 26 | 22/35 | below |
 | `PetSprite::CreateHeadShot` | 139 | 83 | 76 | -7 | -8 | 73 | 7/9 | above |
 | `MouseSprite::DoMouseLocomote` | 94 | 79 | 72 | -7 | -9 | 66 | 7/17 | above |
 | `DownloadInfo::GetVisualBreedFromBreedName` | 128 | 17 | 24 | +7 | +41 | 24 | 5/5 | ? |

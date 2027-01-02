@@ -104,6 +104,9 @@ inline XTPoint<int> PointOf(int x, int y)
 	return p;
 }
 
+// guessed: what is between two points, y first, as in StatesBasic.cpp; XTPoint's own operator- is compiled with x first
+inline XTPoint<int> Between(const XTPoint<int> &from, const XTPoint<int> &to) { return PointOf(to.x - from.x, to.y - from.y); }
+
 // guessed: how far a point is from the corner, all in double
 inline double LengthOf(const XTPoint<double> &p)
 {
@@ -562,6 +565,14 @@ XTPoint<int> AlpoSprite::SetHoldPoint(XTPoint<int> point)
 	return ScriptSprite::GetHoldPoint();
 }
 
+// guessed: that noting the move and setting the rectangle are a function of their own is shown by operator= being
+// called in ClipToPlaypen; functions round the grab rectangle instead (five forms) leave it in place
+inline void MoveTo(AlpoSprite &sprite, const XTRect<int, long> &rect)
+{
+	sprite.m_moved = true;
+	sprite.XSprite::SetDrawRect(rect);
+}
+
 void AlpoSprite::ClipToPlaypen()
 {
 	if (GetClipable() && GetHostArea(*this)) {
@@ -593,8 +604,7 @@ void AlpoSprite::ClipToPlaypen()
 			moved = true;
 		}
 		if (moved) {
-			m_moved = true;
-			XSprite::SetDrawRect(rect);
+			MoveTo(*this, rect);
 			if (!grab.IsNull()) {
 				grab += rect.GetCenter() - center;
 				SetGrabRect(grab);
@@ -951,7 +961,7 @@ restart:
 			way.x = cos(newAngle) * newSpeed - cos(angle) * speed;
 			way.y = sin(newAngle) * newSpeed - sin(angle) * speed;
 			if (LengthOf(way) < 20) {
-				rect.Move(PointOf(ledge.left - m_3680.left, ledge.top - m_3680.top));
+				rect.Move(Between(m_3680.GetTL(), ledge.GetTL()));
 				m_3680 = ledge;
 			} else {
 				m_otherLedge = 0;
@@ -979,10 +989,11 @@ restart:
 	}
 	if (floor > screen.bottom - 4)
 		floor = screen.bottom - 4;
-	int gravity = 100;
-	g_DataFile.GetInstData("gravity", &gravity, 4, 4, false);
-	double fall = gravity * c_Gravity * 0.01;
-	double weight = GetAdjValue((EAdj)21);
+	// one variable for both: the exe keeps x in the place of gravity, and writes it there although nothing reads it
+	int number = 100;
+	g_DataFile.GetInstData("gravity", &number, 4, 4, false);
+	double fall = number * c_Gravity * 0.01;
+	int weight = GetAdjValue((EAdj)21);
 	fall *= weight * 0.02;
 	pfvector<AlpoSprite *, const char *> sprites;
 	GetAllAlpos(*g_Oberon.m_0004, sprites, 0);
@@ -1018,7 +1029,7 @@ restart:
 	}
 	if (GetDropped() || relaunch) {
 		m_3ba1 = false;
-		m_3be8.x = m_3be8.y = 0;
+		m_3be8.Set(0, 0);
 		m_3680.SetNull();
 		relaunch = false;
 		m_otherLedge = 0;
@@ -1029,7 +1040,7 @@ restart:
 			m_3c20.Set(GetDrawRect());
 		if (this == g_Case && m_speed > 15)
 			m_speed = 15;
-		if (gravity < 50)
+		if (weight < 50)
 			m_speed *= weight * 0.02;
 		if (GetDrawRect().bottom < floor) {
 			if (m_speed < c_MinBounceyYVel && IsLevitatingOverCase(over)) {
@@ -1061,9 +1072,9 @@ restart:
 				m_3c00 = 1;
 				m_3bf8 = (int)((m_3c08.bottom - floor) * (1 / 2.7));
 				m_3bf8 += (over.bottom - GetDrawRect().bottom) / 3;
-				x = (int)((rect.GetCenter().x + screen.GetCenter().x * (m_3bf8 * 0.006)) / (m_3bf8 * 0.006 + 1));
+				number = (int)((rect.GetCenter().x + screen.GetCenter().x * (m_3bf8 * 0.006)) / (m_3bf8 * 0.006 + 1));
 				y = (int)(m_3bf8 * -2.7);
-				m_3c08.Move(PointOf(x - Width(m_3c08) / 2 - m_3c08.left, y));
+				m_3c08.Move(PointOf(number - Width(m_3c08) / 2 - m_3c08.left, y));
 				move.x = cos(m_angle) * m_speed;
 				move.y = sin(m_angle) * m_speed;
 				move.x *= 0.4;
@@ -1075,9 +1086,9 @@ restart:
 				m_3c18 = 0;
 				m_3c00 = -1;
 				m_3bf8 = (int)((m_3c08.bottom - floor) * (1 / 2.7));
-				x = (int)((rect.GetCenter().x + screen.GetCenter().x * (m_3bf8 * 0.006)) / (m_3bf8 * 0.006 + 1));
+				number = (int)((rect.GetCenter().x + screen.GetCenter().x * (m_3bf8 * 0.006)) / (m_3bf8 * 0.006 + 1));
 				y = (int)(m_3bf8 * -2.7);
-				m_3c08.Move(PointOf(x - Width(m_3c08) / 2 - m_3c08.left, y));
+				m_3c08.Move(PointOf(number - Width(m_3c08) / 2 - m_3c08.left, y));
 				move.x = cos(m_angle) * m_speed;
 				move.y = sin(m_angle) * m_speed;
 				move.x *= 0.4;
@@ -1137,9 +1148,9 @@ restart:
 					rect = m_3c08;
 					m_3bf8 = (int)((rect.bottom - floor) * (1 / 2.7));
 					m_3bf8 += (over.bottom - GetDrawRect().top) / 4;
-					x = (int)((rect.GetCenter().x + screen.GetCenter().x * (m_3bf8 * 0.006)) / (m_3bf8 * 0.006 + 1));
+					number = (int)((rect.GetCenter().x + screen.GetCenter().x * (m_3bf8 * 0.006)) / (m_3bf8 * 0.006 + 1));
 					y = (int)(m_3bf8 * -2.7);
-					m_3c08.Move(PointOf(x - Width(m_3c08) / 2 - m_3c08.left, y));
+					m_3c08.Move(PointOf(number - Width(m_3c08) / 2 - m_3c08.left, y));
 					goto restart;
 				}
 				m_3c18 = 1;
@@ -1168,11 +1179,13 @@ restart:
 		}
 		NormalizeAngle(m_angle);
 		if (rect.right > world.right && GoesRight(m_angle)) {
-			m_angle = (pi * 0.5 + m_angle) * -1.0;
+			m_angle += pi * 0.5;
+			m_angle *= -1.0;
 			m_angle -= pi * 0.5;
 		}
 		if (rect.left < world.left && GoesLeft(m_angle)) {
-			m_angle = (pi * 0.5 - m_angle * -1.0) * -1.0;
+			m_angle += pi * 0.5;
+			m_angle *= -1.0;
 			m_angle -= pi * 0.5;
 		}
 		move.x = cos(m_angle) * m_speed;
@@ -1185,10 +1198,10 @@ restart:
 		m_3c08.Move(PointOf((int)(cos(m_angle) * m_speed), (int)(sin(m_angle) * m_speed)));
 		if (m_3c18 == 0 && m_3c08.bottom >= floor)
 			m_3c08.Move(PointOf(0, floor - m_3c08.bottom + 1));
-		x = (m_3c08.GetCenter().x - screen.GetCenter().x) * (int)m_3bf8 / 450;
+		number = (m_3c08.GetCenter().x - screen.GetCenter().x) * (int)m_3bf8 / 450;
 		rect.Move(PointOf(m_3c08.GetCenter().x - rect.GetCenter().x, m_3c08.bottom - rect.bottom));
 		y = (int)(m_3bf8 * 2.7);
-		rect.Move(PointOf((int)(x * 2.7), y));
+		rect.Move(PointOf((int)(number * 2.7), y));
 		if (bounced) {
 			for (int i = 4; i != 0; i--)
 				m_3c20[i] = m_3c20[i - 1];
@@ -1219,13 +1232,15 @@ restart:
 		if (rect.bottom > world.bottom && GoesDown(m_angle))
 			m_angle = -m_angle;
 		if (rect.right > world.right && GoesRight(m_angle)) {
-			m_angle = (pi * 0.5 + m_angle) * -1.0;
+			m_angle += pi * 0.5;
+			m_angle *= -1.0;
 			m_angle -= pi * 0.5;
 		}
 		if (rect.top < world.top && GoesUp(m_angle))
 			m_angle *= -1.0;
 		if (rect.left < world.left && GoesLeft(m_angle)) {
-			m_angle = (pi * 0.5 - m_angle * -1.0) * -1.0;
+			m_angle += pi * 0.5;
+			m_angle *= -1.0;
 			m_angle -= pi * 0.5;
 		}
 		NormalizeAngle(m_angle);
