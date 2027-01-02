@@ -39,6 +39,19 @@ Only lengths were seen to count, not letters. So `compile.py` keeps them all fix
 
 A checkout path longer than about 110 letters leaves no room, and the tools say so.
 
+## Choosing a function
+
+```sh
+python tools/progress.py --save build/before.txt
+python tools/remaining.py build/before.txt
+python tools/triage.py build/before.txt
+```
+
+`build/remaining.csv` lists the outstanding records by size, including padding, with the notes from
+`parked.csv` and any known sensitivity to headers. It needs only the snapshot and the repository tables.
+`build/triage.csv` compares the current objects and sorts the same records by estimated instruction distance.
+Use a snapshot of the same checkout. Distance ignores jump targets, so zero alone cannot prove a match.
+
 ## Tools for writing
 ```
 python tools/classes.py CLASS --vtables               class from the exe: bases, slots, members
