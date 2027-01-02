@@ -775,6 +775,12 @@ About 250 forms of 98 small functions, each compiled over the files with parked 
 - `InitPetSprite` goes from 18 lines to 5 with about 35 quite different forms, and never below 5: it counts numbers there, and the forms say nothing about themselves.
 - **What did help was the same local put into all one-line getters at once (158).** It finds places where something small is missing, not where it belongs. In `XMemory::GetPointer` it made `DogzExtendLegLength` match (220 lines before). The likely source is not a local there but a second function: `(BallzHeader *)m_header->GetPointer()` stood in 16 places in three files, and as `GetHeader()` it does the same and loses nothing. So look for an expression that is written again and again, and give it a function. Two more such signs are not followed up: `AssociationKey::GetNumber` for `DeleteSpriteKey` (119 to 50), `XTimestamp::DaysSince` for `GenerateNewGoal` (48 to 38).
 
+**What `AlignToPoints` of the toys shows** (`ToySprite.cpp`, 2027-01-02, matched)
+- `if (y || x) roll = ArcTan(y, x);` and `roll = y || x ? ArcTan(y, x) : 0;` differ in one jump target only: the exe stores the register that holds 0 already, so no instruction for the 0 is seen. A store that a jump goes to, and not past, means a value for the other way. [certain]
+- Which of two points is subtracted from the other in an inline `Distance(a, b)` decides the registers of the whole function; the result is the same, so only the order of the subtraction (`sub edi, eax` or `sub ecx, ebx`) tells. Try both orders of the arguments before anything else. [certain]
+
+**What did not help `DoDefaultPhysics`** (117)
+- Nine small calls are missing between the ledge and the question for `GetDropped`. Empty functions called there (C tried `Print`, `PrintAttitudes` and the like in 97, 112, 130 and 156: no function won) have no trace in the exe; in 117 they were not tried. `PointOf` and `Between` in `XPoint.h` instead of `AlpoSprite.cpp`: object 18 is no longer complete, `LoadDownloadedScripts` is lost.
 ## Field or its function, text or its function (2027-01-02)
 
 Every parked function, each place alone: a field put for its small function and the other way round (`tools/work/swaps.py`, 1,668 forms), the text of any other inline function put for its call and the call for the text (some 2,000), and 46 new functions for what stands written out four times or more (`tools/work/repeated.py`).
@@ -783,8 +789,56 @@ Every parked function, each place alone: a field put for its small function and 
 - **No new function wins.** `GetType()` for `GetAdjValue((EAdj)0)` loses `GoalBurySprite`, `GoalRollOnGround` and `GoalSleep::Filter` (with `int` for `EType` `GoalPushWithNose::Filter` would match, but eight others differ); a function for "type 4 or 5" loses 31 functions; `PercentChance` as a macro loses 47; through `Random()` or `Rand(100)` nothing changes.
 - **Calls of functions with an empty body** (`Personality::PrintAttitudes`, `Genome::Print`, `PetSprite::PrintAssociationMatrix`) between any two statements of the parked functions of 97, 112, 130 and 156: none wins.
 
-**Functions that lack nothing but an amount** (`tools/work/amounts.py`, every parked function but those of templates; `n` statements `x = 7;` switched off, or `n` empty calls, at the start; trial only). Their text is right as far as code can tell, so only what costs and leaves no code is missing:
+**Functions that lack nothing but an amount** (`tools/work/amounts.py` finds them, `tools/work/ranges.py` gives the exact limits; trial only). `n` statements `x = 7;` switched off, about 3 nodes each, or `n` empty calls, at the start; tried to 40 and 25, so `40+` and `25+` are no limits. Source lines: recorded in the exe against ours. Their text is right as far as code can tell; what costs and leaves no code is missing:
 
+| function | object | statements | calls | lines exe / ours | what the exe has in place and ours calls |
+|---|--:|---|---|---|---|
+| `Personality::GetBehavioralAttitude` | 97 | 1 to 40+ | none | 4 / 4 | nothing, only registers |
+| `XBallz::CalcHalfWidth`, through `DoDynamicBallSizeMods` | 36 | 6 to 40+ | 9 to 25+ | 20 / 20 (the caller) | the other way round: called in the exe |
+| `ThisPetIsStillHere` | 73 | 6 to 16 | 9 to 19 | 36 / 37 | `_destruct` near the end |
+| `PetSprite::EventCursor` | 85 | 8 to 10 | 11 to 13 | 40 / 39 | the last `~XTSmartPtr` |
+| `ScriptSprite::CloneCopy` | 56 | 8 to 22 | 11 to 25+ | 37 / 37 | `operator=` of the smart pointer |
+| `PetzInfo::SaveAPet` | 142 | 9 to 20 | 12 to 22 | 31 / 33 when it matches | `checksumbuf` of the first sum |
+| `CharacterSprite::GetAllToys` | 124 | 10 to 13 | 13 to 16 | 24 / 25 | the last `~pfvector` |
+| `DoRestorePetColor` | 73 | 11 to 34 | 13 to 25+ | 23 / 24 | `_deallocate` in the first return |
+| `PetSprite::HandleDisciplined` | 112 | 12 to 19 | 15 to 22 | 47 / 53 | one `Detach` of the last destructor |
+| `GoalSpraySprite::Filter` | 99 | 13 to 29 | 16 to 25+ | 34 / 46 | not read |
+| `GoalNewbornWriggle::Filter` | 99 | 16 to 40+ | 18 to 25+ | 17 / 25 | not read |
+| `GoalTugOnSprite::Filter` | 99 | 16 to 40+ | 19 to 25+ | 34 / 34 | not read |
+| `PetSprite::HandleSocialAwareness` | 108 | 18 to 40+ | 21 to 25+ | 63 / 59 | the destructor of the vector of mice |
+
+- [P] In nearly all of them something near the **end** of the function stands in place in the exe and is called in ours: the budget there is too small. In all a call does less than a statement (about 3 more are needed), so own cost is what is missing, not calls.
+- [P] No one number fits all: `EventCursor` takes 8 to 10 statements, `HandleSocialAwareness` 18 at least. 13 fits ten of them, 16 to 20 the three `Filter`s, `HandleDisciplined`, `SaveAPet`, `CloneCopy` and `DoRestorePetColor` at once. That is no proof of one cause.
+- [P] `ThisPetIsStillHere`, `DoRestorePetColor` and `GetAllToys` have one source line more than the exe, all three with lists (`GetSize()`, `GetAlpoList`). Something there stood on one line, perhaps in a macro. Not looked into.
+- Not tried, the next idea: **locals that are set and never read** (`int count = 0;`). They cost nodes, leave no code, no line record and no place on the stack. The `Filter`s prove that the authors left such variables in. Nothing but the match would show them, so they stay out unless a matched neighbour or the recorded lines speak for one.
+- Two functions that stay near but do not match with any amount: `UpdateAdoptedPets` (2 lines with 3 to 26 statements) and `GoalManager::SearchGoals` (3 lines with 2).
+
+**Texts cannot show switched-off messages.** [P] Visual C++ at `/O2` leaves a text out of the object if it stands in `if (0 && ...)`, behind a `const bool` that is false, in `while (0)`, in `1 ? (void)0 : f("...")`, or goes to an empty inline function without `...`. And the exe has no unused one: of 1,825 named string constants every one is used (`".clo"` in 42 from its second letter). A function with `...` is never put in place, so `cprintf` and `dprintf` are calls in the exe and no hidden cost.
+
+**Nearer but no match, each by one change alone** (distance before and after). Mostly this is an amount again, so none is in the source:
+
+| function | change | lines |
+|---|---|---|
+| `StateMetascript::Execute` (86) | `PercentChance` written out in one of three places | 53 to 9 |
+| `StateHeld::Execute` (86) | `PercentChance` written out everywhere | 125 to 86 |
+| `GoalChaseSprite::Filter` (99) | the same | 88 to 23 |
+| `GoalSpraySprite::Filter` (99) | the same | 56 to 17 |
+| `StateBeOnLedge::Execute` (91) | `m_internals.m_0000` through a small function | 341 to 303 |
+| `XFurInfo::Parse` (46) | `SetFilePosition` written out | 169 to 99 |
+| `XSex::DoMixSpot` (59) | `GetPaintBall` written out in one of two places | 32 to 12 |
+| `CharacterSprite::DetachSprites` (124) | `Abs` written out | 29 to 13 |
+| `Filmstrip::LoadBMPFilmstrip` (44) | `GetLibraryList()` for the field | 38 to 13 |
+| `PetSprite::GetLedgeNearby` (`Utility.cpp`) | `GetUBallPoint` written out in one place | 28 to 18 |
+| `DirSpyTask::UpdateAdoptedPets` (74) | `m_size` for `GetSize()` in one place | 22 to 2 |
+| `ImportAnyPetz` (132) | `memset` through a small function | 136 to 125 |
+
+**How to work with these trials.**
+
+- First `tools/work/survey.py`, and again after every change of `src/` or `include/`: it writes the distances the others compare with. Its copies under `build/sv/` are made once for each process; the script deletes them at its start. Without that the trials run on old sources and nothing tells you.
+- The trial objects are compiled without `/Zi`, so they have no line records. Compare source lines with `tools/work/lines.py FILE NAME` on the form put into the worktree for a moment.
+- A form that wins in one file is believed only after a run of `progress.py` over all files with the form in all places: `GetType()` won one function and lost three.
+- Once a form matches, compare its recorded lines before putting it in. `SaveAPet` matched in two of 594 forms with 30 lines for 31.
+- A run longer than ten minutes goes into the background; then look for its last line in the output file. Changing `src/` while it runs spoils it.
 | function | object | matches with |
 |---|--:|---|
 | `Personality::GetBehavioralAttitude` | 97 | 1 to 20 statements |
