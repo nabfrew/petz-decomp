@@ -108,11 +108,15 @@ Of the 1,494,992 bytes with a record 1,450,931 are code and tables, 44,061 are t
 | Toys `.toy` | 145 | 685,596 | 2,057 | 305,184 | 456 | 2,055 | 2 | 0 |
 | Clothes `.clo` | 168 | 549,141 | 1,188 | 134,560 | 12 | 1,188 | 0 | 0 |
 | Cats `.cat` | 11 | 68,816 | 152 | 14,960 | 10 | 141 | 11 | 0 |
-| Dogs `.dog` | 11 | 81,402 | 201 | 26,400 | 39 | 190 | 10 | 1 |
+| Dogs `.dog` | 11 | 81,402 | 201 | 26,400 | 39 | 190 | 11 | 0 |
 | Resource DLLs | 6 | 2,676 | 12 | 192 | 0 | 12 | 0 | 0 |
 | `Publisher.exe` | 1 | 380,650 | 1,606 | 170,612 | 360 | 1,604 | 0 | 2 |
 
-The search in the breed files is always one table indexed from a number other than 0. The open one is in `Sheepdog.dog` (two such fields). `Publisher.exe` has no `.reloc`, so its address fields were guessed from their values; two functions have the wrong count. Per file: `docs/map/modules.csv`.
+The search in the breed files is always one table indexed from a number other than 0. In all eleven dogs
+`MapBreedSpecificAction` uses the breed's action table with an addend of −2,480. In `Sheepdog.dog` it does so
+twice. Only `_SheepdogUActionMapping` gives the recorded checksum when tried as the base of both references.
+
+`Publisher.exe` has no `.reloc`, so its address fields were guessed from their values; two functions have the wrong count. Per file: `docs/map/modules.csv`.
 
 ## Corrections to the brief
 

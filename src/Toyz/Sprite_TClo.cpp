@@ -59,7 +59,7 @@ Sprite_TClo::Sprite_TClo()
 	m_columnWidth = 0;
 	m_rowHeight = 0;
 	m_spots.SetFull(40);
-	m_waits.SetFull(m_columns * m_rows);
+	m_waits.SetSize(m_columns * m_rows).SetFull();
 }
 
 Sprite_TClo::~Sprite_TClo()

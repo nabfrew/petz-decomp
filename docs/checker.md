@@ -39,6 +39,19 @@ Only lengths were seen to count, not letters. So `compile.py` keeps them all fix
 
 A checkout path longer than about 110 letters leaves no room, and the tools say so.
 
+## Choosing a function
+
+```sh
+python tools/progress.py --save build/before.txt
+python tools/remaining.py build/before.txt
+python tools/triage.py build/before.txt
+```
+
+`build/remaining.csv` lists the outstanding records by size, including padding, with the notes from
+`parked.csv` and any known sensitivity to headers. It needs only the snapshot and the repository tables.
+`build/triage.csv` compares the current objects and sorts the same records by estimated instruction distance.
+Use a snapshot of the same checkout. Distance ignores jump targets, so zero alone cannot prove a match.
+
 ## Tools for writing
 ```
 python tools/classes.py CLASS --vtables               class from the exe: bases, slots, members
@@ -58,6 +71,41 @@ In TEXT: `@@ path`, the text as it stands, then each other way after a line `===
 - `names_all.py`: whether a file hangs on the number of names alone. **Every "this header order makes it right" must pass this**: one of 24 counts of names gives the right order by chance (`CursorSprite.h` in `Baskets.cpp`).
 
 Traps: `name_order.py` reads `build/link_all`, which may be old; after a change run `python tools/link_exe.py --links` and give `--folder build/link_check`. Merging `main` doubles rows in `config/parked.csv` without a conflict: `cut -d, -f2 config/parked.csv | sort | uniq -d`, keep the row with the newer marks. No source file may change while `run_tests.py` runs. `git checkout -- FILE` after a trial takes your own edits with it; keep a copy. Git Bash turns an argument that begins with `//` into `/`.
+
+## Trying alternatives in one source file
+
+`sweep.py` reads the same variant format as `vary.py`. Give it one target and one or more sections for
+the same source file. Use `vary.py` for changes to includes or headers. For example, save these lines as
+`build/ways.txt` to compare two ways to count through the bytes in `MakeGUID`.
+
+```text
+@@ src/Engine/XGUID.cpp
+unsigned int i = 0; i < 16; i++
+====
+int i = 0; i < 16; i++
+```
+
+```sh
+python tools/sweep.py src/Engine/XGUID.cpp MakeGUID --with build/ways.txt --json build/results.json
+```
+
+The first choice in each section is the current text and must occur exactly once. The numbers in a result
+are the choices in section order, starting at zero. The search groups equivalent outcomes and ranks them by
+fewest lost matches in the object, exact target match, shortest distance and most matches gained.
+The JSON includes each choice, the names gained and lost, and any compile errors.
+
+- `--first-win` tries the baseline, then single edits, then larger combinations. It stops at the first
+  target match that retains every matched name and its count in this object. That can be the baseline.
+- `--jobs N` sets the batch size. The rest of a batch may finish after a win. `--limit N` caps the number of choices.
+- `--fresh` bypasses saved scores and objects. By default, the search keeps both in the shared store under
+  separate keys from the checker. A second target in the same file can reuse the objects.
+- On a Unix host, `--wibo PATH` can point to a local [Wibo](https://github.com/decompals/wibo) executable
+  to run VC6 experimentally. This requires a filesystem where the compiler can find headers regardless of case.
+  Results from this mode have separate cache keys.
+
+Review the source for a reason the authors would have written it that way. Apply a promising edit by hand,
+check it with `python tools/check.py FILE --fresh --diff NAME` in the normal build environment, and run
+`python tools/progress.py --against build/before.txt` to look for losses elsewhere.
 
 ## Adding a file
 1. `docs/map/objects.csv` gives the object's number, folder (`run`) and file name: object 47 is `src/Engine/XGUID.cpp`. If the name is not known: `src/Unknown/ObjNNN.cpp` and a row with the number in `config/files.csv`.
@@ -121,7 +169,17 @@ A function can match, and count as `works`, over a table that holds other number
 The 61 rows, 2027-01-02. Reading group 3 is the first job with this tool.
 1. Read in both listings at the place reported, no fault: `IsSpriteJuxtaposedWithShelf1` (a second `ret`), `FixupAddBalls` (the size lies in the place of a double), `GoalCatNap::Execute` (1 and 3 from registers), `DoDefaultPhysics` (the rectangle of the ledge moved by a call or in place). `AlignToPoints` was the one fault, and is matched.
 2. Only the line of the output read, explained by a known false alarm, listings not opened: `returned` of a function without a result or of a catch block: `GoalSleep::Execute`, `PlanSuckleSprite::Execute`, `StateGimmeSpace::Execute`, `ZOrder`, `InitOberon`, `FixRects` of `Sprite_Door`, `CheckForPetToComeOut`, `DoWndProc`, `RunClicks` of `Sprite_CClo`; called on one side and in place on the other: `RunGoalDiagnostics`, `Parse` of `AddClothingInfo`, `MakePetzPix`, `CShlGlobals()`, `DoWM_DISPLAYCHANGE`, `WinMain`, `SetGoalHistory`, `GetFavoriteSprite`, `RealExitArea`, `RunClicksDropped`, `MoreAwayFrameTo`, `CheckForUnroll`.
-3. Not read: `Filter` of `GoalChaseSprite`, `GoalFollowSprite`, `GoalNewbornWriggle`, `GoalPushWithNose` and `GoalWatchObject`; `FilterGoal`, `GenerateNewGoal`, `EventPet`, `EventUnfamiliarSprite`, `PlanMate::Execute`, `StateHeld::Execute`, `StateMetascript::Execute`, `Clothing()`, `DoPutOn`, `MakePictureFromBuffer`, `MakePictureFromRect`, `XCopyBitsTransparent`, `CreatePetzPalette`, `XDrawClipCircle`, `Parse` of `XFurInfo`, `Linez::StreamOut`, `DoMixSpot`, `DrawFilmstripImage`, `DrawFilmstripImageScaled`, `LoadJPGFilmstrip`, `GetStrongestTerritoryMarking`, `GetVisualBreedFromBreedName`, `~PetzInternals`, `SaveAPet`, `PetzInfo::StreamIn`, `BuildGotoMenu`, both `Draw` of `Sprite_CClo` and `Sprite_TClo`, `RunClicks` of `Sprite_TClo`, `RunUpdate` of `Sprite_Danc`, `ReinforceAssociation`.
+3. Not read: `Filter` of `GoalChaseSprite`, `GoalFollowSprite`, `GoalNewbornWriggle`, `GoalPushWithNose` and `GoalWatchObject`; `FilterGoal`, `GenerateNewGoal`, `EventPet`, `EventUnfamiliarSprite`, `PlanMate::Execute`, `StateHeld::Execute`, `StateMetascript::Execute`, `MakePictureFromBuffer`, `MakePictureFromRect`, `XCopyBitsTransparent`, `CreatePetzPalette`, `XDrawClipCircle`, `Parse` of `XFurInfo`, `Linez::StreamOut`, `DoMixSpot`, `DrawFilmstripImage`, `DrawFilmstripImageScaled`, `LoadJPGFilmstrip`, both `Draw` of `Sprite_CClo` and `Sprite_TClo`, `RunClicks` of `Sprite_TClo`, `RunUpdate` of `Sprite_Danc`.
+4. Read in both listings by C, 2027-01-02, every reported line; which value it is on each side:
+   - `GetStrongestTerritoryMarking` (124): **matched** now. All four fields were the right ones, the tool named only the other base of the pointer (`m_place` in ours, `m_strength` in the exe). But 14 source lines for 17: the number, the place and the distance stand in locals of their own.
+   - `Clothing()`, no fault: `this` of `BallAttachInfo::Init` is `info` + 0xdc on both sides, of `InitFromLnz` the same `info`; the six fields that `ClearBeingWorn` sets in the exe are those ours sets in place, with the same values.
+   - `AddClothingInfo::DoPutOn`, no fault (`FlatClothingInfo::DoPutOn` is `same`): all lines are the list `balls`, which the exe fills through `_copy` and ours in place; the same slots `[esp+0x18]` and `[esp+0x1c]` at each use.
+   - `Personality::ReinforceAssociation` (97), no wrong value: the second sprite of the token after it was cleared (`Detach` called or in place), and the goal attitudes, from `GetGoalAttitudes` called or in place. The exe asks once more whether the sprite is 0 before it clears it; the value asked is the same.
+   - `~PetzInternals` (139), no fault: the number of elements of the two lists, asked by the loop of `_destruct` in place in the exe, and handed to it as an argument in ours; `[this+0xd8]` is asked in place in ours and inside `~XDLink` in the exe.
+   - `SaveAPet` (142), no fault: `ofstream` lies 4 bytes lower in the exe, whose frame has one slot more; the other two values are the ends of the buffer of `checksumbuf`, in place there.
+   - `PetzInfo::StreamIn` (142), no fault: `GrowSize` in place in the exe for the list of comments and the third list of history, called in ours; the byte read into the place of the argument is `isPregnant` on both sides; `returned` in a function without a result.
+   - `GetVisualBreedFromBreedName` (74), no fault: the number of files of toys and of areas, asked by `FindLoadInfo` in place in ours and called in the exe. All five ways of the table lead to the same list.
+   - `BuildGotoMenu` (72), no fault: `returned` without a result; the temporary `mystring` lies in ours where earlier a number was. The two flags (more at home, more on the way) have each other's place and are set and asked alike.
 
 **After a change in `tools/`.** To every key of the shared store come all of `tools/*.py` but the tests, so any change there, a comment too, empties it: the next full check makes everything anew (2 minutes alone, 8 to 9 with others at work). And `jumps.py` and `touches.py` stand on `slots.py`: after a change of it run both with `--check`, and look at each row whose findings have changed in both listings before `--read`. On 2027-01-02 that were 8 rows and then one more. A frame with `push ebp` in front has the number of the exception state at `loc-8`, which `jumps.py` does not leave out: such a `NUMBER ... stored` is no finding (`GoalSpraySprite::Filter`).
 

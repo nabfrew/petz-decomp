@@ -659,9 +659,11 @@ bool CharacterSprite::GetStrongestTerritoryMarking(XTPoint<int> *place)
 	int most = 0;
 	XTPoint<int> here = GetSpriteLocation1(this);
 	for (int i = 0; i < 2; i++) {
-		const TerritoryMarking &marking = s_TerritoryMarkings[i];
-		if (marking.m_id && marking.m_id != m_loadInfo.m_id) {
-			int strength = Max(marking.m_strength / Max(Distance(here, marking.m_place) / 10, 1), 1);
+		short id = s_TerritoryMarkings[i].m_id;
+		if (id && id != m_loadInfo.m_id) {
+			XTPoint<int> there = s_TerritoryMarkings[i].m_place;
+			int distance = Max(Distance(here, there) / 10, 1);
+			int strength = Max(s_TerritoryMarkings[i].m_strength / distance, 1);
 			if (strongest == -1 || strength > most) {
 				strongest = i;
 				most = strength;
