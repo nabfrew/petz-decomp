@@ -451,7 +451,7 @@ bool PetSprite::IsOffspringDue() const
 PetSprite *PetSprite::DeliverOffspring()
 {
 	LoadInfo info = DownloadInfo::GetClassLoadInfo((ELoadType)m_loadInfo.m_type, m_petzInfo->m_5bb90->m_breed);
-	PetSprite *baby = dynamic_cast<PetSprite *>(XDownload::DLLNew((ELoadType)0, info.m_displayName, info.m_count));
+	PetSprite *baby = NewPet(info.m_displayName, info.m_count);
 	if (baby) {
 		baby->m_petzInfo->m_5bb88 = m_petzInfo->m_5bb8c;
 		baby->m_petzInfo->m_5bba4 = m_petzInfo->m_5bb90;
@@ -489,7 +489,7 @@ PetSprite *PetSprite::DeliverOffspring()
 		strcpy(info.m_file, name);
 		baby->m_petzInfo->m_5bba4->SetName(info.m_file);
 		baby->m_petzInfo->m_5bba4->SetAdopter(g_ShlGlobals->m_userName);
-		baby->m_petzInfo->m_5bba4->m_0014 = time(0);
+		baby->m_petzInfo->m_5bba4->SetAdopted(XTimestamp());
 		baby->m_petzInfo->m_isDependent = true;
 		LoadInfo &added = PetzInfo::s_AdoptedPetLoadInfo.Append(info);
 		PetzInfo::s_AdoptedPetPetzInfo.Append(baby->m_petzInfo);

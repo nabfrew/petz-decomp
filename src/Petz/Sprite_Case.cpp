@@ -587,11 +587,6 @@ void Sprite_Case::PickPetz(int which)
 	PopUpMenu(g_ShlGlobals->m_popupMenu, at);
 }
 
-// Guessed name, as in PetzInfo.cpp. That it is a function is shown by the order of its arguments below.
-static inline PetSprite *NewPet(const char *name, int count)
-{
-	return dynamic_cast<PetSprite *>(XDownload::DLLNew((ELoadType)0, name, count));
-}
 
 bool Sprite_Case::LoadPetz(int id, bool comesIn, bool warn, bool)
 {

@@ -14,7 +14,7 @@ public:
 	~WatchWindow();
 	void InitWatchWindow(short number, int top);
 	void SetLine(int line, const char *format, ...);
-	int GetBottom() const { return m_place.bottom; }	// guessed name
+	int GetBottom() const { return m_place.top + Height(m_place); }	// guessed name; the sum is likely: only with it is the rest of InitPetSprite as in the exe
 
 private:
 	XTRect<int, long> m_place;	// 0x000

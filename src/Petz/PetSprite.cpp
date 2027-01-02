@@ -226,9 +226,9 @@ PetzInternals &PetzInternals::Init()
 	m_0134.Init();
 	m_0adc.SetNull();
 	m_0ae8.SetNull();
-	m_pack = m_0af4 = 'DEF ';
-	m_dependentID = -1;
-	m_0afe = -1;
+	SetPack('DEF ');
+	SetDependentID(-1);
+	SetMotherID(-1);
 	m_0b00.Set(0, 0);
 	return *this;
 }
@@ -292,12 +292,9 @@ void PetSprite::InitPetSprite(const LoadInfo &loadInfo, EChrz kind, char *linezN
 	ResetDockingVariables0();
 	m_fudgers[43].SetFudgerNow(100);
 	ResetPickUpVariables0();
-	m_hand.x = 0;
-	m_hand.y = 0;
-	m_3df4.x = 0;
-	m_3df4.y = 0;
-	m_push.x = 0;
-	m_push.y = 0;
+	m_hand.Set(0, 0);
+	m_3df4.Set(0, 0);
+	m_push.Set(0, 0);
 	m_3e04 = 0;
 	m_activities.m_edge = (EdgeName)0;
 	m_recentFlags.m_0004 = false;
@@ -407,8 +404,10 @@ void PetSprite::InitPetSprite(const LoadInfo &loadInfo, EChrz kind, char *linezN
 		bool isNew = false;
 		if (m_petzInfo->m_5bb8c) {
 			if (m_petzInfo->m_0004) {
-				BIORHYTHM(2).Increment(400 / MapTraitToRange((BehaviorTrait)15, 50, 25));
-				BIORHYTHM(0).Increment(250 / MapTraitToRange((BehaviorTrait)0, 50, 25));
+				int by = 400 / MapTraitToRange((BehaviorTrait)15, 50, 25);
+				BIORHYTHM(2).Increment(by);
+				by = 250 / MapTraitToRange((BehaviorTrait)0, 50, 25);
+				BIORHYTHM(0).Increment(by);
 			}
 			if (IsOffspringDue()) {
 				child = DeliverOffspring();
@@ -422,14 +421,11 @@ void PetSprite::InitPetSprite(const LoadInfo &loadInfo, EChrz kind, char *linezN
 		} else if (m_petzInfo->m_5bbf4) {
 			int i;
 			for (i = 0; i < PetzInfo::s_AdoptedPetLoadInfo.m_size; i++) {
-				RPC_STATUS status;
-				if (UuidEqual((UUID *)&m_petzInfo->m_5bbf4->m_5bba4->m_id,
-					(UUID *)&PetzInfo::s_AdoptedPetLoadInfo[i].m_guid, &status))
+				if (PetzInfo::s_AdoptedPetLoadInfo[i].m_guid == m_petzInfo->m_5bbf4->m_5bba4->m_id)
 					break;
 			}
 			try {
-				child = dynamic_cast<PetSprite *>(XDownload::DLLNew((ELoadType)0,
-					PetzInfo::s_AdoptedPetLoadInfo[i].m_displayName, PetzInfo::s_AdoptedPetLoadInfo[i].m_count));
+				child = NewPet(PetzInfo::s_AdoptedPetLoadInfo[i].m_displayName, PetzInfo::s_AdoptedPetLoadInfo[i].m_count);
 				DeleteObject(child->m_petzInfo);
 				child->m_petzInfo = XTSmartPtr<PetzInfo *>(PetzInfo::s_AdoptedPetPetzInfo[i]);
 				child->m_recentFlags.m_0c = false;
@@ -443,7 +439,7 @@ void PetSprite::InitPetSprite(const LoadInfo &loadInfo, EChrz kind, char *linezN
 				child->m_internals.m_009d = false;
 				child->m_recentFlags.m_0c = false;
 				m_petzInfo->m_5bbf4 = XTSmartPtr<PetzInfo *>();
-				m_internals.m_dependentID = -1;
+				m_internals.SetDependentID(-1);
 				PetzInfo::s_AdoptedPetPetzInfo[i]->m_isDependent = false;
 				PetzInfo::UpdatePetsStuff();
 				CreateHeadShot(eColor0xF3);
@@ -463,8 +459,8 @@ void PetSprite::InitPetSprite(const LoadInfo &loadInfo, EChrz kind, char *linezN
 			}
 		}
 		if (child) {
-			m_internals.m_dependentID = child->GetID();
-			child->m_internals.m_0afe = GetID();
+			m_internals.SetDependentID(child->GetID());
+			child->m_internals.SetMotherID(GetID());
 			if (isNew)
 				CreateHeadShot(eColor0xF3);
 			if (g_ShlGlobals->m_30 && g_ShlGlobals->m_shellMode)

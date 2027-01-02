@@ -378,8 +378,7 @@ void PetModule::CheckForPetToComeOut()
 						g_Oberon.MoveAlpoToHere(*pet, -1);
 						pet->SwitchToNewEnvironment();
 					} else {
-						PetSprite *pet = dynamic_cast<PetSprite *>(XDownload::DLLNew((ELoadType)0,
-							PetzInfo::s_AdoptedPetLoadInfo[index].m_displayName, PetzInfo::s_AdoptedPetLoadInfo[index].m_count));
+						PetSprite *pet = NewPet(PetzInfo::s_AdoptedPetLoadInfo[index].m_displayName, PetzInfo::s_AdoptedPetLoadInfo[index].m_count);
 						if (pet) {
 							try {
 								DeleteObject(pet->m_petzInfo);

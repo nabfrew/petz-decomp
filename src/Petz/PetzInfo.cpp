@@ -779,11 +779,6 @@ static inline void SetFlags(LoadInfo &info, int flags) { info.m_flags = flags; }
 static inline void AddFlags(LoadInfo &info, int flags) { info.m_flags |= flags; }
 static inline void SetVersion(LoadInfo &info, int version) { info.m_version = version; }
 
-// Guessed name, as NewToy in Host.cpp. That it is a function is shown by the order of its arguments below.
-static inline PetSprite *NewPet(const char *name, int count)
-{
-	return dynamic_cast<PetSprite *>(XDownload::DLLNew((ELoadType)0, name, count));
-}
 
 void PetzInfo::FixUpVersionIIPetz(bool isNew)
 {
@@ -909,8 +904,8 @@ bool PetzInfo::GetIsRunaway()
 }
 
 // Writes one field or the count of a list.
-#define WRITE(field) do { to.write((const char *)&(field), sizeof(field)); } while (0)
-#define READ(field) do { from.read((char *)&(field), sizeof(field)); } while (0)
+#define WRITE(field) to.write((const char *)&(field), sizeof(field))
+#define READ(field) from.read((char *)&(field), sizeof(field))
 
 void PetzInfo::StreamOut(ostream &to) const
 {

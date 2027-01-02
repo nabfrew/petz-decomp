@@ -1053,7 +1053,7 @@ static void CreatePet(const char *name, int age, const char *breed, int breedID,
 	HWND wait = CreateDialogParam(g_ShlGlobals->m_instance, MAKEINTRESOURCE(178), GetImportWindow(), (DLGPROC)ImportWaitDlgProc, (LPARAM)petName);
 	ShowWindow(wait, SW_SHOW);
 	UpdateWindow(wait);
-	PetSprite *pet = dynamic_cast<PetSprite *>(XDownload::DLLNew((ELoadType)0, info.m_displayName, info.m_count));
+	PetSprite *pet = NewPet(info.m_displayName, info.m_count);
 	if (!pet) {
 		WarnErr::SmartMessageBox(GetImportWindow(), 0x1bc9, 0x1bbf, MB_ICONSTOP, petName, info.m_displayName);
 		XCursor::theirCursor->JumpCutToCursor((CursorType)0, true);

@@ -37,6 +37,12 @@ public:
 class PetzInternals {
 public:
 	PetzInternals &Init();
+
+	// Guessed, only likely: Init matches with these three and with no fewer. PetSprite() sets the pack directly.
+	void SetPack(unsigned long pack) { m_pack = m_0af4 = pack; }
+	void SetDependentID(short id) { m_dependentID = id; }
+	void SetMotherID(short id) { m_0afe = id; }
+
 	PetzInternals()
 	{
 		m_event = EventToken(-1, g_EmptySprite, g_EmptySprite);

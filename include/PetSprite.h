@@ -624,4 +624,11 @@ bool IsAgeRight(bool a, bool newborn, bool infant)
 	Personality *m_personality;	// 0x4bdc
 };
 
+// Guessed name and place. That it is a function is shown by the order of its arguments in
+// CheckForValidV3Pet and LoadPetz, which are in two files.
+inline PetSprite *NewPet(const char *name, int count)
+{
+	return dynamic_cast<PetSprite *>(XDownload::DLLNew((ELoadType)0, name, count));
+}
+
 #endif

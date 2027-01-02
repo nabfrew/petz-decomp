@@ -336,7 +336,7 @@ bool Sprite_Adpt::LoadPetz(int id, bool isNew, bool tell)
 		DirSpyTask::g_MonitorDogDir->Unlock(false);
 	if (DirSpyTask::g_MonitorCatDir)
 		DirSpyTask::g_MonitorCatDir->Unlock(false);
-	m_pets[m_place] = dynamic_cast<PetSprite *>(XDownload::DLLNew((ELoadType)0, info.m_displayName, info.m_count));
+	m_pets[m_place] = NewPet(info.m_displayName, info.m_count);
 	if (m_pets[m_place]) {
 		m_pets[m_place]->InitBreedSprite(info, !isNew);
 		m_pets[m_place]->m_loadInfo.m_flags |= 0x200;

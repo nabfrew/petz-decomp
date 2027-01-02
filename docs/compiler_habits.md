@@ -605,6 +605,14 @@ repeated blocks that were paired one off; so read both listings at the two addre
 - An early `return` has an end of its own in the exe and not in ours: then look at the **end** of the function. In `CheckForValidV3Pet` what `FindLoadInfo` finds stands in a local (`found`); tested at once, both ends are one. It was the missing source line, too. [P]
 - `catch (ErrorType error)` lies beside the data of a dialog and not in its place: the data is declared at the top of the function, as in `Import.cpp`. [P: `LoadPetz`]
 - A bit tested as `shr 3; test 1` comes from a small function returning `bool`; `test ah, 2; xor eax, 0x200` from the flags in a local. [P: `RunAdoptCertificate`]
+- A macro that is used forty times counts, but the amount alone proves nothing: with `READ` as `do { ... } while (0)` all calls but two of `PetzInfo::StreamIn` are as in the exe, and the same form in `Obj097.cpp` loses two matched functions. [Refuted as a form for the whole game]
+
+**Too much own cost looks like too little** (`InitPetSprite`, 2027-01-02).
+- A call that is in place in ours and a call in the exe does not always mean that small calls are missing. In `InitPetSprite` 13 to 24 statements *more* seemed to be needed; taking *away* almost any one plain line gave the same call, and with it the register of 0 and of `kind`. The cause was `m_hand.x = 0; m_hand.y = 0;` for `m_hand.Set(0, 0);`: 571 lines of difference fell to 135. So measure both ways: a trial copy without one plain line is the quickest test. [P: that it was too much; L: `Set`]
+- A survey of the parked functions in this way (eight trials each) found few of this kind: removing a line helps mostly where the line itself holds the wrong call.
+- `m_3ccc`-like scratch registers that are one step off while the code is the same: a load that the optimizer has taken away again counts in the rotation. `m_place.top + Height(m_place)` becomes one load of `bottom`, but the next scratch register is another than with `m_place.bottom`. [P]
+- An argument computed before the object it is given to (`BIORHYTHM(2).Increment(400 / ...)`): the exe has it in a local first. [L]
+- `PetzInternals::Init` matches with three small functions for the three values that are set last (the pack, two numbers of pets), and with no fewer. Functions that hang on the number of inline functions came back with them. `PetSprite()` does not take the first of them. [L]
 - A macro that is used forty times counts: with `READ` as `do { ... } while (0)` all calls but two of `PetzInfo::StreamIn` are as in the exe; without it 74 to 120 nodes are missing. [L, by the amount; nothing else in the file changes, `StreamOut` matches both ways]
 
 **A class as a proof, not as the source** (`XDrawPort.cpp`, 2027-01-02).
