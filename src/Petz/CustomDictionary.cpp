@@ -155,12 +155,9 @@ bool getToken(char *&text, char *token)
 				goto done;
 			break;
 		case '"':
-			if (quoted) {
-				text++;
-				length--;
-				goto done;
-			}
-			break;
+			if (!quoted)
+				break;
+			// A closing quote ends the token just like a tab or newline.
 		case '\t':
 		case '\n':
 		case 0:
