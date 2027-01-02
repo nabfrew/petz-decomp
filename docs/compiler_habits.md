@@ -735,3 +735,25 @@ So for the last kind a wrong order says: something else in this function is not 
 - A field that the exe loads before a call whose result is subtracted from it was a local: `int angle = ...m_angle;` (110 to 58 lines together with one other change). [S]
 - `left + Random() % (right - left)`: the call comes first, then both bounds are loaded. With the left bound behind, or the bounds as arguments of a small function, they are loaded before the call. [P]
 - In a loop `if (x >= 0) { ... }` around the whole body and `if (x < 0) continue;` differ in whether -1 is kept in a register over the loop. [S]
+
+## Small functions of the shared headers, form by form (2027-01-02)
+
+About 250 forms of 98 small functions, each compiled over the files with parked functions whose code it changes: `XPoint.h`, `PfVector.h`, `XDLink.h`, `XStruct.h`, and the most used ones of `XTimestamp.h`, `DualArray.h`, `XDrawPort.h`, `Oberon.h`, `AlpoSprite.h`, `Stack.h`, `XTColorRamps.h`, `XBallz.h`, `ShlGlobals.h`, `Filmstrip.h`, `PetzCommon.h`. Varied: a local or none, where it stands, the result through `Set`, two stores or a list, by value or by reference, the order. The forms that won something were then measured over all files.
+
+- **No form of these functions wins without losing.** So their text is as good as the present witnesses can make it. What was won and lost:
+
+| form | won | lost |
+|---|---|---|
+| `GetTL` with `Set` | `FixRects` of `Sprite_Cabn` | `StatePotatoBug::Execute` |
+| `GetTL`, y first | the same | 6 |
+| `Max` with two returns | `XFillOutlineCircle` | `Sprite_Seed::RunAlways` (`Min` too: one more) |
+| `SafeDelete` with `p != 0` | `~PetzInfo` | 3 |
+| `GrowSize`, both steps by reference | `SetGoalHistory` and two copies | 5 |
+| `GrowSize` in one line | `_FindFiles`, `~XLibraryListSmall` | 25 |
+| `Allocate` without its local | 4 (`TakeOff`, `LoadClotData`, `LoadToyzData`, `CreateBrdIndexAndLook`) | 41 |
+| `_allocate` with a local | 9 | 160 |
+| `GetNext()->Detach()` in `~XSmartObject` | 4 | 3 (known before) |
+
+- Neither won nor lost: `return d.Set(...)` in `operator-`, `*this = other` in the copy constructor of `XTSmartPtr`. Left as they are.
+- `InitPetSprite` goes from 18 lines to 5 with about 35 quite different forms, and never below 5: it counts numbers there, and the forms say nothing about themselves.
+- **What did help was the same local put into all one-line getters at once (158).** It finds places where something small is missing, not where it belongs. In `XMemory::GetPointer` it made `DogzExtendLegLength` match (220 lines before). The likely source is not a local there but a second function: `(BallzHeader *)m_header->GetPointer()` stood in 16 places in three files, and as `GetHeader()` it does the same and loses nothing. So look for an expression that is written again and again, and give it a function. Two more such signs are not followed up: `AssociationKey::GetNumber` for `DeleteSpriteKey` (119 to 50), `XTimestamp::DaysSince` for `GenerateNewGoal` (48 to 38).

@@ -48,7 +48,7 @@ void XBallzDataBase::FirstTimeBallMods()
 
 void XBallzData::ProjectBallz(int group)
 {
-	BallzHeader *header = (BallzHeader *)m_header->GetPointer();
+	BallzHeader *header = GetHeader();
 	int start = 0;
 	int count = header->m_groupEnd[group];
 	if (group > 0) {
@@ -75,7 +75,7 @@ void XBallzData::ProjectBallz(int group)
 
 void XBallzData::MoveBallz(int group)
 {
-	BallzHeader *header = (BallzHeader *)m_header->GetPointer();
+	BallzHeader *header = GetHeader();
 	int start = 0;
 	int count = header->m_groupEnd[group];
 	if (group > 0) {

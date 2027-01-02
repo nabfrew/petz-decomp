@@ -19,7 +19,7 @@ void XBallzData::DogzModifyRawBallzData(int group)
 
 void XBallzData::DogzUpdateAlignmentList(int group)
 {
-	BallzHeader *header = (BallzHeader *)m_header->GetPointer();
+	BallzHeader *header = GetHeader();
 	int start = 0, count = header->m_groupEnd[group];
 	if (group) {
 		start = header->m_groupEnd[group - 1];
@@ -150,7 +150,7 @@ void XBallzData::DogzExtendLegLength(int group, int frontAmount, int hindAmount)
 {
 	XPointRot3_16 before, after, hip, knee, ankle, shoulder, elbow, wrist, hindStep, frontStep, step;
 	long hipLength, kneeLength, ankleLength, shoulderLength, elbowLength, wristLength;
-	BallzHeader *header = (BallzHeader *)m_header->GetPointer();
+	BallzHeader *header = GetHeader();
 	int start = 0, count = header->m_groupEnd[group];
 	if (group) {
 		start = header->m_groupEnd[group - 1];
@@ -265,7 +265,7 @@ void XBallzData::DogzExtendLegLength(int group, int frontAmount, int hindAmount)
 
 void XBallzData::DogzExtendBody(int group, int amount)
 {
-	BallzHeader *header = (BallzHeader *)m_header->GetPointer();
+	BallzHeader *header = GetHeader();
 	int start = 0, count = header->m_groupEnd[group];
 	if (group) {
 		start = header->m_groupEnd[group - 1];
@@ -306,7 +306,7 @@ void XBallzData::DogzExtendBody(int group, int amount)
 
 void XBallzData::DogzExtendFace(int group, int amount)
 {
-	BallzHeader *header = (BallzHeader *)m_header->GetPointer();
+	BallzHeader *header = GetHeader();
 	int start = 0, count = header->m_groupEnd[group];
 	if (group) {
 		start = header->m_groupEnd[group - 1];
@@ -335,7 +335,7 @@ void XBallzData::DogzExtendFace(int group, int amount)
 
 void XBallzData::DogzEnlargeHead(int group, int percent)
 {
-	BallzHeader *header = (BallzHeader *)m_header->GetPointer();
+	BallzHeader *header = GetHeader();
 	percent -= m_owner->m_linez->m_headEnlargement2;
 	int start = 0, count = header->m_groupEnd[group];
 	if (group) {
@@ -354,7 +354,7 @@ void XBallzData::DogzEnlargeHead(int group, int percent)
 
 void XBallzData::DogzExtendEars(int group, int percent)
 {
-	BallzHeader *header = (BallzHeader *)m_header->GetPointer();
+	BallzHeader *header = GetHeader();
 	int start = 0, count = header->m_groupEnd[group];
 	if (group) {
 		start = header->m_groupEnd[group - 1];
@@ -373,7 +373,7 @@ void XBallzData::DogzExtendEars(int group, int percent)
 
 void XBallzData::DogzEnlargeFeet(int group, int percent)
 {
-	BallzHeader *header = (BallzHeader *)m_header->GetPointer();
+	BallzHeader *header = GetHeader();
 	percent -= m_owner->m_linez->m_feetEnlargement2;
 	int start = 0, count = header->m_groupEnd[group];
 	if (group) {

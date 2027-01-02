@@ -90,6 +90,8 @@ class XBallzData : public XDLink {
 public:
 	virtual bool _AmIChild() const { return true; }
 	XBallGroupMaster *GetMaster() const;	// guessed name
+	// guessed name; that it is a function in place is shown by DogzExtendLegLength, which lacks one without it
+	BallzHeader *GetHeader() const { return (BallzHeader *)m_header->GetPointer(); }
 	int GetBallCount() const { return m_ballCount; }	// guessed name; XBallz::SetupBallzCache asks for it after operator new
 	void ModifyRawBallzData(int);
 	void ProjectBallz(int);

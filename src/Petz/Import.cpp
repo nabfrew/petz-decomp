@@ -318,7 +318,7 @@ static bool ImportACat(const char *file, bool report)
 	};
 	char settings[MAX_PATH];
 	strcpy(settings, file);
-	_strlwr(settings);
+	strlwr(settings);
 	char name[256];
 	GetPrivateProfileString("Catz", "petName", "", name, sizeof(name), settings);
 	cprintf(4, "Petz name is %s", name);
@@ -508,11 +508,11 @@ static bool ImportADog(const char *directory, bool report)
 	char settings[MAX_PATH];
 	strcpy(settings, directory);
 	strcat(settings, "dogz.ini");
-	_strlwr(settings);
+	strlwr(settings);
 	char saved[MAX_PATH];
 	strcpy(saved, directory);
 	strcat(saved, "saved.lnz");
-	_strlwr(saved);
+	strlwr(saved);
 	char name[256];
 	GetPrivateProfileString("Dogz", "Pet Name", "", name, sizeof(name), settings);
 	cprintf(4, "Petz name is %s", name);
