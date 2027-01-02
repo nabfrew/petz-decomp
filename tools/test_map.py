@@ -13,8 +13,8 @@ from unittest import mock
 
 import make_map
 from model import Model
-from objbytes import find_fields, rebuild, restore
-from pecoff import EXE, ROOT, Image, game_dir, section_crc
+from objbytes import Field, find_fields, rebuild, restore
+from pecoff import EXE, ROOT, Image, SymbolIndex, game_dir, section_crc
 
 
 class Checksum(unittest.TestCase):
@@ -24,6 +24,18 @@ class Checksum(unittest.TestCase):
 
     def test_other_variants_differ(self):
         self.assertNotEqual(section_crc(b'123456789'), zlib.crc32(b'123456789'))
+
+    def test_same_table_twice(self):
+        # The address in both instructions lies several names before the start of the array.
+        names = SymbolIndex([mock.Mock(value=a, section=2) for a in (100, 104, 108, 112, 196)])
+        fields = [Field(2, 'abs', 100), Field(9, 'abs', 100)]
+        code = bytes(16)
+        checksum = section_crc(rebuild(code, fields, [-96, -96]))
+        result = restore(code, fields, checksum, names, lambda a: False)
+        self.assertEqual(result[:2], ([-96, -96], 'searched-table'))
+        # Without a symbol for that array the same checksum is not enough.
+        other = section_crc(rebuild(code, fields, [-92, -92]))
+        self.assertEqual(restore(code, fields, other, names, lambda a: False)[1], 'open')
 
 
 class Exe(unittest.TestCase):

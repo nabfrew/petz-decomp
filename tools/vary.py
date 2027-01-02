@@ -3,7 +3,7 @@
     python tools/vary.py src/Engine/XRotation.cpp NAME [NAME..] --with build/v.txt [--top 12] [--jobs 3]
 
 build/v.txt holds places and the alternatives for each; every combination is compiled (in copies under
-build/vary/, src/ and include/ are not touched):
+build/vary/, in a separate folder for each run; src/ and include/ are not touched):
 
     @@ include/XRotation.h        a file; the text up to the first ==== is what stands there now
     old text
@@ -20,16 +20,20 @@ build/effort.log if a clock is running.
 """
 import argparse
 import difflib
+import functools
 import itertools
 import multiprocessing
+import os
 import re
 import shutil
 import sys
+import tempfile
+from pathlib import Path
 
 import compile as compiling
 from check import object_number
 from compare import MATCHED, Comparison
-from funcdiff import ours, theirs
+from funcdiff import TARGET, ours, theirs
 from original import original
 from pecoff import ROOT
 
@@ -42,21 +46,34 @@ def places(text):
     return out
 
 
+@functools.cache
+def reference():
+    """Load the original once per worker, on the first successful compilation."""
+    return original()
+
+
+def blind(lines):
+    return [TARGET.sub('@', text) for _, _, text in lines]
+
+
+@functools.cache
+def reference_lines(o, f):
+    return blind(theirs(o, f))
+
+
 def distance(o, c, v):
     if v.theirs is None:
         return 9999
     if v.state == MATCHED:  # labels such as $L123 are written another way on the two sides
         return 0
-    a, b = [x[2] for x in ours(c, v.ours)], [x[2] for x in theirs(o, v.theirs)]
-    blind = lambda l: [re.sub(r'@0x[0-9a-f]+|@\d+', '@', x) for x in l]
-    a, b = blind(a), blind(b)
+    a, b = blind(ours(c, v.ours)), reference_lines(o, v.theirs)
     same = sum(m.size for m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks())
     return max(len(a), len(b)) - same or 0.5
 
 
 def work(job):
-    path, names, all_places, choice = job
-    top = ROOT / 'build' / 'vary' / multiprocessing.current_process().name.replace(':', '_')
+    folder, path, names, all_places, choice = job
+    top = folder / str(os.getpid())
     if not top.is_dir():
         for d in ('src', 'include'):
             shutil.copytree(ROOT / d, top / d)
@@ -77,13 +94,23 @@ def work(job):
         compiling.SRC, compiling.INCLUDE, compiling.BUILD = ROOT / 'src', ROOT / 'include', ROOT / 'build'
     if not r.ok:
         return choice, 'not compiled: ' + next((l for l in r.output.split('\n') if 'error' in l), r.output)[-150:]
-    o = original()
+    o = reference()
     c = Comparison(o, r.object, obj)
     out = []
     for n in names:
         hits = [v for v in c.verdicts if n == v.name] or [v for v in c.verdicts if n in v.name]
         out.append(sum(distance(o, c, v) for v in hits) if hits else 9999)
     return choice, out
+
+
+def try_all(path, names, places, choices, jobs):
+    """Keep simultaneous runs apart, even when their workers have the same names."""
+    folder = ROOT / 'build' / 'vary'
+    folder.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=folder, prefix='') as run:
+        top = Path(run)
+        with multiprocessing.Pool(min(jobs, len(choices))) as pool:
+            return pool.map(work, [(top, path, names, places, c) for c in choices], chunksize=1)
 
 
 def main():
@@ -94,12 +121,10 @@ def main():
     ap.add_argument('--top', type=int, default=12)
     ap.add_argument('--jobs', type=int, default=3)
     a = ap.parse_args()
-    p = places(open(a.ways, encoding='utf-8').read())
+    p = places(Path(a.ways).read_text('utf-8'))
     choices = list(itertools.product(*(range(len(w)) for _, w in p)))
-    shutil.rmtree(ROOT / 'build' / 'vary', ignore_errors=True)
     original()  # so that the copies find it ready
-    with multiprocessing.Pool(min(a.jobs, len(choices))) as pool:
-        got = pool.map(work, [(a.file, a.names, p, c) for c in choices], chunksize=1)
+    got = try_all(a.file, a.names, p, choices, a.jobs)
     import effort
     for _ in choices:
         effort.add('try', f'vary {a.file}')

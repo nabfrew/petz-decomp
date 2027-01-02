@@ -39,6 +39,19 @@ Only lengths were seen to count, not letters. So `compile.py` keeps them all fix
 
 A checkout path longer than about 110 letters leaves no room, and the tools say so.
 
+## Choosing a function
+
+```sh
+python tools/progress.py --save build/before.txt
+python tools/remaining.py build/before.txt
+python tools/triage.py build/before.txt
+```
+
+`build/remaining.csv` lists the outstanding records by size, including padding, with the notes from
+`parked.csv` and any known sensitivity to headers. It needs only the snapshot and the repository tables.
+`build/triage.csv` compares the current objects and sorts the same records by estimated instruction distance.
+Use a snapshot of the same checkout. Distance ignores jump targets, so zero alone cannot prove a match.
+
 ## Tools for writing
 ```
 python tools/classes.py CLASS --vtables               class from the exe: bases, slots, members
@@ -58,6 +71,41 @@ In TEXT: `@@ path`, the text as it stands, then each other way after a line `===
 - `names_all.py`: whether a file hangs on the number of names alone. **Every "this header order makes it right" must pass this**: one of 24 counts of names gives the right order by chance (`CursorSprite.h` in `Baskets.cpp`).
 
 Traps: `name_order.py` reads `build/link_all`, which may be old; after a change run `python tools/link_exe.py --links` and give `--folder build/link_check`. Merging `main` doubles rows in `config/parked.csv` without a conflict: `cut -d, -f2 config/parked.csv | sort | uniq -d`, keep the row with the newer marks. No source file may change while `run_tests.py` runs. `git checkout -- FILE` after a trial takes your own edits with it; keep a copy. Git Bash turns an argument that begins with `//` into `/`.
+
+## Trying alternatives in one source file
+
+`sweep.py` reads the same variant format as `vary.py`. Give it one target and one or more sections for
+the same source file. Use `vary.py` for changes to includes or headers. For example, save these lines as
+`build/ways.txt` to compare two ways to count through the bytes in `MakeGUID`.
+
+```text
+@@ src/Engine/XGUID.cpp
+unsigned int i = 0; i < 16; i++
+====
+int i = 0; i < 16; i++
+```
+
+```sh
+python tools/sweep.py src/Engine/XGUID.cpp MakeGUID --with build/ways.txt --json build/results.json
+```
+
+The first choice in each section is the current text and must occur exactly once. The numbers in a result
+are the choices in section order, starting at zero. The search groups equivalent outcomes and ranks them by
+fewest lost matches in the object, exact target match, shortest distance and most matches gained.
+The JSON includes each choice, the names gained and lost, and any compile errors.
+
+- `--first-win` tries the baseline, then single edits, then larger combinations. It stops at the first
+  target match that retains every matched name and its count in this object. That can be the baseline.
+- `--jobs N` sets the batch size. The rest of a batch may finish after a win. `--limit N` caps the number of choices.
+- `--fresh` bypasses saved scores and objects. By default, the search keeps both in the shared store under
+  separate keys from the checker. A second target in the same file can reuse the objects.
+- On a Unix host, `--wibo PATH` can point to a local [Wibo](https://github.com/decompals/wibo) executable
+  to run VC6 experimentally. This requires a filesystem where the compiler can find headers regardless of case.
+  Results from this mode have separate cache keys.
+
+Review the source for a reason the authors would have written it that way. Apply a promising edit by hand,
+check it with `python tools/check.py FILE --fresh --diff NAME` in the normal build environment, and run
+`python tools/progress.py --against build/before.txt` to look for losses elsewhere.
 
 ## Adding a file
 1. `docs/map/objects.csv` gives the object's number, folder (`run`) and file name: object 47 is `src/Engine/XGUID.cpp`. If the name is not known: `src/Unknown/ObjNNN.cpp` and a row with the number in `config/files.csv`.

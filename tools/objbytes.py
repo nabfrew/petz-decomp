@@ -117,7 +117,8 @@ def restore(code, fields, checksum, names, in_text, max_changes=2):
     .text; else the distance to the nearest named address at or below the target.
     If that fails (how = 'searched-N', N at most 2): N fields, or N sets of fields with the same nearest name,
     are counted from another name close by: up to 8 further down, or the next 2 above (a pointer
-    before the start). `tried` is the number of combinations, so tried / 2**32 bounds the chance
+    before the start). If all fields name the same data address, the table they index may be
+    farther away (searched-table). `tried` is the number of combinations, so tried / 2**32 bounds the chance
     of a false fit.
     """
     n = len(code)
@@ -181,4 +182,20 @@ def restore(code, fields, checksum, names, in_text, max_changes=2):
             tried += len(names.addr)
             if abs(v) < 0x10000 and f.target - v in names.at:
                 return addends[:i] + [v] + addends[i + 1:], 'solved', tried
+    # Several uses of one indexed table, as in Sheepdog.dog. Try one common addend,
+    # with the same limit as for a single field. Require a unique named address.
+    if len(fields) > 1 and sets and all(f.kind == 'abs' and f.target == fields[0].target for f in fields):
+        target = fields[0].target
+        found = None
+        for address in names.addr:
+            if abs(target - address) >= 0x10000:
+                continue
+            out = [target - address] * len(fields)
+            tried += 1
+            if section_crc(rebuild(code, fields, out)) == checksum:
+                if found is not None:
+                    return None, 'open', tried
+                found = out
+        if found is not None:
+            return found, 'searched-table', tried
     return None, 'open', tried
