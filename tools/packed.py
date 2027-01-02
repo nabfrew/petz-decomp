@@ -87,7 +87,9 @@ def shortlist(todo, source, header, target, compile_group, size, jobs, stats):
     groups = iter(lambda: list(itertools.islice(todo, size)), [])
     with ThreadPoolExecutor(jobs) as pool:
         while batches := list(itertools.islice(groups, jobs)):
-            for group, ids in zip(batches, pool.map(screen, batches)):
+            # All groups end before the first choice goes out: the caller compiles those itself,
+            # and both at once would run twice as many compilers as --jobs allows.
+            for group, ids in zip(batches, list(pool.map(screen, batches))):
                 stats["packed_builds"] += 1
                 stats["screened"] += len(group)
                 if ids is None:

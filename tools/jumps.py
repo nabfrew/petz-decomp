@@ -17,6 +17,8 @@ question are noted. Then the questions of both sides are paired by what they ask
     ARGUMENT  the same call with another constant in the same place
     ONLY      constants, fields, calls and returned values that one side alone has
     NUMBER    a constant that one side uses more often: what it is used for, and how often on either side
+    STEP      in a loop something moves by a number that nothing in the loops of the other side moves by: a fault until that
+              loop is read (`HitColorGroupTest`: the exe steps the counter, but not the place)
     SWITCH    a `switch` through a table in which a value leads to another place, or which the other side has not
     WAY       a jump, the same on both sides, leads to other calls or constants (up to the next question)
     CATCH     a `catch` catches something else (tools/catches.py); a `works` row with it is wrong, read or not
@@ -1054,6 +1056,7 @@ def number_notes(l, r):
 
 BARE = re.compile(r'@0x[0-9a-f]+|@\d+|\$L\d+|0x00[0-9A-F]{6}')
 TO = re.compile(r'j\w+ @(0x[0-9a-f]+|\d+)$')
+STEP = re.compile(r'(?:add|sub) (?:e(?!sp)[a-z]{2}|dword ptr \[esp[^\]]*\]), (-?(?:0x[0-9a-f]+|\d+))$|lea (e[a-z]{2}), \[\2 [+-] (0x[0-9a-f]+|\d+)\]$')
 # what is called or in place as the inliner has it: no sign of another way
 INNER = re.compile(r'\?\?[01234]|XDLink|_destruct|_construct|_deallocate|_allocate|SafeDelete|Allocate@|\?\?_|PBD@Z$|__ftol')
 
@@ -1082,6 +1085,24 @@ def reached(lines, place, start):
             pushed = []
         i += 1
     return None
+
+
+def steps(lines):
+    """{number: (place, text)}: what registers and locals move by between a jump backwards and its target."""
+    loops = [(int(m[1], 0), x[0]) for x in lines for m in [TO.match(x[2])] if m and int(m[1], 0) <= x[0]]
+    out = {}
+    for at, _, text in lines:
+        m = STEP.match(text)
+        if m and any(a <= at <= b for a, b in loops):
+            n = abs(int(m[1] or m[3], 0))
+            out.setdefault(min(n, 2 ** 32 - n), (at, text))
+    return out
+
+
+def step_notes(ours, theirs):
+    a, b = steps(ours), steps(theirs)
+    return [f'STEP      {who:8} {at:x} by {n:#x}: {text}' for who, p, q in (('ours', a, b), ('original', b, a))
+            for n, (at, text) in sorted(p.items()) if n not in q]
 
 
 def way_notes(ours, theirs):
@@ -1135,6 +1156,7 @@ def compare(o, ours, theirs, caught=((), ())):
     notes += number_notes(l, r)
     notes += switch_notes(l, r)
     notes += way_notes(ours, theirs)
+    notes += step_notes(ours, theirs)
     notes += catches.notes(*caught)
     if l.lost or r.lost:
         limits.append('places on the stack not told apart')

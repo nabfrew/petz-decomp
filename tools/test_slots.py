@@ -27,6 +27,15 @@ class Slots(unittest.TestCase):
         self.assertEqual(texts(a), ['mov eax, dword ptr [arg+4]'])
         self.assertEqual(texts(a), texts(b))
 
+    def test_results_between_arguments(self):
+        """f(a->GetOrigin().x, b->GetOrigin().x): each call takes the place for its result and no more, so the
+        arguments already pushed stay (`DrawFilmstripImage`, the four calls before Rectangle)."""
+        one = 'lea eax, [esp + 0x10]', 'push eax', 'mov ecx, esi', 'call dword ptr [edx + 0x14]', 'mov ecx, dword ptr [eax]', 'push ecx'
+        l = listing('sub esp, 0x40', *one * 4, 'push 7', 'call dword ptr [{__imp__Rectangle@20}]', 'add esp, 0x40', 'ret')
+        seen, bad = slots.heights(original(), l)
+        self.assertEqual(bad, [])
+        self.assertEqual([seen[1 + 6 * k] for k in range(4)], [-0x40, -0x44, -0x48, -0x4c])
+
     def test_wrong_height_is_said(self):
         self.assertTrue(slots.heights(original(), listing('push esi', 'ret'))[1])
 

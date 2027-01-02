@@ -1,7 +1,7 @@
 """The full check: all tests of the tools, all tables made again and compared, all sources compiled anew.
 Nothing else is needed besides. Independent parts side by side, as many as the computer has room for now: it is
 measured before each start, 3 GB of memory and 2 processors are left free, and at least 4 (1 if there is little
-memory) are always at work. So several checks at once share the computer by themselves.
+memory) are always at work.
 
     python tools/run_tests.py          exit 0 if every one passes
     python tools/run_tests.py -j 2     at most 2 at a time, for special cases; without it is quicker and as safe
@@ -9,6 +9,9 @@ memory) are always at work. So several checks at once share the computer by them
 
 Every part is a process of its own and computes what it needs from the game's files. Parts joined in
 TOGETHER share one process, because they need the same large result; it is kept in memory only.
+Full checks of several worktrees of this project run one after another: a second one says what it waits for.
+A part that fails and says that Windows had run out of memory or other resources (room.LACK) is run once more, when
+all others have ended and nothing runs beside it. Only what the second run says counts, and both are told.
 A new test class is found by itself. Every test found in the source must also have been run.
 """
 import ast
@@ -28,23 +31,24 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 import store
 from pecoff import ROOT
-from room import Processors, free_memory
+from room import Processors, free_memory, lack_of_resources, turn
 
 HERE = ROOT / 'tools'
 JUMPS = tuple(f'jumps --check {i}/3 --jobs 2' for i in (1, 2, 3))  # each parked row in exactly one of them
 TOUCHES = tuple(f'touches --check {i}/2 --jobs 2' for i in (1, 2))  # the same
+ORIGINS = tuple(f'origins --check {i}/2 --jobs 2' for i in (1, 2))  # ready, but not in CHECKS until every row `works` has its mark (docs/checker.md)
 CHECKS = (*JUMPS, *TOUCHES, 'link_exe --links', 'make_calls --check', 'make_classes --check', 'make_map --check', 'progress --fresh')
 TOGETHER = [('make_classes --check', 'test_classes.WrongFacts')]
 # The longest first, so that none is left over at the end. Only the time depends on this list.
-FIRST = ('progress --fresh', *JUMPS, *TOUCHES, 'make_classes --check', 'make_calls --check', 'test_names.Mistake', 'test_names.Caught', 'test_link.Whole',
+FIRST = ('progress --fresh', *JUMPS, *TOUCHES, *ORIGINS, 'make_classes --check', 'make_calls --check', 'test_names.Mistake', 'test_names.Caught', 'test_link.Whole',
          'test_link.Parts', 'link_exe --links', 'test_names.Excused', 'test_check.CacheAndProgress', 'test_check.WrongSource',
          'test_parallel.SideBySide', 'make_map --check', 'test_header_measure.HeaderMeasure', 'test_link.Compare',
          'test_make_header.Generated')
 PROGRESS = 'progress --fresh'
-AFTER = {'link_exe --links': PROGRESS, **dict.fromkeys(JUMPS + TOUCHES, PROGRESS)}  # they take the objects just compiled anew instead of compiling the same again beside it
+AFTER = {'link_exe --links': PROGRESS, **dict.fromkeys(JUMPS + TOUCHES + ORIGINS, PROGRESS)}  # they take the objects just compiled anew instead of compiling the same again beside it
 SHOWN = (PROGRESS, 'link_exe --links')  # what they say is shown even when all is well
 COMPILERS = (2, 8)  # at a time in that part, by the room there is; it counts as so many
-WEIGHT = {**dict.fromkeys(JUMPS + TOUCHES, 2), 'test_names.Mistake': 2, 'test_names.Caught': 2, 'test_names.Excused': 2, 'test_names.InlineFunctions': 2, 'test_parallel.SideBySide': 3, 'test_thunk_order.ThunkOrder': 2}  # processes at work in a part, where not 1
+WEIGHT = {**dict.fromkeys(JUMPS + TOUCHES + ORIGINS, 2), 'test_names.Mistake': 2, 'test_names.Caught': 2, 'test_names.Excused': 2, 'test_names.InlineFunctions': 2, 'test_parallel.SideBySide': 3, 'test_thunk_order.ThunkOrder': 2}  # processes at work in a part, where not 1
 MOST = 12  # processes at work in all
 MARK = '\0result '
 
@@ -179,6 +183,25 @@ def side_by_side(parts, room, work=run):
                 time.sleep(0.3)
 
 
+def once_more(results, work=run):
+    """Gives the results on, and keeps back a part that failed for lack of resources until all others are done: then it runs
+    once more, alone. Whatever comes of that is its result; a fault of the source or the tools fails again."""
+    again = []
+    for done in results:
+        why = next((w for r in done if not r[1] for w in [lack_of_resources(r[3])] if w), None)
+        if why:
+            again.append(([r[0] for r in done], why))
+            print(f'AGAIN          {", ".join(again[-1][0])}: the computer ran out of resources ({why[:150]})', flush=True)
+        else:
+            yield done
+    for names, why in again:
+        out = work(names)
+        for r in out:
+            if not r[1]:
+                r[3] += f'\nThis was the second run, alone; the first had ended with: {why}'
+        yield out
+
+
 def main():
     if '--part' in sys.argv:
         return child(sys.argv[sys.argv.index('--part') + 1:])
@@ -186,9 +209,14 @@ def main():
     if '--list' in sys.argv:
         print('\n'.join([*CHECKS] + [f'{c}.{n}' for c, ns in classes.items() for n in ns]))
         return 0
+    with turn(store.main_checkout() / 'build' / 'full_check.lock', f'the full check of {ROOT}, process {os.getpid()}, since {time.strftime("%H:%M:%S")}'):
+        return full(classes)
+
+
+def full(classes):
     t, count = time.time(), collections.Counter()
     most = int(sys.argv[sys.argv.index('-j') + 1]) if '-j' in sys.argv else MOST
-    for done in side_by_side(parts(classes), Room(most)):
+    for done in once_more(side_by_side(parts(classes), Room(most))):
         for name, ok, ran, text, took in done:
             want = len(classes.get(name, ()))
             if ran != want:

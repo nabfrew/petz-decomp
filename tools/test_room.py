@@ -2,9 +2,15 @@
 
     python tools/run_tests.py          these and all other checks, side by side
 """
+import contextlib
+import io
+import subprocess
+import sys
+import tempfile
 import threading
 import time
 import unittest
+from pathlib import Path
 
 import room
 import run_tests
@@ -19,6 +25,72 @@ class Idle:
 
     def idle(self):
         return self.n
+
+
+class OnceMore(unittest.TestCase):
+    def go(self, first, second):
+        self.ran = []
+        def work(names):
+            self.ran.append(names)
+            return [[n, *second, 1.0] for n in names]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            done = [r for d in run_tests.once_more(iter(first), work) for r in d]
+        self.said = out.getvalue()
+        return done
+
+    def test_lack_of_resources_runs_again_at_the_end(self):
+        lack = ['a', False, 0, 'OSError: [WinError 1450] Insufficient system resources', 1.0]
+        done = self.go([[lack], [['b', True, 1, '', 1.0]]], (True, 3, ''))
+        self.assertEqual([(r[0], r[1]) for r in done], [('b', True), ('a', True)])
+        self.assertEqual(self.ran, [['a']])
+        self.assertIn('WinError 1450', self.said)
+
+    def test_a_failure_stays_one(self):
+        lack = ['a', False, 0, 'concurrent.futures.process.BrokenProcessPool: a worker died', 1.0]
+        done = self.go([[lack]], (False, 0, 'BrokenProcessPool'))
+        self.assertEqual(([r[1] for r in done], self.ran), ([False], [['a']]))     # once more, not twice
+        self.assertIn('second run', done[0][3])
+
+    def test_other_failures_do_not_run_again(self):
+        for text in ('AssertionError: 1450 != 1451', 'FAILED (failures=1)', 'no result, exit code 1', ''):
+            done = self.go([[['a', False, 1, text, 1.0]]], (True, 1, ''))
+            self.assertEqual(([r[1] for r in done], self.ran), ([False], []), text)
+
+    def test_what_passed_is_left_alone(self):
+        self.go([[['a', True, 1, 'caught: MemoryError', 1.0]]], (False, 0, ''))
+        self.assertEqual(self.ran, [])
+
+
+class Turn(unittest.TestCase):
+    OTHER = ('import sys, time, pathlib; sys.path.insert(0, sys.argv[1]); import room\n'
+             'with room.turn(pathlib.Path(sys.argv[2]), "the other"):\n    print("in", flush=True); time.sleep(60)')
+
+    def test_waits_until_the_other_is_gone(self):
+        """Also when it was killed."""
+        with tempfile.TemporaryDirectory() as d:
+            path, said = Path(d) / 'lock', []
+            other = subprocess.Popen([sys.executable, '-c', self.OTHER, str(run_tests.HERE), str(path)], stdout=subprocess.PIPE)
+            try:
+                self.assertEqual(other.stdout.readline().strip(), b'in')
+                say = lambda text, flush: said.append(text)
+                with room.turn(path, 'me', most=0.2, every=0.05, say=say):
+                    self.assertIn('the other', said[0])
+                    self.assertIn('goes on beside', said[1])
+                threading.Timer(0.5, other.kill).start()
+                t = time.time()
+                with room.turn(path, 'me', every=0.05, say=say):
+                    self.assertGreater(time.time() - t, 0.3)
+                    self.assertIn('its turn', said[-1])
+            finally:
+                other.kill()
+                other.wait()
+                other.stdout.close()
+
+    def test_nobody_there(self):
+        with tempfile.TemporaryDirectory() as d:
+            for _ in range(2):
+                with room.turn(Path(d) / 'lock', 'me', say=self.fail):
+                    pass
 
 
 class Measured(unittest.TestCase):

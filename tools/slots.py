@@ -62,6 +62,28 @@ def popped(o, name):
     return pop + 4 if pop is not None and n.conv != '__cdecl' and n.ret and is_class(strip(n.ret)) else pop
 
 
+def gives_an_object(lines, i):
+    """Whether the call in front of line i has a place for its result as last argument: `lea eax, [esp + 0x20]; push eax`
+    before it, and behind it eax is an address (`mov ecx, dword ptr [eax]`)."""
+    for q in range(i - 2, max(-1, i - 8), -1):
+        m = re.match(r'push (e[a-ds][xip])$', lines[q][2])
+        if m:
+            place = next((t for _, _, t in reversed(lines[max(0, q - 4):q]) if re.match(rf'\w+ {m[1]}\b', t)), '')
+            if not re.match(r'lea \w+, \[(esp|ebp - )', place):
+                return False
+            break
+        if lines[q][2].startswith(('push', 'call', 'j', 'ret')):
+            return False
+    else:
+        return False
+    for _, _, t in lines[i:i + 6]:
+        if '[eax' in t or t.startswith('mov') and t.endswith(', eax') and '[' not in t:
+            return True
+        if t.startswith(('call', 'j', 'ret')) or re.match(r'(?!cmp|test|push)\w+ eax\b', t):
+            return False
+    return False
+
+
 def walk(o, lines, known):
     """({offset: height before it}, problems, {offset: bytes pending} of calls through tables or pointers,
     {number of a problem: the calls of that kind that it can hang on}).
@@ -81,10 +103,19 @@ def walk(o, lines, known):
                 break
             work.append((i, h, pend, written, False, way, held))
         i, h, pend, written, start, way, held = work.pop()
-        trail, took = [], []    # the lines since the way began; the calls with unknown arguments in it: [place, line, bytes taken, pending before]
+        trail, took = [], []    # the lines since the way began; the calls with unknown arguments in it: [place, line, bytes taken, the least of them]
         def missing(n):
             """n bytes more are needed than are pending: the last such call did not take them."""
             nonlocal h, pend
+            for c in reversed(took):    # first without the places for results, which such a call takes whatever comes later
+                less = min(n, c[2] - c[3])
+                if c[0] in known or n <= 0:
+                    break
+                if less > 0:
+                    for x in trail[c[1]:]:
+                        seen[x] -= less
+                    h, pend, n, c[2] = h - less, pend + less, n - less, c[2] - less
+                    settled[c[0]] = c[2]
             while n > 0 and took:
                 c = took[-1]
                 less = min(n, c[2])
@@ -154,7 +185,7 @@ def walk(o, lines, known):
                     open_[at] = pend
                     way |= {at}
                     pop = known.get(at, settled.get(at, 0 if ours else pend))
-                    took.append([at, len(trail), pop])
+                    took.append([at, len(trail), pop, 4 if pop >= 4 and gives_an_object(lines, i) else 0])
                 elif pop > pend:
                     missing(pop - pend)
                 h, pend = h + pop, max(0, pend - pop)

@@ -84,6 +84,11 @@ class Origins(unittest.TestCase):
         self.assertEqual(origins.virtual('call dword ptr [edx + 0x3e4]'), 0x3e4)
         self.assertIsNone(origins.virtual('call dword ptr [esp + 0x3e4]'))
 
+    def test_what_one_side_alone_has(self):
+        line = 'ORIGIN   argument 0 of f: {[arg4+0x8], g(1, 2).0} (at 178) | original {[arg4+0x4], [arg4+0x8], g(1, 2).0} (at 15b 178)'
+        self.assertEqual(origins.one_sided(line), [('original', '[arg4+0x4]')])
+        self.assertEqual(origins.one_sided('WAY      a jump leads to: nothing (at 1) | original a call (at 2)'), [])
+
     def test_a_row_needs_the_mark(self):
         a = *TWO, 'mov ecx, dword ptr [esp]', 'cmp ecx, 0x32', *END
         b = *TWO, 'mov ecx, dword ptr [esp + 4]', 'cmp ecx, 0x32', *END
