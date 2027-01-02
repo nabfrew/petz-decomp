@@ -561,6 +561,8 @@ void Linez::StreamOut(ostream &to) const
 				to << *lineVal.m_first << " " << *lineVal.m_second << endl;
 			}
 	}
+	const int &balls = m_balls;
+	const int &added = m_addedBalls;
 	for (i = 0; i < 512; i++)
 		if (!m_textureInfo[i].m_4)
 			break;
@@ -570,7 +572,7 @@ void Linez::StreamOut(ostream &to) const
 			if (m_textureInfo[i].m_4)
 				break;
 		if (i < 512) {
-			for (i = 0; i < GetAllBalls(); i++)
+			for (i = 0; i < balls + added; i++)
 				if (!m_textureInfo[i].m_4)
 					to << i << endl;
 		}
@@ -592,9 +594,9 @@ void Linez::StreamOut(ostream &to) const
 	}
 	to << "[256 Eyelid Color]" << endl;
 	to << m_eyelid.GetColor() << " " << m_eyelid.GetArea() << endl;
-	if (m_addedBalls > 0) {
+	if (added > 0) {
 		to << "[Add Ball]" << endl;
-		for (i = 0; i < m_addedBalls; i++) {
+		for (i = 0; i < added; i++) {
 			const BallAdd &ball = m_added[i];
 			to << ball.m_base << " " << ball.m_offset << " " << ball.m_color << " " << ball.m_outlineColor << " " << "0 " << ball.m_fuzz << " " << ball.m_colorArea
 				<< " " << ball.m_outline << " " << ball.m_ballSize << " " << ball.m_bodyArea << " " << ball.m_group << " "
@@ -623,7 +625,7 @@ void Linez::StreamOut(ostream &to) const
 	}
 	XSpeciesInfo::StreamOut(to);
 	to << "[Omissions]" << endl;
-	for (i = 0; i < GetAllBalls(); i++)
+	for (i = 0; i < balls + added; i++)
 		if (m_omitted[i])
 			to << i << endl;
 	if (m_lineCount > 0) {
@@ -636,7 +638,7 @@ void Linez::StreamOut(ostream &to) const
 		}
 	}
 	to << "[Ballz Info]" << endl;
-	for (i = 0; i < m_balls; i++) {
+	for (i = 0; i < balls; i++) {
 		to << m_ballColor[i] << " " << m_outlineColor[i] << " " << "0 " << m_fuzz[i] << " " << m_outline[i] << " " << m_ballSize[i]
 			<< " " << m_colorArea[i] << " " << m_textureInfo[i].m_texture;
 		to << endl;
@@ -649,12 +651,12 @@ void Linez::StreamOut(ostream &to) const
 			to << m_whiskers[i].m_start << " " << m_whiskers[i].m_end << " " << endl;
 		}
 	}
-	for (i = 0; i < GetAllBalls(); i++)
+	for (i = 0; i < balls + added; i++)
 		if (m_textureInfo[i].m_paint.GetSize() > 0)
 			break;
-	if (i < GetAllBalls()) {
+	if (i < balls + added) {
 		to << "[Paint Ballz]" << endl;
-		for (; i < GetAllBalls(); i++)
+		for (; i < balls + added; i++)
 			for (int j = 0; j < m_textureInfo[i].m_paint.GetSize(); j++)
 				to << i << " " << m_textureInfo[i].m_paint[j] << endl;
 	}
