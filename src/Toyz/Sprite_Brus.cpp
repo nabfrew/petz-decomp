@@ -17,11 +17,17 @@ Sprite_Brus::Sprite_Brus()
 	m_presable = true;
 }
 
+// Guessed name and form. The same condition stands in Bowl, Pill, WCan and ToySprite, which match with it too.
+static inline bool IsBrushing(AlpoSprite &brush, const XTSmartPtr<ScriptSprite *> &controller)
+{
+	return brush.GetGrabbing() && (brush.GetGrabbing() == g_CursorSprite || controller);
+}
+
 void Sprite_Brus::RunUpdate()
 {
 	pfvector<AlpoSprite *, const char *> pets(0);
 	AlpoSprite::RunUpdate();
-	if (m_filmstrip->GetStackDone() && GetGrabbing() && (GetGrabbing() == g_CursorSprite || m_3314)) {
+	if (m_filmstrip->GetStackDone() && IsBrushing(*this, m_3314)) {
 		GetAlpoList(pets, PetzMatch(eMatchAll), 0);
 		for (int i = 0; i < pets.GetSize(); i++)
 			if (pets[i] != GetGrabbing() && GetDrawRect().DoesIsect(pets[i]->GetDrawRect())) {
