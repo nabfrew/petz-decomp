@@ -18,9 +18,8 @@ public:
 inline void TakeAllOff(Clothing &clothing) { clothing.m_flats.SetNull(); clothing.m_adds.SetNull(); }
 inline void TakePercent(XTVector3<int, long> &v, int percent)
 {
-	int hundred = 100;
 	v *= percent;
-	v /= hundred;
+	v /= 100;
 }
 inline bool IsIris(const XSpeciesInfo &info, int ball) { return ball == info.m_iris1 || ball == info.m_iris2; }
 inline int GetFurIndex(int color);
@@ -331,7 +330,7 @@ bool XSex::CheckForExtraOffset(const Linez &linez, ETrait trait)
 		TakeBoth(leftOffset, rightOffset, percent);
 		m_mother.ReleaseRawFramePtr(m_mother.GetStandFrame());
 	}
-	if (IsNull(offset) && leftOffset[0] == 0 && leftOffset[1] == 0 && leftOffset[2] == 0 && rightOffset[0] == 0 && rightOffset[1] == 0 && rightOffset[2] == 0)
+	if (IsNull(offset) && IsNull(leftOffset) && IsNull(rightOffset))
 		return false;
 	for (i = 0; i < linez.GetAllBalls(); i++) {
 		if (!linez.IsBallPartOf(i, trait))
@@ -827,12 +826,14 @@ void XSex::DoMixSpot(const Linez &linez)
 			else
 				cprintf(0x40, "**** WARNING: spot on addball %d (from %s) not in geometry", i, linez.GetFileName());
 		}
-		for (j = 0; j < linez.m_textureInfo[i].m_paint.GetSize(); j++) {
+		const TextureInfo &info = linez.m_textureInfo[i];
+		for (j = 0; j < info.m_paint.GetSize(); j++) {
 			PaintBallSpec spec(i, j);
 			if (!linez.m_furInfo->IsMarkingPaintBall(spec))
 				spots.Append(spec);
 		}
 	}
+	groups.m_size = 0;	// guessed form; the exe sets it to 0 once more here
 	for (i = 0; i < linez.m_furInfo->m_groups.GetSize(); i++)
 		if (linez.m_furInfo->m_groups[i].GetCount() > 0 && !linez.m_furInfo->m_groups[i].IsKind(2) && !linez.m_furInfo->m_groups[i].IsKind(3))
 			groups.Append(i);

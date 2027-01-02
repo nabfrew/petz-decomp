@@ -84,6 +84,51 @@ Once, on the very first start, the unchanged original stopped answering in its m
 
 With all our files that can stand in (79 objects, 2026-12-31): the same seven windows and the Adoption Center. In 2 of 6 starts the main window no longer answered at the end; with the original, in the same row of starts, in 1 of 5. So the hanging on this computer is the original's too; whether ours hangs more often cannot be told from so few.
 
+### All 220 objects from `src/` (2027-01-02, main at b1c7b0d)
+None of the 220 objects is a stand-in any more. 202 are whole; 18 take the functions or pieces of data they lack from a stand-in: 1, 2, 36, 46, 49, 54, 56, 59, 71, 73, 88, 97, 115, 132, 136, 142, 171, 220. No file is named `NOT FOR PLAYING`. The exe has 5,583,231 bytes, 1,135 more than the original; `.rsrc` and `PFM_univ` are equal.
+
+What these 18 take from their stand-in, with the bytes in the exe (alignment included):
+
+| Object | Functions | Other |
+|---|---|---|
+| 1 `Clothing.cpp` | `_copy` of `PaintBallInfo` (240), `_destruct` of `AddClothingInfo` (48) and of `XMemory` (48) | tables for throwing an `Exceptf` (56) |
+| 2 `DxSound.cpp` |  | tables for throwing an `ErrorType` (56) |
+| 36 `XBallz.cpp` | `XBallz::CalcHalfWidth` (48), `ColorRamps::RampIndexFromColor` (48) |  |
+| 46 `XFurInfo.cpp` | `pfvector::Allocate` of `MarkingGroup` (400) |  |
+| 49 `XLinez.cpp` | `??_G` of `Clothing` (32) |  |
+| 54 `XPlatGlobals.cpp` | `XTRect::Set` (32) |  |
+| 56 `XScrSprt.cpp` | `ScriptSprite::InitBallStates` (48), `??_G` of `XTSmartPtr<XBallz *>` (32) | table of virtual functions and type information of `XTSmartPtr<XBallz *>` (76) |
+| 59 `XSex.cpp` | `pfarray<int, 15>::Set` (32), `operator*=` of `XTVector3<int, long>` (48) |  |
+| 71 `WinMain32.cpp` | `_destruct` of `ShellRequest` (16) |  |
+| 73 `Wintrfce.cpp` | `_destruct` of `MouseSprite *` (16) |  |
+| 88 `Obj088.cpp` | `GrowSize` of `GoalHistoryToken` (64) |  |
+| 97 `Obj097.cpp` | `Allocate` of `DataValue` (208) |  |
+| 115 `Utility.cpp` | `PetSprite::RemoveSpritesWeDontKnowAbout` (448) and `RemoveRootedSprites` (432); `SetN` (288), `GrowSize` (64), `SetSize` (224) of the list of sprites | exception parts (36) and tables (80) of the two |
+| 132 `Import.cpp` | constructor of `XTSmartPtr<PetzInfo *>` (32) |  |
+| 136 `Match.cpp` | `_destruct` of `Match *` (16) |  |
+| 142 `PetzInfo.cpp` | `_construct` of `CommentInfo *` (32) |  |
+| 171 `Sprite_Crpt.cpp` | `XTRect::GetTL` (32) |  |
+| 220 `Obj220.cpp` |  | type information of `Sprite_WCan` (28), the texts `PourA`, `PourB`, `PourC` (28), `u_MoreDemonsFromHell` (4) |
+
+A function here is missing in our object, which does not mean that it is not matched: most are copies of inline functions that another function of the object would have to call.
+
+Started in turns with the original, one at a time, the boxes answered as above, nothing patched:
+
+| Starts of each | Looked at after the last box | Ours, no answer at the end | Original, no answer at the end |
+|---|---|---|---|
+| 5 | 25 seconds | 1 | 0 |
+| 10 | 15 seconds | 1 | 0 |
+| 24 | 15 seconds | 0 | 1 |
+| 39 together | | 2 | 1 |
+
+- **Windows and picture** (the first five of each): the same seven windows, in the same order but for one start of the original, which had the first two exchanged. The Adoption Center looks the same: toys, menus, signs. The pet and the line of advice differ from start to start, also with the original.
+- **No crash**, in none of the 78 starts. Not tried: playing on.
+- 2 against 1 in 39 is no difference that could be told from chance.
+
+**The hanging is the original's own.** Two of the three hangs were looked into, one of ours and one of the original, and the main thread stands at the same place: in `CDxSound::PlayCachedSound`, waiting for the critical section `s_CS`. In the original's hang the owner written in `s_CS` is a thread that no longer exists. For ours the owner was not read.
+
+The likely cause is in `CDxSound::doStream`, which matches byte for byte: on its stop or die event the sound thread returns without `LeaveCriticalSection`, so it ends owning `s_CS`, and the next sound waits for ever. (`CreateStreamSound` can also end such a thread with `TerminateThread`.) Which of these happened was not watched, and neither was why it goes well most times. As a bug of the original it stays.
+
 ## The trial link in the full check
 `run_tests.py` links all our files (`link_exe.py --links`, into `build/link_check`) and fails if the compiler or linker does; differences do not matter there. Files that cannot stand in are named with the reason. A file whose data is complete but whose initialisers are not is one of them.
 - Initialisers have numbered names (`_$E221`), and ours have other numbers. `link_split.remainder` tells them by the variables they build or destroy, not by name.
