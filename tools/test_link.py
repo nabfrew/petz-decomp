@@ -66,6 +66,11 @@ class Whole(LinkCase):
         self.assertTrue(set(c.real()) <= set(range(at[0], at[0] + 8)), c.report())
         self.assertEqual(struct.unpack('<d', c.b.read(at[0], 8))[0], 1.625)
 
+    def test_type_descriptions(self):
+        # Both objects can match function by function even when the order of the type
+        # descriptions shifts the pointers before the virtual tables.
+        self.assertSectionsEqual(self.exe(self.compile('Behavior/Baskets.cpp'), self.compile('Toyz/Sprite_HotC.cpp')))
+
     def test_our_object_63(self):
         """Real code. Two of its functions are known not to match (config/parked.csv): 6 and 9 bytes."""
         c = self.exe(self.compile(STACK))

@@ -1,8 +1,8 @@
 // The cup with something to drink.
 #include "PetzCommon.h"
 #include <stdlib.h>
-#include "XStruct.h"
 #include "Sprites.h"
+#include "XStruct.h"
 #include "Affinity.h"
 #include "Filmstrip.h"
 #include "Sprite_HotC.h"
