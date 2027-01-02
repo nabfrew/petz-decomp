@@ -31,6 +31,15 @@ class Data(Case):
         found = self.found(CLOSET, 152, (TABLE, 'c_TClo_SpotOffs[] = { 7, 8, 10 }'))[1]
         self.assertEqual([f[:3] for f in found], [(152, SIZE, '_c_TClo_SpotOffs')])
 
+    def test_long_zero_buffer(self):
+        rel = 'Behavior/PetEmotions.cpp'
+        before, good = self.found(rel, 98)
+        self.assertEqual(good, [])
+        after, wrong = self.found(rel, 98, ('static char buf[32];', 'static char buf[100];'))
+        self.assertEqual([(f.obj, f.kind) for f in wrong], [(98, data_check.LONG)])
+        self.assertIn('GetEmotionStringName', wrong[0].name)
+        self.assertEqual([f.data for f in before.c.functions], [f.data for f in after.c.functions])
+
     def test_text_in_a_function_that_differs(self):
         found = self.found(CASE, 146, ('m_place = m_filmstrip->GetBounds("ToyzA");', 'm_place = m_filmstrip->GetBounds("ToyzQ");'))[1]
         self.assertEqual([(f.kind, f.name) for f in found], [(USED, '?FixRects@Sprite_Case@@UAEX_N@Z')])
