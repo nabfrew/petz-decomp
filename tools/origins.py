@@ -719,6 +719,16 @@ def text(sets, by):
     return '; '.join('{' + ', '.join(sorted(v)) + '} (at ' + ' '.join(f'{n:x}' for n in by[v]) + ')' for v in sorted(sets, key=sorted))
 
 
+def one_sided(note):
+    """[(side, values)] of a line ORIGIN: what reaches the place on one side alone. In two long sets of nearly the same
+    values it is easily overlooked (`FixupAddBalls`: [arg4+0x4] and [this+0x118fc], the factor of x, missing in ours)."""
+    m = re.match(r'ORIGIN +.*?: (\{.*) \| original (.*)$', note)
+    if not m:
+        return []
+    a, b = ({v for s in re.findall(r'\{(.*?)\} \(at ', t) for v in re.split(r', (?![^(]*\))', s) if v} for t in m.groups())
+    return [(who, ', '.join(sorted(x))) for who, x in (('ours', a - b), ('original', b - a)) if x]
+
+
 SMALL = '??Y?$XTRect@HJ@@', '??G?$XTPoint@H@@', '?GetCenter@?$XTRect@HJ@@', '?GrowSize@'
 
 
@@ -772,7 +782,10 @@ def main():
         elif r[1] or not a.parked:
             print(f'{r[0]:6} {path} {name}   {len(r[1]) or ""}'.rstrip())
             if not a.parked:
-                print('\n'.join('    ' + n for n in r[1]))
+                for n in r[1]:
+                    print('    ' + n)
+                    for who, extra in one_sided(n):
+                        print(f'{"":13}only {who}: {extra}')
     print(f'{len(results)} functions, {sum(bool(r and r[1]) for r in results.values())} with differences')
     return int(any(r is None or r[1] for r in results.values()))
 

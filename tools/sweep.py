@@ -234,6 +234,38 @@ def search(a, parent):
     rows, items, refs, distances = {}, [], {}, {}
     stats = Counter(compiles=0, score_hits=0, object_hits=0)
     model = None
+    reference = None
+    if getattr(a, "pack_header", None):
+        import packed
+
+        header = a.pack_header.resolve()
+        if header == path or header not in dict(files):
+            raise ValueError("pack-header must be an included header")
+        if a.first_win:
+            raise ValueError("use --pack-header without --first-win")
+        reference = original()
+
+        def build(data, changed=None):
+            inputs = files if changed is None else [(p, changed if p == header else b) for p, b in files]
+            blob, error = compile_one(folder, parent, path, inputs, data, tc, flags, wibo)
+            if error:
+                if changed is None:
+                    raise ValueError(error)
+                return None
+            obj = cc.Object(blob)
+            if (obj.product, obj.build) != (11, tc.build):
+                raise RuntimeError("Unexpected compiler output")
+            return Comparison(reference, obj, number)
+
+        baseline = build(src.encode())
+        hits = [v for v in baseline.verdicts if a.name in v.name and v.theirs]
+        if len(hits) != 1:
+            raise ValueError("packing needs one target with a reference")
+        stats["control_builds"] = 1
+        todo = packed.shortlist(todo, src.encode(), dict(files)[header], hits[0],
+                                build, a.pack_size, a.jobs, stats)
+        print("Packed search: only controls, fallback trials and possible matches are ranked.")
+        print("A negative screen can miss matches. Repeat without --pack-header for exhaustive results.")
     # Bound speculation and memory on large products. Score in input order on the main thread.
     with ThreadPoolExecutor(a.jobs + 1) as pool:
         while batch := list(itertools.islice(todo, a.jobs)):
@@ -251,7 +283,7 @@ def search(a, parent):
                     rows[k] = json.loads(hit)
                     stats["score_hits"] += 1
                     continue
-                if model is None:
+                if reference is None and model is None:
                     model = pool.submit(original)
                 blob = None if a.fresh else store.get("sweepobj", key)
                 if blob is not None:
@@ -273,8 +305,10 @@ def search(a, parent):
                     raise RuntimeError("Unexpected compiler output")
                 if task:
                     store.put("sweepobj", key, blob)
-                c = Comparison(model.result(), obj, number)
-                row = rows[k] = score(c, a.name, model.result(), refs, distances)
+                if reference is None:
+                    reference = model.result()
+                c = Comparison(reference, obj, number)
+                row = rows[k] = score(c, a.name, reference, refs, distances)
                 if "error" not in row:
                     store.put("sweep", (key, a.name), json.dumps(row).encode())
             base = rows[items[0][1]]
@@ -282,7 +316,7 @@ def search(a, parent):
                 raise ValueError(base["error"])
             if a.first_win and any(is_win(base, rows[k]) for _, k in items[-len(batch) :]):
                 break
-    for _ in range(stats["compiles"]):
+    for _ in range(stats["compiles"] + stats["packed_builds"] + stats["control_builds"]):
         effort.add("try", f"sweep {rel}")
     results, ranked = rank(items, rows, a.first_win)
     return dict(source=rel, target=a.name, results=results, ranked=ranked, stats=stats)
@@ -301,7 +335,11 @@ def main():
     ap.add_argument("--limit", type=int, help="maximum number of choices to examine")
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--pack-header", type=Path, help="screen member bodies together using this class header")
+    ap.add_argument("--pack-size", type=int, default=64, help="trial copies per group (default 64)")
     a = ap.parse_args()
+    if a.pack_size < 1:
+        ap.error("pack-size must be positive")
     if a.jobs < 1 or (a.limit is not None and a.limit < 1):
         ap.error("jobs and limit must be positive")
     start = perf_counter()

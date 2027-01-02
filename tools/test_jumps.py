@@ -276,6 +276,18 @@ class Jumps(unittest.TestCase):
         # or -1 is a stored -1
         self.assertEqual(self.numbers('or dword ptr [ecx + 4], 0xffffffff', 'ret'), self.numbers('mov dword ptr [ecx + 4], 0xffffffff', 'ret'))
 
+    def test_step_of_one_side(self):
+        """HitColorGroupTest: the exe steps the counter only, ours the place of the spot too."""
+        loop = lambda *more: ('mov ecx, 5', 'mov esi, dword ptr [esp + 4]', 'call {?f@@YAXXZ}', *more, 'dec ecx', 'jne @0x2', 'ret')
+        a, b = loop('sub esi, 0x90'), loop('mov edi, edi')
+        self.assertIn('STEP', words(self.compare(a, b)))
+        self.assertIn('STEP', words(self.compare(b, a)))
+        self.assertNotIn('STEP', words(self.compare(a, loop('lea esi, [esi - 0x90]'))))
+        self.assertNotIn('STEP', words(self.compare(a, loop('add esi, 0xffffff70'))))
+        self.assertNotIn('STEP', words(self.compare(a, loop('add esi, -0x90'))))
+        outside = 'sub esi, 0x90', 'mov ecx, 5', 'call {?f@@YAXXZ}', 'dec ecx', 'jne @0x2', 'ret'
+        self.assertNotIn('STEP', words(self.compare(outside, loop('mov edi, edi'))))
+
     def test_mark_without_places(self):
         a = ['NUMBER    0x3: ours stored 1 (at 156); original not there']
         self.assertEqual(jumps.mark(a), jumps.mark([a[0].replace('156', '20 3f')]))
