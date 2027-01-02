@@ -4650,6 +4650,7 @@ void PaintDIBToDlgItem(char *name, HWND dialog, HDC dc, int id, int border, EStr
 void PreparePopupMenu(HMENU menu, unsigned int id, bool isAll)
 {
 	bool isOn = true;
+	unsigned int flags = 0;
 	pfvector<AlpoSprite *, const char *> pets(4);
 	int old = GetMenuItemCount(menu);
 	int count = PetzMatch(eMatchAll).ScreenList(g_Oberon.m_sprites, pets, false);
@@ -4660,7 +4661,6 @@ void PreparePopupMenu(HMENU menu, unsigned int id, bool isAll)
 	char format[50];
 	GetPetzString(0x1b59, format, sizeof(format));
 	int place = 0;
-	unsigned int flags = 0;
 	for (int i = 0; i < PetzInfo::s_AdoptedPetLoadInfo.GetSize(); i++) {
 		if (!isAll) {
 			if (PetzInfo::s_AdoptedPetPetzInfo[i]->GetIsDependent())
@@ -4668,7 +4668,7 @@ void PreparePopupMenu(HMENU menu, unsigned int id, bool isAll)
 			else {
 				isOn = true;
 				for (int j = 0; j < count; j++) {
-					if (pets[j] && pets[j]->m_loadInfo.m_id == PetzInfo::s_AdoptedPetLoadInfo[i].m_id) {
+					if (pets[j] && pets[j]->GetID() == PetzInfo::s_AdoptedPetLoadInfo[i].m_id) {
 						isOn = false;
 						break;
 					}
@@ -4689,7 +4689,10 @@ void PreparePopupMenu(HMENU menu, unsigned int id, bool isAll)
 			if (!SetMenuItemBitmaps(menu, id + place, MF_BYCOMMAND, PetzIcons::s_Self.GetIcon(PetzInfo::s_AdoptedPetLoadInfo[i]), 0)) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
 		}
 		place++;
-		flags = place % rows ? 0 : MF_MENUBARBREAK;
+		if (place % rows)
+			flags = 0;
+		else
+			flags = MF_MENUBARBREAK;
 	}
 	for (; place < old; place++)
 		RemoveMenu(menu, id + place, MF_BYCOMMAND);
@@ -4710,32 +4713,32 @@ void PreparePopupMenuOnStage(HMENU menu, unsigned int id)
 		if (!pets[i]->AmIHostChar()) {
 			int j;
 			for (j = 0; j < PetzInfo::s_AdoptedPetLoadInfo.GetSize(); j++) {
-				if (pets[i] && pets[i]->m_loadInfo.m_id == PetzInfo::s_AdoptedPetLoadInfo[j].m_id) {
-					s_RestorePetUniqueID[i] = pets[i]->m_loadInfo.m_id;
+				if (pets[i] && pets[i]->GetID() == PetzInfo::s_AdoptedPetLoadInfo[j].m_id) {
+					s_RestorePetUniqueID[i] = pets[i]->GetID();
 					break;
 				}
 			}
 			sprintf(text, format, PetzInfo::s_AdoptedPetLoadInfo[j].m_file, PetzInfo::GetBreedText(j));
 			if (place < old) {
 #line 7638
-				if (!ModifyMenu(menu, id + i, 0, id + i, text)) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
+				if (!ModifyMenu(menu, id + place, 0, id + place, text)) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
 
-				if (!SetMenuItemBitmaps(menu, id + i, MF_BYCOMMAND, PetzIcons::s_Self.GetIcon(PetzInfo::s_AdoptedPetLoadInfo[j]), 0)) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
+				if (!SetMenuItemBitmaps(menu, id + place, MF_BYCOMMAND, PetzIcons::s_Self.GetIcon(PetzInfo::s_AdoptedPetLoadInfo[j]), 0)) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
 			} else {
 #line 7645
-				if (!AppendMenu(menu, 0, id + i, text)) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
+				if (!AppendMenu(menu, 0, id + place, text)) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
 
-				if (!SetMenuItemBitmaps(menu, id + i, MF_BYCOMMAND, PetzIcons::s_Self.GetIcon(PetzInfo::s_AdoptedPetLoadInfo[j]), 0)) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
+				if (!SetMenuItemBitmaps(menu, id + place, MF_BYCOMMAND, PetzIcons::s_Self.GetIcon(PetzInfo::s_AdoptedPetLoadInfo[j]), 0)) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
 			}
 			place++;
 		}
 	}
 	for (int k = place; k < old; k++)
 		RemoveMenu(menu, id + k, MF_BYCOMMAND);
-	count = GetAlpoList(mice, MiceMatch(eMatchAll), 0);
-	int shown = count;
+	int shown = GetAlpoList(mice, MiceMatch(eMatchAll), 0);
+	int numMice = shown;
 	int m;
-	for (m = 0; m < count; m++)
+	for (m = 0; m < numMice; m++)
 		if (mice[m]->m_isCockroach)
 			shown--;
 	if (shown > 0) {
@@ -4745,9 +4748,9 @@ void PreparePopupMenuOnStage(HMENU menu, unsigned int id)
 
 		if (!SetMenuItemBitmaps(menu, id + place, MF_BYCOMMAND, PetzIcons::s_Self.m_8, PetzIcons::s_Self.m_8)) { sprintf(XApex::theirErrorParamString1, "%ld", GetLastError()); PETZ_THROW(34); }
 	}
-	for (m = 0; m < count; m++)
+	for (m = 0; m < numMice; m++)
 		if (!mice[m]->m_isCockroach)
-			s_RestorePetUniqueID[i++] = mice[m]->m_loadInfo.m_id;
+			s_RestorePetUniqueID[i++] = mice[m]->GetID();
 	s_NumPetsPossible = i;
 }
 

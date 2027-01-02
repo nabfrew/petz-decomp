@@ -66,17 +66,15 @@ public:
 
 template <class T> class XTSmartPtr : public XDLink {
 public:
-	XTSmartPtr() : m_pointer(0) {}
-	XTSmartPtr(T p) : m_pointer(0) { *this = p; }
-	XTSmartPtr(const XTSmartPtr &other) : m_pointer(0) { *this = other.m_pointer; }
-	virtual ~XTSmartPtr() {}
+	// The members stand in this order in all 20 objects that show it: the compiler puts the instances of a template
+	// out in the order of their definitions.
+	virtual void _parentDied() {}
 	virtual void Detach()
 	{
 		Unlink();
 		_parentDied();
 		m_pointer = 0;
 	}
-	virtual void _parentDied() {}
 	// How dear this and XDLink::Detach are decides where the compiler takes them apart and where it calls
 	// them: see "The inliner" in docs/compiler_habits.md before changing a word here.
 	T operator=(T p)
@@ -95,6 +93,10 @@ public:
 	{
 		return *this = other.m_pointer;
 	}
+	XTSmartPtr() : m_pointer(0) {}
+	XTSmartPtr(T p) : m_pointer(0) { *this = p; }
+	XTSmartPtr(const XTSmartPtr &other) : m_pointer(0) { *this = other.m_pointer; }
+	virtual ~XTSmartPtr() {}
 	bool operator==(T const p) const { return m_pointer == p; }
 	bool operator!=(T const p) const { return m_pointer != p; }	// without it !(a == b) was needed in eight places
 	operator T() const { return m_pointer; }

@@ -43,6 +43,7 @@ class Table(Case):
             '?start_pass_main@@YAXPAUjpeg_decompress_struct@@W4J_BUF_MODE@@@Z': (17, 'names'),
             '?start_pass_1_quant@@YAXPAUjpeg_decompress_struct@@E@Z': (31, 'names'),
             '?StreamOut@XFurInfo@@QBEXAAVostream@@@Z': (46, 'names'),
+            '?LoadDownloadedScripts@ScriptSprite@@QAE_NPBD_NPBVXLibraryList@@@Z': (56, 'names'),
             BEHAVIOR: (130, 'inline functions'),
             LOOKS: (130, 'inline functions'),
             FILTER: (99, 'inline functions'),
@@ -58,7 +59,7 @@ class Table(Case):
         good = f'{PASS},31,names,why'
         self.assertEqual(names.table(self.rows(good)), {PASS: (31, 'names')})
         for wrong in ('?QuickCheckValid@CWave@@AAE_NXZ,4,names,why', f'{PASS},30,names,why', good, f'{PASS},31,names,',
-                      f'{PASS},31,inline functions,why', f'{BEHAVIOR},130,names,why', f'{LOOKS},130,names,why', f'{LOOKS},99,inline functions,why',
+                      f'{PASS},31,inline functions,why', f'{BEHAVIOR},130,names,why', '?LoadDownloadedScripts@ScriptSprite@@QAE_NPBD_NPBVXLibraryList@@@Z,56,inline functions,why', '?LoadDownloadedScripts@ScriptSprite@@QAE_NPBD_NPBVXLibraryList@@@Z,57,names,why', f'{LOOKS},130,names,why', f'{LOOKS},99,inline functions,why',
                       '??0Chromosome@@QAE@XZ,130,inline functions,why', FILTER.replace('RunAwayFrom', 'Sniff') + ',99,inline functions,why',
                       f'{GIFT},99,names,why', f'{GIFT},113,inline functions,why', f'{HAIRBALL},99,names,why', f'{LEDGE},99,names,why', f'{AROUND},99,names,why', f'{AROUND},113,inline functions,why',
                       FILTER.replace('RunAwayFromSprite', 'RunAwayFlirt') + ',99,inline functions,why', f'{TUG},113,names,why', f'{TUG},99,inline functions,why',
@@ -110,7 +111,7 @@ class NamesCase(Case):
         p = self.top / 'saved.json'
         code, out = self.main(progress, '--save', p)
         self.assertEqual(code, 0)
-        self.assertIn('hang on the number of names: 0 of 4 do not match now', out)
+        self.assertIn('hang on the number of names: 0 of 5 do not match now', out)
         self.assertEqual(json.loads(p.read_text())['objects'], [17, 31])
         return p
 
@@ -125,7 +126,7 @@ class Excused(NamesCase):
         self.more_names()
         code, out = self.main(progress, '--against', saved)
         self.assertEqual(code, 0, out)
-        self.assertIn('hang on the number of names: 1 of 4 do not match now', out)
+        self.assertIn('hang on the number of names: 1 of 5 do not match now', out)
         self.assertIn(': 0 lost, 0 objects no longer complete', out)
         self.assertRegex(out, r'not lost, but not matched now.*start_pass_1_quant')
         self.assertRegex(out, r'only because of such a function: object 31')
@@ -149,14 +150,14 @@ class Mistake(NamesCase):
         code, out = self.main(progress, '--against', saved)
         self.assertEqual(code, 1)
         self.assertRegex(out, r'MATCHES WITH NO NUMBER OF NAMES: \?start_pass_1_quant')
-        self.assertIn('0 of 4 do not match now', out)
+        self.assertIn('0 of 5 do not match now', out)
         self.assertRegex(out, r'  LOST .*start_pass_1_quant')
         self.assertIn('NO LONGER COMPLETE: object 31', out)
 
 
 class Caught(NamesCase):
     def test_another_function_is_still_lost(self):
-        """One of the four and another in the same file: the other is a loss, and so is the object."""
+        """One of the five and another in the same file: the other is a loss, and so is the object."""
         saved = self.saved()
         source = (SOURCES / QUANT).read_text('utf-8')
         code_ = re.search(r'ERREXIT\(cinfo, JERR_MODE_CHANGE\);', source[source.index(OTHER):])[0]

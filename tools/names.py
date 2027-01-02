@@ -34,6 +34,7 @@ ALLOWED = {  # by the maintainer or the maintainer (CONTRIBUTING.md), these and 
     '?start_pass_main@@YAXPAUjpeg_decompress_struct@@W4J_BUF_MODE@@@Z': (17, NAMES),
     '?start_pass_1_quant@@YAXPAUjpeg_decompress_struct@@E@Z': (31, NAMES),
     '?StreamOut@XFurInfo@@QBEXAAVostream@@@Z': (46, NAMES),
+    '?LoadDownloadedScripts@ScriptSprite@@QAE_NPBD_NPBVXLibraryList@@@Z': (56, NAMES),
     '??0BehaviorChromosome@@QAE@XZ': (130, INLINE),
     '??0LooksChromosome@@QAE@XZ': (130, INLINE),
     '?Filter@GoalRunAwayFromSprite@@UAEHAAVCharacterSprite@@W4GoalSearchContext@@W4EventName@@AAHAAV?$XTSmartPtr@PAVAlpoSprite@@@@4333@Z':

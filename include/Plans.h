@@ -1,4 +1,4 @@
-// All plans of the game, in the order of the exe, by the object that holds them. Names of the classes true,
+// All plans of the game, in the order of the exe, by the object that holds most of them. Names of the classes true,
 // that they share a header is guessed. Made by tools/make_behaviour.py: change it there.
 #ifndef PLANS_H
 #define PLANS_H
@@ -45,6 +45,7 @@ PLAN(PlanEnterPetDoor);
 PLAN(PlanExploreOceanWaves);
 PLAN(PlanFierceInfant);
 PLAN(PlanFollowSprite);
+PLAN(PlanWantAttention);
 PLAN(PlanGetFaceToFace);
 PLAN(PlanGivingGifts);
 PLAN(PlanGoToOpenArea);
@@ -71,6 +72,9 @@ PLAN(PlanMate);
 PLAN(PlanMetascript);
 PLAN(PlanMothering);
 PLAN(PlanMountSprite);
+PLAN(PlanNaughtyHideAllToys);
+PLAN(PlanNaughtyMakeAMess);
+PLAN(PlanNaughtyMetascript);
 PLAN(PlanNewbornCrawl);
 PLAN(PlanNipAtPet);
 PLAN(PlanNudged);
@@ -124,7 +128,6 @@ private:
 };
 PLAN(PlanTossSpriteWithPet);
 PLAN(PlanTugOnSprite);
-PLAN(PlanWantAttention);
 PLAN(PlanWatchClouds);
 PLAN(PlanWrestlePet);
 
@@ -136,8 +139,5 @@ PLAN(PlanTrickPerformMetascript);
 PLAN(PlanTrickPreWait);
 PLAN(PlanTrickSlideOnWall);
 PLAN(PlanTrickToyBalance);
-PLAN(PlanNaughtyHideAllToys);
-PLAN(PlanNaughtyMakeAMess);
-PLAN(PlanNaughtyMetascript);
 
 #endif

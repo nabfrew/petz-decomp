@@ -8,9 +8,8 @@ from unittest import mock
 
 import funcdiff
 import jumps
+import names
 from check import object_number
-from compare import Comparison
-from compile import build
 from original import original
 from pecoff import ROOT
 import run_tests
@@ -130,8 +129,9 @@ class Jumps(unittest.TestCase):
         self.assertEqual(get('?UpdateSwing@ScriptSprite@@'), [])  # no exception part
 
     def test_ours_and_theirs_read_the_same(self):
-        r = build(ROOT / 'src/Engine/XScrSprt.cpp')
-        c = Comparison(self.o, r.object, object_number('Engine/XScrSprt.cpp'))
+        # the one matched function with a catch there hangs on the number of names: read where it matches
+        name = '?LoadDownloadedScripts@ScriptSprite@@QAE_NPBD_NPBVXLibraryList@@@Z'
+        c = names.holds(self.o, ROOT / 'src/Engine/XScrSprt.cpp', object_number('Engine/XScrSprt.cpp'), name)[1]
         count = 0
         for v in c.verdicts:
             if v.state == 'matched' and v.theirs is not None:

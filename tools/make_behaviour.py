@@ -55,6 +55,13 @@ def table(name):
         return list(csv.DictReader(f))
 
 
+# Declared before another class than the exe's order of constructors says: the type names of object 87 stand in the
+# order of the declarations, nearly the alphabet's (tools/name_order.py 87). {class: the one behind it}
+EARLIER = {'GoalGreetNewSpecies': 'GoalGreetPet', 'PlanWantAttention': 'PlanGetFaceToFace',
+           'PlanNaughtyHideAllToys': 'PlanNewbornCrawl', 'PlanNaughtyMakeAMess': 'PlanNewbornCrawl',
+           'PlanNaughtyMetascript': 'PlanNewbornCrawl'}
+
+
 def families():
     """base -> [(address of the first constructor, home object, class)], in the order of the exe."""
     base = {r['class']: r['base'] for r in table('bases.csv') if r['order'] == '0'}
@@ -75,13 +82,19 @@ def families():
             raise SystemExit(f'{cls} does not fit the macro: {sorted(names)}, {info[cls]["size"]} bytes')
         starts = [int(r['address'], 16) for r in functions[cls] if r['name'].startswith('??0')]
         out[b].append((min(starts), info[cls]['home_obj'], cls))
-    return {b: sorted(v) for b, v in out.items()}
+    out = {b: sorted(v) for b, v in out.items()}
+    for l in out.values():
+        for row in [r for r in l if r[2] in EARLIER]:
+            l.remove(row)
+            at = next(i for i, r in enumerate(l) if r[2] == EARLIER[row[2]])
+            l.insert(at, (row[0], l[at][1], row[2]))  # under the heading of its neighbour
+    return out
 
 
 def text(base, classes):
     file, macro, _, _ = BASES[base]
     guard = file.upper().replace('.', '_')
-    out = [f'// {TITLE[base]}, in the order of the exe, by the object that holds them. Names of the classes true,',
+    out = [f'// {TITLE[base]}, in the order of the exe, by the object that holds most of them. Names of the classes true,',
            '// that they share a header is guessed. Made by tools/make_behaviour.py: change it there.',
            f'#ifndef {guard}', f'#define {guard}', '', f'#include "{base}.h"']
     home = None

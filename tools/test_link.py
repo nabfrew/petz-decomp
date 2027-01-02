@@ -11,6 +11,7 @@ from pathlib import Path
 from check import object_number
 from link_compare import Comparison, compare
 from link_exe import Failed, Linking, unset
+import name_order
 from link_split import remainder
 from model import data_owners
 from pecoff import EXE, ROOT, Image, game_dir
@@ -188,6 +189,26 @@ class Parts(LinkCase):
     def test_only_in_build(self):
         with self.assertRaises(Failed):
             Linking(ROOT / 'docs')
+
+
+class NameOrder(unittest.TestCase):
+    def test_a_complete_object_needs_a_reason(self):
+        found = {5: [(['a'], [], 'x')], 7: [(['b'], ['c'], 'x')] * 2}
+        said, wrong = name_order.judge(found, {4, 5}, {})
+        self.assertIn('2 complete objects, 1 of them', said[0])
+        self.assertEqual(len(wrong), 1)
+        self.assertIn('object 5 ', wrong[0])
+        self.assertEqual(name_order.judge(found, {4, 5}, {5: 'known'})[1], [])
+        self.assertEqual(len(name_order.judge(found, {4}, {7: 'not complete'})[1]), 1)
+        self.assertEqual(name_order.judge({}, {4, 5}, {})[1], [])
+
+    def test_what_turns_by_chance_is_a_notice(self):
+        moved = lambda *names: {5: [(list(names), [], 'x'), ([], list(names), 'y')]}
+        said, wrong = name_order.judge(moved('??_R2A@@8', '??_R4A@@6B@'), {5}, {})
+        self.assertEqual(wrong, [])
+        self.assertRegex(said[1], r'turns with any declaration: 5$')
+        for found in (moved('??_R4A@@6B@', '?f@@YAXXZ'), moved('??_R0?AVA@@@8'), {5: [(['??_R4A@@6B@'], ['??_R4B@@6B@'], 'x')]}):
+            self.assertEqual(len(name_order.judge(found, {5}, {})[1]), 1, found)
 
 
 class Compare(unittest.TestCase):

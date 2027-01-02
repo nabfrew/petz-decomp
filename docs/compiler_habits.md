@@ -29,6 +29,9 @@ A common list. Add what you learn, short, with the function where it was seen. *
 - Overloaded virtual functions go into the vtable in the opposite order of declaration; `tools/frames.py` takes care. [P]
 
 - With `/YX` functions and initialisers come out in the order of the place of their intermediate code; the headers (up to the last `#include`, with `/YXPetzCommon.h` up to that one) and the source each count from their own start and are then merged. Only bodies of functions that are no templates count, inline ones too, declarations do not. An inline function comes at its own place or at its first use, whichever is later. So an initialiser that stands among the file's functions tells how much inline code the headers have before it, and an inline function used early but put out late tells between which constants its header stands. `tools/header_measure.py`; `docs/common_header.md`. [P by experiments]
+- The names of types in an object stand in the order of the class declarations, those of texts in the order of the code: `tools/name_order.py` compares both. Five places in `Goals.h` and `Plans.h` were put right by it. [P: object 87]
+- Instances of a class template come out at the end, by class in the order of instantiation and within a class in the order of the members' definitions. [P: `XTSmartPtr` in 20 objects]
+- If a number is recorded for the source lines, `c ? a : b` against `if`/`else` can be told from it: three lines more were exactly one `if`/`else` in `PreparePopupMenu`, and 197 of 216 wrong lines went with it. [P]
 - `$T` numbers count the declarations before; modulo 64 they can swap two loads. [P: objects 17 and 31]
 
 ## How code comes out

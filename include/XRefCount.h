@@ -14,8 +14,6 @@ public:
 
 template <class T> class XTRefCountSmartPtr : public XTSmartPtr<T> {
 public:
-	XTRefCountSmartPtr() {}
-	virtual ~XTRefCountSmartPtr() { *this = 0; }
 	T operator=(T p)
 	{
 		if (p != m_pointer) {
@@ -40,6 +38,8 @@ public:
 		*this = other.m_pointer;
 		return *this;
 	}
+	XTRefCountSmartPtr() {}
+	virtual ~XTRefCountSmartPtr() { *this = 0; }
 };
 
 #endif

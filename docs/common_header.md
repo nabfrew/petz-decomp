@@ -114,6 +114,13 @@ Object 60 (`XSkeleton.cpp`, all 36 functions match) is the second with this gap,
 
 `ScriptSprite.h` is in since 2027-01-02 [likely]. 56 is its home and cannot do without it, yet with it in the source part 56 is about 70 places off; in the common header all its constants but one are in place and 107 functions stand in order for 99, 60 has 28 for 27 and 68 35 for 33. Against it: 1, which has 133 for 141. But it now lacks units like the others, and with 40 of them all its eight constants are in place, which no number did before. What it cost before (`~XBallzDataBase`, or functions that hang on names) it no longer costs: nothing is lost. `XStage.h` is not in: in front of it or behind it no order changes; and when it was tried first `GoalRunAwayFromSprite::Filter`, `StateUserTugToyTugging::Execute` and `LooksChromosome()` were lost.
 
+**The order of functions read as a witness** (2027-01-02, second time; every object, `.text` against ours).
+- `myistrstream.h` stands before the free functions in `PetzCommon.h` [supported]: object 1 puts `commaOptional` right before `dprintf`.
+- `Filmstrip.h` is in the common header [likely]: 44 puts `GetBits`, `GetBounds` and `GetRowBytes` at its very end, as only inline functions of the common header stand.
+- The members of `XTSmartPtr` (`XDLink.h`) have an order that all objects share: `_parentDied`, `Detach`, then constructor and destructor, all behind `operator=` [proven, 20 objects for and none against; ours had 97 against]. Members of a template come out in the order of their **definitions**, classes in the order in which they are instantiated, so in the order of the headers.
+- With a pad of 450 units in front of `myistrstream.h` the constants stand in the right place in 56 (30 functions out of place, then 2) and nearly so in 43; but `LoadDownloadedScripts` and `BehaviorChromosome()` stop matching, 1,552 bytes fewer match, and 1, 44, 49 and 59 do not get better. So a large header may be missing between the constants and `XSprite.h` [supported by 56 alone]; which one is open. A pad is no source and is not in.
+- Missing in front of the source after these changes: 1 about 70, 2 about 65, 44 30 to 50, 46 100 to 110, 49 90 to 120, 51 about 80, 59 110 to 120; 36, 43 and 56 none. This takes the place of the table below.
+
 **What is still missing**, in units in front of the first function (steps of 10, measured with `ScriptSprite.h` in):
 
 | Object | Missing | Remark |

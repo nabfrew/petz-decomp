@@ -1,12 +1,12 @@
 // How the looks of a kitten or puppy are put together: part by part from the breeds its phenotype names.
 #include "PetzCommon.h"
-#include "Clothing.h"
-#include "ClothingInfo.h"
+#include "XSex.h"
 #include "XFurInfo.h"
 #include "XLinez.h"
 #include "XPhenotype.h"
-#include "XSex.h"
 #include "XSkeleton.h"
+#include "Clothing.h"
+#include "ClothingInfo.h"
 
 // Draws random numbers from a seed of its own as long as it stands.
 class StSetRandSeed {

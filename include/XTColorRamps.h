@@ -23,16 +23,6 @@ public:
 			ramp = (color - Base) / PerRamp;
 		return ramp;
 	}
-	// the place in its ramp; a true name, by its calls in object 59
-	static int IndexInRamp(int color)
-	{
-		RAMP_CHECK(color >= 0);
-		RAMP_CHECK(color < 256);
-		int index = 0;
-		if (IsInRamp(color))
-			index = (color - Base) % PerRamp;
-		return index;
-	}
 	// guessed name, by XBallz::SetIndivBallColor and SetGroupColor
 	static int ColorFromRamp(int ramp, int shade) { int base = ramp * PerRamp + Base; return base + shade; }
 	// the four colours of an .lnz file that stand for others
@@ -56,6 +46,16 @@ public:
 		if (IsInRamp(color))
 			base = RampIndexFromColor(color) * PerRamp + Base;
 		return base;
+	}
+	// the place in its ramp; a true name, by its calls in object 59
+	static int IndexInRamp(int color)
+	{
+		RAMP_CHECK(color >= 0);
+		RAMP_CHECK(color < 256);
+		int index = 0;
+		if (IsInRamp(color))
+			index = (color - Base) % PerRamp;
+		return index;
 	}
 	static bool SameRamp(int a, int b)
 	{

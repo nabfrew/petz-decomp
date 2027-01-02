@@ -14,7 +14,8 @@ them shows how linking works and that our objects fit. It is never a decompiled 
 in it is counted. A source file that lacks functions of its object gets them from a stand-in of the
 remainder; the output says so, and `Petz 4.map` names the object each function came from.
 
-Exit code: as tools/link_compare.py, 2 if it could not be linked; with --links 0 if it was linked.
+Exit code: as tools/link_compare.py, 2 if it could not be linked; with --links 0 if it was linked
+and no complete object has a long name in another place than the original (tools/name_order.py).
 """
 import argparse
 import re
@@ -27,6 +28,7 @@ from compile import build as compile_source, read_once, sources
 from link_compare import compare
 from link_inputs import OLD_LIBS, exports, import_library, resources, with_symbols
 from link_split import remainder, whole, write
+from name_order import check
 from original import original
 from pecoff import ROOT
 from toolchain import base_dir, toolchain
@@ -210,7 +212,9 @@ def main():
     if a.links:
         print(f'linked: {len(own)} objects from src/, the other {len(work.split.of) - len(own)} from stand-ins',
               *(l if len(l) < 200 else l[:200] + ' ...' for l in bad), *([work.output] if work.output else []), sep='\n')
-        return 0
+        said, wrong = check(work.folder, own)
+        print(*said, *wrong, sep='\n')
+        return 1 if wrong else 0
     print('\n'.join(work.said + bad), *([work.output] if work.output else []), sep='\n')
     result = compare(path)
     print(path)

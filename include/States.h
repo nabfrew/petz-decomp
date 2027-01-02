@@ -1,4 +1,4 @@
-// All states of the game, in the order of the exe, by the object that holds them. Names of the classes true,
+// All states of the game, in the order of the exe, by the object that holds most of them. Names of the classes true,
 // that they share a header is guessed. Made by tools/make_behaviour.py: change it there.
 #ifndef STATES_H
 #define STATES_H

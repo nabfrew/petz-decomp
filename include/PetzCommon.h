@@ -72,6 +72,8 @@ static const double M_RAD_PER_DEG = M_PI / 180.0;
 static const double M_ANG_PER_RAD = 256.0 / M_2PI;
 static const double M_RAD_PER_ANG = M_2PI / 256.0;
 
+#include "myistrstream.h"
+
 // printing to a console, empty in the released game
 inline void cprintf(unsigned long, const char *, ...) {}
 inline void dprintf(const char *, ...) {}
@@ -122,6 +124,7 @@ public:
 // as only those of this header do. XLinez.h is supported by the order of 36, 1 and 56, which all need Linez, and
 // ScriptSprite.h by that of 56, 60 and 68.
 #include "XSprite.h"
+#include "Filmstrip.h"
 #include "XStateMachine.h"
 #include "XLinez.h"
 #include "ScriptSprite.h"

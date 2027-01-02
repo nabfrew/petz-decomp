@@ -3,7 +3,6 @@
 #ifndef XSEX_H
 #define XSEX_H
 
-#include "Clothing.h"
 #include "PfVector.h"
 #include "XBallz.h"
 #include "XLinez.h"
