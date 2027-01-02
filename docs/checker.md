@@ -107,6 +107,28 @@ Review the source for a reason the authors would have written it that way. Apply
 check it with `python tools/check.py FILE --fresh --diff NAME` in the normal build environment, and run
 `python tools/progress.py --against build/before.txt` to look for losses elsewhere.
 
+### Screening many bodies of one method
+
+For an ordinary out-of-line member function, the following search compiles up to 75 trial bodies per
+object. Use the same choices file as above, with every edit inside the method body.
+
+```sh
+python tools/sweep.py src/Engine/XSex.cpp FindMyBallIndex --with build/ways.txt --pack-header include/XSex.h --pack-size 75 --jobs 5
+```
+
+The search makes private copies of the source and class header and adds renamed methods to them. Each
+group includes a copy of the unedited method. If compilation fails, a copy is missing, or the control's
+bytes or verdict change, the whole group goes through the usual individual search. Otherwise only possible
+matches go through it. The normal score and object caches only see the individual builds. Use `--fresh`
+to redo those too. The report counts groups in `packed_builds`, choices after the baseline in `screened`,
+and choices sent back for an individual build after a group failed in `fallback_trials`.
+
+Only the baseline and individually checked choices appear in the ranking. Renaming and compiling many
+methods together can affect inlining, register allocation or the adjustment of `this`. Even a stable
+control cannot rule out missed matches. Omit `--pack-header` for an exhaustive ranking, for `--first-win`
+or for constructors, overloads, macros, static methods and templates. This mode assumes a single class
+declaration with a body and the tree's usual unindented closing brace for methods.
+
 ## Adding a file
 1. `docs/map/objects.csv` gives the object's number, folder (`run`) and file name: object 47 is `src/Engine/XGUID.cpp`. If the name is not known: `src/Unknown/ObjNNN.cpp` and a row with the number in `config/files.csv`.
 2. Begin with `#include "PetzCommon.h"`, then the class's own header. That alone gives the eight initialisers `_$E18` to `_$E39`. A header that others need goes into `include/`.
