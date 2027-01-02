@@ -21,8 +21,7 @@ inline int ArcTan(int x, int y)
 {
 	if (x == 0 && y == 0)
 		return 0;
-	double angle = atan2(y, x);
-	angle = angle * 256.0 / twoPi;
+	double angle = atan2(y, x) * 256.0 / twoPi;
 	return _fround(angle);
 }
 

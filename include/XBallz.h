@@ -27,6 +27,13 @@ class XMemory;
 class XSprite;
 enum EStackMode;
 
+// Guessed name; that _fround stands in a function in place shows in XBallz::MorphAddedBallz, which calls it three times.
+inline int ScaleSize(int x, double factor)
+{
+	double d = x * factor;
+	return _fround(d);
+}
+
 struct AddOffset {		// guessed; an XTVector3 here would make XBallz's constructor call that of XRefCountSmartObject
 	int &operator[](int i) { return (&x)[i]; }
 	int operator[](int i) const { return (&x)[i]; }
@@ -36,7 +43,7 @@ struct AddOffset {		// guessed; an XTVector3 here would make XBallz's constructo
 		return *this;
 	}
 	int x, y, z;
-	void operator*=(double f) { x = _fround(x * f); y = _fround(y * f); z = _fround(z * f); }
+	void operator*=(double f) { x = ScaleSize(x, f); y = ScaleSize(y, f); z = ScaleSize(z, f); }
 };
 
 struct BallSizeMod {		// a change of size of one ball in a frame
@@ -59,6 +66,13 @@ struct BallFrame {			// a frame as it stands in a .bdt file
 class BallFrameEx {
 public:
 	BallFrameEx(unsigned int balls);
+	void GetBounds(XTRect<int, long> &to) const		// guessed
+	{
+		to.left = m_bounds[0];
+		to.top = m_bounds[1];
+		to.right = m_bounds[3];
+		to.bottom = m_bounds[4];
+	}
 	void SetNoFrame()		// guessed name, proven call
 	{
 		m_state.m_frame = -1;
@@ -245,9 +259,24 @@ public:
 		XTPoint<int> m_scroll;		// 0x08  and altogether
 		XIntRotation m_rotation;	// 0x10
 	};
+	void SetAfterTilt(int tilt)	// guessed name, proven by the calls that the compiler left in the constructor
+	{
+		m_afterTilt = tilt;
+		double scale = 1.0 / sin(abs(m_afterTilt) * M_RAD_PER_ANG);
+		m_9a1c = _fround(scale);
+	}
 	struct AddGroupMask {		// guessed name: which groups of added balls are to be seen
 		AddGroupMask() {}
-		void Clear() { m_bits[0] = m_bits[1] = 0; }
+		void Clear()
+		{
+			m_bits[0] = 0;
+			m_bits[1] = 0;
+		}
+		void SetAll()
+		{
+			m_bits[0] = -1;
+			m_bits[1] = -1;
+		}
 		void Set(unsigned int i)
 		{
 			if (i < 32)
@@ -280,9 +309,9 @@ public:
 	pfarray<int, 512> m_fatDelta;	// 0x9218  what it adds to each ball
 	int m_afterTilt;		// 0x9a18
 	long m_9a1c;			// 1 / sin of that
-	pfarray<int, 512> m_zOrder;	// 0x9a20  numbers of the balls, in the order they are drawn
-	pfarray<int, 512> m_zShade;	// 0xa220  added to the colour, -6 to 6
-	pfarray<int, 512> m_depth;	// 0xaa20  how far a ball lay behind the middle when m_zShade was worked out
+	int m_zOrder[512];		// 0x9a20  numbers of the balls, in the order they are drawn
+	int m_zShade[512];		// 0xa220  added to the colour, -6 to 6
+	int m_depth[512];		// 0xaa20  how far a ball lay behind the middle when m_zShade was worked out
 };
 
 inline XBallGroupMaster *XBallzData::GetMaster() const { return m_owner->m_master; }

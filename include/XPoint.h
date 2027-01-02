@@ -226,14 +226,15 @@ inline bool operator!=(const XTPoint<int> &a, const XTPoint<int> &b) { return a.
 // so x is a float there, and 36 has it among the templates at the end.
 template <class T> inline long _fround(T x)
 {
+	int i;
 	if (x > 0) {
-		int i = (int)x;
+		i = (int)x;
 		if (x - i < 0.5)
 			return i;
 		return i + 1;
 	}
 	if (x < 0) {
-		int i = (int)x;
+		i = (int)x;
 		if (i - x < 0.5)
 			return i;
 		return i - 1;

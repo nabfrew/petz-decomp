@@ -5,14 +5,14 @@
 <text x="175.0" y="15.0" fill="#cbb294" font-size="13" text-anchor="start">matching so far</text>
 <rect x="300" y="3" width="18" height="14" fill="#4a3323"/>
 <text x="325.0" y="15.0" fill="#cbb294" font-size="13" text-anchor="start">not matching yet</text>
-<g><title>Goals.cpp: 113,776 bytes, 84 % match</title><path d="M0.0 30.0h118.4v146.6h-118.4Z" fill="#4a3323"/><path d="M0.0 30.0h100.6v146.6h-100.6Z" fill="#74402c"/><path d="M0.0 30.0h118.4v146.6h-118.4Z" fill="none" stroke="#0d1117"/></g>
+<g><title>Goals.cpp: 113,776 bytes, 80 % match</title><path d="M0.0 30.0h118.4v146.6h-118.4Z" fill="#4a3323"/><path d="M0.0 30.0h95.5v146.6h-95.5Z" fill="#74402c"/><path d="M0.0 30.0h118.4v146.6h-118.4Z" fill="none" stroke="#0d1117"/></g>
 <text x="5.0" y="45.0" fill="#ffe9b8" font-size="12" text-anchor="start">Goals</text>
-<g><title>Plans.cpp: 109,920 bytes, 87 % match</title><path d="M0.0 176.6h118.4v141.6h-118.4Z" fill="#4a3323"/><path d="M0.0 176.6h104.1v141.6h-104.1Z" fill="#74402c"/><path d="M0.0 176.6h118.4v141.6h-118.4Z" fill="none" stroke="#0d1117"/></g>
+<g><title>Plans.cpp: 109,920 bytes, 92 % match</title><path d="M0.0 176.6h118.4v141.6h-118.4Z" fill="#4a3323"/><path d="M0.0 176.6h109.2v141.6h-109.2Z" fill="#74402c"/><path d="M0.0 176.6h118.4v141.6h-118.4Z" fill="none" stroke="#0d1117"/></g>
 <text x="5.0" y="191.6" fill="#ffe9b8" font-size="12" text-anchor="start">Plans</text>
 <g><title>Wintrfce.cpp: 71,200 bytes, 83 % match</title><path d="M0.0 318.3h118.4v91.7h-118.4Z" fill="#4a3323"/><path d="M0.0 318.3h98.9v91.7h-98.9Z" fill="#74402c"/><path d="M0.0 318.3h118.4v91.7h-118.4Z" fill="none" stroke="#0d1117"/></g>
 <text x="5.0" y="333.3" fill="#ffe9b8" font-size="12" text-anchor="start">Wintrfce</text>
 <g><title>SBehaviorRegistry.cpp: 50,656 bytes, 100 % match</title><path d="M118.4 30.0h76.0v101.6h-76.0Z" fill="#4a3323"/><path d="M118.4 30.0h76.0v101.6h-76.0Z" fill="#74402c"/><path d="M118.4 30.0h76.0v101.6h-76.0Z" fill="none" stroke="#0d1117"/></g>
-<g><title>XBallz.cpp: 41,472 bytes, 52 % match</title><path d="M118.4 131.6h76.0v83.2h-76.0Z" fill="#4a3323"/><path d="M118.4 131.6h40.1v83.2h-40.1Z" fill="#74402c"/><path d="M118.4 131.6h76.0v83.2h-76.0Z" fill="none" stroke="#0d1117"/></g>
+<g><title>XBallz.cpp: 41,472 bytes, 54 % match</title><path d="M118.4 131.6h76.0v83.2h-76.0Z" fill="#4a3323"/><path d="M118.4 131.6h41.3v83.2h-41.3Z" fill="#74402c"/><path d="M118.4 131.6h76.0v83.2h-76.0Z" fill="none" stroke="#0d1117"/></g>
 <text x="123.4" y="146.6" fill="#ffe9b8" font-size="12" text-anchor="start">XBallz</text>
 <g><title>Clothing.cpp: 35,392 bytes, 73 % match</title><path d="M118.4 214.8h76.0v71.0h-76.0Z" fill="#4a3323"/><path d="M118.4 214.8h56.1v71.0h-56.1Z" fill="#74402c"/><path d="M118.4 214.8h76.0v71.0h-76.0Z" fill="none" stroke="#0d1117"/></g>
 <text x="123.4" y="229.8" fill="#ffe9b8" font-size="12" text-anchor="start">Clothing</text>
@@ -25,7 +25,7 @@
 <g><title>Obj097.cpp: 23,904 bytes, 81 % match</title><path d="M194.4 238.4h57.9v63.0h-57.9Z" fill="#4a3323"/><path d="M194.4 238.4h47.4v63.0h-47.4Z" fill="#74402c"/><path d="M194.4 238.4h57.9v63.0h-57.9Z" fill="none" stroke="#0d1117"/></g>
 <text x="199.4" y="253.4" fill="#ffe9b8" font-size="12" text-anchor="start">Obj097</text>
 <g><title>Xflmstrp.cpp: 20,720 bytes, 35 % match</title><path d="M194.4 301.4h57.9v54.6h-57.9Z" fill="#4a3323"/><path d="M194.4 301.4h20.8v54.6h-20.8Z" fill="#74402c"/><path d="M194.4 301.4h57.9v54.6h-57.9Z" fill="none" stroke="#0d1117"/></g>
-<g><title>StatesLocomote.cpp: 20,480 bytes, 56 % match</title><path d="M194.4 356.0h57.9v54.0h-57.9Z" fill="#4a3323"/><path d="M194.4 356.0h32.8v54.0h-32.8Z" fill="#74402c"/><path d="M194.4 356.0h57.9v54.0h-57.9Z" fill="none" stroke="#0d1117"/></g>
+<g><title>StatesLocomote.cpp: 20,480 bytes, 60 % match</title><path d="M194.4 356.0h57.9v54.0h-57.9Z" fill="#4a3323"/><path d="M194.4 356.0h34.7v54.0h-34.7Z" fill="#74402c"/><path d="M194.4 356.0h57.9v54.0h-57.9Z" fill="none" stroke="#0d1117"/></g>
 <g><title>PetzInfo.cpp: 19,968 bytes, 65 % match</title><path d="M252.3 30.0h61.2v49.8h-61.2Z" fill="#4a3323"/><path d="M252.3 30.0h39.9v49.8h-39.9Z" fill="#74402c"/><path d="M252.3 30.0h61.2v49.8h-61.2Z" fill="none" stroke="#0d1117"/></g>
 <g><title>XDrawPort.cpp: 19,584 bytes, 50 % match</title><path d="M313.5 30.0h60.0v49.8h-60.0Z" fill="#4a3323"/><path d="M313.5 30.0h30.2v49.8h-30.2Z" fill="#74402c"/><path d="M313.5 30.0h60.0v49.8h-60.0Z" fill="none" stroke="#0d1117"/></g>
 <g><title>WinMain32.cpp: 19,008 bytes, 71 % match</title><path d="M373.5 30.0h58.3v49.8h-58.3Z" fill="#4a3323"/><path d="M373.5 30.0h41.7v49.8h-41.7Z" fill="#74402c"/><path d="M373.5 30.0h58.3v49.8h-58.3Z" fill="none" stroke="#0d1117"/></g>
@@ -38,7 +38,7 @@
 <text x="257.3" y="143.6" fill="#ffe9b8" font-size="12" text-anchor="start">Obj088</text>
 <g><title>Genome.cpp: 16,736 bytes, 63 % match</title><path d="M252.3 177.2h53.5v47.7h-53.5Z" fill="#4a3323"/><path d="M252.3 177.2h34.0v47.7h-34.0Z" fill="#74402c"/><path d="M252.3 177.2h53.5v47.7h-53.5Z" fill="none" stroke="#0d1117"/></g>
 <text x="257.3" y="192.2" fill="#ffe9b8" font-size="12" text-anchor="start">Genome</text>
-<g><title>DxSound.cpp: 16,688 bytes, 89 % match</title><path d="M252.3 224.9h53.5v47.6h-53.5Z" fill="#4a3323"/><path d="M252.3 224.9h47.8v47.6h-47.8Z" fill="#74402c"/><path d="M252.3 224.9h53.5v47.6h-53.5Z" fill="none" stroke="#0d1117"/></g>
+<g><title>DxSound.cpp: 16,688 bytes, 92 % match</title><path d="M252.3 224.9h53.5v47.6h-53.5Z" fill="#4a3323"/><path d="M252.3 224.9h49.6v47.6h-49.6Z" fill="#74402c"/><path d="M252.3 224.9h53.5v47.6h-53.5Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Import.cpp: 16,336 bytes, 63 % match</title><path d="M252.3 272.4h53.5v46.6h-53.5Z" fill="#4a3323"/><path d="M252.3 272.4h33.8v46.6h-33.8Z" fill="#74402c"/><path d="M252.3 272.4h53.5v46.6h-53.5Z" fill="none" stroke="#0d1117"/></g>
 <text x="257.3" y="287.4" fill="#ffe9b8" font-size="12" text-anchor="start">Import</text>
 <g><title>WDraw.cpp: 15,984 bytes, 70 % match</title><path d="M252.3 319.0h53.5v45.6h-53.5Z" fill="#4a3323"/><path d="M252.3 319.0h37.8v45.6h-37.8Z" fill="#74402c"/><path d="M252.3 319.0h53.5v45.6h-53.5Z" fill="none" stroke="#0d1117"/></g>
@@ -52,8 +52,8 @@
 <g><title>MouseStates.cpp: 13,712 bytes, 68 % match</title><path d="M507.3 79.8h46.7v44.8h-46.7Z" fill="#4a3323"/><path d="M507.3 79.8h31.9v44.8h-31.9Z" fill="#74402c"/><path d="M507.3 79.8h46.7v44.8h-46.7Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_Case.cpp: 13,536 bytes, 58 % match</title><path d="M553.9 79.8h46.1v44.8h-46.1Z" fill="#4a3323"/><path d="M553.9 79.8h26.8v44.8h-26.8Z" fill="#74402c"/><path d="M553.9 79.8h46.1v44.8h-46.1Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Obj075.cpp: 13,248 bytes, 90 % match</title><path d="M305.8 124.6h42.5v47.5h-42.5Z" fill="#4a3323"/><path d="M305.8 124.6h38.4v47.5h-38.4Z" fill="#74402c"/><path d="M305.8 124.6h42.5v47.5h-42.5Z" fill="none" stroke="#0d1117"/></g>
-<g><title>XCatz.cpp: 11,824 bytes, 66 % match</title><path d="M305.8 172.1h42.5v42.4h-42.5Z" fill="#4a3323"/><path d="M305.8 172.1h28.1v42.4h-28.1Z" fill="#74402c"/><path d="M305.8 172.1h42.5v42.4h-42.5Z" fill="none" stroke="#0d1117"/></g>
-<g><title>XDogz.cpp: 11,488 bytes, 64 % match</title><path d="M305.8 214.5h42.5v41.2h-42.5Z" fill="#4a3323"/><path d="M305.8 214.5h27.5v41.2h-27.5Z" fill="#74402c"/><path d="M305.8 214.5h42.5v41.2h-42.5Z" fill="none" stroke="#0d1117"/></g>
+<g><title>XCatz.cpp: 11,824 bytes, 69 % match</title><path d="M305.8 172.1h42.5v42.4h-42.5Z" fill="#4a3323"/><path d="M305.8 172.1h29.6v42.4h-29.6Z" fill="#74402c"/><path d="M305.8 172.1h42.5v42.4h-42.5Z" fill="none" stroke="#0d1117"/></g>
+<g><title>XDogz.cpp: 11,488 bytes, 68 % match</title><path d="M305.8 214.5h42.5v41.2h-42.5Z" fill="#4a3323"/><path d="M305.8 214.5h29.0v41.2h-29.0Z" fill="#74402c"/><path d="M305.8 214.5h42.5v41.2h-42.5Z" fill="none" stroke="#0d1117"/></g>
 <g><title>CustomDictionary.cpp: 10,992 bytes, 73 % match</title><path d="M305.8 255.7h42.5v39.4h-42.5Z" fill="#4a3323"/><path d="M305.8 255.7h31.4v39.4h-31.4Z" fill="#74402c"/><path d="M305.8 255.7h42.5v39.4h-42.5Z" fill="none" stroke="#0d1117"/></g>
 <g><title>XPlatGlobals.cpp: 10,864 bytes, 60 % match</title><path d="M305.8 295.1h42.5v39.0h-42.5Z" fill="#4a3323"/><path d="M305.8 295.1h25.9v39.0h-25.9Z" fill="#74402c"/><path d="M305.8 295.1h42.5v39.0h-42.5Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Oberon.cpp: 10,848 bytes, 68 % match</title><path d="M305.8 334.1h42.5v38.9h-42.5Z" fill="#4a3323"/><path d="M305.8 334.1h29.2v38.9h-29.2Z" fill="#74402c"/><path d="M305.8 334.1h42.5v38.9h-42.5Z" fill="none" stroke="#0d1117"/></g>
@@ -78,10 +78,10 @@
 <g><title>Xmain.cpp: 7,152 bytes, 64 % match</title><path d="M482.3 164.3h32.4v33.7h-32.4Z" fill="#4a3323"/><path d="M482.3 164.3h20.8v33.7h-20.8Z" fill="#74402c"/><path d="M482.3 164.3h32.4v33.7h-32.4Z" fill="none" stroke="#0d1117"/></g>
 <g><title>NewGoals.cpp: 6,848 bytes, 16 % match</title><path d="M514.7 164.3h31.0v33.7h-31.0Z" fill="#4a3323"/><path d="M514.7 164.3h5.1v33.7h-5.1Z" fill="#74402c"/><path d="M514.7 164.3h31.0v33.7h-31.0Z" fill="none" stroke="#0d1117"/></g>
 <g><title>VoicePhrase.cpp: 6,000 bytes, 18 % match</title><path d="M545.7 164.3h27.2v33.7h-27.2Z" fill="#4a3323"/><path d="M545.7 164.3h5.0v33.7h-5.0Z" fill="#74402c"/><path d="M545.7 164.3h27.2v33.7h-27.2Z" fill="none" stroke="#0d1117"/></g>
-<g><title>Sprite_PCan.cpp: 6,000 bytes, complete</title><path d="M572.8 164.3h27.2v33.7h-27.2Z" fill="#b53a25"/><path d="M572.8 164.3h27.2v33.7h-27.2Z" fill="none" stroke="#0d1117"/></g>
+<g><title>Sprite_PCan.cpp: 6,000 bytes, 100 % match</title><path d="M572.8 164.3h27.2v33.7h-27.2Z" fill="#4a3323"/><path d="M572.8 164.3h27.2v33.7h-27.2Z" fill="#74402c"/><path d="M572.8 164.3h27.2v33.7h-27.2Z" fill="none" stroke="#0d1117"/></g>
 <g><title>LinezCache.cpp: 5,936 bytes, 68 % match</title><path d="M382.5 198.0h27.4v33.1h-27.4Z" fill="#4a3323"/><path d="M382.5 198.0h18.8v33.1h-18.8Z" fill="#74402c"/><path d="M382.5 198.0h27.4v33.1h-27.4Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_Cabn.cpp: 5,648 bytes, 70 % match</title><path d="M382.5 231.1h27.4v31.5h-27.4Z" fill="#4a3323"/><path d="M382.5 231.1h19.3v31.5h-19.3Z" fill="#74402c"/><path d="M382.5 231.1h27.4v31.5h-27.4Z" fill="none" stroke="#0d1117"/></g>
-<g><title>Stalking.cpp: 5,536 bytes, 77 % match</title><path d="M382.5 262.5h27.4v30.8h-27.4Z" fill="#4a3323"/><path d="M382.5 262.5h21.1v30.8h-21.1Z" fill="#74402c"/><path d="M382.5 262.5h27.4v30.8h-27.4Z" fill="none" stroke="#0d1117"/></g>
+<g><title>Stalking.cpp: 5,536 bytes, complete</title><path d="M382.5 262.5h27.4v30.8h-27.4Z" fill="#b53a25"/><path d="M382.5 262.5h27.4v30.8h-27.4Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Match.cpp: 5,328 bytes, 92 % match</title><path d="M382.5 293.4h27.4v29.7h-27.4Z" fill="#4a3323"/><path d="M382.5 293.4h25.2v29.7h-25.2Z" fill="#74402c"/><path d="M382.5 293.4h27.4v29.7h-27.4Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Tricks.cpp: 5,264 bytes, 58 % match</title><path d="M382.5 323.1h27.4v29.3h-27.4Z" fill="#4a3323"/><path d="M382.5 323.1h16.0v29.3h-16.0Z" fill="#74402c"/><path d="M382.5 323.1h27.4v29.3h-27.4Z" fill="none" stroke="#0d1117"/></g>
 <g><title>WSystem.cpp: 5,232 bytes, 74 % match</title><path d="M382.5 352.4h27.4v29.2h-27.4Z" fill="#4a3323"/><path d="M382.5 352.4h20.3v29.2h-20.3Z" fill="#74402c"/><path d="M382.5 352.4h27.4v29.2h-27.4Z" fill="none" stroke="#0d1117"/></g>
@@ -94,7 +94,7 @@
 <g><title>Xtexture.cpp: 4,816 bytes, 90 % match</title><path d="M546.6 198.0h26.7v27.5h-26.7Z" fill="#4a3323"/><path d="M546.6 198.0h24.1v27.5h-24.1Z" fill="#74402c"/><path d="M546.6 198.0h26.7v27.5h-26.7Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Swatting.cpp: 4,816 bytes, complete</title><path d="M573.3 198.0h26.7v27.5h-26.7Z" fill="#b53a25"/><path d="M573.3 198.0h26.7v27.5h-26.7Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Exotic.cpp: 4,784 bytes, complete</title><path d="M409.8 225.5h25.1v29.0h-25.1Z" fill="#b53a25"/><path d="M409.8 225.5h25.1v29.0h-25.1Z" fill="none" stroke="#0d1117"/></g>
-<g><title>Sprite_Pres.cpp: 4,384 bytes, complete</title><path d="M409.8 254.5h25.1v26.6h-25.1Z" fill="#b53a25"/><path d="M409.8 254.5h25.1v26.6h-25.1Z" fill="none" stroke="#0d1117"/></g>
+<g><title>Sprite_Pres.cpp: 4,384 bytes, 100 % match</title><path d="M409.8 254.5h25.1v26.6h-25.1Z" fill="#4a3323"/><path d="M409.8 254.5h25.1v26.6h-25.1Z" fill="#74402c"/><path d="M409.8 254.5h25.1v26.6h-25.1Z" fill="none" stroke="#0d1117"/></g>
 <g><title>BannerSprite.cpp: 4,352 bytes, 86 % match</title><path d="M409.8 281.1h25.1v26.4h-25.1Z" fill="#4a3323"/><path d="M409.8 281.1h21.6v26.4h-21.6Z" fill="#74402c"/><path d="M409.8 281.1h25.1v26.4h-25.1Z" fill="none" stroke="#0d1117"/></g>
 <g><title>XSound.cpp: 4,288 bytes, complete</title><path d="M409.8 307.6h25.1v26.0h-25.1Z" fill="#b53a25"/><path d="M409.8 307.6h25.1v26.0h-25.1Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Xdib.cpp: 4,224 bytes, 62 % match</title><path d="M409.8 333.6h25.1v25.6h-25.1Z" fill="#4a3323"/><path d="M409.8 333.6h15.8v25.6h-15.8Z" fill="#74402c"/><path d="M409.8 333.6h25.1v25.6h-25.1Z" fill="none" stroke="#0d1117"/></g>
@@ -110,7 +110,7 @@
 <g><title>WDib.cpp: 3,872 bytes, complete</title><path d="M435.0 251.4h24.6v24.0h-24.6Z" fill="#b53a25"/><path d="M435.0 251.4h24.6v24.0h-24.6Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_Pict.cpp: 3,760 bytes, 77 % match</title><path d="M435.0 275.4h24.6v23.3h-24.6Z" fill="#4a3323"/><path d="M435.0 275.4h19.1v23.3h-19.1Z" fill="#74402c"/><path d="M435.0 275.4h24.6v23.3h-24.6Z" fill="none" stroke="#0d1117"/></g>
 <g><title>x_jdphuff.cpp: 3,680 bytes, complete</title><path d="M435.0 298.7h24.6v22.8h-24.6Z" fill="#b53a25"/><path d="M435.0 298.7h24.6v22.8h-24.6Z" fill="none" stroke="#0d1117"/></g>
-<g><title>Sprite_SBox.cpp: 3,680 bytes, complete</title><path d="M435.0 321.4h24.6v22.8h-24.6Z" fill="#b53a25"/><path d="M435.0 321.4h24.6v22.8h-24.6Z" fill="none" stroke="#0d1117"/></g>
+<g><title>Sprite_SBox.cpp: 3,680 bytes, 100 % match</title><path d="M435.0 321.4h24.6v22.8h-24.6Z" fill="#4a3323"/><path d="M435.0 321.4h24.6v22.8h-24.6Z" fill="#74402c"/><path d="M435.0 321.4h24.6v22.8h-24.6Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_FBug.cpp: 3,648 bytes, complete</title><path d="M435.0 344.2h24.6v22.6h-24.6Z" fill="#b53a25"/><path d="M435.0 344.2h24.6v22.6h-24.6Z" fill="none" stroke="#0d1117"/></g>
 <g><title>CatFighting.cpp: 3,536 bytes, complete</title><path d="M435.0 366.8h24.6v21.9h-24.6Z" fill="#b53a25"/><path d="M435.0 366.8h24.6v21.9h-24.6Z" fill="none" stroke="#0d1117"/></g>
 <g><title>DownloadInfo.cpp: 3,440 bytes, 89 % match</title><path d="M435.0 388.7h24.6v21.3h-24.6Z" fill="#4a3323"/><path d="M435.0 388.7h22.0v21.3h-22.0Z" fill="#74402c"/><path d="M435.0 388.7h24.6v21.3h-24.6Z" fill="none" stroke="#0d1117"/></g>
@@ -128,11 +128,11 @@
 <g><title>x_jdhuff.cpp: 2,848 bytes, complete</title><path d="M459.6 388.9h20.6v21.1h-20.6Z" fill="#b53a25"/><path d="M459.6 388.9h20.6v21.1h-20.6Z" fill="none" stroke="#0d1117"/></g>
 <g><title>XCursor.cpp: 2,816 bytes, complete</title><path d="M480.2 273.2h21.1v20.4h-21.1Z" fill="#b53a25"/><path d="M480.2 273.2h21.1v20.4h-21.1Z" fill="none" stroke="#0d1117"/></g>
 <g><title>XSkeleton.cpp: 2,736 bytes, 100 % match</title><path d="M501.3 273.2h20.5v20.4h-20.5Z" fill="#4a3323"/><path d="M501.3 273.2h20.5v20.4h-20.5Z" fill="#74402c"/><path d="M501.3 273.2h20.5v20.4h-20.5Z" fill="none" stroke="#0d1117"/></g>
-<g><title>Sprite_Cloc.cpp: 2,736 bytes, 69 % match</title><path d="M521.8 273.2h20.5v20.4h-20.5Z" fill="#4a3323"/><path d="M521.8 273.2h14.3v20.4h-14.3Z" fill="#74402c"/><path d="M521.8 273.2h20.5v20.4h-20.5Z" fill="none" stroke="#0d1117"/></g>
+<g><title>Sprite_Cloc.cpp: 2,736 bytes, complete</title><path d="M521.8 273.2h20.5v20.4h-20.5Z" fill="#b53a25"/><path d="M521.8 273.2h20.5v20.4h-20.5Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_Bask.cpp: 2,672 bytes, complete</title><path d="M542.2 273.2h20.0v20.4h-20.0Z" fill="#b53a25"/><path d="M542.2 273.2h20.0v20.4h-20.0Z" fill="none" stroke="#0d1117"/></g>
 <g><title>XPolyRegion.cpp: 2,592 bytes, 62 % match</title><path d="M562.3 273.2h19.4v20.4h-19.4Z" fill="#4a3323"/><path d="M562.3 273.2h12.1v20.4h-12.1Z" fill="#74402c"/><path d="M562.3 273.2h19.4v20.4h-19.4Z" fill="none" stroke="#0d1117"/></g>
 <g><title>CursorSprite.cpp: 2,448 bytes, complete</title><path d="M581.7 273.2h18.3v20.4h-18.3Z" fill="#b53a25"/><path d="M581.7 273.2h18.3v20.4h-18.3Z" fill="none" stroke="#0d1117"/></g>
-<g><title>Sprite_Spra.cpp: 2,448 bytes, complete</title><path d="M480.2 293.5h18.4v20.3h-18.4Z" fill="#b53a25"/><path d="M480.2 293.5h18.4v20.3h-18.4Z" fill="none" stroke="#0d1117"/></g>
+<g><title>Sprite_Spra.cpp: 2,448 bytes, 100 % match</title><path d="M480.2 293.5h18.4v20.3h-18.4Z" fill="#4a3323"/><path d="M480.2 293.5h18.4v20.3h-18.4Z" fill="#74402c"/><path d="M480.2 293.5h18.4v20.3h-18.4Z" fill="none" stroke="#0d1117"/></g>
 <g><title>EmotionManager.cpp: 2,384 bytes, complete</title><path d="M480.2 313.8h18.4v19.7h-18.4Z" fill="#b53a25"/><path d="M480.2 313.8h18.4v19.7h-18.4Z" fill="none" stroke="#0d1117"/></g>
 <g><title>DramaManager.cpp: 2,352 bytes, complete</title><path d="M480.2 333.5h18.4v19.5h-18.4Z" fill="#b53a25"/><path d="M480.2 333.5h18.4v19.5h-18.4Z" fill="none" stroke="#0d1117"/></g>
 <g><title>XLibraryList.cpp: 2,336 bytes, 89 % match</title><path d="M480.2 353.0h18.4v19.3h-18.4Z" fill="#4a3323"/><path d="M480.2 353.0h16.4v19.3h-16.4Z" fill="#74402c"/><path d="M480.2 353.0h18.4v19.3h-18.4Z" fill="none" stroke="#0d1117"/></g>
@@ -151,7 +151,7 @@
 <g><title>SurfaceMap.cpp: 1,872 bytes, complete</title><path d="M498.6 378.7h18.2v15.7h-18.2Z" fill="#b53a25"/><path d="M498.6 378.7h18.2v15.7h-18.2Z" fill="none" stroke="#0d1117"/></g>
 <g><title>x_jdmaster.cpp: 1,856 bytes, complete</title><path d="M498.6 394.4h18.2v15.6h-18.2Z" fill="#b53a25"/><path d="M498.6 394.4h18.2v15.6h-18.2Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_Stol.cpp: 1,840 bytes, 78 % match</title><path d="M516.8 312.9h17.3v16.2h-17.3Z" fill="#4a3323"/><path d="M516.8 312.9h13.6v16.2h-13.6Z" fill="#74402c"/><path d="M516.8 312.9h17.3v16.2h-17.3Z" fill="none" stroke="#0d1117"/></g>
-<g><title>x_jdmainct.cpp: 1,760 bytes, 73 % match</title><path d="M534.1 312.9h16.6v16.2h-16.6Z" fill="#4a3323"/><path d="M534.1 312.9h12.2v16.2h-12.2Z" fill="#74402c"/><path d="M534.1 312.9h16.6v16.2h-16.6Z" fill="none" stroke="#0d1117"/></g>
+<g><title>x_jdmainct.cpp: 1,760 bytes, complete</title><path d="M534.1 312.9h16.6v16.2h-16.6Z" fill="#b53a25"/><path d="M534.1 312.9h16.6v16.2h-16.6Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_WCan.cpp: 1,760 bytes, complete</title><path d="M550.7 312.9h16.6v16.2h-16.6Z" fill="#b53a25"/><path d="M550.7 312.9h16.6v16.2h-16.6Z" fill="none" stroke="#0d1117"/></g>
 <g><title>XAbstractDraw.cpp: 1,744 bytes, 26 % match</title><path d="M567.3 312.9h16.4v16.2h-16.4Z" fill="#4a3323"/><path d="M567.3 312.9h4.4v16.2h-4.4Z" fill="#74402c"/><path d="M567.3 312.9h16.4v16.2h-16.4Z" fill="none" stroke="#0d1117"/></g>
 <g><title>SliderWindow.cpp: 1,728 bytes, complete</title><path d="M583.7 312.9h16.3v16.2h-16.3Z" fill="#b53a25"/><path d="M583.7 312.9h16.3v16.2h-16.3Z" fill="none" stroke="#0d1117"/></g>
@@ -162,7 +162,7 @@
 <g><title>Area_Playpen.cpp: 1,504 bytes, complete</title><path d="M516.8 394.7h15.0v15.3h-15.0Z" fill="#b53a25"/><path d="M516.8 394.7h15.0v15.3h-15.0Z" fill="none" stroke="#0d1117"/></g>
 <g><title>x_jdmerge.cpp: 1,488 bytes, complete</title><path d="M531.7 329.1h14.4v15.8h-14.4Z" fill="#b53a25"/><path d="M531.7 329.1h14.4v15.8h-14.4Z" fill="none" stroke="#0d1117"/></g>
 <g><title>StochasticsManager.cpp: 1,488 bytes, 100 % match</title><path d="M546.1 329.1h14.4v15.8h-14.4Z" fill="#4a3323"/><path d="M546.1 329.1h14.4v15.8h-14.4Z" fill="#74402c"/><path d="M546.1 329.1h14.4v15.8h-14.4Z" fill="none" stroke="#0d1117"/></g>
-<g><title>Sprite_TBox.cpp: 1,424 bytes, complete</title><path d="M560.5 329.1h13.7v15.8h-13.7Z" fill="#b53a25"/><path d="M560.5 329.1h13.7v15.8h-13.7Z" fill="none" stroke="#0d1117"/></g>
+<g><title>Sprite_TBox.cpp: 1,424 bytes, 100 % match</title><path d="M560.5 329.1h13.7v15.8h-13.7Z" fill="#4a3323"/><path d="M560.5 329.1h13.7v15.8h-13.7Z" fill="#74402c"/><path d="M560.5 329.1h13.7v15.8h-13.7Z" fill="none" stroke="#0d1117"/></g>
 <g><title>x_jdapimin.cpp: 1,344 bytes, complete</title><path d="M574.2 329.1h13.0v15.8h-13.0Z" fill="#b53a25"/><path d="M574.2 329.1h13.0v15.8h-13.0Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Relationships.cpp: 1,328 bytes, 66 % match</title><path d="M587.2 329.1h12.8v15.8h-12.8Z" fill="#4a3323"/><path d="M587.2 329.1h8.5v15.8h-8.5Z" fill="#74402c"/><path d="M587.2 329.1h12.8v15.8h-12.8Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_Lair.cpp: 1,328 bytes, complete</title><path d="M531.7 344.9h15.0v13.5h-15.0Z" fill="#b53a25"/><path d="M531.7 344.9h15.0v13.5h-15.0Z" fill="none" stroke="#0d1117"/></g>
@@ -181,7 +181,7 @@
 <g><title>Sprite_Ball.cpp: 800 bytes, complete</title><path d="M546.7 400.1h12.4v9.9h-12.4Z" fill="#b53a25"/><path d="M546.7 400.1h12.4v9.9h-12.4Z" fill="none" stroke="#0d1117"/></g>
 <g><title>XStateMachine.cpp: 768 bytes, complete</title><path d="M559.1 356.9h10.4v11.3h-10.4Z" fill="#b53a25"/><path d="M559.1 356.9h10.4v11.3h-10.4Z" fill="none" stroke="#0d1117"/></g>
 <g><title>XSecure.cpp: 752 bytes, complete</title><path d="M569.5 356.9h10.2v11.3h-10.2Z" fill="#b53a25"/><path d="M569.5 356.9h10.2v11.3h-10.2Z" fill="none" stroke="#0d1117"/></g>
-<g><title>Sprite_Fthr.cpp: 752 bytes, 100 % match</title><path d="M579.7 356.9h10.2v11.3h-10.2Z" fill="#4a3323"/><path d="M579.7 356.9h10.2v11.3h-10.2Z" fill="#74402c"/><path d="M579.7 356.9h10.2v11.3h-10.2Z" fill="none" stroke="#0d1117"/></g>
+<g><title>Sprite_Fthr.cpp: 752 bytes, complete</title><path d="M579.7 356.9h10.2v11.3h-10.2Z" fill="#b53a25"/><path d="M579.7 356.9h10.2v11.3h-10.2Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_HotC.cpp: 752 bytes, complete</title><path d="M589.8 356.9h10.2v11.3h-10.2Z" fill="#b53a25"/><path d="M589.8 356.9h10.2v11.3h-10.2Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_Stic.cpp: 752 bytes, complete</title><path d="M559.1 368.2h10.9v10.5h-10.9Z" fill="#b53a25"/><path d="M559.1 368.2h10.9v10.5h-10.9Z" fill="none" stroke="#0d1117"/></g>
 <g><title>x_jddctmgr.cpp: 704 bytes, complete</title><path d="M570.0 368.2h10.2v10.5h-10.2Z" fill="#b53a25"/><path d="M570.0 368.2h10.2v10.5h-10.2Z" fill="none" stroke="#0d1117"/></g>
@@ -190,7 +190,7 @@
 <g><title>Sprite_Tugs.cpp: 672 bytes, complete</title><path d="M559.1 378.7h9.6v10.7h-9.6Z" fill="#b53a25"/><path d="M559.1 378.7h9.6v10.7h-9.6Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_Pill.cpp: 656 bytes, complete</title><path d="M559.1 389.4h9.6v10.4h-9.6Z" fill="#b53a25"/><path d="M559.1 389.4h9.6v10.4h-9.6Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_Dirt.cpp: 640 bytes, complete</title><path d="M559.1 399.8h9.6v10.2h-9.6Z" fill="#b53a25"/><path d="M559.1 399.8h9.6v10.2h-9.6Z" fill="none" stroke="#0d1117"/></g>
-<g><title>Sprite_Food.cpp: 576 bytes, 100 % match</title><path d="M568.7 378.7h7.9v11.1h-7.9Z" fill="#4a3323"/><path d="M568.7 378.7h7.9v11.1h-7.9Z" fill="#74402c"/><path d="M568.7 378.7h7.9v11.1h-7.9Z" fill="none" stroke="#0d1117"/></g>
+<g><title>Sprite_Food.cpp: 576 bytes, complete</title><path d="M568.7 378.7h7.9v11.1h-7.9Z" fill="#b53a25"/><path d="M568.7 378.7h7.9v11.1h-7.9Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_Bone.cpp: 544 bytes, complete</title><path d="M568.7 389.7h7.9v10.4h-7.9Z" fill="#b53a25"/><path d="M568.7 389.7h7.9v10.4h-7.9Z" fill="none" stroke="#0d1117"/></g>
 <g><title>Sprite_Milk.cpp: 512 bytes, complete</title><path d="M568.7 400.2h7.9v9.8h-7.9Z" fill="#b53a25"/><path d="M568.7 400.2h7.9v9.8h-7.9Z" fill="none" stroke="#0d1117"/></g>
 <g><title>x_jerror.cpp: 480 bytes, complete</title><path d="M576.6 378.7h8.1v9.1h-8.1Z" fill="#b53a25"/><path d="M576.6 378.7h8.1v9.1h-8.1Z" fill="none" stroke="#0d1117"/></g>

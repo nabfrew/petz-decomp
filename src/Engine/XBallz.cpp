@@ -471,7 +471,7 @@ XBallz::XBallz(const XLibraryList *libraries) : XBallzDataBase(libraries)
 	m_09c8 = false;
 	m_lastFrame = 0;
 	m_nextFrame = 0;
-	memset(m_frames.m_data, 0, sizeof(m_frames.m_data));
+	m_frames.SetNull();
 	m_textureChanged.Clear();
 	int i;
 	for (i = 14; i >= 0; i--)
@@ -483,14 +483,12 @@ XBallz::XBallz(const XLibraryList *libraries) : XBallzDataBase(libraries)
 		m_paintCache[i].Clear();
 	}
 	m_workMemory = 0;
-	m_afterTilt = -7;
 	m_workFrame = 0;
-	m_9a1c = _fround(1.0 / sin(abs(m_afterTilt) * M_RAD_PER_ANG));
+	SetAfterTilt(-7);
 	m_addCount = 0;
 	m_addActive.Clear();
 	m_morph.Clear();
-	m_addGroups.m_bits[0] = -1;
-	m_addGroups.m_bits[1] = -1;
+	m_addGroups.SetAll();
 	m_fatness = -1;
 	m_isZOrderNew = true;
 }
@@ -628,7 +626,7 @@ void XBallz::MorphAddedBallz(int group, unsigned int percent, bool always)
 		if (add.m_group == group) {
 			m_addOffset[i] = add.m_offset;
 			if (add.m_likeBall < 0)
-				m_ballSizes[m_ballCount + i] = _fround(add.m_ballSize * scale);
+				m_ballSizes[GetBallCount() + i] = ScaleSize(add.m_ballSize, scale);
 			m_addOffset[i] *= scale;
 		}
 		m_addActive[i] = m_morph[add.m_group];
@@ -1051,7 +1049,12 @@ inline void PutPoint(XPointRot3_16 &to, const XTVector3<long, long> &p)
 	to.y = p.y;
 	to.z = p.z;
 }
-inline XTVector3<long, long> TakePoint(const XPointRot3_16 &p) { return XTVector3<long, long>(p.x, p.y, p.z); }
+inline void GetPoint(XTVector3<long, long> &to, const XPointRot3_16 &p)
+{
+	to.x = p.x;
+	to.y = p.y;
+	to.z = p.z;
+}
 inline void AddToBounds(XTVector3<int, long> &low, XTVector3<int, long> &high, const XPointRot3_16 &p, int radius)
 {
 	if (p.x - radius < low.x)
@@ -1078,10 +1081,7 @@ const BallFrameEx *XBallz::GetCartesianCoordinates(BallState *state)
 		const BallState &old = m_frames[i]->m_state;
 		if (old.m_isValid && old == *state) {
 			m_lastFrame = i;
-			state->m_bounds.left = m_frames[i]->m_bounds[0];
-			state->m_bounds.top = m_frames[i]->m_bounds[1];
-			state->m_bounds.right = m_frames[i]->m_bounds[3];
-			state->m_bounds.bottom = m_frames[i]->m_bounds[4];
+			m_frames[i]->GetBounds(state->m_bounds);
 			return m_frames[i];
 		}
 	}
@@ -1089,8 +1089,9 @@ const BallFrameEx *XBallz::GetCartesianCoordinates(BallState *state)
 		m_nextFrame = 0;
 	m_lastFrame = m_nextFrame;
 	BallFrameEx *ex = m_frames[m_lastFrame];
-	ex->m_state = *state;
-	ex->m_state.m_isValid = 1;
+	BallState &cached = ex->m_state;
+	cached = *state;
+	cached.m_isValid = 1;
 	const BallFrame *frame = GetRawFramePtr(state->m_frame);
 	for (i = 0; i < 5; i++) {
 		if (state->m_diffFrom[i] >= 0 && state->m_diffTo[i] >= 0 && state->m_diffFrom[i] != state->m_diffTo[i]
@@ -1107,11 +1108,12 @@ const BallFrameEx *XBallz::GetCartesianCoordinates(BallState *state)
 		if (m_addActive[i] <= 0)
 			p.x = p.y = p.z = 0x5000;
 		else {
-			const XPointRot3_16 &base = ex->m_balls[m_linez->m_added[i].m_base];
-			p = base;
-			if (m_addOffset[i].x || m_addOffset[i].y || m_addOffset[i].z) {
-				XTVector3<long, long> offset(m_addOffset[i].x, m_addOffset[i].y, m_addOffset[i].z);
-				sRotatePoint(offset, ex->m_balls[m_linez->m_added[i].m_base]);
+			int base = m_linez->m_added[i].m_base;
+			const AddOffset &add = m_addOffset[i];
+			p = ex->m_balls[base];
+			if (add.x || add.y || add.z) {
+				XTVector3<long, long> offset(add.x, add.y, add.z);
+				sRotatePoint(offset, ex->m_balls[base]);
 				p.x += (short)offset.x;
 				p.y += (short)offset.y;
 				p.z += (short)offset.z;
@@ -1131,9 +1133,10 @@ const BallFrameEx *XBallz::GetCartesianCoordinates(BallState *state)
 			}
 		}
 	}
+	XTVector3<long, long> p;
 	for (i = 0; i < count; i++) {
 		if (IsAHeadBall(i)) {
-			XTVector3<long, long> p(ex->m_balls[i].x, ex->m_balls[i].y, ex->m_balls[i].z);
+			GetPoint(p, ex->m_balls[i]);
 			DoHeadRotation(p, state->m_head, &ex->m_balls[m_linez->m_keyBalls[2]]);
 			PutPoint(ex->m_balls[i], p);
 		}
@@ -1146,7 +1149,6 @@ const BallFrameEx *XBallz::GetCartesianCoordinates(BallState *state)
 		&& !state->m_preRotation.m_afterTilt;
 	for (i = 0; i < count; i++) {
 		int radius;
-		XTVector3<long, long> p;
 		if (!IsShown(i)) {
 			p.x = p.y = 0x5000;
 			radius = 0;
@@ -1185,15 +1187,9 @@ const BallFrameEx *XBallz::GetCartesianCoordinates(BallState *state)
 	ex->m_bounds[3] = high.x;
 	ex->m_bounds[4] = high.y;
 	ex->m_bounds[5] = high.z;
-	ex->m_state.m_maxZ = high.z;
-	state->m_maxZ = high.z;
-	ex->m_state.m_maxZ = high.z;
-	ex->m_state.m_minZ = low.z;
-	state->m_minZ = low.z;
-	ex->m_state.m_minZ = low.z;
-	ex->m_state.m_depth = high.z - low.z;
-	state->m_depth = high.z - low.z;
-	ex->m_state.m_depth = high.z - low.z;
+	cached.m_maxZ = state->m_maxZ = cached.m_maxZ = high.z;
+	cached.m_minZ = state->m_minZ = cached.m_minZ = low.z;
+	cached.m_depth = state->m_depth = cached.m_depth = high.z - low.z;
 	ReleaseRawFramePtr(state->m_frame);
 	return ex;
 }
