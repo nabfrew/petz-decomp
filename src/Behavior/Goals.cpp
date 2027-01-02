@@ -3511,9 +3511,7 @@ int GoalLureMouse::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 		return 0;
 	if (!pet.AmICatlike())
 		return 0;
-	if (IsSaverOn())
-		return 0;
-	if (!g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff())
+	if (IsSaverOn() || !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff())
 		return 0;
 	if (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
 		return 0;
@@ -3525,17 +3523,14 @@ int GoalLureMouse::Filter(CharacterSprite &sprite, GoalSearchContext context, Ev
 		return 0;
 	if (!first || first == g_EmptySprite) {
 		pfvector<AlpoSprite *, const char *> mice;
-		AdjMatch match((EAdj)7, eTestEqual, 7);
+		AdjMatch match(eMatchAll);
+		match.Append((EAdj)7, eTestEqual, 7);
 		int n = GetAlpoList(*g_Oberon.m_0004, mice, match, 2);
 		if (!n)
 			return 0;
 		first = mice[(rand() >> 2) % n];
 	}
-	if (pet.IsSpriteInStrongContainer1(first))
-		return 0;
-	if (first->GetAdjValue((EAdj)7) != 7)
-		return 0;
-	if (first->GetAdjValue((EAdj)8) == 100)
+	if (pet.IsSpriteInStrongContainer1(first) || first->GetAdjValue((EAdj)7) != 7 || first->GetAdjValue((EAdj)8) == 100)
 		return 0;
 	if (second && second != g_EmptySprite)
 		return 0;
@@ -5631,11 +5626,10 @@ void GoalSleep::Execute(CharacterSprite &sprite, GoalToken &token)
 	switch (token.m_34) {
 	case 0: {
 		token.m_138 = true;
-		bool onArea = false;
 		if (pet.IsThisAMouse(pet.GetWhatThisSpriteIsHolding1(&pet)))
 			pet.DetachSprites(-1, 0x29a);
-		if (token.m_first != XTSmartPtr<AlpoSprite *>(g_EmptySprite) && token.m_first->m_host
-			&& dynamic_cast<Area *>((Host *)token.m_first->m_host) && token.m_3c < 3) {
+		bool onArea = false;
+		if (token.m_first != XTSmartPtr<AlpoSprite *>(g_EmptySprite) && GetHostArea(*token.m_first) && token.m_3c < 3) {
 			token.m_plan.m_index = 0x51;
 			onArea = true;
 			token.m_3c = 2;
@@ -5653,7 +5647,7 @@ void GoalSleep::Execute(CharacterSprite &sprite, GoalToken &token)
 			token.m_plan.m_index = 0x23;
 			token.m_plan.m_first = token.m_first;
 			token.m_plan.m_second = pet.GetDependentID() != -1 ? XTSmartPtr<AlpoSprite *>(g_Oberon.FindPet(pet.GetDependentID()))
-				: XTSmartPtr<AlpoSprite *>(g_Oberon.FindPet(pet.m_internals.m_0afe));
+				: XTSmartPtr<AlpoSprite *>(g_Oberon.FindPet(pet.GetMotherID()));
 			token.m_plan.m_28 = 1;
 			token.m_plan.m_2c = pet.m_internals.m_0000 / 2;
 			token.m_plan.m_30 = 1;
@@ -6049,9 +6043,19 @@ int GoalSpraySprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
 	int score = 0;
-	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || context != 0 || !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff()
-		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
-		|| !pet.IsThisAPet(second) || pet.AlreadyInvolvedWith(second, event, false))
+	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
+		return 0;
+	if (context != 0)
+		return 0;
+	if (!g_ShlGlobals->m_30)
+		return 0;
+	if (!pet.AmIOKToDoStuff())
+		return 0;
+	if (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
+		return 0;
+	if (!pet.IsThisAPet(second))
+		return 0;
+	if (pet.AlreadyInvolvedWith(second, event, false))
 		return 0;
 	EventName offer = (EventName)-1;
 	if (event >= 0x18 && event <= 0x25) {
@@ -6063,7 +6067,8 @@ int GoalSpraySprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 		return 0;
 	if (!first || first == g_EmptySprite) {
 		pfvector<AlpoSprite *, const char *> toys;
-		AdjMatch match((EAdj)2, eTestEqual, 27);
+		AdjMatch match(eMatchAll);
+		match.Append((EAdj)2, eTestEqual, 27);
 		int n = GetAlpoList(*g_Oberon.m_0004, toys, match, 2);
 		if (!n)
 			return 0;

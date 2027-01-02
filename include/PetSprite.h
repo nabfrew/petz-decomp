@@ -523,6 +523,7 @@ private:
 	virtual void InitNewPetSprite(int);	// 0x988
 public:
 	short GetDependentID() const { return m_internals.m_dependentID; }
+	short GetMotherID() const { return m_internals.m_0afe; }	// guessed name
 	virtual void GenerateNewGoal();
 	virtual void FilterGoal(int, int *, AlpoSprite *, AlpoSprite *);
 	virtual int GetMaxPetEmotionName() const;

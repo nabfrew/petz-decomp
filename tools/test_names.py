@@ -21,6 +21,7 @@ GENOME, BEHAVIOR, LOOKS = 'Petz/Genome.cpp', '??0BehaviorChromosome@@QAE@XZ', '?
 FILTER = '?Filter@GoalRunAwayFromSprite@@UAEHAAVCharacterSprite@@W4GoalSearchContext@@W4EventName@@AAHAAV?$XTSmartPtr@PAVAlpoSprite@@@@4333@Z'
 GIFT = FILTER.replace('RunAwayFromSprite', 'GiveGiftSolo')
 HAIRBALL = FILTER.replace('RunAwayFromSprite', 'Hairball')
+LEDGE = FILTER.replace('RunAwayFromSprite', 'BeOnLedge')
 TUG = '?Execute@StateUserTugToyTugging@@UAEXAAVCharacterSprite@@_N1@Z'
 TUGGING = 'Behavior/Tugging.cpp'
 PASS = '?start_pass_1_quant@@YAXPAUjpeg_decompress_struct@@E@Z'
@@ -46,7 +47,8 @@ class Table(Case):
             FILTER: (99, 'inline functions'),
             GIFT: (99, 'inline functions'),
             TUG: (113, 'inline functions'),
-            HAIRBALL: (99, 'inline functions')})
+            HAIRBALL: (99, 'inline functions'),
+            LEDGE: (99, 'inline functions')})
         self.assertEqual(names.table(), names.ALLOWED)
         self.assertEqual(names.KINDS, {'names': ('further', range(64)), 'inline functions': ('front', range(32))})
 
@@ -56,7 +58,7 @@ class Table(Case):
         for wrong in ('?QuickCheckValid@CWave@@AAE_NXZ,4,names,why', f'{PASS},30,names,why', good, f'{PASS},31,names,',
                       f'{PASS},31,inline functions,why', f'{BEHAVIOR},130,names,why', f'{LOOKS},130,names,why', f'{LOOKS},99,inline functions,why',
                       '??0Chromosome@@QAE@XZ,130,inline functions,why', FILTER.replace('RunAwayFrom', 'Sniff') + ',99,inline functions,why',
-                      f'{GIFT},99,names,why', f'{GIFT},113,inline functions,why', f'{HAIRBALL},99,names,why', f'{TUG},113,names,why', f'{TUG},99,inline functions,why',
+                      f'{GIFT},99,names,why', f'{GIFT},113,inline functions,why', f'{HAIRBALL},99,names,why', f'{LEDGE},99,names,why', FILTER.replace('RunAwayFromSprite', 'RunAround') + ',99,inline functions,why', f'{TUG},113,names,why', f'{TUG},99,inline functions,why',
                       TUG.replace('Tugging', 'Winning') + ',113,inline functions,why'):
             with self.assertRaises(SystemExit):
                 names.table(self.rows(good, wrong))
@@ -226,7 +228,7 @@ class InlineCase(NamesCase):
         self.header(n[behaviour, not behaviour])
         code, out = self.main(progress, '--save', file)
         self.assertEqual(code, 0, out)
-        self.assertIn('hang on the number of inline functions: 1 of 6 do not match now', out)
+        self.assertIn('hang on the number of inline functions: 1 of 7 do not match now', out)
         return n, file
 
 
@@ -237,7 +239,7 @@ class InlineFunctions(InlineCase):
         self.header(n[False, True])  # off now, and the twin on: excused, listed, not counted
         code, out = self.main(progress, '--against', saved)
         self.assertEqual(code, 0, out)
-        self.assertIn('hang on the number of inline functions: 1 of 6 do not match now', out)
+        self.assertIn('hang on the number of inline functions: 1 of 7 do not match now', out)
         self.assertIn(': 0 lost, 0 objects no longer complete', out)
         self.assertRegex(out, r'not lost, but not matched now, hangs on the number of inline functions: \S+ \?\?0BehaviorChromosome@@QAE@XZ')
         with mock.patch.object(names, 'matches', side_effect=AssertionError('tried again')):  # the result is kept

@@ -41,6 +41,7 @@ ALLOWED = {  # by the maintainer or the maintainer (CONTRIBUTING.md), these and 
     '?Filter@GoalGiveGiftSolo@@UAEHAAVCharacterSprite@@W4GoalSearchContext@@W4EventName@@AAHAAV?$XTSmartPtr@PAVAlpoSprite@@@@4333@Z': (99, INLINE),
     '?Execute@StateUserTugToyTugging@@UAEXAAVCharacterSprite@@_N1@Z': (113, INLINE),
     '?Filter@GoalHairball@@UAEHAAVCharacterSprite@@W4GoalSearchContext@@W4EventName@@AAHAAV?$XTSmartPtr@PAVAlpoSprite@@@@4333@Z': (99, INLINE),
+    '?Filter@GoalBeOnLedge@@UAEHAAVCharacterSprite@@W4GoalSearchContext@@W4EventName@@AAHAAV?$XTSmartPtr@PAVAlpoSprite@@@@4333@Z': (99, INLINE),
 }
 LAST = ROOT / 'build' / 'names.json'  # the number that held last: only where the search begins
 

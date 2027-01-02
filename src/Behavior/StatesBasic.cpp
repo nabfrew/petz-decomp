@@ -49,13 +49,16 @@ static inline short GetMotherID(const PetSprite &pet) { return pet.m_internals.m
 // function that is put in place
 static inline void SetPlace(PetSprite &pet, const Sprite_Door &door) { pet.m_4b80 = door.GetHole().GetCenter(); }
 
-// guessed: how far the cursor moved last; x stands first here, unlike in Distance()
-static inline int Speed()
+// guessed: y is written first, as in AlpoSprite.cpp, where RunClicks supports it
+static inline XTPoint<int> PointOf(int x, int y)
 {
-	int x = g_ShlGlobals->m_mouse[0].x - g_ShlGlobals->m_mouse[1].x;
-	int y = g_ShlGlobals->m_mouse[0].y - g_ShlGlobals->m_mouse[1].y;
-	return _fround(sqrt((double)(x * x + y * y)));
+	XTPoint<int> p;
+	p.y = y;
+	p.x = x;
+	return p;
 }
+static inline XTPoint<int> Between(const XTPoint<int> &from, const XTPoint<int> &to) { return PointOf(to.x - from.x, to.y - from.y); }
+
 static const float cScruffCursorGain = 0.8f;
 
 static inline bool IsDoing(const PetSprite &pet, int action) { return pet.m_action == action; }
@@ -134,13 +137,15 @@ void StateMetascript::Execute(CharacterSprite &sprite, bool isNew, bool isLeavin
 		Pet(pet.m_second)->PushUAction((UAction)0x1fe);
 	}
 	if ((pet.IsCued((CueType)10) || pet.IsCued((CueType)11)) && pet.m_second->GetAdjValue((EAdj)2) == 16) {
-		if (!pet.m_activities.m_180)
+		if (!pet.m_activities.m_180) {
 			pet.m_activities.m_180 = g_Oberon.m_0004->MakeDirtHere(pet.GetDrawPoint());
-		if (pet.m_activities.m_180 && pet.IsShelfHere0())
-			pet.m_activities.m_180->SetDepth(g_Case, 0);
+			if (pet.m_activities.m_180 && pet.IsShelfHere0())
+				pet.m_activities.m_180->SetDepth(g_Case, 0);
+		}
 		if (pet.IsCued((CueType)10)) {
 			((Sprite_Hole *)(AlpoSprite *)pet.m_second)->Dig(true);
-			pet.m_activities.m_180->DoDirtDigsAnimation(pet.GetBallPoint(pet.MapFromUBall((UBall)20)), NormalizeAngleFunc(pet.GetSpriteRotation1(&pet) + rand2(-15, 15)));
+			int angle = NormalizeAngleFunc(pet.GetSpriteRotation1(&pet) + rand2(-15, 15));
+			pet.m_activities.m_180->DoDirtDigsAnimation(pet.GetBallPoint(pet.MapFromUBall((UBall)20)), angle);
 		}
 		if (pet.IsCued((CueType)11)) {
 			((Sprite_Hole *)(AlpoSprite *)pet.m_second)->Dig(false);
@@ -162,7 +167,7 @@ void StateMetascript::Execute(CharacterSprite &sprite, bool isNew, bool isLeavin
 			g_Oberon.MoveAlpoToHere(*toy, -1);
 			toy->SetDrawPoint(pet.GetBallPoint(pet.MapFromUBall((UBall)3)));
 			XTPoint<int> push;
-			push.x = push.y = 0;
+			push.Set(0, 0);
 			ProjectPoint(&push, pet.GetSpriteRotation1(&pet), 10);
 			toy->SetVelocity(push);
 			pet.m_goalManager->GetActiveGoalToken()->m_plan.m_first = toy;
@@ -858,7 +863,7 @@ void StateHeld::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 		pet.m_4b98 = false;
 		pet.m_4b9c = 0;
 		if (pet.GetIsDependent()) {
-			if (!isCarried || XTSmartPtr<AlpoSprite *>(g_Oberon.FindPet(GetMotherID(pet))) != XTSmartPtr<AlpoSprite *>(pet.m_internals.m_carriedBy))
+			if (!isCarried || XTSmartPtr<AlpoSprite *>(pet.m_internals.m_carriedBy) != XTSmartPtr<AlpoSprite *>(g_Oberon.FindPet(GetMotherID(pet))))
 				pet.ILoveYouMom((PetGoalName)29);
 		}
 	}
@@ -1087,7 +1092,8 @@ void StateDropped::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 			pet.m_goalManager->DeleteAllGoalsBeyondIndex(-1, false);
 			pet.m_goalManager->AddGoal(GoalToken(10, 99, g_EmptySprite, GetAlpoBySessionID(pet.GetDependentID()), 1, -1, -1));
 		}
-		int speed = Speed();
+		XTPoint<int> moved = Between(g_ShlGlobals->m_mouse[1], g_ShlGlobals->m_mouse[0]);
+		int speed = _fround(sqrt((double)(moved.x * moved.x + moved.y * moved.y)));
 		int push = speed;
 		bool isToWall = pet.AmICatlike() && g_ShlGlobals->m_30 && !pet.GetIsNewborn();
 		if (isToWall) {
@@ -1172,7 +1178,7 @@ void StateDropped::Execute(CharacterSprite &sprite, bool isNew, bool isLeaving)
 			pet.m_4b80.y++;
 			XTPoint<int> ball = pet.GetBallPoint(pet.MapFromUBall((UBall)15));
 			XTRect<int, long> rect = pet.GetSpriteDrawRect1(&pet);
-			rect += pet.m_4b80 - ball;
+			rect += Between(ball, pet.m_4b80);
 			pet.SetDrawRect(rect);
 		}
 	}
@@ -1259,10 +1265,10 @@ void StateGimmeSpace::Execute(CharacterSprite &sprite, bool isNew, bool isLeavin
 			if ((rotation < -96 || rotation > 96) && PercentChance(75)) {
 				bool isHigh = pet.m_petzInfo->m_biorhythms[0].GetVal() >= 50;
 				if (isHigh) {
-					pet.PushUAction((UAction)(0x40 + (isLeft ? 1 : 0)));
+					pet.PushUAction((UAction)(isLeft ? 0x41 : 0x40));
 					pet.PushUAction((UAction)0x44);
 				} else {
-					pet.PushUAction((UAction)(0x42 + (isLeft ? 1 : 0)));
+					pet.PushUAction((UAction)(isLeft ? 0x43 : 0x42));
 					pet.PushUAction((UAction)0x44);
 				}
 			} else if (PercentChance(75) && g_ShlGlobals->m_30)
