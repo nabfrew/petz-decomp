@@ -6,7 +6,7 @@
 
 class ChrzMatch : public Match {
 public:
-	ChrzMatch(EMatch match) : Match(match) { m_match = match; }
+	ChrzMatch(EMatch match) : Match(match) { SetMatch(match); }
 	virtual Match *Clone() const { return new ChrzMatch(*this); }
 	virtual bool Test(AlpoSprite *, int) const;
 };

@@ -180,7 +180,7 @@ ScriptSprite::ScriptSprite()
 	m_2dc0 = 0;
 	m_ballz = 0;
 	m_2fc0 = 0;
-	m_target = 0;
+	SetTargetSprite(0);
 	m_3378 = 0;
 	m_neutral = m_3028 = m_3016.m_4 = -12;
 	m_339c = 0;
@@ -482,7 +482,7 @@ int ScriptSprite::ScriptRand()
 bool ScriptSprite::LoadDownloadedScripts(const char *name, bool frames, const XLibraryList *libraries)
 {
 	XMemory *memory = 0;
-	int i;
+	int i, count, length;
 	UnloadDownloadedScripts();
 	try {
 		if (frames)
@@ -499,14 +499,14 @@ bool ScriptSprite::LoadDownloadedScripts(const char *name, bool frames, const XL
 		ScriptPlace place;
 		memcpy(&place, data, sizeof(place));
 		data += sizeof(ScriptPlace);
-		int count = *(int *)data;
+		count = *(int *)data;
 		data += sizeof(int);
 		const ActionInfo *actions = (ActionInfo *)data;
 		m_actions.SetSecondN(count);
 		m_transitions.SetSecondN(place.m_c);
 		m_3016.m_c = place.m_c;
 		data += count * sizeof(ActionInfo);
-		int length = *(int *)data;
+		length = *(int *)data;
 		data += sizeof(int);
 		for (i = 0; i < count; i++) {
 			const ActionInfo &action = actions[i];

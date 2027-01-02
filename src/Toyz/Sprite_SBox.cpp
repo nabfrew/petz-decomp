@@ -59,11 +59,14 @@ void Sprite_Seed::InitToyExtraCode(bool isNew, Host *)
 	}
 }
 
+// Guessed name. The timer and rush count down to zero, while the stage indexes a picture.
+static inline int CountDown(int n) { return Max(0, n - 1); }
+
 void Sprite_Seed::RunAlways()
 {
 	AlpoSprite::RunAlways();
 	if (m_isNew && GetHostArea(*this) && !GetGrabbing()) {
-		m_timer = Max(0, m_timer - 1);
+		m_timer = CountDown(m_timer);
 		if (!m_timer && g_Oberon.m_0004->GetAdjRegion((EAreaAdj)2).Contains(GetDrawPoint())) {
 			SetLive();
 			m_stage = m_servings;
@@ -74,12 +77,12 @@ void Sprite_Seed::RunAlways()
 		}
 	}
 	if (m_live) {
-		m_timer = Max(0, m_timer - 1);
+		m_timer = CountDown(m_timer);
 		if (m_stage && !m_timer) {
 			m_stage = Max(0, m_stage - 1);
 			m_size = (m_servings - m_stage) * 100 / m_servings;
 			m_timer = m_rush ? Random() % 56 + 224 : Random() % 112 + 896;
-			m_rush = Max(0, m_rush - 1);
+			m_rush = CountDown(m_rush);
 			m_filmstrip->PushGroup(c_Seed_GrowComment[m_kind][m_stage]);
 		}
 		SetGrabable(m_stage == 0);

@@ -319,6 +319,7 @@ Each form was compiled with all 100 sources in a copy; a form counts only if fun
   - `~XSmartObject` cannot be dearer: `GetNext()->Detach()` turns the two and `GetPillowWeWereDroppedOn`, and brings `GetHoleToDigUp` from 80 lines to 31, but loses `FindRomanticToy`, `AddInHostExtraCode` and `~XBallzDataBase`. Five other forms of the first two do not bring them back; `~XBallzDataBase` comes back if `~XRefCountSmartObject` is not written, but the exe records that one as written by hand.
   - `GetAlpoList` cannot be dearer: one node in the form without a host loses `StateExitPetDoor::Execute`, 4 in the form with one lose `MyGet1AlpoByAdj`.
   - `GetDoor` comes to one line with 12 nodes in the form with a host or 50 in `DoorMatch`; `Sprite_Case::SetUsed`, `Sprite_Case::Draw` and `StateBeOnLedge::Execute` do not move with any amount up to 100. Their cause is in the functions themselves.
+- A narrower trial of the setter above worked. Using `SetMatch` in just `ChrzMatch` and `DoorMatch` gives the calls to `~XDLink` in `IsSpriteBeingHeldByAPetOrMouse1` and `GetDoor`. The setter is guessed. Using it in `PetzMatch` too gives `Sprite_Brus::RunUpdate` but loses `StateExitPetDoor::Execute`.
 - `GetAlpoList(list, match, flags)` has no host: it asks the scene of `g_Oberon`. The exe has two copies of it, for doors in object 86 and for sprites in 94. [P] With it the order in which the scene and the flags are loaded is right in `GetAllToys` and `MyGet1AlpoByAdj`. The local `n` in it is fitted [L: `GetOtherPetSprites` matches with it and not without]. The form with a host (`Host.h`) stays guessed; it is used for the scene of a sprite.
 - `while (true) { ... break; }` is not turned round by the compiler, `for (;;)` with the same body is. [P for the difference: `MyGet1AlpoByAdj`]
 - `if (!p) return false; bool is = f(); return is;` loads the table of virtual functions early and keeps it (`mov edi, [esi]`, `mov edx, edi`); `return f();` does not. [P: `IsSpriteAboveHorizon1`]
@@ -757,7 +758,7 @@ So for the last kind a wrong order says: something else in this function is not 
 
 About 250 forms of 98 small functions, each compiled over the files with parked functions whose code it changes: `XPoint.h`, `PfVector.h`, `XDLink.h`, `XStruct.h`, and the most used ones of `XTimestamp.h`, `DualArray.h`, `XDrawPort.h`, `Oberon.h`, `AlpoSprite.h`, `Stack.h`, `XTColorRamps.h`, `XBallz.h`, `ShlGlobals.h`, `Filmstrip.h`, `PetzCommon.h`. Varied: a local or none, where it stands, the result through `Set`, two stores or a list, by value or by reference, the order. The forms that won something were then measured over all files.
 
-- **No form of these functions wins without losing.** So their text is as good as the present witnesses can make it. What was won and lost:
+- **Changing the shared functions alone always lost a match.** These were the results before trying changes in the callers.
 
 | form | won | lost |
 |---|---|---|
@@ -771,6 +772,8 @@ About 250 forms of 98 small functions, each compiled over the files with parked 
 | `_allocate` with a local | 9 | 160 |
 | `GetNext()->Detach()` in `~XSmartObject` | 4 | 3 (known before) |
 
+- Two of these changes worked with a change in the caller. With `GetTL` using `Set`, `StatePotatoBug::Execute` keeps its match by taking the corner with `MakePoint` from the draw bounds. With two returns in `Max`, `Sprite_Seed::RunAlways` keeps its match with one countdown function for the timer and rush count. The stage is a picture index and still uses `Max` directly.
+- `~XLibraryListSmall` matches with `AppendAllocate() = item` in place of `Append(item)`, leaving `GrowSize` alone. The instructions already agreed. The offset in the exception data moved from `ebp-0x44` to `ebp-0x3c`.
 - Neither won nor lost: `return d.Set(...)` in `operator-`, `*this = other` in the copy constructor of `XTSmartPtr`. Left as they are.
 - `InitPetSprite` goes from 18 lines to 5 with about 35 quite different forms, and never below 5: it counts numbers there, and the forms say nothing about themselves.
 - **What did help was the same local put into all one-line getters at once (158).** It finds places where something small is missing, not where it belongs. In `XMemory::GetPointer` it made `DogzExtendLegLength` match (220 lines before). The likely source is not a local there but a second function: `(BallzHeader *)m_header->GetPointer()` stood in 16 places in three files, and as `GetHeader()` it does the same and loses nothing. So look for an expression that is written again and again, and give it a function. Two more such signs are not followed up: `AssociationKey::GetNumber` for `DeleteSpriteKey` (119 to 50), `XTimestamp::DaysSince` for `GenerateNewGoal` (48 to 38).
