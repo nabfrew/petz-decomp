@@ -73,7 +73,7 @@ inline XTVector3<int, long> &operator+=(XTVector3<int, long> &a, const XTVector3
 	a.z += v.z;
 	return a;
 }
-inline void SetNull(XTVector3<int, long> &a) { a.x = a.y = a.z = 0; }
+template <class T> inline void SetNull(XTVector3<T, long> &a) { a.x = a.y = a.z = 0; }
 
 typedef XTVector3<long, long> MoveOffset;	// guessed; long and not int as in BallAdd: proven by ReallyLoadLinezFile, which reads it by >> for long
 

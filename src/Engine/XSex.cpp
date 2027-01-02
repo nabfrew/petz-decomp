@@ -18,8 +18,9 @@ public:
 inline void TakeAllOff(Clothing &clothing) { clothing.m_flats.SetNull(); clothing.m_adds.SetNull(); }
 inline void TakePercent(XTVector3<int, long> &v, int percent)
 {
+	int hundred = 100;
 	v *= percent;
-	v /= 100;
+	v /= hundred;
 }
 inline bool IsIris(const XSpeciesInfo &info, int ball) { return ball == info.m_iris1 || ball == info.m_iris2; }
 inline int GetFurIndex(int color);
@@ -273,13 +274,19 @@ inline BallMove &FindMove(Linez &linez, int ball, int relativeTo)
 		linez.m_moveCount++;
 		BallMove &move = linez.m_moves[i];
 		move.m_ball = ball;
-		move.m_offset.x = move.m_offset.y = move.m_offset.z = 0;
+		SetNull(move.m_offset);
 		move.m_relativeTo = ball;
 		linez.m_moves[i].m_relativeTo = relativeTo;
 	}
 	return linez.m_moves[i];
 }
 
+// guessed name; the local brings the order of the loads in CheckForExtraOffset
+inline int GetHeadDifference(const Linez &linez)
+{
+	int difference = linez.m_headEnlargement1 - linez.m_headEnlargement2;
+	return difference;
+}
 inline void TakeBoth(XTVector3<int, long> &a, XTVector3<int, long> &b, int percent) { TakePercent(a, percent); TakePercent(b, percent); }
 bool XSex::CheckForExtraOffset(const Linez &linez, ETrait trait)
 {
@@ -288,17 +295,17 @@ bool XSex::CheckForExtraOffset(const Linez &linez, ETrait trait)
 	int i;
 	for (i = 0; i < linez.m_addedBalls; i++) {
 		const BallAdd &add = linez.m_added[i];
-		if (linez.IsBallPartOf(linez.m_balls + i, trait) && linez.GetTraitFromBall(add.m_base) != trait) {
+		if (linez.IsBallPartOf(linez.m_balls + i, trait) && trait != linez.GetTraitFromBall(add.m_base)) {
 			const BallMove *move = linez.GetBallMove(add.m_base, -1);
 			if (move) {
-				offset = move->m_offset;
+				offset = XTVector3<long, long>(move->m_offset.x, move->m_offset.y, move->m_offset.z);
 				base = add.m_base;
 			}
 		}
 	}
 	if (base < 0)
 		return false;
-	int right = -1, left = -1;
+	int left = -1, right = -1;
 	XTVector3<int, long> leftOffset(0, 0, 0), rightOffset(0, 0, 0);
 	if (trait == eTrait_Ears) {
 		for (i = 0; i < linez.m_addedBalls; i++) {
@@ -313,17 +320,18 @@ bool XSex::CheckForExtraOffset(const Linez &linez, ETrait trait)
 	}
 	const BallMove *move = GetBallMove(base, -1);
 	if (move)
-		offset -= move->m_offset;
-	if (trait == eTrait_Ears && linez.m_headEnlargement1 - linez.m_headEnlargement2 != m_headEnlargement1 - m_headEnlargement2
+		offset -= XTVector3<long, long>(move->m_offset.x, move->m_offset.y, move->m_offset.z);
+	if (trait == eTrait_Ears && GetHeadDifference(*this) != GetHeadDifference(linez)
 		&& right >= 0 && left >= 0 && linez.GetTraitFromBall(base) == eTrait_Head) {
-		int percent = linez.m_headEnlargement2 - linez.m_headEnlargement1 - m_headEnlargement2 + m_headEnlargement1;
+		int percent = GetHeadDifference(*this) - GetHeadDifference(linez);
 		const XPointRot3_16 *balls = m_mother.GetRawStandFrame()->m_balls;
-		leftOffset = balls[left] - balls[base];
-		rightOffset = balls[right] - balls[base];
-		TakeBoth(rightOffset, leftOffset, percent);
+		const XPointRot3_16 &from = balls[base];
+		leftOffset = balls[left] - from;
+		rightOffset = balls[right] - from;
+		TakeBoth(leftOffset, rightOffset, percent);
 		m_mother.ReleaseRawFramePtr(m_mother.GetStandFrame());
 	}
-	if (offset[0] == 0 && offset[1] == 0 && offset[2] == 0 && leftOffset[0] == 0 && leftOffset[1] == 0 && leftOffset[2] == 0 && rightOffset[0] == 0 && rightOffset[1] == 0 && rightOffset[2] == 0)
+	if (IsNull(offset) && leftOffset[0] == 0 && leftOffset[1] == 0 && leftOffset[2] == 0 && rightOffset[0] == 0 && rightOffset[1] == 0 && rightOffset[2] == 0)
 		return false;
 	for (i = 0; i < linez.GetAllBalls(); i++) {
 		if (!linez.IsBallPartOf(i, trait))
@@ -331,22 +339,14 @@ bool XSex::CheckForExtraOffset(const Linez &linez, ETrait trait)
 		int mine = GetMyBallIndex(i, linez, trait);
 		if (mine < m_balls) {
 			BallMove &to = FindMove(*this, mine, base);
-			to.m_offset[0] -= offset[0];
-			to.m_offset[1] -= offset[1];
-			to.m_offset[2] -= offset[2];
+			to.m_offset -= offset;
 		} else {
 			BallAdd &add = m_added[mine - m_balls];
-			if (linez.GetTraitFromBall(add.m_base) != trait) {
-				if (add.m_bodyArea == 12) {
-					add.m_offset[0] += leftOffset[0];
-					add.m_offset[1] += leftOffset[1];
-					add.m_offset[2] += leftOffset[2];
-				}
-				if (add.m_bodyArea == 11) {
-					add.m_offset[0] += rightOffset[0];
-					add.m_offset[1] += rightOffset[1];
-					add.m_offset[2] += rightOffset[2];
-				}
+			if (trait != linez.GetTraitFromBall(add.m_base)) {
+				if (add.m_bodyArea == 12)
+					add.m_offset += leftOffset;
+				if (add.m_bodyArea == 11)
+					add.m_offset += rightOffset;
 			}
 		}
 	}
@@ -370,8 +370,8 @@ XTVector3<long, long> XSex::GetAverageEarOffset(const Linez &linez, EBodyArea ar
 
 bool XSex::CheckForBaseOffset(const Linez &linez, ETrait trait)
 {
-	int base = m_keyBalls[0];
 	const Linez &head = m_phenotype.GetTraitLinez(eTrait_Head);
+	int base = m_keyBalls[0];
 	XTVector3<long, long> from = GetMove(linez, base, -1), to = GetMove(head, base, -1);
 	XTVector3<long, long> offset(to.x - from.x, to.y - from.y, to.z - from.z);
 	if (!IsNull(offset)) {
@@ -585,7 +585,7 @@ void XSex::SetBallTextureAndColor(int ball, const Linez &linez)
 	int from = added ? m_added[ball - m_balls].m_base : ball;
 	int colorBall = from;
 	if (added && &linez == m_adds[ball - m_balls].m_linez)
-		from = m_adds[ball - m_balls].m_linez->m_balls + m_adds[ball - m_balls].m_add;
+		from = m_adds[ball - m_balls].GetBall();
 	int area = GetFurColorTraitArea(linez, from);
 	if (added && m_colorArea[ball] < 0)
 		return;
@@ -1012,13 +1012,8 @@ XSex &XSex::MixTraits(const XPhenotype &phenotype)
 		}
 		}
 	}
-{
-	const Linez &linez = phenotype.GetTraitLinez(eTrait_Ears);
-	if (!CheckForExtraOffset(linez, eTrait_Ears)) {
-		const Linez &linez = phenotype.GetTraitLinez(eTrait_Ears);
-		CheckForBaseOffset(linez, eTrait_Ears);
-	}
-}
+	if (!CheckForExtraOffset(phenotype.GetTraitLinez(eTrait_Ears), eTrait_Ears))
+		CheckForBaseOffset(phenotype.GetTraitLinez(eTrait_Ears), eTrait_Ears);
 	SetValid();
 	return *this;
 }

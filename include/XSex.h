@@ -23,6 +23,8 @@ public:
 		AddLookup() {}
 		AddLookup(const Linez *linez, int add, ETrait trait) : m_linez(linez), m_add(add), m_trait(trait) {}
 
+		int GetBall() const { return m_linez->m_balls + m_add; }	// guessed name: its number among all balls there
+
 		const Linez *m_linez;
 		int m_add;		// its number among the added balls there
 		ETrait m_trait;
@@ -94,7 +96,7 @@ public:
 	{
 		m_color[ball] = color;
 		if (ball >= m_balls)
-			m_added[ball - m_balls].m_color = color;
+			m_added[ball - m_balls].m_color = m_color[ball];
 	}
 
 	XBallzQuick m_mother;		// 0x1e274  for the sizes of the balls

@@ -70,7 +70,17 @@ public:
 class ClothingAdjustment {		// how clothes are moved to fit a breed
 public:
 	struct CAPoint {
-		CAPoint() { m_isSet = false; m_offset[0] = 0; m_offset[1] = 0; m_offset[2] = 0; m_scale = 1.0; }
+		// guessed: of some 80 forms only those that name the offset once are right both here in place (object 59) and
+		// as a call (object 39)
+		CAPoint()
+		{
+			m_isSet = false;
+			XTVector3<int, long> &offset = m_offset;
+			offset[0] = 0;
+			offset[1] = 0;
+			offset[2] = 0;
+			m_scale = 1.0;
+		}
 
 		bool m_isSet;
 		XTVector3<int, long> m_offset;	// that it is one thing is proven by StreamOut and Average

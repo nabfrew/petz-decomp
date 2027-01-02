@@ -73,7 +73,11 @@ public:
 	bool IsAncestor(int trait) const { int low, high, normal; return GetInfo(trait, low, high, normal) == eVal_Ancestor; }
 	int GetAncestorCount() const { return m_ancestors->m_list.GetSize(); }
 	Linez &GetAncestor(int i) const { return m_ancestors->m_list[i]; }
-	Linez &GetTraitLinez(int trait) const { return GetAncestor(m_traits[trait]); }
+	Linez &GetTraitLinez(int trait) const
+	{
+		int ancestor = m_traits[trait];
+		return GetAncestor(ancestor);
+	}
 
 	pfarray<int, eTrait_Count> m_traits;	// 0x00  the first is not used
 	XTRefCountSmartPtr<AncestorList *> m_ancestors;	// 0x64
