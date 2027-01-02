@@ -92,10 +92,16 @@ void Sprite_Crpt::RunClicksDropped(const char *, const char *)
 	m_grabable = false;
 }
 
+// Guessed helper. With it CheckForUnroll calls GetTL for the current draw rectangle.
+static inline XTRect<int, long> CurrentBounds(const Filmstrip &strip)
+{
+	return strip.GetBounds(strip.GetIndex());
+}
+
 XTRect<int, long> Sprite_Crpt::GetAreaRect(short index) const
 {
 	XTRect<int, long> here = GetDrawRect();
-	XTRect<int, long> now = m_filmstrip->GetBounds(m_filmstrip->GetIndex());
+	XTRect<int, long> now = CurrentBounds(*m_filmstrip);
 	XTRect<int, long> then = m_filmstrip->GetBounds(index);
 	then += here.GetTL() - now.GetTL();
 	return then;
