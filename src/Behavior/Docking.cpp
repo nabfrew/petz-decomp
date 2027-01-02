@@ -540,11 +540,9 @@ void StateJumpOnAndRideSprite::Execute(CharacterSprite &sprite, bool isNew, bool
 		pet.m_4b7c = false;
 	if (pet.m_4b7c) {
 		XTPoint<int> here = pet.GetDrawPoint();
-		XTPoint<int> there = pet.GetSpriteLocation1(pet.m_other);
+		const XTPoint<int> &there = pet.GetSpriteLocation1(pet.m_other);
 		const XTPoint<int> &seat = pet.GetBallPoint(pet.MapFromUBall((UBall)20));
-		there -= seat;
-		there += here;
-		pet.SetDrawPoint(there);
+		pet.SetDrawPoint(MakePoint(there.x - seat.x + here.x, there.y - seat.y + here.y));
 	}
 	if (result & 1) {
 		if (pet.m_4b98) {
