@@ -298,6 +298,12 @@ void CShlGlobals::LoadGlobalsNeededForSSV()
 	g_DataFile.SetInstCString("Petz Full Program Name", m_programName);
 }
 
+// Guessed name, as in WinMain32.cpp. The same test starts both groups of settings and the dialog settings.
+inline bool IsTrial() { return g_ShlGlobals && !g_ShlGlobals->m_30; }
+
+// Guessed, as for XTimestamp in VeterinaryInfo.cpp.
+static inline int DayOfYear(const time_t &time) { return localtime(&time)->tm_yday; }
+
 void CShlGlobals::LoadGlobals()
 {
 	LoadGlobalsNeededForSSV();
@@ -312,7 +318,7 @@ void CShlGlobals::LoadGlobals()
 	g_DataFile.GetInstData("Number Times Run", &m_timesRun, sizeof(m_timesRun), REG_BINARY, false);
 	if (m_firstTimeRun)
 		m_368 = 14;
-	if (!g_ShlGlobals || g_ShlGlobals->m_30) {
+	if (!IsTrial()) {
 		g_DataFile.GetInstData("Auto Save Photos", &m_autoSavePhotos, sizeof(m_autoSavePhotos), REG_BINARY, false);
 		g_DataFile.GetInstData("Photo Has Background", &m_photoHasBackground, sizeof(m_photoHasBackground), REG_BINARY, false);
 		g_DataFile.GetInstData("Camera Movie Mode", &m_cameraMovieMode, sizeof(m_cameraMovieMode), REG_BINARY, false);
@@ -354,11 +360,9 @@ void CShlGlobals::LoadGlobals()
 	g_DataFile.GetInstData("Cprintf Channels", &m_cprintfChannels, sizeof(m_cprintfChannels), REG_BINARY, false);
 	m_10 = false;
 	DownloadInfo::LoadAll();
-	if (!g_ShlGlobals || g_ShlGlobals->m_30) {
+	if (!IsTrial()) {
 		g_DataFile.GetInstData("Time Last Launched", &m_lastLaunched, sizeof(m_lastLaunched), REG_BINARY, false);
-		int day = localtime(&m_launched)->tm_yday;
-		int lastDay = localtime(&m_lastLaunched)->tm_yday;
-		m_isNewDay = day != lastDay;
+		m_isNewDay = DayOfYear(m_launched) != DayOfYear(m_lastLaunched);
 		PetzInfo::LoadAdoptedPets();
 		g_DataFile.SetInstData("Time Last Launched", &m_launched, sizeof(m_launched), REG_BINARY);
 	}
@@ -572,7 +576,7 @@ void CDlgGlobals::LoadGlobals()
 	g_DataFile.GetInstData("Warn About No Breed", &m_174, sizeof(m_174), REG_BINARY, false);
 	g_DataFile.GetInstData("Warn About No Voice Rec", &m_175, sizeof(m_175), REG_BINARY, false);
 	g_DataFile.GetInstData("Warn About No Family Model", &m_176, sizeof(m_176), REG_BINARY, false);
-	if (!g_ShlGlobals || g_ShlGlobals->m_30) {
+	if (!IsTrial()) {
 		m_intro = g_ShlGlobals->LoadAndCheckLibrary("\\Resource\\Intro Retail.dll", false, -1, 0x4000000);
 		if (!m_intro) {
 			SafeStringCopy(XApex::theirErrorParamString1, "\\Resource\\Intro Retail.dll", 1023);
