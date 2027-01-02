@@ -408,6 +408,10 @@ void Sprite_Adpt::KillPetzBMPs()
 	}
 }
 
+// Guessed names; that there are two such functions is shown by RunAdoptCertificate, which matches only with both.
+static inline bool HasFlag8(const LoadInfo &info) { return (info.m_flags & 8) != 0; }
+static inline PetzInfo *GetPetzInfo(PetSprite *pet) { return pet->m_petzInfo; }
+
 void Sprite_Adpt::RunAdoptCertificate()
 {
 	LoadInfo info;
@@ -428,15 +432,16 @@ void Sprite_Adpt::RunAdoptCertificate()
 				LARGE_INTEGER counter;
 				QueryPerformanceCounter(&counter);
 				m_pets[i]->m_petzInfo->m_9bc = counter.LowPart;
-				m_pets[i]->m_petzInfo->m_5bba4->m_adopted = XTimestamp();
+				m_pets[i]->m_petzInfo->m_5bba4->SetAdopted(XTimestamp());
 				m_pets[i]->m_petzInfo->m_5bba8->AdoptText(g_ShlGlobals->m_userName, -1);
 				m_pets[i]->m_petzInfo->m_biorhythms[8].SetVal(PetzInfo::GetJuvenileAge());
-				if (info.m_flags & 8)
+				if (HasFlag8(info))
 					m_pets[i]->m_petzInfo->m_5bba1 = true;
-				if (m_pets[i]->m_loadInfo.m_flags & 0x200)
-					m_pets[i]->m_loadInfo.m_flags ^= 0x200;
+				int flags = m_pets[i]->m_loadInfo.m_flags;
+				if (flags & 0x200)
+					m_pets[i]->m_loadInfo.m_flags = flags ^ 0x200;
 				PetzInfo::s_AdoptedPetLoadInfo.Append(m_pets[i]->m_loadInfo);
-				PetzInfo::s_AdoptedPetPetzInfo.Append(XTSmartPtr<PetzInfo *>(m_pets[i]->m_petzInfo));
+				PetzInfo::s_AdoptedPetPetzInfo.Append(XTSmartPtr<PetzInfo *>(GetPetzInfo(m_pets[i])));
 				if (DirSpyTask::g_MonitorPetDir)
 					DirSpyTask::g_MonitorPetDir->Lock();
 				PetzInfo::SaveAnAdoptedPet(PetzInfo::s_AdoptedPetLoadInfo[PetzInfo::s_AdoptedPetLoadInfo.GetSize() - 1],

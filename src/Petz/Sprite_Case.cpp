@@ -587,8 +587,15 @@ void Sprite_Case::PickPetz(int which)
 	PopUpMenu(g_ShlGlobals->m_popupMenu, at);
 }
 
+// Guessed name, as in PetzInfo.cpp. That it is a function is shown by the order of its arguments below.
+static inline PetSprite *NewPet(const char *name, int count)
+{
+	return dynamic_cast<PetSprite *>(XDownload::DLLNew((ELoadType)0, name, count));
+}
+
 bool Sprite_Case::LoadPetz(int id, bool comesIn, bool warn, bool)
 {
+	ImportConfirm confirm;	// here as in Import.cpp: it shares no place with the error below
 	char path[MAX_PATH + 1024];
 	int which = m_pick;
 	if (g_Oberon.FindPet(id)) {
@@ -610,7 +617,6 @@ bool Sprite_Case::LoadPetz(int id, bool comesIn, bool warn, bool)
 				return false;
 			}
 			if (PetzInfo::s_AdoptedPetLoadInfo[i].m_flags & 0xc00) {
-				ImportConfirm confirm;
 				confirm.name = PetzInfo::s_AdoptedPetLoadInfo[i].m_file;
 				confirm.isDog = PetzInfo::s_AdoptedPetLoadInfo[i].m_type == 1;
 				g_DlgGlobals->m_dialogs++;
@@ -618,10 +624,9 @@ bool Sprite_Case::LoadPetz(int id, bool comesIn, bool warn, bool)
 					(DLGPROC)ImportConfirmDlgProc, (LPARAM)&confirm);
 				PetzInfo::s_AdoptedPetPetzInfo[i]->m_5bba0 = result == IDNO;
 				PetzInfo::s_AdoptedPetLoadInfo[i].m_flags &= ~0xc00;
-				PetzInfo::s_AdoptedPetPetzInfo[i]->m_5bba4->m_female = PetzInfo::s_AdoptedPetPetzInfo[i]->m_5bba0;
+				PetzInfo::s_AdoptedPetPetzInfo[i]->m_5bba4->SetFemale(PetzInfo::s_AdoptedPetPetzInfo[i]->m_5bba0);
 			}
-			m_pets[which] = dynamic_cast<PetSprite *>(XDownload::DLLNew((ELoadType)0,
-				PetzInfo::s_AdoptedPetLoadInfo[i].m_displayName, PetzInfo::s_AdoptedPetLoadInfo[i].m_count));
+			m_pets[which] = NewPet(PetzInfo::s_AdoptedPetLoadInfo[i].m_displayName, PetzInfo::s_AdoptedPetLoadInfo[i].m_count);
 			if (m_pets[which]) {
 				try {
 					DeleteObject(m_pets[which]->m_petzInfo);

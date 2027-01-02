@@ -1090,7 +1090,7 @@ static void CreatePet(const char *name, int age, const char *breed, int breedID,
 		pet->m_petzInfo->m_isDependent = false;
 		AncestryInfo *ancestry = new AncestryInfo(isFemale, true);
 		ancestry->m_id = info.m_guid;
-		ancestry->m_adopted = XTimestamp();
+		ancestry->SetAdopted(XTimestamp());
 		ancestry->SetName(info.m_file);
 		ancestry->SetBreed(info.m_baseName);
 		ancestry->SetAdopter(g_ShlGlobals->m_userName);

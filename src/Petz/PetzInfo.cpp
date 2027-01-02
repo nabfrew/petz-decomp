@@ -691,7 +691,8 @@ ELoadType PetzInfo::CheckForValidV3Pet(const char *file)
 		}
 	}
 	ELoadType type = isGood ? (ELoadType)info.m_type : (ELoadType)-1;
-	if (!DownloadInfo::FindLoadInfo((ELoadType)info.m_type, DownloadInfo::_MatchByName(info.m_baseName)))
+	const LoadInfo *found = DownloadInfo::FindLoadInfo((ELoadType)info.m_type, DownloadInfo::_MatchByName(info.m_baseName));
+	if (!found)
 		type = (ELoadType)5;
 	return type;
 }
@@ -778,18 +779,24 @@ static inline void SetFlags(LoadInfo &info, int flags) { info.m_flags = flags; }
 static inline void AddFlags(LoadInfo &info, int flags) { info.m_flags |= flags; }
 static inline void SetVersion(LoadInfo &info, int version) { info.m_version = version; }
 
+// Guessed name, as NewToy in Host.cpp. That it is a function is shown by the order of its arguments below.
+static inline PetSprite *NewPet(const char *name, int count)
+{
+	return dynamic_cast<PetSprite *>(XDownload::DLLNew((ELoadType)0, name, count));
+}
+
 void PetzInfo::FixUpVersionIIPetz(bool isNew)
 {
 	for (int i = 0; i < s_AdoptedPetLoadInfo.GetSize(); i++) {
 		if (s_AdoptedPetPetzInfo[i]->m_5bc04) {
-			PetSprite *pet = dynamic_cast<PetSprite *>(XDownload::DLLNew((ELoadType)0, s_AdoptedPetLoadInfo[i].m_displayName, s_AdoptedPetLoadInfo[i].m_count));
+			PetSprite *pet = NewPet(s_AdoptedPetLoadInfo[i].m_displayName, s_AdoptedPetLoadInfo[i].m_count);
 			if (pet) {
-				s_AdoptedPetPetzInfo[i]->m_5bba4->m_adopted = XTimestamp();
+				s_AdoptedPetPetzInfo[i]->m_5bba4->SetAdopted(XTimestamp());
 				bool isSexUnknown;
 				if (s_AdoptedPetLoadInfo[i].m_flags & 0xc00) {
 					isSexUnknown = false;
 					s_AdoptedPetPetzInfo[i]->m_5bba0 = (s_AdoptedPetLoadInfo[i].m_flags & 0x800) != 0;
-					s_AdoptedPetPetzInfo[i]->m_5bba4->m_female = s_AdoptedPetPetzInfo[i]->m_5bba0;
+					s_AdoptedPetPetzInfo[i]->m_5bba4->SetFemale(s_AdoptedPetPetzInfo[i]->m_5bba0);
 					s_AdoptedPetLoadInfo[i].m_flags &= ~0xc00;
 				}
 				else
@@ -902,8 +909,8 @@ bool PetzInfo::GetIsRunaway()
 }
 
 // Writes one field or the count of a list.
-#define WRITE(field) to.write((const char *)&(field), sizeof(field))
-#define READ(field) from.read((char *)&(field), sizeof(field))
+#define WRITE(field) do { to.write((const char *)&(field), sizeof(field)); } while (0)
+#define READ(field) do { from.read((char *)&(field), sizeof(field)); } while (0)
 
 void PetzInfo::StreamOut(ostream &to) const
 {
