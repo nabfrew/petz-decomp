@@ -20,5 +20,5 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python tools/fill_in.py --check
       - run: mkdir build
-      - run: python -m unittest test_calls.Families test_calls.Files test_calls.Fit test_calls.Order test_classes.Tables test_kept test_map.Checksum test_room test_store.Store test_vary.Batch test_sweep
+      - run: python -m unittest test_calls.Families test_calls.Files test_calls.Fit test_calls.Order test_classes.Tables test_kept test_map.Checksum test_room test_store.Store test_vary.Batch test_sweep test_packed
         working-directory: tools
