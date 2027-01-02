@@ -38,6 +38,8 @@ class Data(Case):
         after, wrong = self.found(rel, 98, ('static char buf[32];', 'static char buf[100];'))
         self.assertEqual([(f.obj, f.kind) for f in wrong], [(98, data_check.LONG)])
         self.assertIn('GetEmotionStringName', wrong[0].name)
+        least = self.found(rel, 98, ('static char buf[32];', 'static char buf[40];'))[1]
+        self.assertEqual([f.kind for f in least], [data_check.LONG])
         self.assertEqual([f.data for f in before.c.functions], [f.data for f in after.c.functions])
 
     def test_text_in_a_function_that_differs(self):

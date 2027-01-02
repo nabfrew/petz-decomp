@@ -48,9 +48,10 @@ def sizes(o, c):
             last = struct.unpack('<I', o.image.read(after - 4, 4))[0] - o.image.base
             if any(n.startswith('??_R4') for n in o.symbol_names(last)):
                 after -= 4  # it stands before the name of each virtual table
-        # Both spans include alignment padding. Allow up to 15 bytes as in link_split.
+        # Ours may include the filling before its next name, which is less than the alignment of the section (4 or 8 in
+        # all of ours; with 22,456 names on 2027-01-02 never more than 4 bytes).
         # A longer zero-filled variable can pass the content check even across several neighbours.
-        if end - after > 15:
+        if end - after >= 1 << max((s.flags >> 20 & 15) - 1, 0):
             yield Finding(c.obj, LONG, y.name, f'{end - rva} bytes including padding, only {after - rva} up to the next name')
         if after <= end:
             continue
