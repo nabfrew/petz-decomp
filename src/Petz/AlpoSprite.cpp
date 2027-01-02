@@ -72,6 +72,12 @@ inline XTPoint<double> &SetPolar(XTPoint<double> &p, double length, double angle
 	p.y = sin(angle) * length;
 	return p;
 }
+// guessed, as SetPolar; that the length is read anew for the second half is proven by DoDefaultPhysics
+inline void SetPolarBy(XTPoint<double> &p, const double &length, double angle)
+{
+	p.x = cos(angle) * length;
+	p.y = sin(angle) * length;
+}
 // guessed: a point moved by as much
 inline XTPoint<double> &AddPolar(XTPoint<double> &p, double length, double angle)
 {
@@ -98,29 +104,28 @@ inline XTPoint<int> PointOf(int x, int y)
 	return p;
 }
 
-// guessed: from one point to another, y first as in PointOf
-inline XTPoint<int> Between(const XTPoint<int> &from, const XTPoint<int> &to) { return PointOf(to.x - from.x, to.y - from.y); }
-
 // guessed: how far a point is from the corner, all in double
-template <class T> inline double LengthOf(const XTPoint<T> &p)
+inline double LengthOf(const XTPoint<double> &p)
 {
-	double y = p.y, x = p.x;
+	double x = p.x, y = p.y;
 	return sqrt(y * y + x * x);
 }
-// guessed: the angle at which it lies. That DoDefaultPhysics reads the places of the mouse once more for it supports
-// that a point is given, not two numbers.
-inline double AngleOf(const XTPoint<int> &p) { return p.x == 0 && p.y == 0 ? 0 : atan2f(p.y, p.x); }
-
-// guessed: how far two points are from each other. That _fround is called in DoDefaultPhysics supports that it stands
-// in a function in place.
-inline int GetDistance(const XTPoint<int> &a, const XTPoint<int> &b)
+// guessed: how far it is from one point to another, and at which angle. DoDefaultPhysics works the differences out
+// twice, in whole numbers and without a point of its own on the stack; so two functions that are given both points.
+inline double LengthOf(const XTPoint<int> &from, const XTPoint<int> &to)
 {
-	int x = a.x - b.x, y = a.y - b.y;
-	return _fround(sqrt(x * x + y * y));
+	int y = to.y - from.y, x = to.x - from.x;
+	return sqrt((double)y * y + (double)x * x);
+}
+inline double AngleOf(const XTPoint<int> &from, const XTPoint<int> &to)
+{
+	int y = to.y - from.y, x = to.x - from.x;
+	return x == 0 && y == 0 ? 0 : atan2f(y, x);
 }
 
 // guessed, as above: with three more calls in place behind it _fround is called in DoDefaultPhysics
-inline int Random(int n) { return (rand() >> 2) % n; }
+inline int Rand() { return rand() >> 2; }
+inline int Random(int n) { return Rand() % n; }
 
 // guessed: where an angle leads to. That each is a function of its own is supported by the angle being kept in hand
 // for the second comparison in Do2DPhysics.
@@ -542,8 +547,7 @@ XTPoint<int> AlpoSprite::GetHoldPoint() const
 			rect.bottom = rect.top + 20;
 			return rect.GetCenter();
 		}
-		XTPoint<int> center = m_filmstrip->GetBounds(m_filmstrip->GetIndex()).GetCenter();
-		return GetDrawPoint() += GetHoldMagic() - center;
+		return GetDrawPoint() += GetHoldMagic() - m_filmstrip->GetBounds(m_filmstrip->GetIndex()).GetCenter();
 	}
 	return ScriptSprite::GetHoldPoint();
 }
@@ -925,6 +929,7 @@ void AlpoSprite::DoDefaultPhysics(bool relaunch)
 	XTPoint<double> move;
 	int x, y;
 	pfvector<XTSmartPtr<Ledge *>, const char *> ledges;
+	ledges.m_size = 0;
 	XTRect<int, long> rect, old, screen;
 restart:
 	rect = GetDrawRect();
@@ -938,15 +943,15 @@ restart:
 	if (m_otherLedge && m_otherLedge->GetRect() != m_3680) {
 		XTRect<int, long> ledge = m_otherLedge->GetRect();
 		if (Width(ledge) == Width(m_3680) && Height(ledge) == Height(m_3680)) {
-			double speed = LengthOf(Between(g_ShlGlobals->m_mouse[3], g_ShlGlobals->m_mouse[2]));
-			double angle = AngleOf(Between(g_ShlGlobals->m_mouse[3], g_ShlGlobals->m_mouse[2]));
-			double newSpeed = LengthOf(Between(g_ShlGlobals->m_mouse[1], g_ShlGlobals->m_mouse[0]));
-			double newAngle = AngleOf(Between(g_ShlGlobals->m_mouse[1], g_ShlGlobals->m_mouse[0]));
+			double speed = LengthOf(g_ShlGlobals->m_mouse[3], g_ShlGlobals->m_mouse[2]);
+			double angle = AngleOf(g_ShlGlobals->m_mouse[3], g_ShlGlobals->m_mouse[2]);
+			double newSpeed = LengthOf(g_ShlGlobals->m_mouse[1], g_ShlGlobals->m_mouse[0]);
+			double newAngle = AngleOf(g_ShlGlobals->m_mouse[1], g_ShlGlobals->m_mouse[0]);
 			XTPoint<double> way;
 			way.x = cos(newAngle) * newSpeed - cos(angle) * speed;
 			way.y = sin(newAngle) * newSpeed - sin(angle) * speed;
 			if (LengthOf(way) < 20) {
-				rect += MakePoint(ledge.left - m_3680.left, ledge.top - m_3680.top);
+				rect.Move(PointOf(ledge.left - m_3680.left, ledge.top - m_3680.top));
 				m_3680 = ledge;
 			} else {
 				m_otherLedge = 0;
@@ -958,9 +963,9 @@ restart:
 				relaunch = true;
 			}
 		} else {
-			int x = (rect.right + rect.left) / 2;
+			int x = rect.GetCenter().x;
 			if (x >= ledge.left && x <= ledge.right) {
-				rect += MakePoint(0, ledge.bottom - m_3680.bottom);
+				rect.Move(PointOf(0, ledge.bottom - m_3680.bottom));
 				m_3680 = ledge;
 			} else {
 				m_otherLedge = 0;
@@ -1013,7 +1018,7 @@ restart:
 	}
 	if (GetDropped() || relaunch) {
 		m_3ba1 = false;
-		m_3be8.Set(0, 0);
+		m_3be8.x = m_3be8.y = 0;
 		m_3680.SetNull();
 		relaunch = false;
 		m_otherLedge = 0;
@@ -1056,9 +1061,9 @@ restart:
 				m_3c00 = 1;
 				m_3bf8 = (int)((m_3c08.bottom - floor) * (1 / 2.7));
 				m_3bf8 += (over.bottom - GetDrawRect().bottom) / 3;
-				x = (int)((screen.GetCenter().x * (m_3bf8 * 0.006) + rect.GetCenter().x) / (m_3bf8 * 0.006 + 1));
+				x = (int)((rect.GetCenter().x + screen.GetCenter().x * (m_3bf8 * 0.006)) / (m_3bf8 * 0.006 + 1));
 				y = (int)(m_3bf8 * -2.7);
-				m_3c08 += MakePoint(x - Width(m_3c08) / 2 - m_3c08.left, y);
+				m_3c08.Move(PointOf(x - Width(m_3c08) / 2 - m_3c08.left, y));
 				move.x = cos(m_angle) * m_speed;
 				move.y = sin(m_angle) * m_speed;
 				move.x *= 0.4;
@@ -1070,9 +1075,9 @@ restart:
 				m_3c18 = 0;
 				m_3c00 = -1;
 				m_3bf8 = (int)((m_3c08.bottom - floor) * (1 / 2.7));
-				x = (int)((screen.GetCenter().x * (m_3bf8 * 0.006) + rect.GetCenter().x) / (m_3bf8 * 0.006 + 1));
+				x = (int)((rect.GetCenter().x + screen.GetCenter().x * (m_3bf8 * 0.006)) / (m_3bf8 * 0.006 + 1));
 				y = (int)(m_3bf8 * -2.7);
-				m_3c08 += MakePoint(x - Width(m_3c08) / 2 - m_3c08.left, y);
+				m_3c08.Move(PointOf(x - Width(m_3c08) / 2 - m_3c08.left, y));
 				move.x = cos(m_angle) * m_speed;
 				move.y = sin(m_angle) * m_speed;
 				move.x *= 0.4;
@@ -1088,11 +1093,11 @@ restart:
 	world = screen;
 	world.Size(100, 100);
 	if (m_3c18 == 2) {
-		rect += MakePoint((int)(cos(m_angle) * m_speed), m_3680.bottom - rect.bottom);
+		rect.Move(PointOf((int)(cos(m_angle) * m_speed), m_3680.bottom - rect.bottom));
 		m_speed *= keep * 0.5;
 		if (m_speed < 1) {
 			m_speed = 0;
-			m_3be8.Set(0, 0);
+			m_3be8.x = m_3be8.y = 0;
 		}
 	} else if (m_3c18 == 0 || m_3c18 == 3) {
 		m_3bf8 += m_3c00;
@@ -1101,7 +1106,7 @@ restart:
 			m_3c00 *= -1.0;
 		}
 		bool found = false;
-		rect += MakePoint(m_3c08.GetCenter().x - rect.GetCenter().x, m_3c08.bottom - rect.bottom);
+		rect.Move(PointOf(m_3c08.GetCenter().x - rect.GetCenter().x, m_3c08.bottom - rect.bottom));
 		bool above = false;
 		XTRect<int, long> landing;
 		landing.SetNull();
@@ -1124,23 +1129,23 @@ restart:
 		NormalizeAngle(m_angle);
 		if (GoesDown(m_angle) && rect.bottom >= floor) {
 			m_3ba1 = true;
-			double y = sin(m_angle) * m_speed;
-			if (y < c_MinBounceyYVel && y > -c_MinBounceyYVel && GoesDown(m_angle)) {
+			double down = sin(m_angle) * m_speed;
+			if (down < c_MinBounceyYVel && down > -c_MinBounceyYVel && GoesDown(m_angle)) {
 				if (IsLevitatingOverCase(over) && m_3c18 == 0) {
 					m_3c18 = 3;
 					m_3c08 = GetDrawRect();
 					rect = m_3c08;
 					m_3bf8 = (int)((rect.bottom - floor) * (1 / 2.7));
 					m_3bf8 += (over.bottom - GetDrawRect().top) / 4;
-					x = (int)((screen.GetCenter().x * (m_3bf8 * 0.006) + rect.GetCenter().x) / (m_3bf8 * 0.006 + 1));
+					x = (int)((rect.GetCenter().x + screen.GetCenter().x * (m_3bf8 * 0.006)) / (m_3bf8 * 0.006 + 1));
 					y = (int)(m_3bf8 * -2.7);
-					m_3c08 += MakePoint(x - Width(m_3c08) / 2 - m_3c08.left, y);
+					m_3c08.Move(PointOf(x - Width(m_3c08) / 2 - m_3c08.left, y));
 					goto restart;
 				}
 				m_3c18 = 1;
 				m_3c08 = GetDrawRect();
 				for (int i = 0; i < 5; i++) {
-					if (GetDistance(m_3c08.GetCenter(), m_3c20[i].GetCenter()) > 25)
+					if (Distance(m_3c08.GetCenter(), m_3c20[i].GetCenter()) > 25)
 						break;
 				}
 				if (i == 5)
@@ -1167,7 +1172,7 @@ restart:
 			m_angle -= pi * 0.5;
 		}
 		if (rect.left < world.left && GoesLeft(m_angle)) {
-			m_angle = pi * -0.5 - m_angle * 1.0;
+			m_angle = (pi * 0.5 - m_angle * -1.0) * -1.0;
 			m_angle -= pi * 0.5;
 		}
 		move.x = cos(m_angle) * m_speed;
@@ -1177,15 +1182,15 @@ restart:
 		m_speed = sqrt(move.y * move.y + move.x * move.x);
 		m_angle = atan2(move.y, move.x);
 		NormalizeAngle(m_angle);
-		m_3c08 += MakePoint((int)(cos(m_angle) * m_speed), (int)(sin(m_angle) * m_speed));
+		m_3c08.Move(PointOf((int)(cos(m_angle) * m_speed), (int)(sin(m_angle) * m_speed)));
 		if (m_3c18 == 0 && m_3c08.bottom >= floor)
-			m_3c08 += MakePoint(0, floor - m_3c08.bottom + 1);
+			m_3c08.Move(PointOf(0, floor - m_3c08.bottom + 1));
 		x = (m_3c08.GetCenter().x - screen.GetCenter().x) * (int)m_3bf8 / 450;
-		rect += MakePoint(m_3c08.GetCenter().x - rect.GetCenter().x, m_3c08.bottom - rect.bottom);
+		rect.Move(PointOf(m_3c08.GetCenter().x - rect.GetCenter().x, m_3c08.bottom - rect.bottom));
 		y = (int)(m_3bf8 * 2.7);
-		rect += MakePoint((int)(x * 2.7), y);
+		rect.Move(PointOf((int)(x * 2.7), y));
 		if (bounced) {
-			for (int i = 4; i > 0; i--)
+			for (int i = 4; i != 0; i--)
 				m_3c20[i] = m_3c20[i - 1];
 			m_3c20[0] = rect;
 		}
@@ -1198,7 +1203,7 @@ restart:
 					landing.bottom = landing.top + 4;
 				m_bounced = true;
 				m_3ba1 = true;
-				rect += MakePoint(0, landing.bottom - Random(Height(landing) / 4) - rect.bottom);
+				rect.Move(PointOf(0, landing.bottom - Random(Height(landing) / 4) - rect.bottom));
 				if (m_speed < 12) {
 					m_3c18 = 2;
 					m_3c08 = rect;
@@ -1220,7 +1225,7 @@ restart:
 		if (rect.top < world.top && GoesUp(m_angle))
 			m_angle *= -1.0;
 		if (rect.left < world.left && GoesLeft(m_angle)) {
-			m_angle = pi * -0.5 - m_angle * 1.0;
+			m_angle = (pi * 0.5 - m_angle * -1.0) * -1.0;
 			m_angle -= pi * 0.5;
 		}
 		NormalizeAngle(m_angle);
@@ -1236,7 +1241,7 @@ restart:
 		}
 		NormalizeAngle(m_angle);
 		{
-			SetPolar(move, m_speed, m_angle);
+			SetPolarBy(move, m_speed, m_angle);
 			m_3be8.x += move.x - (int)move.x;
 			m_3be8.y += move.y - (int)move.y;
 			if (m_3be8.x >= 1) {
@@ -1255,12 +1260,12 @@ restart:
 				m_3be8.y += 1;
 				move.y -= 1;
 			}
-			rect += MakePoint((int)move.x, (int)move.y);
+			rect.Move(PointOf((int)move.x, (int)move.y));
 		}
 		m_3c08 = rect;
 		if (m_speed < 1) {
 			m_speed = 0;
-			m_3be8.Set(0, 0);
+			m_3be8.x = m_3be8.y = 0;
 		}
 		m_speed *= keep;
 		if (m_3680.IsNull() && m_speed == 0 && rect == old) {
@@ -1294,7 +1299,10 @@ restart:
 			m_otherLedge = 0;
 			m_3680.SetNull();
 			XTRect<int, long> target;
-			target.Set(screen.left + 150, floor + 150, screen.right - 150, screen.bottom - 150);
+			target.left = screen.left + 150;
+			target.top = floor + 150;
+			target.right = screen.right - 150;
+			target.bottom = screen.bottom - 150;
 			if (target.right <= target.left) {
 				int more = (target.left - target.right + 2) / 2;
 				target.left -= more;
@@ -1314,11 +1322,11 @@ restart:
 			if (m_speed < 0)
 				m_speed = 0;
 			if (rect.right < screen.left)
-				rect += MakePoint(screen.left - rect.right, 0);
+				rect.Move(PointOf(screen.left - rect.right, 0));
 			if (rect.left > screen.right)
-				rect += MakePoint(screen.right - rect.left, 0);
+				rect.Move(PointOf(screen.right - rect.left, 0));
 			if (rect.top > screen.bottom)
-				rect += MakePoint(0, screen.bottom - rect.top);
+				rect.Move(PointOf(0, screen.bottom - rect.top));
 			m_3c18 = 1;
 		}
 	}

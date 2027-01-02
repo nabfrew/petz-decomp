@@ -40,10 +40,6 @@ inline void TurnAngle(int &angle, int by)
 	angle = NormalizeAngleFunc(turned);
 }
 inline void StopAim(Fudger &fudger) { fudger.m_isAimOff = true; }
-// Guessed name and form. At two of the places where m_3378 becomes 0 two more parameters than elsewhere bring the whole
-// of PopScript nearer to the exe; not proven, the exe has the assignment itself in place there.
-inline void LookAt(XTSmartPtr<XSprite *> &target, XSprite *sprite) { target = sprite; }
-
 void ScriptSprite::UpdateSwing()
 {
 	if (m_3358) {
@@ -522,7 +518,7 @@ int ScriptSprite::PopScript()
 				p.x = m_stack->GetNext();
 				p.y = m_stack->GetNext();
 				SetHeadTarget(&p, 0);
-				LookAt(m_3378, 0);
+				m_3378 = 0;
 				break;
 			}
 			case VERB_LOOK_AT_LOCATION_EYES: {
@@ -530,7 +526,7 @@ int ScriptSprite::PopScript()
 				p.x = m_stack->GetNext();
 				p.y = m_stack->GetNext();
 				SetEyesTarget(&p);
-				LookAt(m_3378, 0);
+				m_3378 = 0;
 				break;
 			}
 			case VERB_LOOK_AT_RANDOM_PT: {

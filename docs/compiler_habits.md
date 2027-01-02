@@ -728,13 +728,22 @@ For a sum of a pointer and an offset the compiler sorts the two by a number it g
 
 So for the last kind a wrong order says: something else in this function is not as it was, perhaps far away, perhaps in an inline function. Names, types, unused locals and functions in front do nothing. How far away the window is, in new numbers (`w[12] = 1;`) put at the end of a trial copy: `InitPetSprite` 70 to 90, the two closets' `Draw` 60 to 140, `ReallyLoadLinezFile` about 20 to 34. A filler is for measuring only and never goes in.
 
-**What brought `PopScript` from 144 lines to about 20** (57, 2027-01-02)
+**What brought `PopScript` nearer** (57, 2027-01-02; to 144 lines; with the invented `LookAt`, which the exe contradicts and which is out again, 21)
 - **The same order of load and store, or the same field loaded again, in many places of a long function, is no matter of those places.** It changed in all of them at once when one small function had one local more. So with such a picture leave the places alone and go through the small functions that are called most often. [S: `Stack::GetNext()`, about 80 calls; `long element;`, a value in each branch, one `return`; nothing lost in the four other objects that use it]
 - `element = m_elements[m_position]; m_position++;` and `element = m_elements[m_position++];` give the same instructions but another cost: with the first `XDLink::Detach` is called in exactly the four assignments where the exe calls it, and is in place in the later ones. Before, two invented functions around the assignment had been taken as shown by that. [S]
 - **An invented small function can stand in for a wrong form elsewhere.** `Next(stack)` had been put in six places; with the right `GetNext()` the function is nearer without it. After each finding, take the older helpers of the function out again and measure. [P for the measure]
 - A field that the exe loads before a call whose result is subtracted from it was a local: `int angle = ...m_angle;` (110 to 58 lines together with one other change). [S]
 - `left + Random() % (right - left)`: the call comes first, then both bounds are loaded. With the left bound behind, or the bounds as arguments of a small function, they are loaded before the call. [P]
 - In a loop `if (x >= 0) { ... }` around the whole body and `if (x < 0) continue;` differ in whether -1 is kept in a register over the loop. [S]
+
+**What brought `DoDefaultPhysics` from over 1,000 lines to about 310 without places on the stack** (117, 2027-01-02)
+- The same way as in `PopScript`: first the small thing that stands in most places. Here it was how a rectangle is shifted (16 places): `rect.Move(PointOf(x, y))`, y written first, gives the order of the exe everywhere and calls `operator+=` in the first place, as the exe does. With `rect += MakePoint(x, y)` every place was a little wrong. [S]
+- **A temporary point has a place on the stack of its own, two whole numbers share theirs with others.** The exe puts the differences of two places of the mouse where other numbers are converted to floating point; so they were locals of a function given two points, not a point. [S]
+- A store that is made although the value is set again before each use means the name is used somewhere else on the way: here a `double y` in an inner block hid the outer `int y`, and a point was made from the wrong one (the value was the same, the exe converts once, ours twice). [P]
+- `a + b * f` and `b * f + a`: the exe works out the first term first when both are calls in place. [S]
+- `(rand() >> 2) % n` in one function or with `rand() >> 2` in a function inside it: another register for the result. [S]
+- **A name for a value that is used once can take a place on the stack away.** `GetHoldPoint` matches with the middle of the picture written into the sum; with it in a local first the frame is 8 bytes smaller. [P]
+- In the exe a factor of 1.0 is really multiplied: the compiler makes it of two times -1.0, a 1.0 in the source is left out. [P for the second, S for the first]
 
 ## Small functions of the shared headers, form by form (2027-01-02)
 

@@ -2,7 +2,7 @@
 
 Made by `python tools/work/lines.py` (the rule is explained there); not written by hand.
 
-289 parked: 103 have the recorded number, 22 have more than layout can explain (`below`), 74 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 48 can be layout, 29 are made from templates or macros and were not read, 10 have no record.
+288 parked: 102 have the recorded number, 22 have more than layout can explain (`below`), 74 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 48 can be layout, 29 are made from templates or macros and were not read, 10 have no record.
 
 `least`: ours with every statement without braces on the line of its `if`. `near`: matched functions of the file with such lines that have the recorded number, of how many.
 
@@ -10,17 +10,17 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 |---|--:|--:|--:|--:|--:|--:|--:|---|
 | `XAbstractDraw::CreatePetzPalette` | 34 | 46 | 71 | +25 | +54 | 68 | 0/0 | below |
 | `Filmstrip::DrawFilmstripImage` | 44 | 140 | 161 | +21 | +15 | 141 | 9/11 | below |
+| `AlpoSprite::DoDefaultPhysics` | 117 | 291 | 308 | +17 | +6 | 282 | 22/35 | layout |
 | `PetSprite::HandleEvents` | 85 | 100 | 117 | +17 | +17 | 89 | 8/12 | layout |
 | `PetzInfo::SaveAPet` | 142 | 31 | 15 | -16 | -52 | 13 | 19/27 | above |
 | `XDrawPort::XDrawLine` | 43 | 85 | 100 | +15 | +18 | 91 | 12/18 | below |
 | `StateBeOnLedge::Execute` | 91 | 198 | 212 | +14 | +7 | 179 | 5/11 | layout |
 | `Filmstrip::InternalLoadPicture` | 44 | 86 | 100 | +14 | +16 | 100 | 9/11 | ? |
-| `AlpoSprite::DoDefaultPhysics` | 117 | 291 | 304 | +13 | +4 | 278 | 22/35 | layout |
 | `GoalSpraySprite::Filter` | 99 | 34 | 46 | +12 | +35 | 34 | 43/125 | layout |
 | `GoalFollowSprite::Filter` | 99 | 35 | 46 | +11 | +31 | 35 | 43/125 | layout |
+| `ScriptSprite::PopScript` | 57 | 583 | 572 | -11 | -2 | 491 | 2/5 | above |
 | `XBallz::DisplayBallzFrame` | 36 | 67 | 77 | +10 | +15 | 77 | 13/15 | ? |
 | `StateMetascript::Execute` | 86 | 102 | 92 | -10 | -10 | 77 | 11/18 | above |
-| `ScriptSprite::PopScript` | 57 | 583 | 574 | -9 | -2 | 493 | 2/5 | above |
 | `GoalNewbornWriggle::Filter` | 99 | 17 | 25 | +8 | +47 | 18 | 43/125 | below |
 | `XBallz::GenerateDiffFrame` | 36 | 61 | 69 | +8 | +13 | 69 | 13/15 | ? |
 | `XSex::CheckForExtraOffset` | 59 | 55 | 48 | -7 | -13 | 40 | 15/20 | above |
