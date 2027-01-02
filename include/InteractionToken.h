@@ -7,9 +7,19 @@
 
 class AlpoSprite;
 
+// A check that is switched off, as PFVECTOR_ASSERT in PfVector.h: no code, 2 nodes for the inliner. Measured over the
+// whole program: three here win 14 functions in five objects, two win 3, four lose six (docs/compiler_habits.md).
+// Guessed: that they are checks, the name, that it is three small ones and not one of 6 nodes, and what is checked.
+#define TOKEN_ASSERT(condition) ((void)0)
+
 class InteractionToken {
 public:
-	virtual ~InteractionToken() { }	// 0x000
+	virtual ~InteractionToken()	// 0x000
+	{
+		TOKEN_ASSERT(m_index >= 0);
+		TOKEN_ASSERT(m_first);
+		TOKEN_ASSERT(m_second);
+	}
 	virtual void Initialize();	// 0x004
 	InteractionToken();
 	InteractionToken(int, XTSmartPtr<AlpoSprite *>, XTSmartPtr<AlpoSprite *>);

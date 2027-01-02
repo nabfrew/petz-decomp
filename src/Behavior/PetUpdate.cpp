@@ -387,7 +387,8 @@ void PetSprite::HandleCatnipped(bool isQuiet)
 		m_internals.m_0124->PlayFoleySound((EFoleySound)5, (EFlavor)-1);
 	DataValue attitude;
 	GetPersonality()->GetSpriteAttitude(0x26, attitude);
-	switch (attitude.PickState()) {
+	int state = attitude.PickState();
+	switch (state) {
 	case 1:
 		m_internals.m_0031 = true;
 		break;

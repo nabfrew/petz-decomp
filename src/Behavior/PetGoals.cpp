@@ -29,19 +29,21 @@ PetGoalName PetSprite::MapGoal(PetGoalName goal) const
 
 bool PetSprite::MaybeAddPauseGoal(int goal)
 {
-	if (goal != 69 && goal != 52 && !GetIsNewborn() && (!GetActiveGoal() || !GetActiveGoal()->IsBusy())) {
-		int ball = m_3310;
-		if (ball != MapFromUBall((UBall)3))
-			DetachSprites(-1, 666);
-		GoalToken *token = m_goalManager->GetActiveGoalToken();
-		AlpoSprite *grabbed = s_UserGrab;
-		bool isNearHand = token->m_first == g_CursorSprite || token->m_second == g_CursorSprite || grabbed && GetDistanceToSprite1(grabbed) < m_internals.m_0000 * 2;
-		if (token->m_38 < 98 && (token->m_index == -1 || !SBehaviorRegistry::GetGoal(token->m_index)->IsWithoutPause()) && token->m_index != 37 && token->m_index != 82 && token->m_index != 99 && token->m_index != 104 && token->m_index != 97 && (!isNearHand || !percentChance(90))) {
-			if (percentChance(20))
-				m_goalManager->AddGoal(GoalToken(52, 75, g_EmptySprite, g_EmptySprite, -1, -1, -1));
-			else
-				m_goalManager->AddGoal(GoalToken(69, 99, g_EmptySprite, g_EmptySprite, -1, -1, -1));
-			return true;
+	if (goal != 69 && goal != 52 && !GetIsNewborn()) {
+		if (!GetActiveGoal() || !GetActiveGoal()->IsBusy()) {
+			int ball = m_3310;
+			if (ball != MapFromUBall((UBall)3))
+				DetachSprites(-1, 666);
+			GoalToken *token = m_goalManager->GetActiveGoalToken();
+			AlpoSprite *grabbed = s_UserGrab;
+			bool isNearHand = token->m_first == g_CursorSprite || token->m_second == g_CursorSprite || grabbed && GetDistanceToSprite1(grabbed) < m_internals.m_0000 * 2;
+			if (token->m_38 < 98 && (token->m_index == -1 || !SBehaviorRegistry::GetGoal(token->m_index)->IsWithoutPause()) && token->m_index != 37 && token->m_index != 82 && token->m_index != 99 && token->m_index != 104 && token->m_index != 97 && (!isNearHand || !percentChance(90))) {
+				if (percentChance(20))
+					m_goalManager->AddGoal(GoalToken(52, 75, g_EmptySprite, g_EmptySprite, -1, -1, -1));
+				else
+					m_goalManager->AddGoal(GoalToken(69, 99, g_EmptySprite, g_EmptySprite, -1, -1, -1));
+				return true;
+			}
 		}
 	}
 	return false;

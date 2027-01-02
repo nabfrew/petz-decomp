@@ -657,7 +657,7 @@ void StateDroppedOntoLedge::Execute(CharacterSprite &sprite, bool isNew, bool is
 	}
 	pet.SetHeadTracking(false, 0, (HeadTrackMode)0, 2500, false);
 	XTPoint<int> target = pet.GetSpriteLocation1(&pet);
-	target.y += 1000;
+	target.y = target.y + 1000;
 	pet.SetHeadTarget(&target, 0);
 	if (result & 1) {
 		pet.m_goalManager->m_processing = true;

@@ -3158,7 +3158,7 @@ void GoalInsanity::Execute(CharacterSprite &sprite, GoalToken &token)
 		// the original has no break here
 	case 3:
 		if (token.m_3c < 1) {
-			token.m_3c++;
+			token.m_3c = token.m_3c + 1;
 			pet.m_goalManager->GetActiveGoalToken()->m_34 = 0;
 			pet.m_goalManager->UpdateGoals();
 		} else {
