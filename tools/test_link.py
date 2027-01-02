@@ -84,6 +84,7 @@ class Parts(LinkCase):
     def test_a_file_that_is_not_whole(self):
         r = self.compile(WAVE)
         path = self.work.link({4: r})
+        self.assertIn('1 more supplemented', self.work.said[0])
         self.assertIn('NOT whole', self.work.said[1])
         origin = self.work.origin()
         ours = [f.name for f in r.object.functions if f.name in origin]
@@ -128,6 +129,17 @@ class Parts(LinkCase):
                 compiled.functions.remove(f)  # an initialiser that is truly missing is not passed over
                 with self.assertRaisesRegex(ValueError, 's_registered' + built[0]):
                     remainder(split, n, compiled)
+
+    def test_no_standins(self):
+        direct = Linking(self.top / 'no-standins', standins=False)
+        self.assertFalse((direct.folder / 'standin').exists())
+        r = self.compile(WAVE)
+        with self.assertRaisesRegex(Failed, 'object 1 has no source'):
+            direct.objects({4: r})
+        direct.numbers = [4]
+        files, _ = direct.objects({4: r})
+        self.assertEqual(files, ['own\\004\\' + r.path.name])
+        self.assertTrue((direct.folder / 'own' / '004' / r.path.name).exists())
 
     def test_variables_that_nothing_sets_are_named(self):
         """Object 75 without the one function that uses pi: the stand-in brings it, and the variables with it."""
