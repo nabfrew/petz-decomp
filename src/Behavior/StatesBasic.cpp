@@ -1425,13 +1425,15 @@ void StateLookAroundAtToys::Execute(CharacterSprite &sprite, bool isNew, bool is
 	if (pet.PopScript(&result))
 		return;
 	if (++pet.m_4b78 > 8 && PercentChance(10)) {
+		// through a reference: this decides which is base and which is index in m_0adc[i]
+		PetzInternals &internals = pet.m_internals;
 		while (true) {
 			pet.m_4ba0++;
-			if (pet.m_4ba0 >= pet.m_internals.m_0adc.GetSize() || pet.m_internals.m_0adc[pet.m_4ba0])
+			if (pet.m_4ba0 >= internals.m_0adc.GetSize() || internals.m_0adc[pet.m_4ba0])
 				break;
 		}
-		if (pet.m_4ba0 < pet.m_internals.m_0adc.GetSize())
-			pet.SetHeadTracking(true, pet.m_internals.m_0adc[pet.m_4ba0], (HeadTrackMode)0, 2500, false);
+		if (pet.m_4ba0 < internals.m_0adc.GetSize())
+			pet.SetHeadTracking(true, internals.m_0adc[pet.m_4ba0], (HeadTrackMode)0, 2500, false);
 		pet.m_4b78 = 0;
 	}
 	if (result & 1) {

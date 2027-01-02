@@ -657,3 +657,15 @@ Whole program, number of `((void)0);` in `~InteractionToken`, against the source
 - In `a != b` with two smart pointers made in place the right side is made first. The order of the two loads shows how it was written. [S: `Held`, 188 to 141]
 - **A `WAY` of `jumps.py` was a wrong program once more**: `if (!p) p = f(); if (p && g())` against `if (!p) { p = f(); if (p && g()) }`. The compiler leads the first question past the second in both, only to another place. [P: `Metascript`, 0x453]
 - **`_destruct` in place and `SafeDeleteVector` called, or the other way round, has no single cause in `PfVector.h`.** Measured over all files: `PFVECTOR_ASSERT` for the check in `_destruct` loses 152, two of them 149, the loop as `while` 312, the assert in `_deallocate` 31, in both 182. Each function has to be looked at for itself. [P for the counts]
+
+## Base or index: `[eax + edx]` or `[edx + eax]` (2027-01-02)
+
+For a sum of a pointer and an offset the compiler sorts the two by a number it gives each; the greater one is the base, and with equal ones the offset is. That is a model that fits all measurements, not read from the compiler. Measured in small files and in the functions named:
+
+- The spelling does nothing: `a[i]`, `*(a + i)`, `i[a]`, `.m_data[i]`, a reference to the element, int, short, unsigned, or `operator[]`. Nor do its locals, `GetSize()` with a local, or the loops in `_copy`, `_construct` and `_destruct` (measured over `ReallyLoadLinezFile`).
+- Both read from the same object: the offset is the base. If the index was just written or computed in the same block and the list lies far down in the object, the data pointer is the base. The limit was at 0x1054 in `LookAroundAtToys`-like code, and from about 0x8000 on it turns again.
+- With a reference to the inner object that holds the list (`PetzInternals &internals = pet.m_internals;`) the data pointer counts as simple and the offset is the base. `StateLookAroundAtToys::Execute` (86) matches by that.
+- Parameters: the one declared first goes first. Locals: the one declared last. `this` always comes second.
+- An offset kept over several blocks (the multiple in a loop, a common expression) has a number that runs on with all numbers, locals and temporaries of the whole function, also those behind it, and starts again at some point. So it turns in windows, and both outcomes stand in one matched function (`DoReturnPetDialog`).
+
+So for the last kind a wrong order says: something else in this function is not as it was, perhaps far away, perhaps in an inline function. Names, types, unused locals and functions in front do nothing. How far away the window is, in new numbers (`w[12] = 1;`) put at the end of a trial copy: `InitPetSprite` 70 to 90, the two closets' `Draw` 60 to 140, `ReallyLoadLinezFile` about 20 to 34. A filler is for measuring only and never goes in.

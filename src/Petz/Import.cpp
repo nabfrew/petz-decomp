@@ -2,6 +2,7 @@
 // (a file for each pet). Names of functions, constants and variables true, those of locals, parameters and fields guessed.
 #include "PetzCommon.h"
 #include "XStruct.h"
+#include "XTColorRamps.h"
 #include "Sprites.h"
 #include "Affinity.h"
 #include "PetzMatch.h"
@@ -456,7 +457,8 @@ inline int _findNearestRampColor(int color, const RampInfo &ramp)
 	if (color >= ramp.first && color < ramp.first + ramp.size * ramp.count)
 		color = ramp.first + (color - ramp.first) / ramp.count * ramp.size + ramp.size / 2;
 	int index = XDrawPort::XRGBToRampIndex(ramp.palette[color]);
-	return index >= 10 && index < 150 ? (index - 10) / 10 * 10 + 10 : index;
+	index = ColorRamps::BaseRampColorFromColor(index);
+	return index;
 }
 
 static bool ReadColorFromLnz(const char *file, int &eyelidColor, pfvector<int, const char *> &colors)

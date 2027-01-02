@@ -553,7 +553,8 @@ void PetzInfo::LoadAdoptedPets()
 	}
 	s_AdoptedPetLoadInfo.Trim();
 	s_AdoptedPetPetzInfo.Trim();
-	// through self() twice: one small function more or less and the calls above differ
+	// Likely, not proven: two small functions in place here, one more or less and the calls above differ. That self()
+	// gives a reference is proven by its name in 127; a getter of the pointer would do too, but nothing else shows one.
 	if (&VoiceRec::self())
 		VoiceRec::self().DefinePetNameVocabulary();
 }
