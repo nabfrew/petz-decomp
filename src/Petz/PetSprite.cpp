@@ -226,7 +226,7 @@ PetzInternals &PetzInternals::Init()
 	m_0134.Init();
 	m_0adc.SetNull();
 	m_0ae8.SetNull();
-	SetPack('DEF ');
+	m_pack = m_0af4 = 'DEF ';
 	SetDependentID(-1);
 	SetMotherID(-1);
 	m_0b00.Set(0, 0);
@@ -420,42 +420,44 @@ void PetSprite::InitPetSprite(const LoadInfo &loadInfo, EChrz kind, char *linezN
 			}
 		} else if (m_petzInfo->m_5bbf4) {
 			int i;
-			for (i = 0; i < PetzInfo::s_AdoptedPetLoadInfo.m_size; i++) {
+			PetSprite *pet;
+			for (i = 0; i < PetzInfo::s_AdoptedPetLoadInfo.GetSize(); i++) {
 				if (PetzInfo::s_AdoptedPetLoadInfo[i].m_guid == m_petzInfo->m_5bbf4->m_5bba4->m_id)
 					break;
 			}
 			try {
-				child = NewPet(PetzInfo::s_AdoptedPetLoadInfo[i].m_displayName, PetzInfo::s_AdoptedPetLoadInfo[i].m_count);
-				DeleteObject(child->m_petzInfo);
-				child->m_petzInfo = XTSmartPtr<PetzInfo *>(PetzInfo::s_AdoptedPetPetzInfo[i]);
-				child->m_recentFlags.m_0c = false;
-				child->InitBreedSprite(PetzInfo::s_AdoptedPetLoadInfo[i], false);
-				child->CreateHeadShot(eColor0xF3);
+				pet = NewPet(PetzInfo::s_AdoptedPetLoadInfo[i].m_displayName, PetzInfo::s_AdoptedPetLoadInfo[i].m_count);
+				child = pet;
+				DeleteObject(pet->m_petzInfo);
+				pet->m_petzInfo = XTSmartPtr<PetzInfo *>(PetzInfo::s_AdoptedPetPetzInfo[i]);
+				pet->m_recentFlags.m_0c = false;
+				pet->InitBreedSprite(PetzInfo::s_AdoptedPetLoadInfo[i], false);
+				pet->CreateHeadShot(eColor0xF3);
 			} catch (ErrorType) {
 				delete child;
 				throw;
 			}
-			if (child->m_petzInfo->m_biorhythms[8].GetVal() >= PetzInfo::GetJuvenileAge()) {
-				child->m_internals.m_009d = false;
-				child->m_recentFlags.m_0c = false;
+			if (pet->m_petzInfo->m_biorhythms[8].GetVal() >= PetzInfo::GetJuvenileAge()) {
+				pet->m_internals.m_009d = false;
+				pet->m_recentFlags.m_0c = false;
 				m_petzInfo->m_5bbf4 = XTSmartPtr<PetzInfo *>();
 				m_internals.SetDependentID(-1);
 				PetzInfo::s_AdoptedPetPetzInfo[i]->m_isDependent = false;
 				PetzInfo::UpdatePetsStuff();
 				CreateHeadShot(eColor0xF3);
 				if (g_PetzApp.m_drawing) {
-					int index = child->GetMyAdoptedPetIndex(true);
+					int index = pet->GetMyAdoptedPetIndex(true);
 					ShellRequest request(11);
 					request.m_8 = index;
 					g_PetzApp.m_commands.Push(request);
 				} else
-					PostMessage(g_ShlGlobals->m_window, 0x865, 0x84a50000, child->GetMyAdoptedPetIndex(true));
-				g_Case->FixIconList(this, child);
+					PostMessage(g_ShlGlobals->m_window, 0x865, 0x84a50000, pet->GetMyAdoptedPetIndex(true));
+				g_Case->FixIconList(this, pet);
 				SetShouldIBeDeleted(true);
 				child = 0;
 			} else {
-				child->m_internals.m_009d = true;
-				child->m_recentFlags.m_0c = true;
+				pet->m_internals.m_009d = true;
+				pet->m_recentFlags.m_0c = true;
 			}
 		}
 		if (child) {

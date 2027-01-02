@@ -475,10 +475,10 @@ void PetzInfo::LoadAdoptedPets()
 		sprintf(path, "\\Adopted Petz\\%s", name);
 		PetzInfo *pet = new PetzInfo;
 		long time;
+		LARGE_INTEGER counter;
 		if (LoadAnAdoptedPet(path, info, *pet, &time, false)) {
 			for (int j = 0; j < s_AdoptedPetLoadInfo.GetSize(); j++) {
 				if (info.m_id == s_AdoptedPetLoadInfo[j].m_id) {
-					LARGE_INTEGER counter;
 					QueryPerformanceCounter(&counter);
 					if (time < times[j]) {
 						s_AdoptedPetLoadInfo[j].m_id = -1;
@@ -553,8 +553,9 @@ void PetzInfo::LoadAdoptedPets()
 	}
 	s_AdoptedPetLoadInfo.Trim();
 	s_AdoptedPetPetzInfo.Trim();
-	if (VoiceRec::s_Self)
-		VoiceRec::s_Self->DefinePetNameVocabulary();
+	// through self() twice: one small function more or less and the calls above differ
+	if (&VoiceRec::self())
+		VoiceRec::self().DefinePetNameVocabulary();
 }
 
 // guessed name and form. Proven: one more small inline call at this place or behind it, and a counter that

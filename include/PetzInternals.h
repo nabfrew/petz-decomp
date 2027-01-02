@@ -38,8 +38,7 @@ class PetzInternals {
 public:
 	PetzInternals &Init();
 
-	// Guessed, only likely: Init matches with these three and with no fewer. PetSprite() sets the pack directly.
-	void SetPack(unsigned long pack) { m_pack = m_0af4 = pack; }
+	// Guessed, only likely: GetDependentID() stands beside them.
 	void SetDependentID(short id) { m_dependentID = id; }
 	void SetMotherID(short id) { m_0afe = id; }
 

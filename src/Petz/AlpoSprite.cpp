@@ -590,8 +590,7 @@ void AlpoSprite::ClipToPlaypen()
 		}
 		if (moved) {
 			m_moved = true;
-			m_drawRect = rect;
-			SetDirty(true);
+			XSprite::SetDrawRect(rect);
 			if (!grab.IsNull()) {
 				grab += rect.GetCenter() - center;
 				SetGrabRect(grab);
