@@ -37,29 +37,29 @@ static inline COLORREF ScreenColor(int red, int green, int blue)
 
 static inline void MoveToOrigin(XTRect<int, long> &r, const XDrawPort &port) { r += port.m_origin; }
 
-// one side of a rectangle that lies outside, and the same side of the other rectangle with it
-static inline void ClipLow(int &side, int &other)
+// what of a rectangle lies outside is cut off, and as much of the other one. Name guessed; that it is one function for all four
+// sides is shown by the number of source lines of XCopyBits (68, as recorded); XCopyBitsTransparent has 19 with it, recorded 20
+static inline void Clip(XTRect<int, long> &r, XTRect<int, long> &other, const XTSize<int, long> &size)
 {
-	if (side < 0) {
-		other -= side;
-		side = 0;
+	if (r.left < 0) {
+		other.left -= r.left;
+		r.left = 0;
 	}
-}
-static inline void ClipHigh(int &side, int &other, const long &size)
-{
-	if (side > size) {
-		other += size - side;
-		side = size;
+	if (r.top < 0) {
+		other.top -= r.top;
+		r.top = 0;
+	}
+	if (r.right > size.x) {
+		other.right += size.x - r.right;
+		r.right = size.x;
+	}
+	if (r.bottom > size.y) {
+		other.bottom += size.y - r.bottom;
+		r.bottom = size.y;
 	}
 }
 
 static inline bool IsEmpty(const XTRect<int, long> &r) { return r.left >= r.right || r.top >= r.bottom; }
-
-// the pixels are stored from below
-static inline unsigned char *GetPixels(const XDrawPort *port, int x, int y)
-{
-	return port->m_bits + (port->m_size.y - y) * port->m_rowBytes + x;
-}
 
 static inline int Distance(int r, int g, int b, const XRGBColor_tag &c) { return (r - c.red) * (r - c.red) + (g - c.green) * (g - c.green) + (b - c.blue) * (b - c.blue); }
 static inline void SafeDeleteObject(HGDIOBJ object)
@@ -376,20 +376,15 @@ void XDrawPort::XCopyBitsTransparent(XDrawPort *port, const XTRect<int, long> *f
 	XTRect<int, long> target = *to;
 	MoveToOrigin(source, *this);
 	MoveToOrigin(target, *port);
-	ClipLow(source.left, target.left);
-	ClipLow(source.top, target.top);
-	ClipHigh(source.right, target.right, m_size.x);
-	ClipHigh(source.bottom, target.bottom, m_size.y);
-	ClipLow(target.left, source.left);
-	ClipLow(target.top, source.top);
-	ClipHigh(target.right, source.right, port->m_size.x);
-	ClipHigh(target.bottom, source.bottom, port->m_size.y);
+	Clip(source, target, m_size);
+	Clip(target, source, port->m_size);
 	if (IsEmpty(source) || IsEmpty(target))
 		return;
 	int sourceSkip = m_rowBytes - Width(source);
 	int targetSkip = port->m_rowBytes - Width(target);
-	unsigned char *s = GetPixels(this, source.left, source.bottom);
-	unsigned char *t = GetPixels(port, target.left, target.bottom);
+	// m_size.x where y is meant: a fault of the original, proven by its bytes; right only for square ports
+	unsigned char *s = m_bits + (m_size.x - source.bottom) * m_rowBytes + source.left;
+	unsigned char *t = port->m_bits + (port->m_size.x - target.bottom) * port->m_rowBytes + target.left;
 	for (int y = Height(source); y; y--, s += sourceSkip, t += targetSkip)
 		for (int x = Width(source); x; x--, s++, t++)
 			if (*s != 253)
@@ -412,14 +407,8 @@ void XDrawPort::XCopyBits(XDrawPort *port, const XTRect<int, long> *from, const 
 	}
 	MoveToOrigin(source, *this);
 	MoveToOrigin(target, *port);
-	ClipLow(source.left, target.left);
-	ClipLow(source.top, target.top);
-	ClipHigh(source.right, target.right, m_size.x);
-	ClipHigh(source.bottom, target.bottom, m_size.y);
-	ClipLow(target.left, source.left);
-	ClipLow(target.top, source.top);
-	ClipHigh(target.right, source.right, port->m_size.x);
-	ClipHigh(target.bottom, source.bottom, port->m_size.y);
+	Clip(source, target, m_size);
+	Clip(target, source, port->m_size);
 	if (IsEmpty(source) || IsEmpty(target))
 		return;
 	if (!m_isScreen && !port->m_isScreen) {

@@ -20,23 +20,20 @@ static const int c_PossibleEyeLidColors[18] = {
 	125, 244,
 };
 
-// An inline function of XDrawPort.h by the way the linker took it. It stands here because its text is not yet the
-// original's, and in the common header it changes the order of the exception tables of object 133.
+// The distance of a colour of the palette from one given by its parts. Guessed, name too: with it ColorDistance has its bytes
+// and its 4 source lines. All on one line, or the parts in locals, gives the bytes too, but not so naturally both.
+inline int DistanceTo(int index, int red, int green, int blue)
+{
+	XRGBColor_tag c = GetIdealColor(index);
+	return (c.red - red) * (c.red - red) + (c.green - green) * (c.green - green) + (c.blue - blue) * (c.blue - blue);
+}
+
+// An inline function of XDrawPort.h by the way the linker took it. It stands here because in the
+// common header it changed the order of the exception tables of object 133.
 inline long XDrawPort::ColorDistance(int a, int b)
 {
-	XRGBColor_tag c;
-	c.red = XAbstractDraw::theirIdealBitmap.bmiColors[b].rgbRed;
-	c.green = XAbstractDraw::theirIdealBitmap.bmiColors[b].rgbGreen;
-	c.blue = XAbstractDraw::theirIdealBitmap.bmiColors[b].rgbBlue;
-	int r = c.red, g = c.green, l = c.blue;
-	c.red = XAbstractDraw::theirIdealBitmap.bmiColors[a].rgbRed;
-	c.green = XAbstractDraw::theirIdealBitmap.bmiColors[a].rgbGreen;
-	c.blue = XAbstractDraw::theirIdealBitmap.bmiColors[a].rgbBlue;
-	int red = c.red, green = c.green, blue = c.blue;
-	red -= r;
-	green -= g;
-	blue -= l;
-	return red * red + green * green + blue * blue;
+	XRGBColor_tag c = GetIdealColor(b);
+	return DistanceTo(a, c.red, c.green, c.blue);
 }
 
 #define COUNT(a) (sizeof(a) / sizeof((a)[0]))

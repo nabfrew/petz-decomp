@@ -37,12 +37,7 @@ public:
 		return p;
 	}
 	virtual XTPoint<int> GetHoldPoint() const { return m_drawRect.GetCenter(); }	// 0x03c
-	virtual XTPoint<int> SetHoldPoint(XTPoint<int> p)
-	{
-		m_drawRect.SetCenter(p + (GetDrawPoint() - GetHoldPoint()));
-		SetDirty(true);
-		return p;
-	}
+	virtual XTPoint<int> SetHoldPoint(XTPoint<int> p) { XTPoint<int> d = GetDrawPoint() - GetHoldPoint(); m_drawRect.SetCenter(MakePoint(p.x + d.x, p.y + d.y)); SetDirty(true); return p; }	// one source line, as recorded
 	virtual bool SetDirty(bool dirty)
 	{
 		if (dirty) {

@@ -657,6 +657,27 @@ Whole program, number of `((void)0);` in `~InteractionToken`, against the source
 - After `TOKEN_ASSERT` an old finding "n small calls missing" in a function with tokens has to be measured again: `EventPet` no longer matches with the two it wanted. `PlanMate`, `PlanClimbWall`, `PlanBattEyes`, `PlanLonely`, `PlanInsanity` and `PlanSuckleSprite` do not change with 0 to 31 further inline functions. [P]
 - `PlanClimbWall::Execute`: 126 sets of empty cases give no jump table, a test without effect in case 1 or 5 does, and nothing shows such a test. [P]
 
+**Lines that are missing and cost that is missing: not one price** (145 parked functions, 2027-01-02)
+
+Measured with 0 to 45 statements without code at the start, 3 nodes each. Of the 61 with fewer source lines than recorded 24 do not change by any, 12 come nearer, 5 of these match. Of the 84 others 14 come nearer, 4 match. Lines and cost are missing together in few functions:
+
+| function | object | lines missing | nodes missing | per line |
+|---|--:|--:|--:|--:|
+| `PetSprite::EventCursor` | 85 | 1 | 18 to 23 | 18 to 23 |
+| `PetSprite::HandleSocialAwareness` | 108 | 4 | 36 to 92 | 9 to 23 |
+| `CustomDictionary::ParseDictionaryConceptTokenFile` | 127 | 1 | 51 to 56 | 51 to 56 |
+| `PlanBattEyes::Execute` | 101 | 2 | 81 to 165 or more | 40 to 83 |
+| `PetzInfo::SaveAPet` | 142 | none (33 when it matches, 31 recorded) | 21 to 41 | |
+
+No single price fits them: there is no evidence here for one switched-off check. `GetAllToys`, `HandleDisciplined`, `NewbornWriggle` and `SpraySprite` lack cost and have too many lines. `SaveAPet` shows that what is put in place changes the count: the table says 15 for it. [P]
+
+**What a wrong number of lines has led to** (objects 6, 51, 62, 131, 2027-01-02)
+
+- The whole body on one line in the class: `XSprite::SetHoldPoint`, 1. [P for the line, G for the form]
+- Two statements where twelve stood, with a function for the second half: `XDrawPort::ColorDistance`, 4. [P for the number, G for the function]
+- One function for what stood in eight calls: `XCopyBits` (74 for 68) and `XCopyBitsTransparent` (25 for 20) had nearly the same surplus; with one clipping function called twice they have 68 and 19. The same surplus in two functions of a file that share a helper is a good sign. [P for XCopyBits]
+- For `Host::FixZFixes` the number did not help, the order of the cases and `return` for `break` did: 2, 3, 1, 0, each with `return`. Try `return` in a `switch` that ends a function. [P that it matches]
+
 **What the source lines say about the plans** (object 101, 2027-01-02; table of all parked functions: `docs/source_lines.md`, made by `tools/work/lines.py`)
 - Of the 95 matched `Execute` of `Plans.cpp`, 3 had the recorded number, 5 were within one line, the sum of differences was 566, and ours had more in all but three. Three places put on one line each give 39, 77 and 97: `SetupGoToStep(...); return;`, `HandleRewarded(...); PlanSuccess(); return;`, and the end from `if (token.m_step % 4 == 2)` to the last `PlanFailure()`. So the text stands now; it is the same code. [S]
 - The first two grow with how often they stand in a function: with one, two and three records of the second the median surplus is 1, 2 and 3. The end stands once in nearly every plan, so the number shows that about three lines too many are in each, not which. [S]

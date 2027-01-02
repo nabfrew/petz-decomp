@@ -493,25 +493,25 @@ void Host::FixZFixes(int from, pfvector_unsafe<AlpoSprite *> &list)
 	int to = list.Find(other);
 	if (to != from && to != -1)
 		switch (sprite->m_3b90) {
+		case 2:
+			if (from < to)
+				list.ShiftIndexTo(from, to);
+			else
+				list.ShiftIndexTo(from, to + 1);
+			return;
 		case 3:
 			if (from < to)
 				list.ShiftIndexTo(from, to);
-			break;
-		case 2:
-			if (from >= to)
-				list.ShiftIndexTo(from, to + 1);
-			else
-				list.ShiftIndexTo(from, to);
-			break;
+			return;
 		case 1:
 			if (from > to)
 				list.ShiftIndexTo(from, to);
 			else
 				list.ShiftIndexTo(from, to - 1);
-			break;
+			return;
 		case 0:
 			if (from > to)
 				list.ShiftIndexTo(from, to);
-			break;
+			return;
 		}
 }
