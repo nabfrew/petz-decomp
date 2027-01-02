@@ -6853,8 +6853,14 @@ int GoalTugOnSprite::Filter(CharacterSprite &sprite, GoalSearchContext context, 
 	int mood = 0, count = 0, attitude = 0, liking = 0, other = 0, otherCount = 0, bonus = 0;
 	double factor = 1.0;
 	int score = 0;
-	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant) || context != 0 || !pet.AmIDoglike() || !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff()
-		|| (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5)))
+	// That these conditions stand apart is likely: 34 source lines as recorded, and 45 lines of difference, not 138.
+	if (!pet.IsAgeRight(m_19, m_forNewborn, m_forInfant))
+		return 0;
+	if (context != 0)
+		return 0;
+	if (!pet.AmIDoglike() || !g_ShlGlobals->m_30 || !pet.AmIOKToDoStuff())
+		return 0;
+	if (first != 0 && (first->GetAdjValue((EAdj)0) == 4 || first->GetAdjValue((EAdj)0) == 5))
 		return 0;
 	if (event == 0x13) {
 		if (!pet.IsThisAPet(second) || !second->GetIsDogz() || !PercentChance(pet.ChanceOfInteractingWithNearbyPet())

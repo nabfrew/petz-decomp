@@ -1,4 +1,6 @@
 // The plans. The name of the file is guessed.
+// Three things stand on one line each because the recorded numbers of source lines ask for it: SetupGoToStep with its return,
+// HandleRewarded with PlanSuccess and its return, and the end of a plan. They may have been macros (docs/compiler_habits.md).
 #include <math.h>
 #include "PetzCommon.h"
 #include <stdlib.h>
@@ -48,8 +50,7 @@ void PlanActNeglected::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.EyesSad();
 		int rotation = pet.GetSpriteRotation1(&pet);
 		if ((rotation < 0 ? -rotation : rotation) < 96) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		pet.PlayUAction4((UAction)(PercentChance(50) ? 0x42 : 0x43), false, token.m_first, token.m_first, true);
 		break;
@@ -59,23 +60,15 @@ void PlanActNeglected::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1f5, false, token.m_first, token.m_first, true);
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (token.m_step % 4 == 1 && pet.GetPetBiorhythm2(&pet, (PetBiorhythm)7) < pet.m_petzInfo->m_001c) {
 		pet.ResetStack((ResetType)0, 5);
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanAdoptionKitFaceoff::PlanAdoptionKitFaceoff() : Plan((PetPlanName)-1, PetPlanNameStrings[1], 'DEF ')
@@ -118,22 +111,15 @@ void PlanAdoptionKitFaceoff::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 10:
 		if (PercentChance(75)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanAffectionToCursor::PlanAffectionToCursor() : Plan((PetPlanName)-1, PetPlanNameStrings[2], 'DEF ')
@@ -177,20 +163,17 @@ void PlanAffectionToCursor::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 5:
 		if (token.m_vars.m_70 != pet.GetSpriteLocation1(token.m_second)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 7:
 		if (token.m_40 > 10)
 			pet.m_goalManager->PlanFailure();
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 8:
 		if (++token.m_vars.m_tries > 2) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		pet.LookForward();
 		pet.EyeTrackSprite1(token.m_second);
@@ -199,37 +182,30 @@ void PlanAffectionToCursor::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 9:
 		if (token.m_vars.m_70 != pet.GetSpriteLocation1(token.m_second)) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 10:
 		if (token.m_40 < 10 || PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 12:
 		if (!g_ShlGlobals->m_30) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		pet.PlayUAction4((UAction)0x1df, false, token.m_second, token.m_second, true);
 		break;
 	case 16:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 20:
 		if (!g_ShlGlobals->m_30) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		pet.PlayUAction4((UAction)0x181, false, token.m_second, token.m_second, true);
 		break;
 	case 22:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -237,11 +213,7 @@ void PlanAffectionToCursor::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanAmbushPet::PlanAmbushPet() : Plan((PetPlanName)-1, PetPlanNameStrings[3], 'DEF ')
@@ -264,8 +236,7 @@ void PlanAmbushPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_vars.m_6c = kind == 0;
 		pet.ResetStack((ResetType)0, 5);
 		if (token.m_28 == 0) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 	}
 	switch (token.m_step) {
@@ -290,8 +261,7 @@ void PlanAmbushPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 8:
 		if (pet.GetNeutral() != pet.MapFromUNeutral((UNeutral)5)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 		}
 		pet.ResetDockingVariables0();
 		pet.m_3c80 = pet.MapFromUBall((UBall)20);
@@ -319,11 +289,9 @@ void PlanAmbushPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x29, false, token.m_first, token.m_second, true);
 		break;
 	case 30:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	case 14:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32); return;
 	case 40:
 		pet.ResetStack((ResetType)2, 5);
 		pet.SupressNextAutoTransition();
@@ -332,9 +300,7 @@ void PlanAmbushPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 32:
 	case 44:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -342,11 +308,7 @@ void PlanAmbushPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanBattEyes::PlanBattEyes() : Plan((PetPlanName)-1, PetPlanNameStrings[4], 'DEF ')
@@ -391,8 +353,7 @@ void PlanBattEyes::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (token.m_28 == 1 && token.m_2c == 1)
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	case 8:
 		pet.LookAtSprite1(token.m_second);
 		pet.PlayUAction4((UAction)0x1d7, false, token.m_first, token.m_second, true);
@@ -404,21 +365,17 @@ void PlanBattEyes::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 16:
 		if (token.m_28 == 1 && token.m_2c == 1)
 			token.m_second->ResetStack((ResetType)0, 5);
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 20:
 		token.m_4c = 0;
 		pet.WaitAndWatchSprite3(token.m_second, (UAction)27, true);
 		break;
 	case 21:
 		if (((PetSprite *)(AlpoSprite *)token.m_second)->m_goalManager->GetActiveGoalToken()->m_plan.m_index == token.m_index) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		if (token.m_40 > 8) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		break;
 	case 24:
@@ -428,18 +385,15 @@ void PlanBattEyes::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 25: {
 		GoalToken *active = ((PetSprite *)(AlpoSprite *)token.m_second)->m_goalManager->GetActiveGoalToken();
 		if (active->m_plan.m_index == token.m_index && active->m_plan.m_step >= 8) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		if (token.m_40 > 10) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		break;
 	}
 	case 26:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -448,11 +402,7 @@ void PlanBattEyes::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.IsStepDone()) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.IsStepFailed())
-		pet.m_goalManager->PlanFailure();
+	if (token.IsStepDone()) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.IsStepFailed()) pet.m_goalManager->PlanFailure();
 }
 
 PlanBeOnLedge::PlanBeOnLedge() : Plan((PetPlanName)-1, PetPlanNameStrings[5], 'DEF ')
@@ -473,8 +423,7 @@ void PlanBeOnLedge::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (token.m_28 == 1) {
 			token.m_vars.m_c0 = pet.m_activities.m_onLedge;
 			token.m_vars.m_6e = true;
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 	}
 	switch (token.m_step) {
@@ -529,8 +478,7 @@ void PlanBeOnLedge::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 1:
 		if (token.m_first != g_EmptySprite && token.m_first->m_ledge && !(token.m_vars.m_c0->GetRect() == token.m_first->m_ledge->GetRect())) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 4:
@@ -544,15 +492,12 @@ void PlanBeOnLedge::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 5:
 		if (token.m_first != g_EmptySprite && token.m_first->m_ledge && !(token.m_vars.m_c0->GetRect() == token.m_first->m_ledge->GetRect())) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 6:
 		if (!token.m_2c) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 		break;
 	case 8:
@@ -567,9 +512,7 @@ void PlanBeOnLedge::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.BeOnLedge1(token.m_vars.m_c0);
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -577,11 +520,7 @@ void PlanBeOnLedge::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanBringSpriteToSprite::PlanBringSpriteToSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[6], 'DEF ')
@@ -600,8 +539,7 @@ void PlanBringSpriteToSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_state = 1;
 		int ball = GetTargetBall(pet);
 		if (ball == pet.MapFromUBall((UBall)3)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 	}
 	switch (token.m_step) {
@@ -618,8 +556,7 @@ void PlanBringSpriteToSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 8:
 		token.m_4c = 4;
 		if (!pet.AmIAttachedToSprite1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		pet.DropSprite2((UAction)0x4e, 0);
 		break;
@@ -628,14 +565,11 @@ void PlanBringSpriteToSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 14:
 		if (PercentChance(75) && token.m_28 == 0) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		break;
 	case 16:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -643,11 +577,7 @@ void PlanBringSpriteToSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanBringToyInShame::PlanBringToyInShame() : Plan((PetPlanName)-1, PetPlanNameStrings[7], 'DEF ')
@@ -682,9 +612,7 @@ void PlanBringToyInShame::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1f4, false, token.m_first, token.m_first, true);
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -692,11 +620,7 @@ void PlanBringToyInShame::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanBounceOffShelf::PlanBounceOffShelf() : Plan((PetPlanName)-1, PetPlanNameStrings[8], 'DEF ')
@@ -713,8 +637,7 @@ void PlanBounceOffShelf::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (!token.m_state) {
 		token.m_state = 1;
 		token.m_vars.m_6c = pet.GetOverallEmotionValue(6) > 50;
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56); return;
 	}
 	switch (token.m_step) {
 	case 56:
@@ -740,8 +663,7 @@ void PlanBounceOffShelf::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (rect.Contains(ball)) {
 			int rotation = pet.GetSpriteRotation1(&pet);
 			if ((rotation < 0 ? -rotation : rotation) > 75) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)60);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)60); return;
 			}
 		}
 		if (token.m_40 > 5) {
@@ -785,22 +707,15 @@ void PlanBounceOffShelf::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 62:
 		if (PercentChance(80)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56); return;
 		}
 		break;
 	case 64:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (token.m_index != 8)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanCaptureSprite::PlanCaptureSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[9], 'DEF ')
@@ -832,8 +747,7 @@ void PlanCaptureSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			}
 			token.m_vars.m_c0 = token.m_first->m_otherLedge;
 			if (token.m_vars.m_c0->m_28) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36); return;
 			}
 		}
 		pet.ResetLocomoteVariables0();
@@ -849,12 +763,9 @@ void PlanCaptureSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PounceOnSprite1(token.m_first);
 		break;
 	case 7:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 36: {
 		XTPoint<int> point = pet.GetSpriteLocation1(token.m_first);
 		point.x -= 25;
@@ -878,16 +789,13 @@ void PlanCaptureSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (token.m_40 > 10)
 			pet.m_goalManager->PlanFailure();
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 	case 44:
 		token.m_4c = 0;
 		pet.LeanOnLedge2(token.m_vars.m_c0, token.m_first);
 		break;
 	case 48:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -898,11 +806,7 @@ void PlanCaptureSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanCarryPet::PlanCarryPet() : Plan((PetPlanName)-1, PetPlanNameStrings[10], 'DEF ')
@@ -922,8 +826,7 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_4b9a = false;
 		token.m_vars.m_6c = false;
 		if (token.m_28 == 1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 	}
 	switch (token.m_step) {
@@ -939,16 +842,14 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (!screen.DoesIsect(pet.GetSpriteDrawRect1(&pet))) {
 			token.m_vars.m_6c = pet.IfOffscreenThenAnimateOnscreen();
 			if (token.m_vars.m_6c) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 			}
 		}
 		break;
 	}
 	case 2:
 		if (token.m_2c == 1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 4:
@@ -964,14 +865,12 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 			if (!screen.DoesIsect(pet.GetSpriteDrawRect1(&pet))) {
 				token.m_vars.m_6c = pet.IfOffscreenThenAnimateOnscreen();
 				if (token.m_vars.m_6c) {
-					pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-					return;
+					pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 				}
 			}
 		} else {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	}
@@ -979,8 +878,7 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (token.m_40 > 15)
 			pet.m_goalManager->PlanFailure();
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 8:
 		pet.ResetDockingVariables0();
 		pet.CarryPetDockToPet1(token.m_second);
@@ -990,8 +888,7 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 12:
 		token.m_4c = 0;
 		pet.ResetPickUpVariables0();
@@ -1002,8 +899,7 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 			if (token.m_30 == 1)
 				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
 			else
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36);
-			return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36); return;
 		}
 		break;
 	case 15:
@@ -1053,12 +949,10 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 17:
 		if (token.m_first != g_EmptySprite && (pet.IsSpriteInContainer1(token.m_first) || pet.GetSpriteHoldingSprite1(token.m_first) != g_EmptySprite)) {
 			token.m_first = g_EmptySprite;
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		if (token.m_40 > 8 && token.m_28 == 1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 20:
@@ -1068,9 +962,7 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 24:
 		if (token.m_first && token.m_first != g_EmptySprite)
 			((PetSprite *)(AlpoSprite *)token.m_second)->PushEvent((EventName)0x15, token.m_first, g_EmptySprite);
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 28:
 		if (PercentChance(50))
 			pet.LookAtUser();
@@ -1084,9 +976,7 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PickUpSprite4(token.m_second, (UAction)0x5c, 0, false);
 		break;
 	case 36:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -1094,11 +984,7 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanCatFight::PlanCatFight() : Plan((PetPlanName)-1, PetPlanNameStrings[11], 'DEF ')
@@ -1117,8 +1003,7 @@ void PlanCatFight::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_state = 1;
 		pet.m_activities.m_0058 = true;
 		if (token.m_28 == 0) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 	}
 	switch (token.m_step) {
@@ -1128,28 +1013,22 @@ void PlanCatFight::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		if (!pet.m_activities.m_0058) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		token.m_4c = 0;
 		((PetSprite *)(AlpoSprite *)token.m_second)->PushEvent((EventName)0x29, g_EmptySprite, &pet);
 		pet.CatFight2(token.m_second, true);
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 40:
 		if (!pet.m_activities.m_0058) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 		}
 		pet.CatFight2(token.m_second, false);
 		break;
 	case 44:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -1157,11 +1036,7 @@ void PlanCatFight::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanCatMoment::PlanCatMoment() : Plan((PetPlanName)-1, PetPlanNameStrings[12], 'DEF ')
@@ -1183,17 +1058,11 @@ void PlanCatMoment::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.CatMoment0();
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 const char *PlanCatNap::c_planName = "catNap";
@@ -1213,8 +1082,7 @@ void PlanCatNap::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (!token.m_state) {
 		token.m_state = 1;
 		if (token.m_28 != -1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)token.m_28);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)token.m_28); return;
 		}
 	}
 	switch (token.m_step) {
@@ -1226,8 +1094,7 @@ void PlanCatNap::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 1:
 		if (token.m_40 >= 8) {
 			token.m_first = g_EmptySprite;
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 4:
@@ -1242,13 +1109,11 @@ void PlanCatNap::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 5:
 		if (token.m_40 >= 8) {
 			token.m_first = g_EmptySprite;
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 7:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 8:
 		token.m_4c = 0;
 		pet.PlayUAction4((UAction)0x1b9, false, token.m_first, token.m_second, true);
@@ -1260,14 +1125,11 @@ void PlanCatNap::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 9:
 	case 13:
 		if (token.m_first && pet.GetSpriteHoldingSprite1(token.m_first) && pet.GetWhatThisSpriteIsHolding1(&pet) != token.m_first) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 16:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 20:
 		pet.SetDepth(0, -1);
 		pet.ResetStack((ResetType)2, 5);
@@ -1281,9 +1143,7 @@ void PlanCatNap::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)token.m_2c, false, token.m_first, token.m_second, true);
 		break;
 	case 38:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -1294,15 +1154,10 @@ void PlanCatNap::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		if (token.m_step < 8 && token.m_3c >= 20) {
 			token.m_first = g_EmptySprite;
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanChaseFlirt::PlanChaseFlirt() : Plan((PetPlanName)-1, PetPlanNameStrings[14], 'DEF ')
@@ -1334,14 +1189,12 @@ void PlanChaseFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 		GoalToken *active = ((PetSprite *)(AlpoSprite *)token.m_second)->m_goalManager->GetActiveGoalToken();
 		if (active->m_index == 0x51 && active->m_plan.m_step >= 16) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		break;
 	}
 	case 10:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	case 12:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_7c = token.m_second;
@@ -1361,8 +1214,7 @@ void PlanChaseFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 		GoalToken *active = ((PetSprite *)(AlpoSprite *)token.m_second)->m_goalManager->GetActiveGoalToken();
 		if (active->m_index == 0x51 && active->m_plan.m_step >= 32) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		break;
 	}
@@ -1370,12 +1222,9 @@ void PlanChaseFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (((PetSprite *)(AlpoSprite *)token.m_second)->m_goalManager->GetActiveGoalToken()->m_index != 0x51)
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 	case 20:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -1383,11 +1232,7 @@ void PlanChaseFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanChaseSprite::PlanChaseSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[15], 'DEF ')
@@ -1407,8 +1252,7 @@ void PlanChaseSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (pet.IsThisAPet(token.m_first) && token.m_28 == 1)
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	}
 	switch (token.m_step) {
 	case 0:
@@ -1419,16 +1263,14 @@ void PlanChaseSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 1:
 		if (((PetSprite *)(AlpoSprite *)token.m_first)->m_goalManager->GetActiveGoalToken()->m_index == 0x52) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		break;
 	case 2:
 		if (token.m_40 > 5)
 			pet.m_goalManager->PlanFailure();
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 4:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_mostTurn = 32;
@@ -1451,9 +1293,7 @@ void PlanChaseSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -1461,11 +1301,7 @@ void PlanChaseSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanChewOnSprite::PlanChewOnSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[16], 'DEF ')
@@ -1507,8 +1343,7 @@ void PlanChewOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		int angle = token.m_vars.m_50;
 		int turn = pet.GetSpriteRotation1(&pet) - angle;
 		if ((turn < 0 ? -turn : turn) < 32) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		token.m_vars.m_50 = rand2(angle - 32, angle + 32);
 		break;
@@ -1521,19 +1356,16 @@ void PlanChewOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (token.m_40 > 10)
 			pet.m_goalManager->PlanFailure();
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 8:
 		if (token.m_vars.m_b4 && !PercentChance(10)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		if (g_ShlGlobals->m_30 && pet.AmIDoglike() && PercentChance(pet.MapTraitToRange((BehaviorTrait)0, 10, 50))) {
 			token.m_vars.m_b4 = 0xa0;
 			token.m_vars.m_5c = pet.MapFromUBall((UBall)3);
 			if (GetTargetBall(pet) == token.m_vars.m_5c) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 			}
 			token.m_vars.m_b0 = 0x5a;
 			break;
@@ -1546,8 +1378,7 @@ void PlanChewOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		token.m_vars.m_5c = pet.MapFromUBall((UBall)0x14);
 		if (GetTargetBall(pet) == token.m_vars.m_5c) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		token.m_vars.m_b0 = 0x5c;
 		break;
@@ -1563,14 +1394,11 @@ void PlanChewOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 18: {
 		if (token.m_3c < 45 || PercentChance(pet.MapTraitToRange((BehaviorTrait)0, 75, 25))) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		int ball = GetTargetBall(pet);
 		if (ball == pet.MapFromUBall((UBall)3)) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 		break;
 	}
@@ -1580,9 +1408,7 @@ void PlanChewOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PickUpSprite4(token.m_first, (UAction)0x5a, 0, false);
 		break;
 	case 22:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -1590,11 +1416,7 @@ void PlanChewOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanCircleTogether::PlanCircleTogether() : Plan((PetPlanName)-1, PetPlanNameStrings[17], 'DEF ')
@@ -1633,8 +1455,7 @@ void PlanCircleTogether::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 1:
 		if (token.m_40 >= token.m_2c) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		break;
 	case 4:
@@ -1645,25 +1466,16 @@ void PlanCircleTogether::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 6:
 		((PetSprite *)(AlpoSprite *)token.m_second)->m_goalManager->GetActiveGoalToken();	// the original's: what it answers is not used
 		if (token.m_vars.m_tries < 3 && PercentChance((4 - token.m_vars.m_tries) * 20)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
 	if (token.m_step % 4 == 1 && ((PetSprite *)(AlpoSprite *)token.m_second)->m_goalManager->GetActiveGoalToken()->m_plan.m_index != token.m_index) {
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanClimbWall::PlanClimbWall() : Plan((PetPlanName)-1, PetPlanNameStrings[18], 'DEF ')
@@ -1682,8 +1494,7 @@ void PlanClimbWall::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_state = 1;
 		token.m_vars.m_90 = g_ShlGlobals->m_screen;
 		if (token.m_28 == 1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		token.m_vars.m_edge = (EdgeName)PickFrom3(2, 1, 5);
 	}
@@ -1710,9 +1521,7 @@ void PlanClimbWall::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.JumpToEdgeAndClimb2(token.m_vars.m_edge, false);
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -1720,11 +1529,7 @@ void PlanClimbWall::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanComfortPet::PlanComfortPet() : Plan((PetPlanName)-1, PetPlanNameStrings[19], 'DEF ')
@@ -1743,8 +1548,7 @@ void PlanComfortPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_state = 1;
 		if (token.m_28 == 0) {
 			((PetSprite *)(AlpoSprite *)token.m_second)->PushEvent((EventName)0x1f, g_EmptySprite, &pet);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 	}
 	switch (token.m_step) {
@@ -1754,8 +1558,7 @@ void PlanComfortPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 2:
 		if (PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 4:
@@ -1767,14 +1570,11 @@ void PlanComfortPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 10:
 		if (PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 40:
 		pet.PlayUAction4((UAction)1, false, token.m_first, token.m_second, true);
 		pet.EyesSad();
@@ -1785,26 +1585,21 @@ void PlanComfortPet::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 45:
 		if (pet.GetDistanceToSprite1(token.m_second) < pet.m_internals.m_0000) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48); return;
 		}
 		break;
 	case 46:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 	case 48:
 		pet.WaitAndWatchSprite3(token.m_second, (UAction)0x1f8, false);
 		break;
 	case 50:
 		if (PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48); return;
 		}
 		break;
 	case 52:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -1818,11 +1613,7 @@ void PlanComfortPet::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanDefendMe::PlanDefendMe() : Plan((PetPlanName)-1, PetPlanNameStrings[20], 'DEF ')
@@ -1861,17 +1652,11 @@ void PlanDefendMe::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1ab, false, token.m_first, token.m_second, true);
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanDefendToy::PlanDefendToy() : Plan((PetPlanName)-1, PetPlanNameStrings[21], 'DEF ')
@@ -1891,23 +1676,16 @@ void PlanDefendToy::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0:
 		if (!((PetSprite *)(AlpoSprite *)token.m_second)->m_3300) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		pet.TugOfWarWithSprite1(token.m_second);
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanDig::PlanDig() : Plan((PetPlanName)-1, PetPlanNameStrings[22], 'DEF ')
@@ -1951,8 +1729,7 @@ void PlanDig::Execute(CharacterSprite &sprite, PlanToken &token)
 	switch (token.m_step) {
 	case 0: {
 		if (!pet.IsShelfHere0()) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		pet.ResetLocomoteVariables0();
 		XTPoint<int> point;
@@ -1964,8 +1741,7 @@ void PlanDig::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (!pet.AmIOverlappingWithSprite1(g_Case) && IsInside(pet.GetSpriteLocation1(&pet), g_ShlGlobals->m_screen)) {
 			pet.SetDepth(g_Case, 0);
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		break;
 	case 2:
@@ -2003,8 +1779,7 @@ void PlanDig::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (token.m_40 > 10)
 			pet.m_goalManager->PlanFailure();
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	case 12:
 		token.m_4c = 0;
 		pet.PlayUAction4((UAction)0x112, false, token.m_first, token.m_second, true);
@@ -2015,8 +1790,7 @@ void PlanDig::Execute(CharacterSprite &sprite, PlanToken &token)
 				token.m_vars.m_54 = rand2(-64, 64);
 				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
 			} else
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		break;
 	case 16:
@@ -2026,20 +1800,17 @@ void PlanDig::Execute(CharacterSprite &sprite, PlanToken &token)
 		else {
 			AlpoSprite *toy = pet.MyGet1AlpoByAdj(false, token.m_second, -1);
 			if (!toy) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 			}
 			token.m_first = toy;
 			pet.PickUpSprite4(token.m_first, (UAction)0x115, token.m_second, false);
 		}
 		break;
 	case 18:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 	case 20: {
 		if (!pet.IsShelfHere0()) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		pet.ResetLocomoteVariables0();
 		XTPoint<int> point;
@@ -2051,8 +1822,7 @@ void PlanDig::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (!pet.AmIOverlappingWithSprite1(g_Case) && IsInside(pet.GetSpriteLocation1(&pet), g_ShlGlobals->m_screen)) {
 			pet.SetDepth(g_Case, 0);
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		break;
 	case 22:
@@ -2085,14 +1855,11 @@ void PlanDig::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 34:
 		if (token.m_second->GetAdjValue((EAdj)8) > 0) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32); return;
 		}
 		break;
 	case 36:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -2100,11 +1867,7 @@ void PlanDig::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.IsStepDone()) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.IsStepFailed())
-		pet.m_goalManager->PlanFailure();
+	if (token.IsStepDone()) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.IsStepFailed()) pet.m_goalManager->PlanFailure();
 }
 
 PlanDropZone::PlanDropZone() : Plan((PetPlanName)-1, PetPlanNameStrings[23], 'DEF ')
@@ -2122,8 +1885,7 @@ void PlanDropZone::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (!token.m_state) {
 		token.m_state = 1;
 		if (token.m_28 == 1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 	}
 	switch (token.m_step) {
@@ -2140,8 +1902,7 @@ void PlanDropZone::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		if (token.m_40 >= 10) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		break;
 	case 4:
@@ -2153,17 +1914,11 @@ void PlanDropZone::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.DropSprite2((UAction)0x4e, 0);
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanEatCapturedSprite::PlanEatCapturedSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[24], 'DEF ')
@@ -2182,8 +1937,7 @@ void PlanEatCapturedSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_state = 1;
 		int ball = GetTargetBall(pet);
 		if (ball == pet.MapFromUBall((UBall)3)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 	}
 	switch (token.m_step) {
@@ -2196,17 +1950,11 @@ void PlanEatCapturedSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.EatCapturedSprite0();
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanEatDrinkFromBowl::PlanEatDrinkFromBowl() : Plan((PetPlanName)-1, PetPlanNameStrings[25], 'DEF ')
@@ -2268,8 +2016,7 @@ void PlanEatDrinkFromBowl::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 7:
 		token.m_vars.m_6c = true;
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 8:
 		token.m_4c = 0;
 		pet.EatDrinkFromBowl1(token.m_first);
@@ -2277,8 +2024,7 @@ void PlanEatDrinkFromBowl::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 10:
 		if (PercentChance(pet.MapTraitToRange((BehaviorTrait)0, 25, 90))) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)72);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)72); return;
 		}
 		break;
 	case 12:
@@ -2286,8 +2032,7 @@ void PlanEatDrinkFromBowl::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)(pet.GetPetBiorhythm2(&pet, (PetBiorhythm)1) > 95 ? 0x200 : 0x19e), true, token.m_first, g_CursorSprite, true);
 		break;
 	case 14:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)72);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)72); return;
 	case 36:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_mostTurn = 32;
@@ -2296,8 +2041,7 @@ void PlanEatDrinkFromBowl::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 37:
 		if (!pet.GetSpriteHoldingSprite1(token.m_first)) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 40:
@@ -2306,25 +2050,20 @@ void PlanEatDrinkFromBowl::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 41:
 		if (pet.IsLocomotionTargetReached(token.m_first) != true) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36); return;
 		}
 		if (!pet.GetSpriteHoldingSprite1(token.m_first)) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 42:
 		if (token.m_40 > 10)
 			pet.m_goalManager->PlanFailure();
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 	case 72:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -2335,15 +2074,10 @@ void PlanEatDrinkFromBowl::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		AlpoSprite *holder = pet.GetSpriteHoldingSprite1(token.m_first);
 		if (holder && holder != &pet && token.m_step < 12) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36); return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanEmotional::PlanEmotional() : Plan((PetPlanName)-1, PetPlanNameStrings[26], 'DEF ')
@@ -2374,8 +2108,7 @@ void PlanEmotional::Execute(CharacterSprite &sprite, PlanToken &token)
 			angle = AddAngles(pet.GetAngleBetweenSprites2(&pet, token.m_first), 128);
 		int turn = angle - pet.GetSpriteRotation1(&pet);
 		if ((turn < 0 ? -turn : turn) < 25 || !token.m_2c) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		pet.BounceToRotation1(angle);
 		if (token.m_first != g_EmptySprite) {
@@ -2389,8 +2122,7 @@ void PlanEmotional::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (token.m_40 > 10)
 			pet.m_goalManager->PlanFailure();
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 4: {
 		UAction action = (UAction)token.m_28;
 		switch (action) {
@@ -2413,17 +2145,11 @@ void PlanEmotional::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	}
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanEnterPetDoor::PlanEnterPetDoor() : Plan((PetPlanName)-1, PetPlanNameStrings[27], 'DEF ')
@@ -2512,12 +2238,9 @@ void PlanEnterPetDoor::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.EnterPetDoor0();
 		break;
 	case 11:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 16:
 		pet.PlayUAction4((UAction)0x1f5, false, token.m_first, token.m_first, true);
 		break;
@@ -2527,11 +2250,7 @@ void PlanEnterPetDoor::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanExploreOceanWaves::PlanExploreOceanWaves() : Plan((PetPlanName)-1, PetPlanNameStrings[28], 'DEF ')
@@ -2565,8 +2284,7 @@ void PlanFierceInfant::Execute(CharacterSprite &sprite, PlanToken &token)
 			GoalToken *active = pet.m_goalManager->GetActiveGoalToken();
 			manager->AddGoal(GoalToken(28, active->m_38, &pet, &pet, 0, 0, 0));
 		} else {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52); return;
 		}
 	}
 	switch (token.m_step) {
@@ -2576,8 +2294,7 @@ void PlanFierceInfant::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 1:
 		if (((PetSprite *)(AlpoSprite *)token.m_second)->m_goalManager->GetActiveGoalToken()->m_plan.m_index == token.m_index) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		if (token.m_40 > 15) {
 			pet.m_goalManager->PlanFailure();
@@ -2585,8 +2302,7 @@ void PlanFierceInfant::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		break;
 	case 2:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 4:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0015 = false;
@@ -2610,8 +2326,7 @@ void PlanFierceInfant::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	}
 	case 11:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 12:
 		pet.EyesWideOpen();
 		pet.PlayUAction4((UAction)0x1d1, false, token.m_first, token.m_second, true);
@@ -2646,9 +2361,7 @@ void PlanFierceInfant::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayMaltoUAction4((UAction)0x15f, (UAction)0x160, false, token.m_second);
 		break;
 	case 48:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 52:
 		pet.EyesNormal();
 		pet.ResetLocomoteVariables0();
@@ -2665,14 +2378,12 @@ void PlanFierceInfant::Execute(CharacterSprite &sprite, PlanToken &token)
 		GoalToken *active = ((PetSprite *)(AlpoSprite *)token.m_second)->m_goalManager->GetActiveGoalToken();
 		if (active->m_plan.m_index == token.m_index && active->m_plan.m_step >= 36) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36); return;
 		}
 		break;
 	}
 	case 58:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -2686,11 +2397,7 @@ void PlanFierceInfant::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 	}
-	if (token.IsStepDone()) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.IsStepFailed())
-		pet.m_goalManager->PlanFailure();
+	if (token.IsStepDone()) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.IsStepFailed()) pet.m_goalManager->PlanFailure();
 }
 
 PlanFollowSprite::PlanFollowSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[30], 'DEF ')
@@ -2730,26 +2437,20 @@ void PlanFollowSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 5:
 		if (pet.IsLocomotionTargetReached(token.m_first) != true) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 6:
 		if (pet.IsThisAPet(token.m_first)) {
 			GoalToken *active = ((PetSprite *)(AlpoSprite *)token.m_first)->m_goalManager->GetActiveGoalToken();
 			if (active->m_plan.m_index == token.m_index && active->m_plan.m_step / 4 + 1 == token.m_step / 4 + 1) {
-				pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-				pet.m_goalManager->PlanSuccess();
-				return;
+				pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 			}
 		}
 		if (token.m_40 > 5) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -2759,16 +2460,10 @@ void PlanFollowSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		if (token.m_3c >= token.m_vars.m_50) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanGetFaceToFace::PlanGetFaceToFace() : Plan((PetPlanName)-1, PetPlanNameStrings[31], 'DEF ')
@@ -2792,8 +2487,7 @@ void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_vars.m_tries = 0;
 		token.m_vars.m_6c = token.m_30 >= 100;
 		if (!token.m_28) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 	}
 	switch (token.m_step) {
@@ -2817,12 +2511,9 @@ void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (pet.GetPetCurrentState1(token.m_second) == 0x47) {
 			pet.ResetStack((ResetType)1, 5);
 			if (token.m_vars.m_6c) {
-				pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-				pet.m_goalManager->PlanSuccess();
-				return;
+				pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 			}
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		if (token.m_vars.m_tries > 3) {
 			pet.m_goalManager->PlanFailure();
@@ -2831,8 +2522,7 @@ void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 6:
 		token.m_vars.m_tries++;
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 20: {
 		XTPoint<int> nose = ((PetSprite *)(AlpoSprite *)token.m_second)->GetNosePointIfFacingForward();
 		XTPoint<int> way = { 0, token.m_30 };
@@ -2874,17 +2564,13 @@ void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.BounceDockToSprite2(token.m_second, pet.MapFromUBall((UBall)0x1d));
 		break;
 	case 27:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 28:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 40: {
 		XTPoint<int> point;
 		if (!pet.GetOnscreenIfNeeded(&point)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 		}
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_7c = token.m_second;
@@ -2917,8 +2603,7 @@ void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 			angle = AddAngles(pet.GetAngleBetweenSprites2(&pet, token.m_second), 128);
 		int turn = angle - pet.GetSpriteRotation1(&pet);
 		if (Magnitude(turn) < 25) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52); return;
 		}
 		pet.BounceToRotation1(angle);
 		if (index != token.m_index)
@@ -2931,8 +2616,7 @@ void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (token.m_40 > 10)
 			pet.m_goalManager->PlanFailure();
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48); return;
 	case 52: {
 		RelationshipType relationship;
 		pet.GetSpriteRelationship(token.m_second, relationship, false);
@@ -2955,9 +2639,7 @@ void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		break;
 	case 56:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -2965,11 +2647,7 @@ void PlanGetFaceToFace::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.IsStepDone()) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.IsStepFailed())
-		pet.m_goalManager->PlanFailure();
+	if (token.IsStepDone()) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.IsStepFailed()) pet.m_goalManager->PlanFailure();
 }
 
 PlanGivingGifts::PlanGivingGifts() : Plan((PetPlanName)-1, PetPlanNameStrings[32], 'DEF ')
@@ -2995,8 +2673,7 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_4ae4->SetDrawPoint(point);
 			point = pet.GetUBallPoint((UBall)10);
 			((PetSprite *)(AlpoSprite *)token.m_second)->m_4ae4->SetDrawPoint(point);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 	}
 	switch (token.m_step) {
@@ -3005,8 +2682,7 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 4: {
 		if (pet.GetAllToys(false, 0, pet.m_internals.m_0adc, true, false) <= 0) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)72);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)72); return;
 		}
 		AlpoSprite *toy = 0;
 		bool isNew = false;
@@ -3022,13 +2698,11 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 					isNew = false;
 		}
 		if (!isNew || !toy) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)72);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)72); return;
 		}
 		token.m_first = toy;
 		token.m_vars.m_70 = pet.GetSpriteLocation1(&pet);
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	}
 	case 8:
 		pet.ResetLocomoteVariables0();
@@ -3038,8 +2712,7 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 10:
 		if (!pet.CanIPounce()) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56); return;
 		}
 		break;
 	case 12:
@@ -3047,8 +2720,7 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PounceOnSprite1(token.m_first);
 		break;
 	case 15:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	case 16:
 		pet.ResetPickUpVariables0();
 		pet.PickUpSprite4(token.m_first, (UAction)0x5a, 0, false);
@@ -3067,8 +2739,7 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.BounceDockToSprite2(pet.m_4ae4, -1);
 		break;
 	case 27:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 28:
 		pet.DropSprite2((UAction)0x4e, 0);
 		break;
@@ -3079,8 +2750,7 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1fb, false, token.m_first, token.m_second, true);
 		break;
 	case 34:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 	case 40:
 		pet.WaitAndWatchSprite3(token.m_second, (UAction)1, false);
 		break;
@@ -3088,14 +2758,12 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 		GoalToken *active = ((PetSprite *)(AlpoSprite *)token.m_second)->m_goalManager->GetActiveGoalToken();
 		if (active->m_plan.m_step >= 20 && active->m_plan.m_step < 40) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 		}
 		break;
 	}
 	case 42:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 	case 44:
 		pet.PlayUAction4((UAction)0x1f9, false, token.m_first, token.m_second, true);
 		break;
@@ -3105,13 +2773,11 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 49:
 		if (((PetSprite *)(AlpoSprite *)token.m_second)->m_goalManager->GetActiveGoalToken()->m_plan.m_step >= 32) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52); return;
 		}
 		break;
 	case 50:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48); return;
 	case 52:
 		pet.PlayUAction4((UAction)0x1f8, false, token.m_first, token.m_second, true);
 		break;
@@ -3132,20 +2798,16 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.BounceDockToSprite2(token.m_first, -1);
 		break;
 	case 59:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	case 60:
 		pet.ResetPickUpVariables0();
 		pet.m_3cc4 = token.m_28;
 		pet.PickUpSprite4(token.m_first, (UAction)0x4c, 0, false);
 		break;
 	case 62:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 72:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -3163,11 +2825,7 @@ void PlanGivingGifts::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanGoToOpenArea::PlanGoToOpenArea() : Plan((PetPlanName)-1, PetPlanNameStrings[33], 'DEF ')
@@ -3193,17 +2851,11 @@ void PlanGoToOpenArea::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	}
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanGoToOpenFullscreenArea::PlanGoToOpenFullscreenArea() : Plan((PetPlanName)-1, PetPlanNameStrings[34], 'DEF ')
@@ -3237,17 +2889,11 @@ void PlanGoToOpenFullscreenArea::Execute(CharacterSprite &sprite, PlanToken &tok
 			pet.WaitAndWatchSprite3(g_CursorSprite, (UAction)1, false);
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanGoToSprite::PlanGoToSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[35], 'DEF ')
@@ -3303,24 +2949,18 @@ void PlanGoToSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			if (window)
 				PostMessageA(window, 0x85d, 0x84a50000, 0);
 		} else if (token.m_28 == -3) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		} else if (token.m_28 == -4) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 8:
 		pet.BounceToRotation1(PickFrom2(64, -64));
 		break;
 	case 10:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 12: {
 		token.m_4c = 0;
 		pet.ResetDockingVariables0();
@@ -3338,9 +2978,7 @@ void PlanGoToSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	}
 	case 14:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -3348,11 +2986,7 @@ void PlanGoToSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.IsStepDone()) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.IsStepFailed())
-		pet.m_goalManager->PlanFailure();
+	if (token.IsStepDone()) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.IsStepFailed()) pet.m_goalManager->PlanFailure();
 }
 
 PlanGroomCapturedSprite::PlanGroomCapturedSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[36], 'DEF ')
@@ -3382,17 +3016,11 @@ void PlanGroomCapturedSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PickUpSprite4(token.m_second, (UAction)0x5a, 0, false);
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanGuardSprites::PlanGuardSprites() : Plan((PetPlanName)-1, PetPlanNameStrings[37], 'DEF ')
@@ -3421,8 +3049,7 @@ void PlanGuardSprites::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 6:
 		if (PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		break;
 	case 8:
@@ -3430,17 +3057,11 @@ void PlanGuardSprites::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1a4, false, token.m_first, pet.m_4ae4, true);
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanHairball::PlanHairball() : Plan((PetPlanName)-1, PetPlanNameStrings[38], 'DEF ')
@@ -3473,8 +3094,7 @@ void PlanHairball::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 8:
 		if (PercentChance(10)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		token.m_4c = 0;
 		pet.PlayUAction4((UAction)0x19b, false, token.m_first, token.m_second, true);
@@ -3487,17 +3107,11 @@ void PlanHairball::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x194, false, token.m_first, token.m_second, true);
 		break;
 	case 20:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanHideBehindSprite::PlanHideBehindSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[39], 'DEF ')
@@ -3543,37 +3157,27 @@ void PlanHideBehindSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 5:
 		if (!pet.AmIOverlappingWithSprite1(pet.m_internals.m_00f4)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 8:
 		if (token.m_3c >= token.m_vars.m_60) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	}
 	if (index != token.m_index)
 		return;
 	if (token.IsStepRunning()) {
 		if (pet.IsSpriteInContainer1(token.m_first)) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 		if (token.m_first->m_3b70 == -30000) {
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
 	}
-	if (token.IsStepDone()) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.IsStepFailed())
-		pet.m_goalManager->PlanFailure();
+	if (token.IsStepDone()) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.IsStepFailed()) pet.m_goalManager->PlanFailure();
 }
 
 PlanHoardSprites::PlanHoardSprites() : Plan((PetPlanName)-1, PetPlanNameStrings[40], 'DEF ')
@@ -3590,8 +3194,7 @@ void PlanHoardSprites::Execute(CharacterSprite &sprite, PlanToken &token)
 	int index = token.m_index;
 	if (!token.m_state) {
 		token.m_state = 1;
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	}
 	switch (token.m_step) {
 	case 4:
@@ -3610,17 +3213,11 @@ void PlanHoardSprites::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.DropSprite2((UAction)0x4e, 0);
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanInBasket::PlanInBasket() : Plan((PetPlanName)-1, PetPlanNameStrings[41], 'DEF ')
@@ -3639,12 +3236,10 @@ void PlanInBasket::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_state = 1;
 		token.m_vars.m_6c = pet.IsSpriteInThisContainer2(&pet, token.m_first);
 		if (token.m_vars.m_6c) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		if (pet.GetSpriteHoldingSprite1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 	}
 	switch (token.m_step) {
@@ -3657,8 +3252,7 @@ void PlanInBasket::Execute(CharacterSprite &sprite, PlanToken &token)
 				pet.m_goalManager->PlanFailure();
 				return;
 			}
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 4: {
@@ -3677,9 +3271,7 @@ void PlanInBasket::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.InBasket3(token.m_first, !token.m_vars.m_6c, token.m_28 == 1);
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -3689,15 +3281,10 @@ void PlanInBasket::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		if (pet.GetSpriteHoldingSprite1(token.m_first) && token.m_step >= 4 && token.m_step < 8) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanInsanity::PlanInsanity() : Plan((PetPlanName)-1, PetPlanNameStrings[42], 'DEF ')
@@ -3716,13 +3303,11 @@ void PlanInsanity::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_vars.m_6c = false;
 		token.m_state = 1;
 		if (token.m_30 == 1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32); return;
 		}
 		if (PercentChance(50) && !token.m_vars.m_6c) {
 			token.m_vars.m_6c = true;
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 	}
 	switch (token.m_step) {
@@ -3730,9 +3315,7 @@ void PlanInsanity::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1e6, false, token.m_first, token.m_second, true);
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 16: {
 		if (PercentChance(20))
 			token.m_vars.m_6c = false;
@@ -3742,9 +3325,7 @@ void PlanInsanity::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 17:
 		if (token.m_40 > 7) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 		break;
 	case 20:
@@ -3771,13 +3352,10 @@ void PlanInsanity::Execute(CharacterSprite &sprite, PlanToken &token)
 		return;
 	if (token.m_step % 4 == 2) {
 		if (token.m_step > 16 && !token.m_vars.m_6c && token.m_30 == 0) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		if (token.m_step >= 28) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 		token.m_state = 5;
 		pet.m_goalManager->UpdatePlan(token);
@@ -3804,8 +3382,7 @@ void PlanInvestigateSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		if (token.m_first->GetAdjValue((EAdj)2) == 18 || token.m_first->GetAdjValue((EAdj)2) == 35 || token.m_first->GetAdjValue((EAdj)2) == 11) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		token.m_vars.m_tries = 0;
 	}
@@ -3820,20 +3397,17 @@ void PlanInvestigateSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 1:
 		if (token.m_40 > 15 && pet.IsThisAMouse(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 2:
 		if (token.m_first == g_CursorSprite) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		break;
 	case 4:
 		if (PercentChance(pet.MapTraitToRange((BehaviorTrait)3, 0, 50)) && token.m_first->GetAdjValue((EAdj)8) < 100 && !token.m_first->GetRooted() && !pet.GetSpriteHoldingSprite1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		token.m_4c = 0;
 		pet.WaitAndWatchSprite3(token.m_first, PercentChance(pet.MapTraitToRange((BehaviorTrait)3, 75, 25)) ? (UAction)0x1de : (UAction)0x1dd, true);
@@ -3841,14 +3415,12 @@ void PlanInvestigateSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 5:
 		if (pet.IsLocomotionTargetReached(token.m_first) != true) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 6:
 		if (PercentChance(50) || pet.GetSpriteHoldingSprite1(token.m_first) || token.m_first->GetRooted()) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 8:
@@ -3860,44 +3432,37 @@ void PlanInvestigateSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 9:
 		if (token.m_40 > 15 && pet.IsThisAMouse(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 10:
 		if (!pet.CanIPounce() || token.m_first->GetAdjValue((EAdj)8) == 100) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 12:
 		token.m_4c = 0;
 		if (pet.GetSpriteHoldingSprite1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		pet.ResetDockingVariables0();
 		pet.PounceOnSprite1(token.m_first);
 		break;
 	case 15:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	case 16:
 		token.m_4c = 0;
 		pet.PlayUAction4((UAction)0x9a, false, token.m_first, token.m_second, true);
 		break;
 	case 17:
 		if (!pet.AmIAttachedToSprite1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 20:
 		pet.GetPersonality()->LearnAboutSprite(XTSmartPtr<AlpoSprite *>(token.m_first));
 		pet.PushEvent((EventName)0x15, token.m_first, g_EmptySprite);
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 24:
 		token.m_first = g_CursorSprite;
 		pet.ResetLocomoteVariables0();
@@ -3922,20 +3487,17 @@ void PlanInvestigateSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 29:
 		if (token.m_vars.m_70 != pet.GetSpriteLocation1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 31:
 		if (token.m_40 > 10)
 			pet.m_goalManager->PlanFailure();
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 	case 32:
 		if (++token.m_vars.m_tries > 1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		pet.LookForward();
 		pet.EyeTrackSprite1(token.m_first);
@@ -3944,16 +3506,14 @@ void PlanInvestigateSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 33:
 		if (token.m_vars.m_70 != pet.GetSpriteLocation1(token.m_first)) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		break;
 	case 34:
 		if (token.m_40 >= 10 && !PercentChance(50))
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -3967,11 +3527,7 @@ void PlanInvestigateSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanJumpThroughHoop::PlanJumpThroughHoop() : Plan((PetPlanName)-1, PetPlanNameStrings[44], 'DEF ')
@@ -4025,16 +3581,14 @@ void PlanJumpThroughHoop::Execute(CharacterSprite &sprite, PlanToken &token)
 				token.m_vars.m_tries++;
 				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
 			} else
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		break;
 	case 7:
 		if (token.m_40 > 10)
 			pet.m_goalManager->PlanFailure();
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 8:
 		token.m_vars.m_tries = 0;
 		if (pet.m_3c88 == 64)
@@ -4054,9 +3608,7 @@ void PlanJumpThroughHoop::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 16:
 		pet.m_goalManager->PlanFailure();
 		return;
@@ -4067,11 +3619,7 @@ void PlanJumpThroughHoop::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanJumpToCeiling::PlanJumpToCeiling() : Plan((PetPlanName)-1, PetPlanNameStrings[45], 'DEF ')
@@ -4093,17 +3641,11 @@ void PlanJumpToCeiling::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.JumpToCeiling1(token.m_first);
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanLeanOnLedge::PlanLeanOnLedge() : Plan((PetPlanName)-1, PetPlanNameStrings[46], 'DEF ')
@@ -4144,8 +3686,7 @@ void PlanLonely::Execute(CharacterSprite &sprite, PlanToken &token)
 		int rotation = rand2(-10, 10);
 		int turn = rotation - pet.GetSpriteRotation1(&pet);
 		if ((turn < 0 ? -turn : turn) < 25) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		pet.BounceToRotation1(rotation);
 		pet.LookForward();
@@ -4156,8 +3697,7 @@ void PlanLonely::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 4:
 		pet.PlayUAction4((UAction)0x1f6, false, token.m_first, token.m_second, true);
 		pet.EyesSad();
@@ -4166,16 +3706,14 @@ void PlanLonely::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (g_CursorSprite->m_3cc4 < 10) {
 			token.m_first = g_CursorSprite;
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		if (!pet.m_4bb0) {
 			XTSmartPtr<CharacterSprite *> other;
 			if (pet.GetOtherSuitablePet(other, (EChrz)-1)) {
 				token.m_first = other;
 				pet.ResetStack((ResetType)1, 5);
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 			}
 		}
 		break;
@@ -4184,8 +3722,7 @@ void PlanLonely::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 8:
 		pet.PlayUAction4((UAction)0x1f9, false, token.m_first, token.m_second, true);
 		if (token.m_first == g_CursorSprite)
@@ -4199,17 +3736,11 @@ void PlanLonely::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 12:
 		pet.m_goalManager->GetActiveGoalToken()->m_first = token.m_first;
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanLookAroundAtToys::PlanLookAroundAtToys() : Plan((PetPlanName)-1, PetPlanNameStrings[48], 'DEF ')
@@ -4231,17 +3762,11 @@ void PlanLookAroundAtToys::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.LookAroundAtToys1((UAction)1);
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanLookAtLover::PlanLookAtLover() : Plan((PetPlanName)-1, PetPlanNameStrings[49], 'DEF ')
@@ -4262,8 +3787,7 @@ void PlanLookAtLover::Execute(CharacterSprite &sprite, PlanToken &token)
 			GoalManager *manager = ((PetSprite *)&*token.m_second)->m_goalManager;
 			GoalToken *goal = pet.m_goalManager->GetActiveGoalToken();
 			manager->AddGoal(GoalToken(0x35, goal->m_38, &pet, &pet, 0, 0, 0));
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 	}
 	switch (token.m_step) {
@@ -4272,35 +3796,25 @@ void PlanLookAtLover::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1d6, false, token.m_second, token.m_second, true);
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 8:
 		token.m_4c = 0;
 		pet.WaitAndWatchSprite3(token.m_second, (UAction)PickFrom2(0x1b, 1), true);
 		break;
 	case 9:
 		if (((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken()->m_plan.m_index == token.m_index) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		if (token.m_40 > 4) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanLureMouse::PlanLureMouse() : Plan((PetPlanName)-1, PetPlanNameStrings[50], 'DEF ')
@@ -4318,8 +3832,7 @@ void PlanLureMouse::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (!token.m_state) {
 		token.m_state = 1;
 		if (token.m_28 == 1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 	}
 	switch (token.m_step) {
@@ -4331,13 +3844,10 @@ void PlanLureMouse::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x92, false, token.m_first, pet.m_4ae4, true);
 		break;
 	case 2:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 4:
 		if (g_ShlGlobals->m_coverMouseHole) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56); return;
 		}
 		if (!pet.GetPointNearMouseHole(&token.m_vars.m_70)) {
 			pet.m_goalManager->PlanFailure();
@@ -4405,8 +3915,7 @@ void PlanLureMouse::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 22: {
 		bool there = token.m_vars.m_70.x < pet.m_4ae4->GetDrawPoint().x ? pet.GetSpriteDrawRect1(&pet).left <= token.m_vars.m_70.x : pet.GetSpriteDrawRect1(&pet).right >= token.m_vars.m_70.x;
 		if (!there && ++token.m_vars.m_tries < 4) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	}
@@ -4416,8 +3925,7 @@ void PlanLureMouse::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 25:
 		if (pet.AreAnyMiceOut(false)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 		}
 		// the original goes on into the next step here
 	case 26:
@@ -4431,12 +3939,9 @@ void PlanLureMouse::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1c, false, token.m_first, token.m_second, true);
 		break;
 	case 30:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 	case 32:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 56:
 		token.m_4c = 0;
 		pet.m_4ae4->SetDrawPoint(token.m_vars.m_78);
@@ -4458,16 +3963,10 @@ void PlanLureMouse::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (token.m_step % 4 == 1) {
 		pet.m_4ae4->SetDrawPoint(token.m_vars.m_78);
 		if (pet.AreAnyMiceOut(true)) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanMaltoscript::PlanMaltoscript() : Plan((PetPlanName)-1, PetPlanNameStrings[51], 'DEF ')
@@ -4489,17 +3988,11 @@ void PlanMaltoscript::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayMaltoUAction4((UAction)token.m_28, (UAction)token.m_2c, token.m_30 != 0, token.m_second);
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanMarkTerritory::PlanMarkTerritory() : Plan((PetPlanName)-1, PetPlanNameStrings[52], 'DEF ')
@@ -4546,8 +4039,7 @@ void PlanMarkTerritory::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 5:
 		if (token.m_3c >= token.m_vars.m_64) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 8:
@@ -4555,17 +4047,11 @@ void PlanMarkTerritory::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1a1, true, token.m_first, token.m_second, true);
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanMate::PlanMate() : Plan((PetPlanName)-1, PetPlanNameStrings[53], 'DEF ')
@@ -4587,8 +4073,7 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 			GoalToken *goal = pet.m_goalManager->GetActiveGoalToken();
 			manager->AddGoal(GoalToken(0x39, goal->m_38, &pet, &pet, 0, 0, 0));
 		} else {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52); return;
 		}
 	}
 	switch (token.m_step) {
@@ -4624,8 +4109,7 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 		if ((turn < 0 ? -turn : turn) > 20)
 			pet.BounceToRotation1(turn);
 		else {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	}
@@ -4635,18 +4119,15 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 9: {
 		GoalToken *goal = ((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken();
 		if (goal->m_plan.m_index == token.m_index && goal->m_plan.m_step >= 8 && goal->m_plan.m_step < 20) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		if (token.m_40 > 20) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)15);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)15); return;
 		}
 		break;
 	}
 	case 10:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	case 12:
 		pet.PlayMaltoUAction4((UAction)0x14f, (UAction)0x150, false, token.m_second);
 		break;
@@ -4659,8 +4140,7 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 			token.m_vars.m_6c = true;
 			pet.m_4ba4 = PickFrom2(64, -64);
 			((PetSprite *)&*token.m_second)->m_4ba4 = -pet.m_4ba4;
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		break;
 	case 20:
@@ -4670,14 +4150,12 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 		GoalToken *goal = ((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken();
 		if (goal->m_plan.m_index == token.m_index && goal->m_plan.m_step >= 36) {
 			token.m_vars.m_6c = true;
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		break;
 	}
 	case 22:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 24: {
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_mostTurn = 32;
@@ -4701,36 +4179,30 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	}
 	case 30:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 	case 40:
 		if (token.m_28 == 1)
 			pet.WaitAndWatchSprite3(token.m_second, (UAction)0x1d8, true);
 		else {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 		}
 		break;
 	case 41: {
 		GoalToken *goal = ((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken();
 		if (goal->m_plan.m_index == token.m_index && goal->m_plan.m_step >= 44) {
 			token.m_vars.m_6c = true;
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 		}
 		break;
 	}
 	case 42:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 	case 44:
 		pet.m_4ba0 = token.m_28;
 		pet.Conceive2((UAction)0x1d8, token.m_second);
 		break;
 	case 48:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 52:
 		if (pet.AmIHostChar() || ((PetSprite *)&*token.m_second)->AmIHostChar()) {
 			token.m_second->ResetStack((ResetType)0, 5);
@@ -4746,18 +4218,15 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 57: {
 		GoalToken *goal = ((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken();
 		if (goal->m_plan.m_index == token.m_index && goal->m_plan.m_step >= 8 && goal->m_plan.m_step <= 10) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)60);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)60); return;
 		}
 		if (token.m_40 > 25) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)15);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)15); return;
 		}
 		break;
 	}
 	case 58:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56); return;
 	case 60:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_mostTurn = 32;
@@ -4804,11 +4273,9 @@ void PlanMate::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.BounceDockToSprite2(token.m_second, pet.MapFromUBall((UBall)0x1d));
 		break;
 	case 75:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)60);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)60); return;
 	case 74:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -4841,8 +4308,7 @@ void PlanMetascript::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (!token.m_state) {
 		token.m_state = 1;
 		if (token.m_30 == 1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 	}
 	switch (token.m_step) {
@@ -4856,23 +4322,16 @@ void PlanMetascript::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.PlayUAction4((UAction)token.m_28, token.m_2c != 0, token.m_first, token.m_second, true);
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 8:
 		pet.GimmeSpace0();
 		break;
 	case 10:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanMothering::PlanMothering() : Plan((PetPlanName)-1, PetPlanNameStrings[55], 'DEF ')
@@ -4898,9 +4357,7 @@ void PlanMothering::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 1:
 		if (token.m_40 > 10 && PercentChance(pet.MapTraitToRange((BehaviorTrait)2, 3, 8))) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 		break;
 	case 4: {
@@ -4921,9 +4378,7 @@ void PlanMothering::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 5:
 		if (token.m_40 > 10 && PercentChance(pet.MapTraitToRange((BehaviorTrait)2, 3, 8))) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 		break;
 	case 8:
@@ -4948,28 +4403,19 @@ void PlanMothering::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.BounceDockToSprite2(token.m_second, pet.MapFromUBall((UBall)0x1d));
 		break;
 	case 11:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 12:
 		pet.PlayUAction4((UAction)0x1b0, false, token.m_first, token.m_second, true);
 		break;
 	case 16:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
 	if (token.m_step % 4 == 1 && token.m_3c > 10) {
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanMountSprite::PlanMountSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[56], 'DEF ')
@@ -4990,12 +4436,10 @@ void PlanMountSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			if (token.m_first->GetAdjValue((EAdj)8) < 100)
 				pet.m_goalManager->PlanFailure();
 			else
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		if (token.m_28 == 0) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 	}
 	switch (token.m_step) {
@@ -5020,8 +4464,7 @@ void PlanMountSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 5:
 		if (pet.GetPetCurrentState1(token.m_first) == 0x47) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		if (pet.GetPetCurrentState1(token.m_first) == 0x45 || token.m_vars.m_tries > 3) {
 			pet.m_goalManager->PlanFailure();
@@ -5030,8 +4473,7 @@ void PlanMountSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 6:
 		token.m_vars.m_tries++;
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 8:
 		token.m_4c = 0;
 		pet.ResetDockingVariables0();
@@ -5043,27 +4485,21 @@ void PlanMountSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 10:
 		pet.m_activities.m_0060 = true;
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 	case 12:
 		token.m_4c = 0;
 		if (!pet.m_activities.m_0060) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		pet.MountSprite1(token.m_first);
 		break;
 	case 15:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 	case 16:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 20: {
 		token.m_vars.m_place = pet.GetSpriteDrawRect1(token.m_first);
 		token.m_vars.m_place.left -= 15;
@@ -5090,8 +4526,7 @@ void PlanMountSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 24: {
 		XTSmartPtr<CharacterSprite *> other;
 		if (pet.GetOtherSuitablePet(other, (EChrz)-1) && ((PetSprite *)&*other)->m_goalManager->GetActiveGoalToken()->m_plan.m_index == token.m_index) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32); return;
 		}
 		pet.SetDepth(token.m_first, 3);
 		pet.ResetDockingVariables0();
@@ -5105,28 +4540,23 @@ void PlanMountSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (token.m_40 > 10)
 			pet.m_goalManager->PlanFailure();
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 	case 28:
 		pet.PlayUAction4((UAction)0x178, true, token.m_first, token.m_second, true);
 		break;
 	case 32:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 40:
 		pet.BeContactedBySprite4(token.m_first, 0x38, (UAction)0x175, true);
 		break;
 	case 41:
 		if (pet.GetPetCurrentState1(token.m_first) == 0x45 && ((PetSprite *)&*token.m_first)->m_4b7c == true) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 		}
 		break;
 	case 42:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48); return;
 	case 44:
 		pet.PlayUAction4(PercentChance(pet.MapTraitToRange((BehaviorTrait)3, 100, 0)) && pet.AmIDoglike() ? (UAction)0x177 : (UAction)0x176, false, token.m_first, token.m_second, true);
 		if (index != token.m_index)
@@ -5134,9 +4564,7 @@ void PlanMountSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.LookAtSprite1(token.m_first);
 		break;
 	case 48:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -5158,11 +4586,7 @@ void PlanMountSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			}
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanNewbornCrawl::PlanNewbornCrawl() : Plan((PetPlanName)-1, PetPlanNameStrings[60], 'DEF ')
@@ -5185,12 +4609,10 @@ void PlanNewbornCrawl::Execute(CharacterSprite &sprite, PlanToken &token)
 		short id = pet.m_internals.m_0afe;
 		pet.m_4b9c = NormalizeAngleFunc(pet.GetAngleBetweenSprites2(&pet, g_Oberon.FindPet(id)));
 		if (PercentChance(40)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		if (PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 	}
 	switch (token.m_step) {
@@ -5205,8 +4627,7 @@ void PlanNewbornCrawl::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (PercentChance(75) && token.m_vars.m_tries <= 10)
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 	case 4: {
 		int rotation = pet.GetSpriteRotation1(&pet);
 		pet.m_fudgers[0].SetFudgerNow(NormalizeAngleFunc(pet.GetSpriteRotation1(&pet) - 2));
@@ -5218,8 +4639,7 @@ void PlanNewbornCrawl::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (PercentChance(75) && token.m_vars.m_tries <= 10)
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 	case 8: {
 		int rotation = pet.GetSpriteRotation1(&pet);
 		XTPoint<int> point = pet.GetSpriteLocation1(&pet);
@@ -5241,24 +4661,19 @@ void PlanNewbornCrawl::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_vars.m_tries++;
 		pet.PlayUAction4((UAction)0x20, false, token.m_first, token.m_second, true);
 		} else {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	}
 	case 10:
 		if (PercentChance(75) && token.m_vars.m_tries <= 4) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 16:
 		pet.m_fudgers[0].SetDriftTarget(0);
 		pet.m_fudgers[0].SetIsAimOff(true);
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 20:
 		pet.m_fudgers[0].SetDriftTarget(0);
 		pet.m_fudgers[0].SetIsAimOff(true);
@@ -5267,11 +4682,7 @@ void PlanNewbornCrawl::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanNipAtPet::PlanNipAtPet() : Plan((PetPlanName)-1, PetPlanNameStrings[61], 'DEF ')
@@ -5290,35 +4701,28 @@ void PlanNipAtPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_state = 1;
 		pet.m_activities.m_004c = true;
 		if (token.m_28 == 0) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 	}
 	switch (token.m_step) {
 	case 0:
 		if (!pet.m_activities.m_004c) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		token.m_4c = 0;
 		pet.NipAtPet2(token.m_second, true);
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 40:
 		if (!pet.m_activities.m_004c) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 		}
 		token.m_4c = 40;
 		pet.NipAtPet2(token.m_second, false);
 		break;
 	case 44:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -5328,11 +4732,7 @@ void PlanNipAtPet::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanNudged::PlanNudged() : Plan((PetPlanName)-1, PetPlanNameStrings[62], 'DEF ')
@@ -5376,8 +4776,7 @@ void PlanNudged::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 2:
 		if (pet.AmICatlike()) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 4:
@@ -5385,17 +4784,11 @@ void PlanNudged::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1f0, false, token.m_second, token.m_second, true);
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanNurse::PlanNurse() : Plan((PetPlanName)-1, PetPlanNameStrings[63], 'DEF ')
@@ -5418,8 +4811,7 @@ void PlanNurse::Execute(CharacterSprite &sprite, PlanToken &token)
 			GoalToken *goal = pet.m_goalManager->GetActiveGoalToken();
 			manager->AddGoal(GoalToken(0x43, goal->m_38, &pet, &pet, -1, -1, -1));
 		} else {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32); return;
 		}
 	}
 	switch (token.m_step) {
@@ -5433,8 +4825,7 @@ void PlanNurse::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 1:
 		if (token.m_40 > 15) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)27);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)27); return;
 		}
 		break;
 	case 4: {
@@ -5467,8 +4858,7 @@ void PlanNurse::Execute(CharacterSprite &sprite, PlanToken &token)
 			target = rand2(-20, 20);
 		int turn = target - rotation;
 		if ((turn < 0 ? -turn : turn) < 25) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		pet.LookForward();
 		pet.BounceToRotation1(target);
@@ -5519,18 +4909,15 @@ void PlanNurse::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 21: {
 		GoalToken *goal = ((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken();
 		if (goal->m_plan.m_index == token.m_index && goal->m_plan.m_step >= 44) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		if (token.m_40 > 20 || goal->m_plan.m_index != token.m_index) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)27);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)27); return;
 		}
 		break;
 	}
 	case 22:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 24:
 		token.m_4c = 48;
 		if (token.m_28 == 1)
@@ -5538,22 +4925,18 @@ void PlanNurse::Execute(CharacterSprite &sprite, PlanToken &token)
 		else {
 			GoalToken *goal = ((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken();
 			if (goal->m_plan.m_index != token.m_index) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)27);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)27); return;
 			}
 			action = goal->m_plan.m_vars.m_b0;
 			pet.SetDepth(token.m_first, 3);
 			if (!action) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)27);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)27); return;
 			}
 		}
 		pet.PlayMaltoUAction4((UAction)action, (UAction)0x167, false, token.m_second);
 		break;
 	case 28:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 32:
 		token.m_4c = 48;
 		pet.PlayUAction4((UAction)0x1ae, false, token.m_first, token.m_second, true);
@@ -5561,18 +4944,15 @@ void PlanNurse::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 33: {
 		GoalToken *goal = ((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken();
 		if (goal->m_plan.m_index == token.m_index && goal->m_plan.m_step >= 20) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36); return;
 		}
 		if (goal->m_plan.m_index != token.m_index) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)51);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)51); return;
 		}
 		break;
 	}
 	case 34:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32); return;
 	case 36:
 		token.m_4c = 48;
 		pet.ResetStack((ResetType)0, 5);
@@ -5588,8 +4968,7 @@ void PlanNurse::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 41: {
 		GoalToken *goal = ((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken();
 		if (token.m_40 > 20 || goal->m_plan.m_index != token.m_index) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)51);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)51); return;
 		}
 		break;
 	}
@@ -5601,14 +4980,12 @@ void PlanNurse::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 45: {
 		GoalToken *goal = ((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken();
 		if (goal->m_plan.m_index == token.m_index && goal->m_plan.m_step >= 24) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		break;
 	}
 	case 46:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 	case 27:
 	case 48:
 		token.m_second->ResetStack((ResetType)0, 5);
@@ -5619,11 +4996,7 @@ void PlanNurse::Execute(CharacterSprite &sprite, PlanToken &token)
 		return;
 	if (token.m_step % 4 == 1)
 		((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken();	// the original's: asks for it and does nothing with it
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanPainted::PlanPainted() : Plan((PetPlanName)-1, PetPlanNameStrings[64], 'DEF ')
@@ -5646,8 +5019,7 @@ void PlanPainted::Execute(CharacterSprite &sprite, PlanToken &token)
 		int target = rotation < 0 ? rand2(-70, -50) : rand2(50, 70);
 		int turn = target - rotation;
 		if ((turn < 0 ? -turn : turn) < 25) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		pet.BounceToRotation1(target);
 		if (index != token.m_index)
@@ -5660,23 +5032,16 @@ void PlanPainted::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 4:
 		pet.BePaintedBySprite1(token.m_first);
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanPickUpSprite::PlanPickUpSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[65], 'DEF ')
@@ -5708,22 +5073,19 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			}
 			token.m_vars.m_c0 = token.m_first->m_otherLedge;
 			if (token.m_vars.m_c0->m_28) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36); return;
 			}
 		}
 		if (pet.AmIAttachedToSprite1(token.m_first)) {
 			int ball = GetTargetBall(pet);
 			if (ball == pet.MapFromUBall((UBall)3)) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 			}
 		}
 		if (pet.AmIAttachedToSprite1(token.m_first)) {
 			int ball = GetTargetBall(pet);
 			if (ball == pet.MapFromUBall((UBall)20)) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 			}
 		}
 		pet.DetachSprites(-1, 0x29a);
@@ -5743,22 +5105,18 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 1:
 		if (pet.m_locomote.m_002c == true && pet.GetSpriteSpeed1(token.m_first) == 0) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		break;
 	case 2:
 		if (!pet.CanISnagHang() && pet.GetSpriteHoldingSprite1(token.m_first) && pet.GetSpriteHoldingSprite1(token.m_first) != &pet) {
 			token.m_vars.m_tries = 0;
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		if (pet.GetSpriteSpeed1(token.m_first) > 5) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)(pet.CanIPounce() ? 16 : 8));
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)(pet.CanIPounce() ? 16 : 8)); return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	case 4:
 		token.m_4c = 0;
 		pet.ResetDockingVariables0();
@@ -5766,11 +5124,9 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.BlendDockToSprite1(token.m_first);
 		break;
 	case 7:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 6:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 	case 8:
 		token.m_4c = 0;
 		pet.ResetDockingVariables0();
@@ -5779,8 +5135,7 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 11:
 		token.m_vars.m_6c = true;
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 12: {
 		if (token.m_first == g_EmptySprite) {
 			pet.m_goalManager->PlanFailure();
@@ -5806,8 +5161,7 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	}
 	case 14:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 	case 16:
 		token.m_4c = 0;
 		pet.ResetDockingVariables0();
@@ -5815,8 +5169,7 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 19:
 		token.m_vars.m_6c = true;
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 20: {
 		pet.ResetPickUpVariables0();
 		pet.m_3cc4 = token.m_28;
@@ -5840,8 +5193,7 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	}
 	case 22:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 	case 24:
 		pet.PlayUAction4((UAction)0x262, false, token.m_first, token.m_second, true);
 		break;
@@ -5854,17 +5206,13 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			}
 		} else {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 26:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 	case 28:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 36: {
 		token.m_4c = 0;
 		XTPoint<int> point = pet.GetSpriteLocation1(token.m_first);
@@ -5890,16 +5238,13 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 	case 44:
 		token.m_4c = 0;
 		pet.LeanOnLedge2(token.m_vars.m_c0, token.m_first);
 		break;
 	case 48:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -5907,20 +5252,14 @@ void PlanPickUpSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		AlpoSprite *holder = pet.GetSpriteHoldingSprite1(token.m_first);
 		if (holder == &pet) {
 			if (token.m_step < 16 && token.m_step >= 24) {	// the original's: never so
-				pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-				pet.m_goalManager->PlanSuccess();
-				return;
+				pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 			}
 		} else if (pet.IsSpriteInContainer1(token.m_first) || (holder && pet.CanISnagHang())) {
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanPlayFetch::PlanPlayFetch() : Plan((PetPlanName)-1, PetPlanNameStrings[66], 'DEF ')
@@ -5948,16 +5287,14 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_vars.m_6d = PercentChance(20) && pet.GetAdjValue((EAdj)1) == 1;
 		pet.LookAtSprite1(token.m_first);
 		if (!pet.IsSpriteBeingHeldBySprite2(token.m_first, token.m_second)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 	}
 	XTPoint<int> corner;
 	switch (token.m_step) {
 	case 0:
 		if (pet.AmIAttachedToSprite1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_reach = pet.m_internals.m_0000 * 2;
@@ -5967,8 +5304,7 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 1:
 		if (!pet.IsSpriteBeingHeldBySprite2(token.m_first, token.m_second)) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		break;
 	case 4:
@@ -5980,17 +5316,14 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (pet.IsLocomotionTargetReached(token.m_first) == true) {
 			if (!pet.IsSpriteBeingHeldBySprite2(token.m_first, token.m_second)) {
 				pet.ResetStack((ResetType)1, 5);
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 			}
 		} else {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		if (pet.IsSpriteBeingHeldBySprite2(token.m_first, token.m_second) && pet.GetAdjValue((EAdj)1) == 1 && pet.GetSpriteSpeed1(token.m_first) > 100) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 6:
@@ -5998,8 +5331,7 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 			((PetSprite *)&*token.m_second)->PushEvent((EventName)0x18, g_EmptySprite, &pet);
 		if (pet.IsSpriteBeingHeldBySprite2(token.m_first, token.m_second)) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		break;
 	case 8:
@@ -6008,22 +5340,18 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 9:
 		if (!pet.IsSpriteBeingHeldBySprite2(token.m_first, token.m_second)) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		break;
 	case 10:
 		pet.ResetStack((ResetType)1, 5);
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 12:
 		if (pet.AmIAttachedToSprite1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		if (token.m_first->GetAdjValue((EAdj)0x22) >= 50 && pet.GetSpriteSpeed1(token.m_first) > 0) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56); return;
 		}
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_0017 = true;
@@ -6034,18 +5362,15 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 13:
 		if (pet.m_locomote.m_catchAction != -1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		if (pet.IsSpriteBeingHeldBySprite2(token.m_first, token.m_second)) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		if (pet.IsSpriteBeingHeldByAPetOrMouse1(token.m_first) || pet.IsSpriteBeingHeldByCursor1(token.m_first)) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		if (pet.GetSpriteSpeed1(token.m_first) < 5) {
 			pet.m_locomote.m_gait = 0;
@@ -6053,8 +5378,7 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 		}
 		break;
 	case 14:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)(pet.CanIPounce() ? 48 : 76));
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)(pet.CanIPounce() ? 48 : 76)); return;
 	case 16:
 		token.m_4c = 0;
 		pet.ResetDockingVariables0();
@@ -6062,21 +5386,17 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 17:
 		if (pet.IsSpriteBeingHeldBySprite2(token.m_first, token.m_second)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 18:
 		if (token.m_3c > 15 && PercentChance(pet.MapTraitToRange((BehaviorTrait)2, 3, 8))) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 		break;
 	case 19:
 		pet.ResetStack((ResetType)1, 5);
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 20:
 		pet.ResetLocomoteVariables0();
 		pet.m_locomote.m_reach = pet.m_internals.m_0000;
@@ -6089,18 +5409,15 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (!pet.AmIAttachedToSprite1(token.m_first)) {
 			token.m_vars.m_tries = 0;
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 		}
 		if (token.m_vars.m_6d && PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32); return;
 		}
 		break;
 	case 24:
 		if (!pet.AmIAttachedToSprite1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 		}
 		if (token.m_second == g_CursorSprite)
 			pet.DropSprite2((UAction)0x4e, 0);
@@ -6109,15 +5426,12 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 26:
 		if (token.m_3c > 15 && PercentChance(pet.MapTraitToRange((BehaviorTrait)2, 3, 8))) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 		if (token.m_vars.m_6d) {
 			token.m_vars.m_80 = pet.GetSpriteLocation1(token.m_first);
 			token.m_vars.m_88 = pet.GetSpriteLocation1(token.m_second);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32); return;
 		}
 		token.m_vars.m_tries = 0;
 		break;
@@ -6131,15 +5445,13 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 29: {
 		if (pet.IsSpriteBeingHeldBySprite2(token.m_first, token.m_second)) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		XTPoint<int> point = pet.GetSpriteLocation1(token.m_first);
 		if (Distance(token.m_vars.m_70, point) > pet.m_internals.m_0000) {
 			AlpoSprite *holder = pet.GetSpriteHoldingSprite1(token.m_first);
 			if (!holder) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 			}
 			if (pet.IsThisAPet(holder)) {
 				int goal;
@@ -6161,32 +5473,26 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (pet.IsThisAPet(token.m_second))
 			((PetSprite *)&*token.m_second)->PushEvent((EventName)0x18, g_EmptySprite, &pet);
 		if (++token.m_vars.m_tries >= 2 && PercentChance(pet.MapTraitToRange((BehaviorTrait)2, 25, 75))) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)72);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)72); return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 	case 32:
 		pet.PlayDogAction4(0x149, true, token.m_first, token.m_second);
 		break;
 	case 33:
 		if (pet.IsSpriteBeingHeldBySprite2(token.m_first, token.m_second) || (!pet.AmIAttachedToSprite1(token.m_first) && token.m_vars.m_80 != pet.GetSpriteLocation1(token.m_first))) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		if (token.m_vars.m_88 != pet.GetSpriteLocation1(token.m_second) && pet.GetDistanceToSprite1(token.m_second) < 200) {
 			if (!pet.AmIAttachedToSprite1(token.m_first)) {
 				pet.ResetStack((ResetType)1, 5);
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36); return;
 			}
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 		if (PercentChance(5)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)72);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)72); return;
 		}
 		break;
 	case 36:
@@ -6194,8 +5500,7 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PickUpSprite4(token.m_first, (UAction)0x4c, 0, false);
 		break;
 	case 39:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 40: {
 		pet.ResetLocomoteVariables0();
 		pet.TargetACornerToAvoidSprite(token.m_second, &corner);
@@ -6210,41 +5515,34 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 45:
 		if (pet.GetDistanceToSprite1(token.m_second) < pet.m_internals.m_0000 * 2) {
 			if (PercentChance(50)) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 			}
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)46);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)46); return;
 		}
 		break;
 	case 46:
 		token.m_vars.m_6d = false;
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 48:
 		token.m_4c = 0;
 		pet.ResetDockingVariables0();
 		pet.PounceOnSprite1(token.m_first);
 		break;
 	case 51:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 52:
 		pet.ResetPickUpVariables0();
 		pet.PickUpSprite4(token.m_first, (UAction)0x5a, 0, false);
 		break;
 	case 53:
 		if (!pet.AmIAttachedToSprite1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 54:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 55:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 56: {
 		pet.ResetLocomoteVariables0();
 		int left = g_ShlGlobals->m_screen.left + pet.m_internals.m_0000 * 2;
@@ -6263,8 +5561,7 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 57:
 		if (pet.GetSpriteSpeed1(token.m_first) <= 0) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		break;
 	case 60:
@@ -6273,8 +5570,7 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 61: {
 		if (pet.GetSpriteSpeed1(token.m_first) <= 0) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		XTPoint<int> here = pet.GetSpriteLocation1(&pet);
 		XTPoint<int> there = pet.GetSpriteLocation1(token.m_first);
@@ -6282,25 +5578,21 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 			int neutral = pet.m_neutral;
 			if (neutral == pet.MapFromUNeutral((UNeutral)11)) {
 				pet.ResetStack((ResetType)1, 5);
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)64);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)64); return;
 			}
 		}
 		if (here.y - there.y <= pet.m_internals.m_0000 * 2 && here.y - there.y >= 25) {
 			if (pet.IsSpriteBeingHeldBySprite2(token.m_first, token.m_second)) {
 				pet.ResetStack((ResetType)1, 5);
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 			}
 		} else {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56); return;
 		}
 		break;
 	}
 	case 62:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)60);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)60); return;
 	case 64:
 		token.m_4c = 0;
 		pet.ResetDockingVariables0();
@@ -6309,46 +5601,36 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 65:
 		if (pet.IsSpriteBeingHeldBySprite2(token.m_first, token.m_second)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 66:
 		if (token.m_3c > 15 && PercentChance(pet.MapTraitToRange((BehaviorTrait)2, 3, 8))) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 67:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)68);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)68); return;
 	case 68:
 		pet.WaitAndWatchSprite3(token.m_first, (UAction)1, false);
 		break;
 	case 70:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56); return;
 	case 72:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 76:
 		pet.ResetDockingVariables0();
 		pet.m_3c74 = 74;
 		pet.BounceDockToSprite2(token.m_first, -1);
 		break;
 	case 79:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 80:
 		pet.ResetPickUpVariables0();
 		pet.PickUpSprite4(token.m_first, (UAction)0x4c, 0, false);
 		break;
 	case 82:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -6356,11 +5638,7 @@ void PlanPlayFetch::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanPlayWithCapturedSprite::PlanPlayWithCapturedSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[67], 'DEF ')
@@ -6379,8 +5657,7 @@ void PlanPlayWithCapturedSprite::Execute(CharacterSprite &sprite, PlanToken &tok
 		token.m_state = 1;
 		int ball = GetTargetBall(pet);
 		if (ball == pet.MapFromUBall((UBall)20)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 	}
 	switch (token.m_step) {
@@ -6393,9 +5670,7 @@ void PlanPlayWithCapturedSprite::Execute(CharacterSprite &sprite, PlanToken &tok
 		pet.PlayUAction4((UAction)token.m_28, false, token.m_first, token.m_second, true);
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -6403,11 +5678,7 @@ void PlanPlayWithCapturedSprite::Execute(CharacterSprite &sprite, PlanToken &tok
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanPostMating::PlanPostMating() : Plan((PetPlanName)-1, PetPlanNameStrings[68], 'DEF ')
@@ -6447,29 +5718,21 @@ void PlanPotatoBug::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (IsInside(point, g_ShlGlobals->m_screen) && !PercentChance(20))
 			pet.PotatoBug2(0x1e7, 50);
 		else {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	}
 	case 6:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 	case 8:
 		pet.PotatoBug2(0x1e8, 0);
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanPushWithNose::PlanPushWithNose() : Plan((PetPlanName)-1, PetPlanNameStrings[70], 'DEF ')
@@ -6514,18 +5777,15 @@ void PlanPushWithNose::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 7:
 		if (pet.m_4ba4 >= 3) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		pet.m_4ba4++;
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 8:
 		pet.m_4b9a = true;
 		pet.LookForward();
 		if (pet.GetDistanceToSprite1(token.m_first) > pet.m_internals.m_0000) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		pet.PlayUAction4((UAction)0x56, false, token.m_first, token.m_second, true);
 		token.m_vars.m_tries++;
@@ -6536,28 +5796,22 @@ void PlanPushWithNose::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 13:
 		if (token.m_first->GetSpeed() == 0) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		if (token.m_40 >= 10) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		break;
 	case 14:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 	case 16:
 		pet.m_4b9a = false;
 		if ((!token.m_second || token.m_second == XTSmartPtr<AlpoSprite *>(g_EmptySprite)) && token.m_vars.m_tries < 4 && PercentChance((16 - token.m_vars.m_tries) * 5)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 20:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 24:
 		pet.m_goalManager->PlanFailure();
 		return;
@@ -6568,11 +5822,7 @@ void PlanPushWithNose::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanPutToBed::PlanPutToBed() : Plan((PetPlanName)-1, PetPlanNameStrings[71], 'DEF ')
@@ -6594,8 +5844,7 @@ void PlanPutToBed::Execute(CharacterSprite &sprite, PlanToken &token)
 			GoalToken *goal = pet.m_goalManager->GetActiveGoalToken();
 			manager->AddGoal(GoalToken(0x4b, goal->m_38, &pet, &pet, 0, 0, 0));
 		} else {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 	}
 	switch (token.m_step) {
@@ -6607,8 +5856,7 @@ void PlanPutToBed::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 1:
 		if (token.m_40 >= 20) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 4:
@@ -6622,13 +5870,11 @@ void PlanPutToBed::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 5:
 		if (token.m_40 >= 15) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 7:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 8:
 		token.m_second->SetDepth(token.m_first, 3);
 		pet.DropSprite2((UAction)0x4e, 0);
@@ -6643,31 +5889,25 @@ void PlanPutToBed::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (token.m_28 == 0)
 			pet.PlayUAction4((UAction)0x1c7, false, token.m_first, token.m_second, true);
 		else {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 20:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 24:
 		token.m_4c = 0;
 		pet.WaitAndWatchSprite3(token.m_second, (UAction)0x1b, true);
 		break;
 	case 25:
 		if (((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken()->m_plan.m_step >= 12) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		if (token.m_40 > 10)
 			pet.m_goalManager->PlanFailure();
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 	case 26:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -6714,8 +5954,7 @@ void PlanReactToSound::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.EyesWideOpen();
 		int rotation = pet.GetSpriteRotation1(&pet);
 		if ((rotation < 0 ? -rotation : rotation) > 95 && PercentChance(70)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 	}
 	VoicePhraseToken phrase;
@@ -6729,9 +5968,7 @@ void PlanReactToSound::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)token.m_28, true, token.m_first, token.m_second, true);
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 8:
 		pet.LookAtUser();
 		if (PercentChance(50))
@@ -6740,8 +5977,7 @@ void PlanReactToSound::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.PlayUAction4((UAction)0x23, true, token.m_first, token.m_second, true);
 		break;
 	case 10:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -6749,11 +5985,7 @@ void PlanReactToSound::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanRideOnSprite::PlanRideOnSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[73], 'DEF ')
@@ -6781,8 +6013,7 @@ void PlanRideOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 1:
 		if (pet.m_locomote.m_catchAction != -1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		if (pet.GetSpriteSpeed1(token.m_first) < 5) {
 			pet.m_goalManager->PlanFailure();
@@ -6801,12 +6032,9 @@ void PlanRideOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -6816,11 +6044,7 @@ void PlanRideOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanRollOnGround::PlanRollOnGround() : Plan((PetPlanName)-1, PetPlanNameStrings[74], 'DEF ')
@@ -6856,17 +6080,11 @@ void PlanRollOnGround::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1aa, false, token.m_first, token.m_second, true);
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanRunAround::PlanRunAround() : Plan((PetPlanName)-1, PetPlanNameStrings[75], 'DEF ')
@@ -6901,8 +6119,7 @@ void PlanRunAround::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_4b88 = region[Random() % region.GetN()];
 		}
 		token.m_vars.m_70.x = PickFrom2(pet.m_4b88.left, pet.m_4b88.right);
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	}
 	case 4:
 		token.m_4c = 0;
@@ -6921,38 +6138,28 @@ void PlanRunAround::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 6:
 		if (token.m_28 == 0x24) {
 			if (token.m_3c < rand2(4, 7)) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 			}
 			if (pet.AmIDoglike() && PercentChance(50)) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 			}
 		} else {
 			if (token.m_3c < 15 || PercentChance(50)) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 			}
 		}
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 12:
 		pet.PlayDogAction4(0x7d, true, token.m_first, token.m_second);
 		break;
 	case 14:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanRunAwayFlirt::PlanRunAwayFlirt() : Plan((PetPlanName)-1, PetPlanNameStrings[76], 'DEF ')
@@ -6993,8 +6200,7 @@ void PlanRunAwayFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 5:
 		if (token.m_40 > 5) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 8:
@@ -7008,8 +6214,7 @@ void PlanRunAwayFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (((PetSprite *)(AlpoSprite *)token.m_second)->m_goalManager->GetActiveGoalToken()->m_index == 13)
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 	case 16:
 		pet.ResetLocomoteVariables0();
 		pet.TargetACornerToAvoidSprite(token.m_second, &corner);
@@ -7029,14 +6234,12 @@ void PlanRunAwayFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 22:
 		if (token.m_vars.m_tries <= 2 && PercentChance(40)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 24:
 		if (!pet.GetOnscreenIfNeeded(&onscreen)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)28); return;
 		}
 		pet.ResetLocomoteVariables0();
 		pet.LocomoteToPoint2(onscreen.x, onscreen.y);
@@ -7066,27 +6269,18 @@ void PlanRunAwayFlirt::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 38:
 		if (token.m_vars.m_tries <= 2 && PercentChance(25)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)32); return;
 		}
 		break;
 	case 44:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
 	if (token.m_step % 4 == 1 && token.m_3c > 10 && ((PetSprite *)(AlpoSprite *)token.m_second)->m_goalManager->GetActiveGoalToken()->m_index != 13) {
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
-	if (token.IsStepDone()) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.IsStepFailed())
-		pet.m_goalManager->PlanFailure();
+	if (token.IsStepDone()) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.IsStepFailed()) pet.m_goalManager->PlanFailure();
 }
 
 PlanRunAwayFromSprite::PlanRunAwayFromSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[77], 'DEF ')
@@ -7110,16 +6304,14 @@ void PlanRunAwayFromSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 0:
 		token.m_vars.m_b8 = pet.AmICatlike() ? PickFrom3(29, 28, 1) : 1;
 		if (pet.GetDistanceToSprite1(token.m_first) < pet.m_internals.m_0000 * 2 || PercentChance(70)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		pet.PlayUAction4((UAction)0x1dc, false, token.m_first, token.m_second, true);
 		break;
 	case 1:
 		if (pet.GetDistanceToSprite1(token.m_first) < pet.m_internals.m_0000 * 2) {
 			pet.ResetStack((ResetType)1, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		break;
 	case 4: {
@@ -7147,33 +6339,23 @@ void PlanRunAwayFromSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 9:
 		if (pet.GetDistanceToSprite1(token.m_first) < pet.m_internals.m_0000 * 2) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 10:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	}
 	if (index != token.m_index)
 		return;
 	if (token.m_step % 4 == 1) {
 		if (pet.IsSpriteInContainer1(token.m_first)) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 		if (token.m_3c > 10 && (!pet.IsThisAPet(token.m_first) || ((PetSprite *)&*token.m_first)->m_goalManager->GetActiveGoalToken()->m_index != 0xe)) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 	}
-	if (token.IsStepDone()) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.IsStepFailed())
-		pet.m_goalManager->PlanFailure();
+	if (token.IsStepDone()) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.IsStepFailed()) pet.m_goalManager->PlanFailure();
 }
 
 PlanScarePet::PlanScarePet() : Plan((PetPlanName)-1, PetPlanNameStrings[78], 'DEF ')
@@ -7191,8 +6373,7 @@ void PlanScarePet::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (!token.m_state) {
 		token.m_state = 1;
 		if (!token.m_28) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 		((PetSprite *)&*token.m_second)->PushEvent((EventName)0x1e, g_EmptySprite, &pet);
 	}
@@ -7209,11 +6390,9 @@ void PlanScarePet::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 6:
 		if (((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken()->m_plan.m_step >= 48 && PercentChance(50)) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 8:
 		if (Magnitude(pet.GetSpriteRotation1(token.m_second)) > 50) {
 			pet.m_goalManager->PlanFailure();
@@ -7243,8 +6422,7 @@ void PlanScarePet::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 13:
 		if (pet.GetSpriteDrawRect1(&pet).DoesIsect(pet.GetSpriteDrawRect1(token.m_second))) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		if (pet.GetSpriteLocation1(&pet).y > pet.GetSpriteLocation1(token.m_second).y) {
 			pet.m_goalManager->PlanFailure();
@@ -7271,8 +6449,7 @@ void PlanScarePet::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 42:
 		if (Magnitude(pet.GetSpriteRotation1(&pet)) < 32) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48); return;
 		}
 		token.m_vars.m_50 = rand2(-32, 32);
 		break;
@@ -7285,18 +6462,15 @@ void PlanScarePet::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 	case 48:
 		pet.PlayUAction4((UAction)0x1be, false, token.m_second, token.m_second, true);
 		break;
 	case 50:
 		if (((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken()->m_plan.m_step >= 20) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52); return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48); return;
 	case 52:
 		pet.m_internals.m_0031 = false;
 		pet.WaitAndWatchSprite3(token.m_second, (UAction)1, false);
@@ -7304,15 +6478,12 @@ void PlanScarePet::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 54:
 		if (PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52); return;
 		}
 		break;
 	case 24:
 	case 56:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -7326,11 +6497,7 @@ void PlanScarePet::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 	}
-	if (token.IsStepDone()) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.IsStepFailed())
-		pet.m_goalManager->PlanFailure();
+	if (token.IsStepDone()) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.IsStepFailed()) pet.m_goalManager->PlanFailure();
 }
 
 PlanSharpenClawsOnSprite::PlanSharpenClawsOnSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[79], 'DEF ')
@@ -7419,17 +6586,14 @@ void PlanSharpenClawsOnSprite::Execute(CharacterSprite &sprite, PlanToken &token
 		if (++token.m_vars.m_tries > 2)
 			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
 		else
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 8:
 		pet.PlayUAction4((UAction)0x1a3, true, token.m_first, token.m_second, true);
 		break;
 	case 12:
 		if (token.m_first != pet.m_4ae4)
 			pet.PushEvent((EventName)0x15, token.m_first, g_EmptySprite);
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -7441,15 +6605,10 @@ void PlanSharpenClawsOnSprite::Execute(CharacterSprite &sprite, PlanToken &token
 		XTRect<int, long> now = pet.GetSpriteDrawRect1(token.m_first);
 		if (now.left != token.m_vars.m_place.left || now.right != token.m_vars.m_place.right || now.top != token.m_vars.m_place.top) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSinkDrink::PlanSinkDrink() : Plan((PetPlanName)-1, PetPlanNameStrings[80], 'DEF ')
@@ -7482,17 +6641,11 @@ void PlanSinkDrink::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayCatAction4(0x149, false, token.m_first, token.m_second);
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSleepOnSprite::PlanSleepOnSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[81], 'DEF ')
@@ -7510,12 +6663,10 @@ void PlanSleepOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (!token.m_state) {
 		token.m_state = 1;
 		if (pet.GetSpriteHoldingSprite1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		if (token.m_30 == 1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 	}
 	switch (token.m_step) {
@@ -7529,8 +6680,7 @@ void PlanSleepOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 				pet.m_goalManager->PlanFailure();
 				return;
 			}
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 4:
@@ -7548,20 +6698,17 @@ void PlanSleepOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.BounceDockToSprite2(token.m_first, -1);
 		break;
 	case 11:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 12:
 		if ((PercentChance(50) && !token.m_2c) || pet.IsThisAPet(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		token.m_4c = 0;
 		pet.PlayUAction4((UAction)0x1b9, false, token.m_first, token.m_second, true);
 		break;
 	case 14:
 		if (token.m_2c == 1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 16:
@@ -7571,14 +6718,11 @@ void PlanSleepOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 13:
 	case 17:
 		if (pet.GetSpriteHoldingSprite1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		break;
 	case 20:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 24:
 		pet.SetDepth(0, 3);
 		pet.ResetStack((ResetType)2, 5);
@@ -7586,8 +6730,7 @@ void PlanSleepOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1fe, false, token.m_first, token.m_second, true);
 		break;
 	case 26:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -7597,15 +6740,10 @@ void PlanSleepOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		if (pet.GetSpriteHoldingSprite1(token.m_first) && token.m_step >= 4 && token.m_step < 12) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSleepTogether::PlanSleepTogether() : Plan((PetPlanName)-1, PetPlanNameStrings[82], 'DEF ')
@@ -7623,12 +6761,10 @@ void PlanSleepTogether::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (!token.m_state) {
 		token.m_state = 1;
 		if (!token.m_28) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 		if (token.m_30 == 1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 	}
 	switch (token.m_step) {
@@ -7644,8 +6780,7 @@ void PlanSleepTogether::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 2:
 		if (Magnitude(pet.GetSpriteRotation1(&pet)) < 32) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		token.m_vars.m_50 = rand2(-32, 32);
 		break;
@@ -7658,8 +6793,7 @@ void PlanSleepTogether::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 8:
 		if (token.m_30 == 1) {
 			GoalManager *manager = ((PetSprite *)&*token.m_second)->m_goalManager;
@@ -7671,23 +6805,18 @@ void PlanSleepTogether::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 9:
 		if (token.m_30 == 1 && pet.GetSpriteHoldingSprite1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 24:
 		pet.ResetStack((ResetType)2, 5);
 		pet.SupressNextAutoTransition();
 		pet.PlayUAction4((UAction)0x1fe, false, token.m_first, token.m_second, true);
 		break;
 	case 28:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 40:
 		pet.PlayUAction4((UAction)1, false, token.m_second, token.m_second, true);
 		pet.EyesTired();
@@ -7727,21 +6856,17 @@ void PlanSleepTogether::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	}
 	case 51:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 	case 52:
 		pet.PlayUAction4((UAction)(token.m_2c ? 0x1c1 : 0x1be), false, token.m_second, token.m_second, true);
 		break;
 	case 53:
 		if (token.m_30 == 1 && pet.GetSpriteHoldingSprite1(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		break;
 	case 56:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -7749,11 +6874,7 @@ void PlanSleepTogether::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSleepWalk::PlanSleepWalk() : Plan((PetPlanName)-1, PetPlanNameStrings[83], 'DEF ')
@@ -7771,8 +6892,7 @@ void PlanSleepWalk::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (!token.m_state) {
 		token.m_state = 1;
 		if (token.m_30 == 1) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 	}
 	switch (token.m_step) {
@@ -7780,23 +6900,16 @@ void PlanSleepWalk::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayDogSleepWalkAction4(token.m_28, token.m_2c != 0, token.m_first, token.m_second);
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 8:
 		pet.GimmeSpace0();
 		break;
 	case 10:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSnagHangFromSprite::PlanSnagHangFromSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[84], 'DEF ')
@@ -7830,8 +6943,7 @@ void PlanSnagHangFromSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 4:
 		if (pet.AmIDoglike()) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		pet.CatStalkSprite1(token.m_first);
 		break;
@@ -7846,9 +6958,7 @@ void PlanSnagHangFromSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.SnagPounceOnSprite1(token.m_first);
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -7856,11 +6966,7 @@ void PlanSnagHangFromSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSniffPet::PlanSniffPet() : Plan((PetPlanName)-1, PetPlanNameStrings[85], 'DEF ')
@@ -7878,14 +6984,12 @@ void PlanSniffPet::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (!token.m_state) {
 		token.m_state = 1;
 		if (!token.m_28) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 		GoalManager *manager = ((PetSprite *)&*token.m_second)->m_goalManager;
 		GoalToken *goal = pet.m_goalManager->GetActiveGoalToken();
 		manager->AddGoal(GoalToken(0x5a, goal->m_38, &pet, &pet, 0, 0, 0));
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	}
 	switch (token.m_step) {
 	case 0:
@@ -7909,35 +7013,29 @@ void PlanSniffPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 5:
 		if (pet.m_locomote.m_002c == true) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 6:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 	case 8:
 		token.m_4c = 0;
 		pet.ResetDockingVariables0();
 		pet.BlendDockToSprite1(pet.m_4ad4);
 		break;
 	case 11:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 	case 10:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 12: {
 		XTPoint<int> ball = pet.GetBallPoint(pet.MapFromUBall((UBall)10));
 		XTPoint<int> other = token.m_second->GetBallPoint(token.m_second->MapFromUBall((UBall)10));
 		int x = ball.x - other.x;
 		int y = ball.y - other.y;
 		if (_fround(sqrt((double)(y * y + x * x))) < 50) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 	}
 	case 16:
 		token.m_4c = 0;
@@ -7948,19 +7046,14 @@ void PlanSniffPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.BounceContactDockToSprite2(token.m_second, (UAction)0x47);
 		break;
 	case 19:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 	case 20:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 40:
 		pet.BeContactedBySprite4(token.m_second, 0x33, (UAction)1, true);
 		break;
 	case 44:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -7968,11 +7061,7 @@ void PlanSniffPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSniffSprite::PlanSniffSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[86], 'DEF ')
@@ -8008,8 +7097,7 @@ void PlanSniffSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 6:
 		if (PercentChance(80)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		break;
 	case 8:
@@ -8027,14 +7115,11 @@ void PlanSniffSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 10:
 		if (token.m_3c < 15 || PercentChance(20)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -8045,11 +7130,7 @@ void PlanSniffSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSnubSprite::PlanSnubSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[87], 'DEF ')
@@ -8080,8 +7161,7 @@ void PlanSnubSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 6:
 		if (pet.m_goalManager->GetActiveGoalToken()->m_index == 24 && pet.MeetFoodFinickinessRequirement(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 8:
@@ -8090,12 +7170,10 @@ void PlanSnubSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 10:
 		if (pet.m_goalManager->GetActiveGoalToken()->m_index == 24 && pet.MeetFoodFinickinessRequirement(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		if (PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		break;
 	case 12: {
@@ -8111,23 +7189,19 @@ void PlanSnubSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 14: {
 		if (pet.m_goalManager->GetActiveGoalToken()->m_index == 24 && pet.MeetFoodFinickinessRequirement(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		XTPoint<int> point;
 		pet.TargetACornerToAvoidSprite(token.m_first, &point);
 		if (token.m_vars.m_70 != point) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		break;
 	}
 	case 20:
 		pet.PushEvent((EventName)0x15, token.m_first, g_EmptySprite);
 	case 16:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -8135,11 +7209,7 @@ void PlanSnubSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSnubSpriteFinicky::PlanSnubSpriteFinicky() : Plan((PetPlanName)-1, PetPlanNameStrings[88], 'DEF ')
@@ -8158,11 +7228,9 @@ void PlanSnubSpriteFinicky::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_state = 1;
 		pet.ResetStack((ResetType)0, 5);
 		if (pet.InMySnubCone(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	}
 	switch (token.m_step) {
 	case 0:
@@ -8173,15 +7241,12 @@ void PlanSnubSpriteFinicky::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 2:
 		pet.m_recentFlags.m_10 = XTimestamp(time(0));
 		if (pet.m_goalManager->GetActiveGoalToken()->m_index == 24 && pet.MeetFoodFinickinessRequirement(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		if (PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 4:
 		pet.EyesMean();
 		pet.ResetLocomoteVariables0();
@@ -8206,8 +7271,7 @@ void PlanSnubSpriteFinicky::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 10:
 		if (pet.m_goalManager->GetActiveGoalToken()->m_index == 24 && pet.MeetFoodFinickinessRequirement(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		break;
 	case 12:
@@ -8216,12 +7280,10 @@ void PlanSnubSpriteFinicky::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 14:
 		if (pet.m_goalManager->GetActiveGoalToken()->m_index == 24 && pet.MeetFoodFinickinessRequirement(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		if (PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 16: {
@@ -8237,23 +7299,19 @@ void PlanSnubSpriteFinicky::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 18: {
 		if (pet.m_goalManager->GetActiveGoalToken()->m_index == 24 && pet.MeetFoodFinickinessRequirement(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		XTPoint<int> point;
 		pet.TargetACornerToAvoidSprite(token.m_first, &point);
 		if (token.m_vars.m_70 != point) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		break;
 	}
 	case 24:
 		pet.PushEvent((EventName)0x15, token.m_first, g_EmptySprite);
 	case 20:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -8261,11 +7319,7 @@ void PlanSnubSpriteFinicky::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSprayed::PlanSprayed() : Plan((PetPlanName)-1, PetPlanNameStrings[89], 'DEF ')
@@ -8293,17 +7347,11 @@ void PlanSprayed::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.BeSprayedBySprite3(token.m_first, (UAction)token.m_28, token.m_2c != 0);
 		break;
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSpraySprite::PlanSpraySprite() : Plan((PetPlanName)-1, PetPlanNameStrings[90], 'DEF ')
@@ -8343,16 +7391,13 @@ void PlanSpraySprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 8:
 		token.m_4c = 0;
 		pet.DropSprite2((UAction)0x4e, 0);
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -8360,11 +7405,7 @@ void PlanSpraySprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSSBringProp::PlanSSBringProp() : Plan((PetPlanName)-1, PetPlanNameStrings[91], 'DEF ')
@@ -8382,8 +7423,7 @@ void PlanSSBringProp::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (!token.m_state) {
 		token.m_state = 1;
 		if (!token.m_28) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36); return;
 		}
 	}
 	switch (token.m_step) {
@@ -8407,8 +7447,7 @@ void PlanSSBringProp::Execute(CharacterSprite &sprite, PlanToken &token)
 				pet.m_goalManager->PlanFailure();
 				return;
 			}
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		break;
 	case 4:
@@ -8422,9 +7461,7 @@ void PlanSSBringProp::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 12:
 		pet.PushEvent((EventName)0x15, token.m_first, g_EmptySprite);
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 36:
 		if (!pet.AmIAttachedToSprite1(token.m_first)) {
 			pet.m_goalManager->PlanFailure();
@@ -8443,26 +7480,18 @@ void PlanSSBringProp::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 37:
 		if (!GetScreen().DoesIsect(pet.GetSpriteDrawRect1(&pet))) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 		break;
 	case 38:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36); return;
 	case 40:
 		pet.ReturnSSProp();
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.IsStepDone()) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.IsStepFailed())
-		pet.m_goalManager->PlanFailure();
+	if (token.IsStepDone()) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.IsStepFailed()) pet.m_goalManager->PlanFailure();
 }
 
 PlanSSIdle::PlanSSIdle() : Plan((PetPlanName)-1, PetPlanNameStrings[92], 'DEF ')
@@ -8495,17 +7524,11 @@ void PlanSSIdle::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)PickFrom2(0x1f9, 0x1df), false, token.m_first, token.m_second, true);
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanStalkAttackSprite::PlanStalkAttackSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[93], 'DEF ')
@@ -8526,8 +7549,7 @@ void PlanStalkAttackSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		if (pet.AmIAttachedToSprite1(token.m_first)) {
 			int ball = GetTargetBall(pet);
 			if (ball == pet.MapFromUBall((UBall)3)) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 			}
 		}
 	}
@@ -8535,8 +7557,7 @@ void PlanStalkAttackSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 0: {
 		pet.ResetLocomoteVariables0();
 		if (PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		XTPoint<int> point;
 		pet.TargetACornerToAvoidSprite(token.m_first, &point);
@@ -8549,8 +7570,7 @@ void PlanStalkAttackSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	}	// the original has no break here
 	case 1:
 		if (pet.GetDistanceToSprite1(token.m_first) < pet.m_internals.m_0000 * 3) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		if (pet.IsSpriteInContainer1(token.m_first)) {
 			pet.m_goalManager->PlanFailure();
@@ -8571,30 +7591,25 @@ void PlanStalkAttackSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 15:
 		if (pet.GetPetBiorhythm2(&pet, (PetBiorhythm)0) > 50 && PercentChance(75)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		pet.m_goalManager->PlanFailure();
 		return;
 	case 16:
 		if (pet.m_goalManager->GetActiveGoalToken()->m_index == 24 && PercentChance(80)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		if (!PercentChance(20) && g_ShlGlobals->m_30) {
 			pet.PlayUAction4((UAction)0x99, false, token.m_first, token.m_second, true);
 			break;
 		}
 		if (pet.IsThisAMouse(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36); return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 18:
 		if (pet.IsThisAMouse(token.m_first)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36); return;
 		}
 		break;
 	case 20:
@@ -8604,24 +7619,19 @@ void PlanStalkAttackSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.PlayUAction4((UAction)PickFrom3(0x9a, 0x9e, 0x9d), false, token.m_first, token.m_second, true);
 		break;
 	case 24:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 36:
 		if (PercentChance(pet.MapTraitToRange((BehaviorTrait)1, 90, 60))) {
 			if (PercentChance(50)) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)56); return;
 			}
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 		pet.PlayUAction4((UAction)0x9e, false, token.m_first, token.m_second, true);
 		break;
 	case 38:
 		if (PercentChance(75)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 		}
 		break;
 	case 40:
@@ -8642,8 +7652,7 @@ void PlanStalkAttackSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	}
 	case 46:
 		if (PercentChance(25)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52); return;
 		}
 		break;
 	case 48:
@@ -8652,11 +7661,9 @@ void PlanStalkAttackSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 50:
 		if (PercentChance(50)) {
 			if (PercentChance(50)) {
-				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-				return;
+				pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 			}
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 		}
 		break;
 	case 52:
@@ -8668,8 +7675,7 @@ void PlanStalkAttackSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.ThrowSprite1((UAction)0x51);
 		break;
 	case 58:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -8683,11 +7689,7 @@ void PlanStalkAttackSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanStealToy::PlanStealToy() : Plan((PetPlanName)-1, PetPlanNameStrings[94], 'DEF ')
@@ -8704,8 +7706,7 @@ void PlanStealToy::Execute(CharacterSprite &sprite, PlanToken &token)
 	int index = token.m_index;
 	if (!token.m_state) {
 		token.m_state = 1;
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	}
 	switch (token.m_step) {
 	case 8:
@@ -8717,13 +7718,11 @@ void PlanStealToy::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 9:
 		if (pet.m_locomote.m_002c == true) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		break;
 	case 10:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 12:
 		token.m_4c = 8;
 		pet.ResetDockingVariables0();
@@ -8731,11 +7730,9 @@ void PlanStealToy::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.BlendDockToSprite1(pet.m_4ad4);
 		break;
 	case 15:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	case 14:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)24); return;
 	case 20:
 		token.m_4c = 8;
 		pet.ResetDockingVariables0();
@@ -8746,16 +7743,13 @@ void PlanStealToy::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.BounceDockToSpriteHeldBySprite2(token.m_first, token.m_second);
 		break;
 	case 23:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	case 24:
 		token.m_4c = 28;
 		pet.StealToyFromSprite1(token.m_second);
 		break;
 	case 28:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -8763,11 +7757,7 @@ void PlanStealToy::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSuckleSprite::PlanSuckleSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[95], 'DEF ')
@@ -8785,8 +7775,7 @@ void PlanSuckleSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	XTSmartPtr<CharacterSprite *> other;
 	if (!token.m_state) {
 		if (pet.GetIsNewborn()) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		token.m_state = 1;
 	}
@@ -8809,8 +7798,7 @@ void PlanSuckleSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		if (pet.IsLocomotionTargetReached(token.m_first) != true) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		if (((ToySprite3D *)&*token.m_first)->GetToyDistFromPetMouth(&pet) < 20) {
 			if (pet.GetOtherSuitablePet(other, (EChrz)-1)) {
@@ -8818,30 +7806,25 @@ void PlanSuckleSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 				if (state == 0x43 || state == 0x44)
 					break;
 			}
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 6:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 8:
 		token.m_4c = 0;
 		pet.SuckleSprite1(token.m_first);
 		break;
 	case 10:
 		if (pet.GetPetBiorhythm2(&pet, (PetBiorhythm)1) < 95 || pet.GetIsNewborn()) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 		}
 		break;
 	case 12:
 		pet.PlayUAction4((UAction)0x194, false, token.m_first, token.m_second, true);
 		break;
 	case 16:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 20:
 		pet.WaitAndWatchSprite3(token.m_first, (UAction)0x1ad, false);
 		break;
@@ -8856,13 +7839,11 @@ void PlanSuckleSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 				if (state == 0x43 || state == 0x44)
 					break;
 			}
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 22:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -8870,11 +7851,7 @@ void PlanSuckleSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSunYourself::PlanSunYourself() : Plan((PetPlanName)-1, PetPlanNameStrings[96], 'DEF ')
@@ -8916,17 +7893,11 @@ void PlanSunYourself::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1a8, false, token.m_first, token.m_second, true);
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSwatSprite::PlanSwatSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[97], 'DEF ')
@@ -8976,33 +7947,24 @@ void PlanSwatSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 5:
 		if (!pet.IsSpriteInContainer1(token.m_first) && pet.GetDistanceToSprite1(token.m_first) > pet.m_internals.m_0000) {
 			token.m_vars.m_6c = true;
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
 	if (token.m_step % 4 == 1) {
 		if (token.m_3c > token.m_vars.m_50) {
-			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-			pet.m_goalManager->PlanSuccess();
-			return;
+			pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 		}
 		if (pet.IsThisAMouse(token.m_first) && pet.IsSpriteInContainer1(token.m_first)) {
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanSwitchSprite::PlanSwitchSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[98], 'DEF ')
@@ -9021,8 +7983,7 @@ void PlanSwitchSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (!token.m_state) {
 		token.m_state = 1;
 		token.m_vars.m_90 = g_ShlGlobals->m_screen;
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)36); return;
 	}
 	switch (token.m_step) {
 	case 36:
@@ -9060,8 +8021,7 @@ void PlanSwitchSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 45:
 		if (!GetScreen().DoesIsect(pet.GetDrawRect()) && token.m_vars.m_tries++ > 28) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48); return;
 		}
 		if (pet.GetSpriteHoldingSprite1(token.m_first) != &pet) {
 			pet.m_goalManager->PlanFailure();
@@ -9073,8 +8033,7 @@ void PlanSwitchSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.DetachSprites(-1, 0x29a);
 		AlpoSprite *toy = GetNewToy(pet);
 		if (!toy) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)64);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)64); return;
 		}
 		token.m_first = toy;
 		pet.m_goalManager->GetActiveGoalToken()->m_first = toy;
@@ -9097,17 +8056,14 @@ void PlanSwitchSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 54:
 		if (PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)60);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)60); return;
 		}
 		break;
 	case 56:
 		pet.DropSprite2((UAction)0x4e, 0);
 		break;
 	case 60:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 64:
 		pet.m_goalManager->PlanFailure();
 		return;
@@ -9118,11 +8074,7 @@ void PlanSwitchSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 AlpoSprite *PlanSwitchSprite::GetNewToy(CharacterSprite &sprite) const
@@ -9203,8 +8155,7 @@ void PlanTossSpriteWithPet::Execute(CharacterSprite &sprite, PlanToken &token)
 	if (!token.m_state) {
 		token.m_state = 1;
 		if (!token.m_28) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 	}
 	switch (token.m_step) {
@@ -9216,8 +8167,7 @@ void PlanTossSpriteWithPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 4:
 		if (Magnitude(-64 - pet.GetSpriteRotation1(&pet)) < 10) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		pet.BounceToRotation1(-64);
 		break;
@@ -9226,13 +8176,11 @@ void PlanTossSpriteWithPet::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 8:
 		pet.m_4b80 = pet.GetBallPointAfterSimulation(pet.MapFromUBall((UBall)20), pet.MapFromUAction((UAction)0x208), -1, pet.GetSpriteRotation1(&pet), pet.GetBallPoint(pet.MapFromUBall((UBall)4)), pet.MapFromUBall((UBall)4));
 		((PetSprite *)&*token.m_second)->PushEvent((EventName)0x1d, token.m_first, &pet);
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 	case 12:
 		pet.WaitAndWatchSprite3(token.m_second, (UAction)1, false);
 		break;
@@ -9242,21 +8190,18 @@ void PlanTossSpriteWithPet::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 17:
 		if (((PetSprite *)&*token.m_second)->m_goalManager->GetActiveGoalToken()->m_plan.m_step >= 52) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)20); return;
 		}
 		break;
 	case 18:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)16); return;
 	case 20:
 		pet.TossSpriteWithPet2(token.m_first, token.m_second);
 		break;
 	case 40:
 		token.m_vars.m_54 = NormalizeAngleFunc(pet.GetSpriteRotation1(token.m_second) + 128);
 		pet.m_4b80 = pet.GetBallPointAfterSimulation(pet.MapFromUBall((UBall)4), pet.MapFromUAction((UAction)0x208), -1, token.m_vars.m_54, ((PetSprite *)&*token.m_second)->m_4b80, pet.MapFromUBall((UBall)20));
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 	case 44:
 		token.m_4c = 0;
 		pet.ResetLocomoteVariables0();
@@ -9279,16 +8224,13 @@ void PlanTossSpriteWithPet::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48); return;
 	case 52:
 		pet.TossSpriteWithPet2(0, token.m_second);
 		break;
 	case 24:
 	case 56:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -9302,11 +8244,7 @@ void PlanTossSpriteWithPet::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanTugOnSprite::PlanTugOnSprite() : Plan((PetPlanName)-1, PetPlanNameStrings[107], 'DEF ')
@@ -9325,8 +8263,7 @@ void PlanTugOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_state = 1;
 		token.m_vars.m_tries = 0;
 		if (pet.IsThisAPet(token.m_second)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 		}
 	}
 	switch (token.m_step) {
@@ -9348,25 +8285,20 @@ void PlanTugOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		if (pet.IsLocomotionTargetReached(token.m_first) != true) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		if (((ToySprite3D *)&*token.m_first)->GetToyDistFromPetMouth(&pet) < 20) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 6:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 	case 8:
 		token.m_4c = 0;
 		pet.UserTugSprite1(token.m_first);
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 44: {
 		AffinityDescriptor affinity;
 		pet.GetPersonality()->GetAffinity(token.m_second->m_loadInfo.m_guid, affinity);
@@ -9382,8 +8314,7 @@ void PlanTugOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		XTRect<int, long> rect = pet.GetSpriteDrawRect1(&pet);
 		int rotation = g_ShlGlobals->m_screen.right - rect.right < pet.m_internals.m_0000 ? 64 : -64;
 		if (Magnitude(rotation - pet.GetSpriteRotation1(&pet)) < 25) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52); return;
 		}
 		pet.BounceToRotation1(rotation);
 		if (index != token.m_index)
@@ -9397,8 +8328,7 @@ void PlanTugOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 			pet.m_goalManager->PlanFailure();
 			return;
 		}
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)48); return;
 	case 52:
 		((PetSprite *)&*token.m_second)->PushEvent((EventName)0x21, g_EmptySprite, &pet);
 		pet.WaitAndWatchSprite3(token.m_second, (UAction)0x10a, false);
@@ -9411,12 +8341,9 @@ void PlanTugOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	case 54:
 		token.m_vars.m_tries++;
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)52); return;
 	case 56:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -9424,11 +8351,7 @@ void PlanTugOnSprite::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanWantAttention::PlanWantAttention() : Plan((PetPlanName)-1, PetPlanNameStrings[108], 'DEF ')
@@ -9467,13 +8390,11 @@ void PlanWantAttention::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.BounceDockToSprite2(token.m_first, -1);
 		break;
 	case 7:
-		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-		return;
+		pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 	case 8:
 		token.m_vars.m_tries++;
 		if (token.m_vars.m_tries > 2) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)12); return;
 		}
 		pet.LookForward();
 		pet.PlayUAction4((UAction)0xc9, false, token.m_first, token.m_first, true);
@@ -9481,28 +8402,20 @@ void PlanWantAttention::Execute(CharacterSprite &sprite, PlanToken &token)
 	case 9:
 		if (pet.GetDistanceToSprite1(token.m_first) > pet.m_internals.m_0000) {
 			pet.ResetStack((ResetType)0, 5);
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)0); return;
 		}
 		break;
 	case 10:
 		if (token.m_40 < 10 || PercentChance(50)) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)8); return;
 		}
 		break;
 	case 12:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanWatchClouds::PlanWatchClouds() : Plan((PetPlanName)-1, PetPlanNameStrings[109], 'DEF ')
@@ -9540,17 +8453,11 @@ void PlanWatchClouds::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.PlayUAction4((UAction)0x1a9, false, token.m_first, token.m_second, true);
 		break;
 	case 8:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
 
 PlanWrestlePet::PlanWrestlePet() : Plan((PetPlanName)-1, PetPlanNameStrings[110], 'DEF ')
@@ -9569,8 +8476,7 @@ void PlanWrestlePet::Execute(CharacterSprite &sprite, PlanToken &token)
 		token.m_state = 1;
 		pet.m_activities.m_isWrestling = true;
 		if (!token.m_28) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)40); return;
 		}
 	}
 	switch (token.m_step) {
@@ -9581,8 +8487,7 @@ void PlanWrestlePet::Execute(CharacterSprite &sprite, PlanToken &token)
 			return;
 		}
 		if (!pet.m_activities.m_isWrestling) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)4); return;
 		}
 		token.m_4c = 0;
 		((PetSprite *)&*token.m_second)->PushEvent((EventName)0x28, g_EmptySprite, &pet);
@@ -9590,21 +8495,16 @@ void PlanWrestlePet::Execute(CharacterSprite &sprite, PlanToken &token)
 		break;
 	}
 	case 4:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	case 40:
 		if (!pet.m_activities.m_isWrestling) {
-			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44);
-			return;
+			pet.m_goalManager->SetupGoToStep(token, (PlanStepIndex)44); return;
 		}
 		token.m_4c = 40;
 		pet.WrestlePet2(token.m_second, false);
 		break;
 	case 44:
-		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false);
-		pet.m_goalManager->PlanSuccess();
-		return;
+		pet.HandleRewarded(pet.m_goalManager->GetActiveGoalToken()->m_first, g_EmptySprite, true, false); pet.m_goalManager->PlanSuccess(); return;
 	}
 	if (index != token.m_index)
 		return;
@@ -9612,9 +8512,5 @@ void PlanWrestlePet::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->PlanFailure();
 		return;
 	}
-	if (token.m_step % 4 == 2) {
-		token.m_state = 5;
-		pet.m_goalManager->UpdatePlan(token);
-	} else if (token.m_step % 4 == 3)
-		pet.m_goalManager->PlanFailure();
+	if (token.m_step % 4 == 2) { token.m_state = 5; pet.m_goalManager->UpdatePlan(token); } else if (token.m_step % 4 == 3) pet.m_goalManager->PlanFailure();
 }
