@@ -288,7 +288,7 @@ void XMemory::XFindNamedResource(const char *name, HINSTANCE *instance, HRSRC *r
 	if (!*resource) {
 		*instance = g_ShlGlobals->m_instance;
 		*resource = FindResource(*instance, base, extension);
-		if (_stricmp(extension, "WAV") == 0) {
+		if (stricmp(extension, "WAV") == 0) {
 			for (int i = 0; i < g_ShlGlobals->m_soundLibraries.m_size; i++) {
 				*instance = g_ShlGlobals->m_soundLibraries[i];
 				*resource = FindResource(*instance, base, extension);

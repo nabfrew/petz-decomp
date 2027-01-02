@@ -29,7 +29,7 @@ public:
 		_MatchByDLL(const char *file, int count) : m_file(file), m_count(count) {}
 		virtual bool IsEqual(const LoadInfo &info) const
 		{
-			if (m_count == info.m_count && _stricmp(m_file, info.m_displayName) == 0)
+			if (m_count == info.m_count && stricmp(m_file, info.m_displayName) == 0)
 				return true;
 			return false;
 		}

@@ -28,7 +28,7 @@ def our_fields(c, section, start, end):
         elif y.section == section.number and y.cls not in (2, 3) or COUNTED.match(y.name) and y.section == section.number:
             text = f'@{y.value - start + mine:#x}'
         else:
-            text = y.name + (f'{mine:+#x}' if mine else '')
+            text = c.o.spelling(y.name) + (f'{mine:+#x}' if mine else '')
         out[r.offset - start] = text
     return out
 

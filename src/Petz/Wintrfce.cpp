@@ -300,7 +300,7 @@ void UpdatePlaypenBitmapThumnail(HDC dc, HWND dialog)
 		strcpy(name, nameList + curImageIndex * MAX_PATH);
 		if (strrchr(name, '.'))
 			*strrchr(name, '.') = 0;
-		_strlwr(name);
+		strlwr(name);
 		name[0] = toupper(name[0]);
 		SetDlgItemText(dialog, 1022, name);
 	}
@@ -1250,7 +1250,7 @@ bool VerifyPetName(HWND, int petID)
 	else {
 		for (int i = 0; i < PetzInfo::s_AdoptedPetLoadInfo.GetSize(); i++) {
 			if (strlen(s_TrialSName) == strlen(PetzInfo::s_AdoptedPetLoadInfo[i].m_file)
-					&& strnicmp(s_TrialSName, PetzInfo::s_AdoptedPetLoadInfo[i].m_file, strlen(s_TrialSName)) == 0 && i != petID) {
+					&& _strnicmp(s_TrialSName, PetzInfo::s_AdoptedPetLoadInfo[i].m_file, strlen(s_TrialSName)) == 0 && i != petID) {
 				error = 29;
 				goto wrong;
 			}

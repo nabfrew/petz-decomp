@@ -140,6 +140,12 @@ class Jumps(unittest.TestCase):
                 count += len(a)
         self.assertGreater(count, 0)
 
+    def test_two_spellings_of_one_import(self):
+        """stricmp and _stricmp are the same function of the library."""
+        self.assertEqual(self.o.spelling('__imp__stricmp'), self.o.spelling('__imp___stricmp'))
+        self.assertNotEqual(self.o.spelling('__imp__stricmp'), self.o.spelling('__imp__strnicmp'))
+        self.assertEqual(self.o.spelling('__imp__GetMessageA@16'), '__imp__GetMessageA@16')
+
     def test_a_way_to_another_call(self):
         # as PlanPlayFetch and RunUpdateTugging were: the questions equal, one way leads to another call or constant
         a = ['cmp dword ptr [ecx + 4], 0', 'je @5', 'push 20', 'call {?F@@}', 'ret', 'push 12', 'call {?F@@}', 'ret']

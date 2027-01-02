@@ -5,6 +5,7 @@ in half a second. The copy is made again when the exe, one of the tools behind i
     o = original()           # the Model, plus o.named, o.of_object, o.funclets_of, o.text_of(...)
 """
 import collections
+import functools
 import hashlib
 import os
 import pickle
@@ -54,6 +55,15 @@ class Original(Model):
 
     def symbol_names(self, rva):
         return [s.name for s in self.names.at.get(rva, ())]
+
+    def spelling(self, name):
+        """An import can have two names (stricmp, _stricmp); which one the source used, the code does not show.
+        This gives the one that label() gives."""
+        return self.imported.get(name, name)
+
+    @functools.cached_property
+    def imported(self):
+        return {s.name: l[0].name for l in self.names.at.values() if len(l) > 1 for s in l if s.name.startswith('__imp_')}
 
     def label(self, rva):
         """`name` or `name+0x12` of an address."""

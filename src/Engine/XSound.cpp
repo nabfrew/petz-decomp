@@ -106,8 +106,8 @@ void XSound::LoadSoundList(const char *list)
 	*strchr(m_path, '\n') = 0;
 	if (g_ShlGlobals->m_18) {
 		char folder[] = "\\..\\AlpoSounds";
-		strcat(_strrev(m_path), _strrev(folder));
-		_strrev(m_path);
+		strcat(strrev(m_path), strrev(folder));
+		strrev(m_path);
 	}
 	while (m_names->fgets(line, MAX_PATH) && line[0] != '\n')
 		m_count++;

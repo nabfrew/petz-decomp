@@ -132,7 +132,7 @@ class Split:
         rows = [(r[0], r[1], r[4], r[2], r[3], r[6]) for r in data_owners(o)]
         rows += [(a, 'crt$xcu', n, n, n, '') for a, n in runs['crt$xcu']]
         pfm = self.im.section('PFM_univ').rva
-        rows.append((pfm, 'PFM_univ', len(o.objects), 1, len(o.objects), ''))  # whose it is, is not known
+        rows.append((pfm, 'PFM_univ', '', 1, len(o.objects), o.symbol_names(pfm)[0]))
         rows.sort()
         # where each kind of section ends: what follows comes from the libraries
         ends = {'rdata': runs['rdata'][-1][0] + 8, 'crt$xcu': runs['crt$xcu'][-1][0] + 4,
@@ -141,7 +141,8 @@ class Split:
                 'rtti': min(o.data_named['??_R1A@?0A@A@type_info@@8']),
                 'data': min(o.data_named['??_R0?AVtype_info@@@8'])}
         own = [r for r in rows if r[0] < ends[r[1]] and r[5] not in RUNTIME]
-        own += [(a, 'data', '', len(o.objects), len(o.objects), o.symbol_names(a)[0]) for a in o.names.addr
+        # the texts behind the last variable: from its object or a later one
+        own += [(a, 'data', '', runs['data'][-1][1], len(o.objects), o.symbol_names(a)[0]) for a in o.names.addr
                 if runs['data'][-1][0] < a < ends['data']]
         last = max(r[0] for r in own if r[1] == 'rtti')
         own += [(a, 'rtti', '', len(o.objects), len(o.objects), o.symbol_names(a)[0]) for a in o.names.addr

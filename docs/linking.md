@@ -44,7 +44,14 @@ Tried by leaving each out or adding it, all else the same:
 
 Without evidence, because the result is the same with and without: `/INCREMENTAL:NO`, `/NODEFAULTLIB`. `/MACHINE` and `/SUBSYSTEM:WINDOWS` were not tried. The order inside groups of libraries is one that works, not a proven one.
 
-The section `PFM_univ` is named `PFM_universal_Petz4` in the source: the string table has the whole name. Which object has it is not known; it is put into the last.
+The section `PFM_univ` is named `PFM_universal_Petz4` in the source: the string table has the whole name. It holds one number, `u_MoreDemonsFromHell` = 666, which nothing reads. It is from object 71, `WinMain32.cpp`: in the string table the name stands between the last functions of 71 and the first imports that 71 needs, and with the variable in our `WinMain32.cpp` it comes to the same place.
+
+### What the order of the names shows
+`tools/name_order.py` compares it, object by object. On 2027-01-02:
+- In none of our 118 complete objects does a name stand elsewhere than in the original. That is a check of its own, for the names' order is not looked at when a function or an object is counted. Of the others 51 differ.
+- Every long name of the original is now in ours too. Ours has 8 more, all copies of inline functions (`AppendAllocate`, `_destruct` and the like), in objects with parked functions.
+- The spelling of old C functions: `stricmp`, `strnicmp`, `strrev`, `strlwr` and `itoa` were written without `_`. `_stricmp` is first met in object 71 and `_strnicmp` in 73. No object of the original has `_strrev`, `_strlwr` or `_itoa` (our `Import.cpp` still writes `_strlwr`). Whether an object behind 71 has `stricmp` or `_stricmp` is not seen.
+- It corrected three choices of `link_split.py`: the tables for throwing an `Exceptf` are from 2, not 1, those for an `ErrorType` from 3, not 2. Both objects had them already. And what was given to 220 is from 195, which also had it, and from 71.
 
 ## The linker's own runtime matters
 `link.exe` sorts with `qsort` from `msvcrt.dll`. Entries that count as equal end up in an order that depends on the version of that DLL. With Windows 11's, 356 symbols get another place, mostly in the import table, and 4,653 bytes of `.text` and 1,024 of `.rdata` differ. With the `msvcrt.dll` from Service Pack 3 all of that is gone.
@@ -85,30 +92,28 @@ Once, on the very first start, the unchanged original stopped answering in its m
 With all our files that can stand in (79 objects, 2026-12-31): the same seven windows and the Adoption Center. In 2 of 6 starts the main window no longer answered at the end; with the original, in the same row of starts, in 1 of 5. So the hanging on this computer is the original's too; whether ours hangs more often cannot be told from so few.
 
 ### All 220 objects from `src/` (2027-01-02, main at b1c7b0d)
-None of the 220 objects is a stand-in any more. 202 are whole; 18 take the functions or pieces of data they lack from a stand-in: 1, 2, 36, 46, 49, 54, 56, 59, 71, 73, 88, 97, 115, 132, 136, 142, 171, 220. No file is named `NOT FOR PLAYING`. The exe has 5,583,231 bytes, 1,135 more than the original; `.rsrc` and `PFM_univ` are equal.
+None of the 220 objects is a stand-in any more. In the exe that was started, 202 were whole and 18 took something from a stand-in; for 2 and 220 that was a wrong choice of our tool (see "What the order of the names shows"). So 204 are whole, and **16 take the functions they lack from a stand-in**. No file is named `NOT FOR PLAYING`. The exe has 5,583,231 bytes, 1,135 more than the original; `.rsrc` and `PFM_univ` are equal.
 
-What these 18 take from their stand-in, with the bytes in the exe (alignment included):
+What these 16 take from their stand-in, with the bytes in the exe (alignment included), and the parked functions that would have to call or hold it:
 
-| Object | Functions | Other |
-|---|---|---|
-| 1 `Clothing.cpp` | `_copy` of `PaintBallInfo` (240), `_destruct` of `AddClothingInfo` (48) and of `XMemory` (48) | tables for throwing an `Exceptf` (56) |
-| 2 `DxSound.cpp` |  | tables for throwing an `ErrorType` (56) |
-| 36 `XBallz.cpp` | `XBallz::CalcHalfWidth` (48), `ColorRamps::RampIndexFromColor` (48) |  |
-| 46 `XFurInfo.cpp` | `pfvector::Allocate` of `MarkingGroup` (400) |  |
-| 49 `XLinez.cpp` | `??_G` of `Clothing` (32) |  |
-| 54 `XPlatGlobals.cpp` | `XTRect::Set` (32) |  |
-| 56 `XScrSprt.cpp` | `ScriptSprite::InitBallStates` (48), `??_G` of `XTSmartPtr<XBallz *>` (32) | table of virtual functions and type information of `XTSmartPtr<XBallz *>` (76) |
-| 59 `XSex.cpp` | `pfarray<int, 15>::Set` (32), `operator*=` of `XTVector3<int, long>` (48) |  |
-| 71 `WinMain32.cpp` | `_destruct` of `ShellRequest` (16) |  |
-| 73 `Wintrfce.cpp` | `_destruct` of `MouseSprite *` (16) |  |
-| 88 `Obj088.cpp` | `GrowSize` of `GoalHistoryToken` (64) |  |
-| 97 `Obj097.cpp` | `Allocate` of `DataValue` (208) |  |
-| 115 `Utility.cpp` | `PetSprite::RemoveSpritesWeDontKnowAbout` (448) and `RemoveRootedSprites` (432); `SetN` (288), `GrowSize` (64), `SetSize` (224) of the list of sprites | exception parts (36) and tables (80) of the two |
-| 132 `Import.cpp` | constructor of `XTSmartPtr<PetzInfo *>` (32) |  |
-| 136 `Match.cpp` | `_destruct` of `Match *` (16) |  |
-| 142 `PetzInfo.cpp` | `_construct` of `CommentInfo *` (32) |  |
-| 171 `Sprite_Crpt.cpp` | `XTRect::GetTL` (32) |  |
-| 220 `Obj220.cpp` |  | type information of `Sprite_WCan` (28), the texts `PourA`, `PourB`, `PourC` (28), `u_MoreDemonsFromHell` (4) |
+| Object | Functions | Other | Waits for |
+|---|---|---|---|
+| 1 `Clothing.cpp` | `_copy` of `PaintBallInfo` (240), `_destruct` of `AddClothingInfo` (48) and of `XMemory` (48) |  | `FlatClothingInfo::DoPutOn`, `Clothing::RemoveItemFromPet`, `ClothingInfo::InitFromFile` |
+| 36 `XBallz.cpp` | `XBallz::CalcHalfWidth` (48), `ColorRamps::RampIndexFromColor` (48) |  | `XBallz::DoDynamicBallSizeMods`, `DrawPaintBallz` |
+| 46 `XFurInfo.cpp` | `pfvector::Allocate` of `MarkingGroup` (400) |  | `XFurInfo::Parse` |
+| 49 `XLinez.cpp` | `??_G` of `Clothing` (32) |  | `Linez::SetDefaults` |
+| 54 `XPlatGlobals.cpp` | `XTRect::Set` (32) |  | constructor of `CShlGlobals` |
+| 56 `XScrSprt.cpp` | `ScriptSprite::InitBallStates` (48), `??_G` of `XTSmartPtr<XBallz *>` (32) | table of virtual functions and type information of `XTSmartPtr<XBallz *>` (76) | constructor and destructor of `ScriptSprite` |
+| 59 `XSex.cpp` | `pfarray<int, 15>::Set` (32), `operator*=` of `XTVector3<int, long>` (48) |  | `XSex::ResetBeforeMixTraits`, `CheckForExtraOffset` |
+| 71 `WinMain32.cpp` | `_destruct` of `ShellRequest` (16) |  | `PetzApp::HandleShlRequests` |
+| 73 `Wintrfce.cpp` | `_destruct` of `MouseSprite *` (16) |  | `DoRestorePetColor` |
+| 88 `Obj088.cpp` | `GrowSize` of `GoalHistoryToken` (64) |  | `GoalManager::SetGoalHistory` |
+| 97 `Obj097.cpp` | `Allocate` of `DataValue` (208) |  | constructor of `SpriteDescriptor` |
+| 115 `Utility.cpp` | `PetSprite::RemoveSpritesWeDontKnowAbout` (448) and `RemoveRootedSprites` (432); `SetN` (288), `GrowSize` (64), `SetSize` (224) of the list of sprites | exception parts (36) and tables (80) of the two | the two themselves, held back (`config/parked.csv`) |
+| 132 `Import.cpp` | constructor of `XTSmartPtr<PetzInfo *>` (32) |  | `CreatePet` |
+| 136 `Match.cpp` | `_destruct` of `Match *` (16) |  | `MaxiMatch::Clone` |
+| 142 `PetzInfo.cpp` | `_construct` of `CommentInfo *` (32) |  | `PetzInfo::StreamIn` |
+| 171 `Sprite_Crpt.cpp` | `XTRect::GetTL` (32) |  | `Sprite_Crpt::CheckForUnroll` |
 
 A function here is missing in our object, which does not mean that it is not matched: most are copies of inline functions that another function of the object would have to call.
 

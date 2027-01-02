@@ -15,7 +15,7 @@ public:
 
 	bool IsSame(const XTextureSpec &other) const	// guessed name
 	{
-		return !_stricmp(m_name, other.m_name) && m_bounds == other.m_bounds && m_plain == other.m_plain && m_ramp == other.m_ramp;
+		return !stricmp(m_name, other.m_name) && m_bounds == other.m_bounds && m_plain == other.m_plain && m_ramp == other.m_ramp;
 	}
 
 	XTRect<int, long> m_bounds;	// 0x000

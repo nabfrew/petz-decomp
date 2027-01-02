@@ -133,7 +133,7 @@ bool ClothingInfo::Parse(LinezCache &cache, const XLibraryList *libraries)
 	const char *line = cache.m_lines.GetNextLine();
 	m_clothType = (EClothType)0;
 	m_textures.SetNull();
-	if (!line || !_stricmp(line, "end"))
+	if (!line || !stricmp(line, "end"))
 		return false;
 	m_clothType = GetType(line);
 	Linez::ParseTexture(cache, m_textures, libraries);
@@ -210,7 +210,7 @@ bool FlatClothingInfo::Parse(LinezCache &cache, const XLibraryList *libraries)
 	if (!ClothingInfo::Parse(cache, libraries))
 		return false;
 	for (const char *line = cache.m_lines.GetNextLine(); line; line = cache.m_lines.GetNextLine()) {
-		if (!_stricmp(line, "end"))
+		if (!stricmp(line, "end"))
 			break;
 		myistrstream in(line);
 		BallDrawInfo ball;
@@ -222,7 +222,7 @@ bool FlatClothingInfo::Parse(LinezCache &cache, const XLibraryList *libraries)
 		m_balls.Append(ball);
 	}
 	for (line = cache.m_lines.GetNextLine(); line; line = cache.m_lines.GetNextLine()) {
-		if (!_stricmp(line, "end"))
+		if (!stricmp(line, "end"))
 			break;
 		myistrstream in(line);
 		int ball;
@@ -233,7 +233,7 @@ bool FlatClothingInfo::Parse(LinezCache &cache, const XLibraryList *libraries)
 		m_balls[i].m_paint.AppendAllocate().Parse(in);
 	}
 	for (line = cache.m_lines.GetNextLine(); line; line = cache.m_lines.GetNextLine()) {
-		if (!_stricmp(line, "end"))
+		if (!stricmp(line, "end"))
 			break;
 		myistrstream in(line);
 		LineDrawInfo spec;
@@ -382,7 +382,7 @@ bool AddClothingInfo::Parse(LinezCache &cache, const XLibraryList *libraries)
 		in >> m_attach.m_firstBall >> commaOptional >> m_attach.m_firstLine;
 	m_attach.m_clothType = m_clothType;
 	for (const char *line = cache.m_lines.GetNextLine(); line; line = cache.m_lines.GetNextLine()) {
-		if (!_stricmp(line, "end"))
+		if (!stricmp(line, "end"))
 			break;
 		myistrstream in(line);
 		BallAdd ball;
@@ -400,7 +400,7 @@ bool AddClothingInfo::Parse(LinezCache &cache, const XLibraryList *libraries)
 	}
 	int i = 0;
 	for (line = cache.m_lines.GetNextLine(); line; i++, line = cache.m_lines.GetNextLine()) {
-		if (!_stricmp(line, "end"))
+		if (!stricmp(line, "end"))
 			break;
 		myistrstream in(line);
 		LinezInfo spec;
@@ -412,7 +412,7 @@ bool AddClothingInfo::Parse(LinezCache &cache, const XLibraryList *libraries)
 	if (m_attach.m_firstLine < 0)
 		m_attach.m_firstLine = m_lines.GetSize();
 	for (line = cache.m_lines.GetNextLine(); line; line = cache.m_lines.GetNextLine()) {
-		if (!_stricmp(line, "end"))
+		if (!stricmp(line, "end"))
 			break;
 		myistrstream in(line);
 		in >> i >> commaOptional;

@@ -55,7 +55,7 @@ public:
 	{
 		for (int i = s_SharedData.GetSize() - 1; i >= 0; i--) {
 			Data *data = s_SharedData[i];
-			if (!_stricmp(data->m_name, name))
+			if (!stricmp(data->m_name, name))
 				return s_SharedData[i];
 		}
 		return 0;

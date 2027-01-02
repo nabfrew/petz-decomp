@@ -46,6 +46,11 @@ LRESULT CALLBACK WndProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam
 PetzApp g_PetzApp;
 static HANDLE g_Petz4RunningSemaphore = 0;
 
+// Nobody reads it. True names of the variable and of its section; that it is in this file: the linker met its name here.
+#pragma data_seg("PFM_universal_Petz4")
+int u_MoreDemonsFromHell = 666;
+#pragma data_seg()
+
 // Guessed name, as in Oberon.cpp: the place without the bar of Windows may have changed.
 inline void GetWorkArea(CShlGlobals &globals)
 {

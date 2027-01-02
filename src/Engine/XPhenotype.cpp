@@ -252,7 +252,7 @@ int XPhenotype::AppendAncestor(const char *name, unsigned int seed, const XLibra
 {
 	for (int i = 0; i < GetAncestorCount(); i++) {
 		const Linez &linez = GetAncestor(i);
-		if (seed == linez.GetRandSeed() && _stricmp(name, linez.GetFileName()) == 0)
+		if (seed == linez.GetRandSeed() && stricmp(name, linez.GetFileName()) == 0)
 			return i;
 	}
 	m_ancestors->m_list.AppendAllocate();
@@ -376,7 +376,7 @@ void XPhenotype::FindMyTraits(const char *name, pfvector<ETrait, const char *> &
 	for (int i = 1; i < eTrait_Count; i++) {
 		if (IsAncestor(i)) {
 			const Linez &linez = GetTraitLinez(i);
-			if (_stricmp(name, linez.GetFileName()) == 0)
+			if (stricmp(name, linez.GetFileName()) == 0)
 				mine.Append((ETrait)i);
 			else
 				others.Append((ETrait)i);

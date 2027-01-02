@@ -108,7 +108,7 @@ bool XDownload::GetDefaultLoadInfoFromDLL(pfvector<LoadInfo, const char *> &info
 	if (table->m_count < 1 || memory.GetSize() != table->m_count * sizeof(DllItem) + 4)
 		return false;
 	info.m_id = (short)table->m_items[0].m_id;
-	if (_stricmp(GetFilenameWOExtension(name, file), info.m_baseName) != 0)
+	if (stricmp(GetFilenameWOExtension(name, file), info.m_baseName) != 0)
 		return false;
 	for (int i = 0; i < infos.GetSize(); i++)
 		if (infos[i].m_id == info.m_id)
@@ -116,7 +116,7 @@ bool XDownload::GetDefaultLoadInfoFromDLL(pfvector<LoadInfo, const char *> &info
 	if (type == 2) {
 		GetExtension(name, file);
 		bool isClothing = info.IsClothingSpec();
-		if ((_stricmp(name, ".toy" + 1) == 0 && isClothing) || (_stricmp(name, ".clo" + 1) == 0 && !isClothing))
+		if ((stricmp(name, ".toy" + 1) == 0 && isClothing) || (stricmp(name, ".clo" + 1) == 0 && !isClothing))
 			return false;
 	}
 	info.m_flags = table->m_items[0].m_flags;

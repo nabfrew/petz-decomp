@@ -159,3 +159,10 @@ name,obj,reason
 ?c_goalName@GoalWatchObject@@2PBDB,99,"as c_goalName of GoalActNeglected"
 ?c_goalName@GoalWrestlePet@@2PBDB,99,"as c_goalName of GoalActNeglected"
 ?PetEmotionNameStrings@@3PAPADA,98,"stands with its texts behind the four tables the headers bring to 98 and before the same four of 99"
+__CT??_R0?AVExceptf@@@8512,2,"the linker writes a long name into the string table when it first meets it: this one stands between names of 2"
+__CTA1?AVExceptf@@,2,as __CT??_R0?AVExceptf@@@8512
+__TI1?AVExceptf@@,2,as __CT??_R0?AVExceptf@@@8512
+__CT??_R0?AW4ErrorType@@@84,3,"the linker writes a long name into the string table when it first meets it: this one stands between functions of LinezCache (3)"
+__CTA1?AW4ErrorType@@,3,as __CT??_R0?AW4ErrorType@@@84
+__TI1?AW4ErrorType@@,3,as __CT??_R0?AW4ErrorType@@@84
+?u_MoreDemonsFromHell@@3HA,71,"the linker writes a long name into the string table when it first meets it: this one stands between the last functions of 71 and the first imports that only 71 uses"
