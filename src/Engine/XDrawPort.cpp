@@ -921,6 +921,7 @@ void XDrawPort::XDrawLine(const XTPoint<int> &from, const XTPoint<int> &to, int 
 }
 
 // Walks from one point to the other and calls the function object for each pixel.
+// After "Digital Line Drawing" by Paul Heckbert, Graphics Gems (1990): the same steps, and a function for each point.
 template <class F> inline void WalkLine(const XTPoint<int> &from, const XTPoint<int> &to, const F &f)
 {
 	int dx = to.x - from.x;
@@ -1025,7 +1026,10 @@ public:
 	XTSize<int, long> m_size;	// 0x28
 	int m_fuzz;			// 0x30
 
-	int GetHeight() const { return m_size.y; }	// guessed name
+	int GetWidth() const { return m_size.x; }	// these four names are guessed; the exe loads before the call what comes from a function
+	int GetHeight() const { return m_size.y; }
+	int GetLeft() const { return m_place.x; }
+	int GetTop() const { return m_place.y; }
 	Vertex4List(const XTPoint<int> &from, const XTPoint<int> &to, int fuzz)
 	{
 		m_points[0] = from;
@@ -1078,7 +1082,7 @@ bool Vertex4List::CalcBounds()
 	m_size.y = Height(r) + 1;
 	m_place.x = r.left - m_fuzz / 2;
 	m_place.y = r.top;
-	return r.right > r.left || r.bottom > r.top;
+	return Width(r) > 0 || Height(r) > 0;
 }
 
 static inline void Shift(XTPoint<int> &p, int x, int y)
@@ -1152,6 +1156,17 @@ static inline void Widen(XTPoint<int> &a, XTPoint<int> &b, int dx, int dy, const
 	b += side;
 }
 
+// guessed names: where the texture of a line begins, and the turning of a row: the port has the lowest row first
+static inline const unsigned char *StartOfTexture(XTexture *texture, int width, int height, int &difference)
+{
+	const unsigned char *bits = texture->GetBits();
+	difference = texture->GetRowBytes();
+	int x = (Width(texture->GetBounds()) - width) / 2;
+	int y = (Height(texture->GetBounds()) - height) / 2;
+	return texture->GetRowBytes() * y + x + bits;
+}
+static inline void FlipRow(XTPoint<int> &p, int height) { p.y = height - p.y - 1; }
+
 // A thick line, whose ends may have different widths: a leg, a tail or an ear.
 void XDrawPort::XDrawLine(LineRenderBlock *line)
 {
@@ -1167,9 +1182,10 @@ void XDrawPort::XDrawLine(LineRenderBlock *line)
 	corners.m_points[2] += side;
 	corners.m_points[3] -= side;
 	for (int i = 0; i < 4; i++) {
+		int end = m_size.x - m_origin.x;
 		XTPoint<int> &p = corners.m_points[i];
 		int fuzz = line->m_fuzz;
-		p.x = Clamp<int>(p.x, line->m_fuzz / 2 - m_origin.x, fuzz / 2 - fuzz + EndInside(m_size.x, m_origin.x) - 1);
+		p.x = Clamp<int>(p.x, line->m_fuzz / 2 - m_origin.x, fuzz / 2 - fuzz + end - 1);
 		p.y = Clamp<int>(p.y, -m_origin.y, m_size.y - m_origin.y - 1);
 	}
 	if (!corners.CalcBounds())
@@ -1187,39 +1203,27 @@ void XDrawPort::XDrawLine(LineRenderBlock *line)
 		}
 	}
 	corners.Normalize();
-	if (line->m_texture && (corners.m_size.x > Width(line->m_texture->GetBounds())
-		|| corners.m_size.y > Height(line->m_texture->GetBounds()))) {
+	if (line->m_texture && (corners.GetWidth() > Width(line->m_texture->GetBounds())
+		|| corners.GetHeight() > Height(line->m_texture->GetBounds()))) {
 		dprintf("Polygon too big for given texture");
 		return;
 	}
 	corners.CalcOffsetTable();
 	int step = GetRowBytes();
-	int offset = (m_size.y - corners.m_place.y - corners.m_size.y - m_origin.y) * step + m_origin.x + corners.m_place.x;
+	int offset = (m_size.y - corners.GetTop() - corners.GetHeight() - m_origin.y) * step + m_origin.x + corners.GetLeft();
 	unsigned char *to = GetBits() + offset;
 	unsigned char color = MapColor(line->m_color);
-	unsigned char left;
-	if (line->m_outline >= 0)
-		left = MapColor(line->m_outline);
-	else
-		left = color;
-	unsigned char right;
-	if (line->m_right >= 0)
-		right = MapColor(line->m_right);
-	else
-		right = color;
+	unsigned char left = line->m_outline >= 0 ? MapColor(line->m_outline) : color;
+	unsigned char right = line->m_right >= 0 ? MapColor(line->m_right) : color;
 	int rowBytes = GetRowBytes();
-	int height = corners.m_size.y;
-	Vertex4List::VertexInfo *row = &Vertex4List::s_vinfo[height - 1];
+	Vertex4List::VertexInfo *row = &Vertex4List::s_vinfo[corners.GetHeight() - 1];
 	XTexture *texture = line->m_texture;
 	if (texture) {
-		unsigned char *bits = texture->GetBits();
-		int difference = texture->GetRowBytes();
-		int x = (Width(texture->GetBounds()) - corners.m_size.x) / 2;
-		int y = (Height(texture->GetBounds()) - height) / 2;
-		const unsigned char *from = texture->GetRowBytes() * y + x + bits;
+		int difference;
+		const unsigned char *from = StartOfTexture(texture, corners.GetWidth(), corners.GetHeight(), difference);
 		switch (line->m_kind) {
 		case 0: {
-			for (int i = 0; i < height; i++) {
+			for (int i = corners.GetHeight(); i > 0; i--, row--, to += rowBytes) {
 				int count = row->m_right - row->m_left + 1;
 				if (count > 2) {
 					to[row->m_left] = left;
@@ -1227,18 +1231,14 @@ void XDrawPort::XDrawLine(LineRenderBlock *line)
 				} else
 					FillRow(to + row->m_left, count, left);
 				from += difference;
-				to += rowBytes;
-				row--;
 			}
 			break;
 		}
 		case -1:
 		case 1: {
-			for (int i = 0; i < height; i++) {
+			for (int i = corners.GetHeight(); i > 0; i--, row--, to += rowBytes) {
 				CopyRow(to + row->m_left, from + row->m_left, row->m_right - row->m_left + 1, *line);
 				from += difference;
-				to += rowBytes;
-				row--;
 			}
 			break;
 		}
@@ -1247,7 +1247,7 @@ void XDrawPort::XDrawLine(LineRenderBlock *line)
 	} else {
 		switch (line->m_kind) {
 		case 0: {
-			for (int i = 0; i < height; i++) {
+			for (int i = corners.GetHeight(); i > 0; i--, row--, to += rowBytes) {
 				int count = row->m_right - row->m_left + 1;
 				if (count > 2) {
 					to[row->m_left] = left;
@@ -1255,17 +1255,13 @@ void XDrawPort::XDrawLine(LineRenderBlock *line)
 					to[row->m_left + count - 1] = right;
 				} else
 					FillRow(to + row->m_left, count, left);
-				to += rowBytes;
-				row--;
 			}
 			break;
 		}
 		case -1:
 		case 1: {
-			for (int i = 0; i < height; i++) {
+			for (int i = corners.GetHeight(); i > 0; i--, row--, to += rowBytes) {
 				FillRow(to + row->m_left, row->m_right - row->m_left + 1, color);
-				to += rowBytes;
-				row--;
 			}
 			break;
 		}
@@ -1273,12 +1269,9 @@ void XDrawPort::XDrawLine(LineRenderBlock *line)
 	}
 	if (line->m_kind == 1) {
 		for (int i = 0; i < 4; i++) {
-			XTPoint<int> &p = corners.m_points[i];
-			p.x += m_origin.x;
-			p.y += m_origin.y;
-			p.x += corners.m_place.x;
-			p.y += corners.m_place.y;
-			p.y = Flip(p.y, m_size.y);
+			corners.m_points[i] += m_origin;
+			corners.m_points[i] += corners.m_place;
+			FlipRow(corners.m_points[i], m_size.y);
 		}
 		WalkLine(corners.m_points[0], corners.m_points[3], DrawPixel(*this, left));
 		WalkLine(corners.m_points[1], corners.m_points[2], DrawPixel(*this, right));

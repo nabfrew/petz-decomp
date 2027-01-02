@@ -726,6 +726,7 @@ For a sum of a pointer and an offset the compiler sorts the two by a number it g
 - The spelling does nothing: `a[i]`, `*(a + i)`, `i[a]`, `.m_data[i]`, a reference to the element, int, short, unsigned, or `operator[]`. Nor do its locals, `GetSize()` with a local, or the loops in `_copy`, `_construct` and `_destruct` (measured over `ReallyLoadLinezFile`).
 - Both read from the same object: the offset is the base. If the index was just written or computed in the same block and the list lies far down in the object, the data pointer is the base. The limit was at 0x1054 in `LookAroundAtToys`-like code, and from about 0x8000 on it turns again.
 - With a reference to the inner object that holds the list (`PetzInternals &internals = pet.m_internals;`) the data pointer counts as simple and the offset is the base. `StateLookAroundAtToys::Execute` (86) matches by that.
+- A name for the place from which is counted turns it: `start = p - 1; end = (BYTE *)start + size;` matches `CWave::UnpackRiff` (4), where `p + size - 4` in about 900 forms gave the other order. That size does count from there. References as parameters turn it too; not put in, nothing else speaks for them. [P that it matches; **doubtful** that the authors wrote it so] For it: the size counts from `WAVE`, and 41 source lines for 42 recorded. The text of Microsoft's sample (`DSParseWaveResource`) does not match in 16 forms, all variables declared at the top in its order: one variable for the length of file and piece, one for both types, or both, are 2 off like none; its two separate `if`s are 32 off.
 - Parameters: the one declared first goes first. Locals: the one declared last. `this` always comes second.
 - An offset kept over several blocks (the multiple in a loop, a common expression) has a number that runs on with all numbers, locals and temporaries of the whole function, also those behind it, and starts again at some point. So it turns in windows, and both outcomes stand in one matched function (`DoReturnPetDialog`).
 
@@ -762,7 +763,7 @@ About 250 forms of 98 small functions, each compiled over the files with parked 
 |---|---|---|
 | `GetTL` with `Set` | `FixRects` of `Sprite_Cabn` | `StatePotatoBug::Execute` |
 | `GetTL`, y first | the same | 6 |
-| `Max` with two returns | `XFillOutlineCircle` | `Sprite_Seed::RunAlways` (`Min` too: one more) |
+| `Max` with two returns | `XFillOutlineCircle` (also with one function more around `Max()`; not put in, nothing but its effect speaks for it) | `Sprite_Seed::RunAlways` (`Min` too: one more) |
 | `SafeDelete` with `p != 0` | `~PetzInfo` | 3 |
 | `GrowSize`, both steps by reference | `SetGoalHistory` and two copies | 5 |
 | `GrowSize` in one line | `_FindFiles`, `~XLibraryListSmall` | 25 |
@@ -798,6 +799,23 @@ Every parked function, each place alone: a field put for its small function and 
 | `PetSprite::HandleSocialAwareness` | 108 | 20 statements |
 | `GoalNewbornWriggle`, `GoalSpraySprite`, `GoalTugOnSprite::Filter` | 99 | 20 statements |
 
+## From `XDrawLine` and two published sources (43, 50, 4; 2027-01-02)
+
+`XDrawPort::XDrawLine(LineRenderBlock *)` went from 392 to 117 lines by these, one after the other. [S unless said]
+- **What comes from a small function is loaded before a virtual call that follows in the expression, a field read directly after it.** `corners.GetWidth() > Width(texture->GetBounds())` loads the width first, `corners.m_size.x > ...` afterwards. So the exe shows by the order whether a getter stood there.
+- **Numbers that are loaded before a stretch of calls and used after it were arguments of a small function.** The start in the texture as a function with width and height as `int`: 392 to 174 at once.
+- Elements of a local array written directly (`corners.m_points[i] += m_origin;`) leave the fields of `this` in registers over the loop; through a reference to the element they are loaded again each time.
+- In the loops over the rows all that runs along stands in the head: `i--, row--, to += rowBytes`, and the number of rows counts down.
+- One small function more around `Max()` changes the order of two loads in the caller, without a change of calls (`XFillOutlineCircle` matches so). Left out: it has one caller, and the same width stands written out 11 lines further up.
+- A function that takes more steps into itself can make its caller better and another caller much worse: `InitCircle` with size and colour inside fits `XFillEmbossCircle` by its source lines (33), and breaks `XFillOutlineCircle`. Measure every caller.
+
+**Published code as a source.** `XRotation::Orthogonalize` matches with the form of `MatrixOrtho.c` (Raible, Graphics Gems 1990) after about 1,000 forms without it: one step, "identify", as a function of its own. What the text gives is how the author cut it into functions; that is what the inliner counts and what cannot be seen in the exe. `WalkLine` is `DigitalLine.c` (Heckbert, the same book) step by step; it stood so already. `Euler` stands close to `EulerAngles.c` (Gems IV) with the matrix turned over; its functions match as they are. Looked at without use: `MatrixPost.c`, `MatrixInvert.c`, `Quaternions.c`, `DoubleLine.c` (another algorithm), and the other functions of `dsutil.c`, none of which looks like `CDxSound::Init`. So for a function that looks like a textbook one: search for the book first. Copies stay out of git, a line in our source names where it comes from.
+
+**Traps of trials**
+- A new local named `left`, `right` or `p` in a trial can hide a later one of the function: the form compiles and means something else. Use names that do not occur.
+- `tools/work/lines.py` with a name still writes `docs/source_lines.md` anew: run it once more without a name, or take the file back, before committing.
+- After a merge a row of `config/parked.csv` that one side set to `works` and the other moved can stand there twice without a conflict: `cut -d, -f2 config/parked.csv | sort | uniq -d` must print nothing. A row that one side deleted because the function matches can come back the same way; that only `progress.py` says (`STALE ROW`), so run it right after the merge.
+- A helper in a header that is `static` and only called by an operator makes the operator small enough to be taken in place everywhere: the function itself is then gone from the object and every caller changes (`operator*` of `XRotation`).
 ## `ZOrder` (36): nearly solved (2027-01-02)
 
 - **Few lines and a call too few point to the same place.** The exe records 43 source lines, ours had 49, and one small inline call more behind `ZShade` was enough to make `_fround` a call, as it is there. `Abs(z - m_depth[i])` and one function for the two limits (`Limit`, name guessed) give the call and take seven lines. In the source since then.

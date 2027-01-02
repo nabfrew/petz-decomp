@@ -2,7 +2,7 @@
 
 Made by `python tools/work/lines.py` (the rule is explained there); not written by hand.
 
-285 parked: 102 have the recorded number, 21 have more than layout can explain (`below`), 75 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 47 can be layout, 27 are made from templates or macros and were not read, 10 have no record.
+283 parked: 101 have the recorded number, 20 have more than layout can explain (`below`), 74 have fewer (`above`), 3 could be layout but the file's matched functions agree with ours (`real`), 48 can be layout, 27 are made from templates or macros and were not read, 10 have no record.
 
 `least`: ours with every statement without braces on the line of its `if`. `near`: matched functions of the file with such lines that have the recorded number, of how many.
 
@@ -13,7 +13,6 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `AlpoSprite::DoDefaultPhysics` | 117 | 291 | 309 | +18 | +6 | 283 | 22/36 | layout |
 | `PetSprite::HandleEvents` | 85 | 100 | 117 | +17 | +17 | 89 | 8/12 | layout |
 | `PetzInfo::SaveAPet` | 142 | 31 | 15 | -16 | -52 | 13 | 19/27 | above |
-| `XDrawPort::XDrawLine` | 43 | 85 | 100 | +15 | +18 | 91 | 12/18 | below |
 | `StateBeOnLedge::Execute` | 91 | 198 | 212 | +14 | +7 | 179 | 5/11 | layout |
 | `Filmstrip::InternalLoadPicture` | 44 | 86 | 100 | +14 | +16 | 100 | 9/11 | ? |
 | `GoalSpraySprite::Filter` | 99 | 34 | 46 | +12 | +35 | 34 | 43/126 | layout |
@@ -29,8 +28,10 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `DownloadInfo::GetVisualBreedFromBreedName` | 128 | 17 | 24 | +7 | +41 | 24 | 5/5 | ? |
 | `PetSprite::InitPetSprite` | 139 | 196 | 203 | +7 | +4 | 189 | 7/9 | layout |
 | `PetSprite::TryToTargetAnEdge6` | 75 | 38 | 45 | +7 | +18 | 41 | 6/8 | below |
+| `XDrawPort::XDrawLine` | 43 | 85 | 78 | -7 | -8 | 75 | 12/18 | above |
 | `??0ScriptSprite` | 56 | 30 | 36 | +6 | +20 | 33 | 5/9 | below |
 | `EnableStartupShellLink` | 73 | 66 | 72 | +6 | +9 | 62 | 23/50 | layout |
+| `GoalChaseSprite::Filter` | 99 | 27 | 33 | +6 | +22 | 23 | 43/126 | layout |
 | `PetSprite::HandleDisciplined` | 112 | 47 | 53 | +6 | +13 | 41 | 3/5 | layout |
 | `XBallz::HitColorGroupTest` | 36 | 19 | 25 | +6 | +32 | 25 | 13/15 | ? |
 | `Linez::StreamOut` | 49 | 113 | 119 | +6 | +5 | 94 | 26/38 | layout |
@@ -141,7 +142,6 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `StateHeld::Execute` | 86 | 171 | 170 | -1 | -1 | 151 | 11/18 | above |
 | `StateJumpOnAndRideSprite::Execute` | 82 | 59 | 60 | +1 | +2 | 53 | 5/12 | layout |
 | `StateWaitBehindPetDoor::Execute` | 86 | 98 | 99 | +1 | +1 | 83 | 11/18 | layout |
-| `GoalChaseSprite::Filter` | 99 | 27 | 26 | -1 | -4 | 19 | 43/126 | above |
 | `XSex::FindMyBallIndex` | 59 | 8 | 9 | +1 | +12 | 6 | 14/19 | layout |
 | `Sprite_Case::FixRects` | 146 | 36 | 35 | -1 | -3 | 33 | 14/19 | above |
 | `PetSprite::GenerateNewGoal` | 90 | 29 | 30 | +1 | +3 | 24 | 3/5 | layout |
@@ -171,7 +171,6 @@ Made by `python tools/work/lines.py` (the rule is explained there); not written 
 | `XBallz::SetStackedSprite` | 36 | 6 | 7 | +1 | +17 | 7 | 13/15 | ? |
 | `PetzInfo::StreamIn` | 142 | 84 | 83 | -1 | -1 | 77 | 19/27 | above |
 | `ThisPetIsStillHere` | 73 | 36 | 37 | +1 | +3 | 34 | 23/50 | layout |
-| `CWave::UnpackRiff` | 4 | 42 | 41 | -1 | -2 | 41 | 2/3 | above |
 | `Filmstrip::Update` | 44 | 22 | 23 | +1 | +5 | 18 | 9/11 | layout |
 | `PaintBallInfo::Update` | 49 | 11 | 12 | +1 | +9 | 12 | 26/38 | below |
 | `UpdateVoiceRecPracticeDialog` | 73 | 18 | 19 | +1 | +6 | 19 | 23/50 | below |

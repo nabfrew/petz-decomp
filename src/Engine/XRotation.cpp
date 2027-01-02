@@ -57,18 +57,22 @@ XRotation &XRotation::operator-=(const XRotation &r)
 	return *this;
 }
 
+// Name guessed. In the published function below each step is such a function; with this one the calls are those of the exe.
+static inline void MatrixIdentify(XRotation &r) { r.SetToIdentity(); }
+
 // Makes the matrix a true rotation again: the series of 1 / sqrt(1 + x) with x = R'R - 1.
+// After "Matrix Orthogonalization" by Eric Raible, Graphics Gems (1990): the same steps and coefficients, 5 of its 10.
 XRotation &XRotation::Orthogonalize(int steps)
 {
 	double factors[5] = { 1, -1.0 / 2, 3.0 / 8, -5.0 / 16, 35.0 / 128 };
 	XRotation power(1);
 	XRotation sum;
-	sum.SetToIdentity();
+	MatrixIdentify(sum);
 	XRotation x;
 	TransposeTimes(*this, x);
 	x -= _identity;
-	int n = Min(steps, 5);
-	for (int i = 1; i < n; i++) {
+	steps = Min(steps, 5);
+	for (int i = 1; i < steps; i++) {
 		power = power * x;
 		XRotation term = power;
 		term *= factors[i];

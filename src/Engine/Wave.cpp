@@ -136,6 +136,7 @@ bool CWave::QuickCheckValid(const char *name)
 	return riff == 0x46464952 && wave == 0x45564157;
 }
 
+// The way through the chunks is that of DSParseWaveResource in dsutil.c, a published sample of the DirectX SDK.
 int CWave::UnpackRiff()
 {
 	m_samplesSize = 0;
@@ -150,7 +151,8 @@ int CWave::UnpackRiff()
 	DWORD wave = *p++;
 	if (riff != 0x46464952 || wave != 0x45564157)
 		return 0;
-	BYTE *end = (BYTE *)p + (size - 4);
+	DWORD *start = p - 1;	// guessed: the size of a RIFF file counts from the word WAVE
+	BYTE *end = (BYTE *)start + size;
 	try {
 		while (!done) {
 			DWORD id = *p++;
