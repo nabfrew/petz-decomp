@@ -28,7 +28,6 @@ static inline int GetTargetBall(const PetSprite &pet) { return pet.m_3310; }
 
 // Where Execute is missing it is not written yet.
 
-Sprite_Door *GetDoor();
 
 PlanActNeglected::PlanActNeglected() : Plan((PetPlanName)-1, PetPlanNameStrings[0], 'DEF ')
 {
@@ -1100,14 +1099,6 @@ void PlanCarryPet::Execute(CharacterSprite &sprite, PlanToken &token)
 		pet.m_goalManager->UpdatePlan(token);
 	} else if (token.m_step % 4 == 3)
 		pet.m_goalManager->PlanFailure();
-}
-
-Sprite_Door *GetDoor()
-{
-	pfvector<Sprite_Door *, const char *> doors;
-	if (GetAlpoList(*g_Oberon.m_0004, doors, DoorMatch(eMatchAll), 2) > 0)
-		return doors[Random() % doors.GetSize()];
-	return 0;
 }
 
 PlanCatFight::PlanCatFight() : Plan((PetPlanName)-1, PetPlanNameStrings[11], 'DEF ')

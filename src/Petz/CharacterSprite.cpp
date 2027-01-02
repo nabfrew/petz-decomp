@@ -13,6 +13,7 @@
 #include "XBrain.h"
 #include "Sprite_Adpt.h"
 #include "Sprite_Crab.h"
+#include "DoorMatch.h"
 #include "Sprite_Door.h"
 #include "Sprite_PBru.h"
 #include "Sprite_PCan.h"
@@ -23,7 +24,6 @@
 #include "XCursor.h"
 
 AlpoSprite *GetSpriteHoldingThis(AlpoSprite *sprite);
-Sprite_Door *GetDoor();
 
 XTSmartPtr<CharacterSprite *> CharacterSprite::s_DistanceSortReference;
 pfarray<TerritoryMarking, 2> CharacterSprite::s_TerritoryMarkings;

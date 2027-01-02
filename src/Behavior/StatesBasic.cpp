@@ -37,14 +37,6 @@
 static inline bool IsTalking(ScriptDialogState state) { return state == 1 || state == 2; }
 
 
-inline Sprite_Door *GetDoor()
-{
-	pfvector<Sprite_Door *, const char *> doors(0);
-	if (GetAlpoList(doors, DoorMatch((EMatch)0), 2) > 0)
-		return doors[Random() % doors.GetSize()];
-	return 0;
-}
-
 // guessed: asked for before the ball that it is compared with
 static inline int GetTargetBall(const PetSprite &pet) { return pet.m_3310; }
 // guessed names, as in Plans.cpp

@@ -125,8 +125,8 @@ void MouseSprite::DoMouseWaitInHole(bool isNew, bool isLeaving)
 			m_3d78 = GetNextCuriosity();
 		else
 			m_3d78 = 0;
-		bool isBold = percentChance(MapBiorhythmToRange(eMouseFear, 100, IsSaverOn() ? 70 : 0))
-			&& !PositiveTrait(eMouseFear);
+		bool isBold = (IsSaverOn() ? percentChance(MapBiorhythmToRange(eMouseFear, 100, 70))
+			: percentChance(MapBiorhythmToRange(eMouseFear, 100, 0))) && !PositiveTrait(eMouseFear);
 		if (percentChance(m_biorhythms[eMouseEnergy].GetVal()) && TechnicalConstraintsOkay() && m_3d78 && isBold
 			&& !IsMouseInDanger() && !IsSpriteTooCloseForComfort(0) && !IsSpriteTooCloseForComfort(g_CursorSprite)
 			&& (!m_isCockroach || food) && GetOther()->m_state != eMouseMightComeOut) {
@@ -303,7 +303,8 @@ void MouseSprite::DoMouseLocomote(bool isNew, bool isLeaving)
 	int fear = m_biorhythms[eMouseFear].GetVal() * 2;
 	if (weight < 25)
 		weight = 25;
-	XTPoint<int> way = { 0, 0 };
+	XTPoint<int> way;
+	way.Set(0, 0);
 	bool isScared = false;
 	pfvector<PetSprite *, const char *> pets(0);
 	GetAlpoList(pets, PetzMatch(eMatchAll), 0);
@@ -322,41 +323,41 @@ void MouseSprite::DoMouseLocomote(bool isNew, bool isLeaving)
 	if (way.x != 0 || way.y != 0)
 		angle = NormalizeAngleFunc(_fround(atan2(way.y, way.x) * 256.0 / twoPi) - 64);
 	m_fudgers[0].SetAimTarget(angle);
-	if (!(result & 1))
-		return;
-	if (m_3d70 > 30 && action != 30) {
-		if (!m_isCockroach && PositiveTrait(eMouseCuriosity)) {
-			m_3d78 = GetNextCuriosity();
+	if (result & 1) {
+		if (m_3d70 > 30 && action != 30) {
+			if (!m_isCockroach && PositiveTrait(eMouseCuriosity)) {
+				m_3d78 = GetNextCuriosity();
+				NewState(eMouseLookAround);
+			} else {
+				m_3d78 = GetMouseHole();
+				NewState(eMouseLocomote);
+			}
+			return;
+		}
+		if (percentChance(50) && !GetLayeredFramesRemaining(0))
+			PushLayeredAction(0x15, -1, 1, 0, -1);
+		if (CollisionDetect(m_3d78)) {
+			if (m_3d78 == GetMouseHole()) {
+				if (g_ShlGlobals->m_shellMode == 0)
+					m_biorhythms[eMouseFear].SetVal(100);
+				ResetStack((ResetType)1, 5);
+				m_3d50->NewState(eMouseInHole);
+				return;
+			}
+			if (!isScared && !IsSpriteInShelf1(m_3d78)) {
+				NewState(eMouseSniffing);
+				return;
+			}
+		} else if (!m_isCockroach && !(m_3d78 == GetMouseHole()) && percentChance(5)) {
 			NewState(eMouseLookAround);
-		} else {
-			m_3d78 = GetMouseHole();
-			NewState(eMouseLocomote);
-		}
-		return;
-	}
-	if (percentChance(50) && !GetLayeredFramesRemaining(0))
-		PushLayeredAction(0x15, -1, 1, 0, -1);
-	if (CollisionDetect(m_3d78)) {
-		if (m_3d78 == GetMouseHole()) {
-			if (g_ShlGlobals->m_shellMode == 0)
-				m_biorhythms[eMouseFear].SetVal(100);
-			ResetStack((ResetType)1, 5);
-			m_3d50->NewState(eMouseInHole);
 			return;
 		}
-		if (!isScared && !IsSpriteInShelf1(m_3d78)) {
-			NewState(eMouseSniffing);
-			return;
-		}
-	} else if (!m_isCockroach && !(m_3d78 == GetMouseHole()) && percentChance(5)) {
-		NewState(eMouseLookAround);
-		return;
+		PushStoredAction(action, -1, false);
+		m_3d70++;
+		m_biorhythms[eMouseEnergy].Decrement(1);
+		PopScript();
+		BumpAnyToys();
 	}
-	PushStoredAction(action, -1, false);
-	m_3d70++;
-	m_biorhythms[eMouseEnergy].Decrement(1);
-	PopScript();
-	BumpAnyToys();
 }
 
 void MouseSprite::DoMouseSniffingInterest(bool isNew, bool isLeaving)
@@ -578,8 +579,8 @@ AlpoSprite *MouseSprite::GetNextCuriosity()
 	if (!m_isCockroach) {
 		AdjMatch match(eMatchAll);
 		match.Append((EAdj)7, eTestEqual, 7);
-		int n = GetAlpoList(list, match, 0);
-		if (n > 0) {
+		int n;
+		if ((n = GetAlpoList(list, match, 0)) > 0) {
 			sprite = list[Rand(n)];
 			if (!IsSpriteAboveHorizon1(sprite))
 				return sprite;
@@ -592,8 +593,8 @@ AlpoSprite *MouseSprite::GetNextCuriosity()
 	AdjMatch match(eMatchAll);
 	list.SetNull();
 	match.Append((EAdj)12, eTestAtLeast, 2);
-	int n = GetAlpoList(list, match, 0);
-	if (n > 0) {
+	int n;
+	if ((n = GetAlpoList(list, match, 0)) > 0) {
 		sprite = list[Rand(n)];
 		if (!IsSpriteAboveHorizon1(sprite))
 			return sprite;
@@ -606,8 +607,8 @@ AlpoSprite *MouseSprite::GetNextCuriosity()
 		AdjMatch match(eMatchAll);
 		list.SetNull();
 		match.Append((EAdj)2, eTestEqual, 16);
-		int n = GetAlpoList(list, match, 0);
-		if (n > 0) {
+		int n;
+		if ((n = GetAlpoList(list, match, 0)) > 0) {
 			sprite = list[Rand(n)];
 			if (!IsSpriteAboveHorizon1(sprite))
 				return sprite;
@@ -620,8 +621,7 @@ AlpoSprite *MouseSprite::GetNextCuriosity()
 	AdjMatch last(eMatchAll);
 	list.SetNull();
 	last.Append((EAdj)0, eTestEqual, 6);
-	n = GetAlpoList(list, last, 0);
-	if (n > 0) {
+	if ((n = GetAlpoList(list, last, 0)) > 0) {
 		sprite = list[Rand(n)];
 		if (!IsSpriteAboveHorizon1(sprite))
 			return sprite;
