@@ -6,7 +6,7 @@
 
 class MiceMatch : public Match {
 public:
-	MiceMatch(EMatch match) : Match(match) { m_match = match; }
+	MiceMatch(const EMatch match) : Match(match) { m_match = match; }
 	virtual Match *Clone() const { return new MiceMatch(*this); }
 	virtual bool Test(AlpoSprite *, int) const;
 };

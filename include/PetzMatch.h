@@ -6,7 +6,7 @@
 
 class PetzMatch : public Match {
 public:
-	PetzMatch(EMatch match) : Match(match) { m_match = match; }
+	PetzMatch(const EMatch match) : Match(match) { m_match = match; }
 	virtual Match *Clone() const { return new PetzMatch(*this); }
 	virtual bool Test(AlpoSprite *, int) const;
 };

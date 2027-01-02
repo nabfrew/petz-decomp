@@ -6,7 +6,7 @@
 
 class ClotMatch : public Match {
 public:
-	ClotMatch(EMatch match) : Match(match) { m_match = match; }
+	ClotMatch(const EMatch match) : Match(match) { m_match = match; }
 	virtual Match *Clone() const { return new ClotMatch(*this); }
 	virtual bool Test(AlpoSprite *, int) const;
 };

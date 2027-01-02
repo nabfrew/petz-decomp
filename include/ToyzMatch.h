@@ -6,7 +6,7 @@
 
 class ToyzMatch : public Match {
 public:
-	ToyzMatch(const EMatch &match) : Match(match) { m_match = match; }
+	ToyzMatch(const EMatch match) : Match(match) { m_match = match; }
 	virtual Match *Clone() const { return new ToyzMatch(*this); }
 	virtual bool Test(AlpoSprite *, int) const;
 };

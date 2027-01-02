@@ -6,7 +6,7 @@
 
 class BaskMatch : public Match {
 public:
-	BaskMatch(EMatch match) : Match(match) { m_match = match; }
+	BaskMatch(const EMatch match) : Match(match) { m_match = match; }
 	virtual Match *Clone() const { return new BaskMatch(*this); }
 	virtual bool Test(AlpoSprite *, int) const;
 };

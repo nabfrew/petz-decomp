@@ -17,7 +17,7 @@ Sprite_Brus::Sprite_Brus()
 	m_presable = true;
 }
 
-// Guessed name and form. The pill bottle and bowls test the same condition.
+// Guessed name and form. The same condition stands in Bowl, Pill, WCan and ToySprite, which match with it too.
 static inline bool IsBrushing(AlpoSprite &brush, const XTSmartPtr<ScriptSprite *> &controller)
 {
 	return brush.GetGrabbing() && (brush.GetGrabbing() == g_CursorSprite || controller);
