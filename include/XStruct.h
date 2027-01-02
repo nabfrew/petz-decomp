@@ -7,7 +7,7 @@
 
 // guessed names
 template <class T> inline const T &Min(const T &a, const T &b) { return a < b ? a : b; }
-template <class T> inline const T &Max(const T &a, const T &b) { if (a > b) return a; return b; }
+template <class T> inline const T &Max(const T &a, const T &b) { return a > b ? a : b; }
 // guessed name; that it takes references is proven, the numbers are put on the stack (XFurInfo, XDrawPort, XBallz)
 template <class T> inline const T &Clamp(const T &a, const T &low, const T &high) { return a < low ? low : a > high ? high : a; }
 inline int Abs(const int &a) { return a < 0 ? -a : a; }

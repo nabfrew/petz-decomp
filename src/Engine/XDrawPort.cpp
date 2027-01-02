@@ -523,6 +523,19 @@ static inline int EndInside(int size, int origin) { return size - origin; }
 static inline const unsigned char *GetWidths(int n) { return &XDrawPort::sCircleWidthMemory[(n - 1) * n / 2]; }
 static inline const char *GetDeltas(int fuzz, int n) { return &XDrawPort::sCircleDeltaOffsetMemory[fuzz][(n - 1) * n / 2]; }
 
+// Guessed names. The textured, solid and clipped outlines use the same tables and left edge.
+static inline void InitOutline(int size, int thick, int fuzz, const unsigned char *&width, const char *&inner, const char *&delta)
+{
+	width = GetWidths(size - thick * 2);
+	inner = GetDeltas(fuzz, size - thick * 2);
+	delta = GetDeltas(fuzz, size);
+}
+
+static inline int LeftOutlineWidth(int outerWidth, int innerWidth, int thick, int innerDelta, int delta)
+{
+	return Clamp(innerDelta - delta + thick, 1, outerWidth - innerWidth);
+}
+
 // With a line around it, m_type - 1 wide.
 void XDrawPort::XFillOutlineCircle(const CircleRenderBlock *circle)
 {
@@ -554,13 +567,13 @@ void XDrawPort::XFillOutlineCircle(const CircleRenderBlock *circle)
 				from += *offset + difference;
 			}
 		} else {
-			const unsigned char *innerWidth = GetWidths(size - thick * 2);
-			const char *innerDelta = GetDeltas(circle->m_fuzz, size - thick * 2);
-			const char *delta = GetDeltas(circle->m_fuzz, size);
+			const unsigned char *innerWidth;
+			const char *innerDelta, *delta;
+			InitOutline(size, thick, circle->m_fuzz, innerWidth, innerDelta, delta);
 			for (i = size; i > 0; i--, offset++, width++, delta++) {
 				int count = *width;
 				if (i > thick && i <= size - thick) {
-					int left = Clamp(*innerDelta - *delta + thick, 1, count - *innerWidth);
+					int left = LeftOutlineWidth(count, *innerWidth, thick, *innerDelta, *delta);
 					int rest = count - *innerWidth - left;
 					FillRow(row, left, outline);
 					CopyRow(row + left, from + left, *innerWidth, *circle);
@@ -582,14 +595,14 @@ void XDrawPort::XFillOutlineCircle(const CircleRenderBlock *circle)
 			row[*width - 1] = outline;
 		}
 	} else {
-		const unsigned char *innerWidth = GetWidths(size - thick * 2);
-		const char *innerDelta = GetDeltas(circle->m_fuzz, size - thick * 2);
-		const char *delta = GetDeltas(circle->m_fuzz, size);
+		const unsigned char *innerWidth;
+		const char *innerDelta, *delta;
+		InitOutline(size, thick, circle->m_fuzz, innerWidth, innerDelta, delta);
 		for (i = size; i > 0; i--, offset++, width++, delta++) {
 			row += *offset;
 			int count = *width;
 			if (i > thick && i <= size - thick) {
-				int left = Clamp(*innerDelta - *delta + thick, 1, count - *innerWidth);
+				int left = LeftOutlineWidth(count, *innerWidth, thick, *innerDelta, *delta);
 				int rest = count - *innerWidth - left;
 				FillRow(row, left, outline);
 				FillRow(row + left, *innerWidth, color);
@@ -668,9 +681,9 @@ bool XDrawPort::XDrawClipCircle(const CircleRenderBlock &circle)
 		return true;
 	}
 	if (size > thick * 2 && circle.m_type != -1) {
-		const unsigned char *innerWidth = GetWidths(size - thick * 2);
-		const char *innerDelta = GetDeltas(circle.m_fuzz, size - thick * 2);
-		const char *delta = GetDeltas(circle.m_fuzz, size);
+		const unsigned char *innerWidth;
+		const char *innerDelta, *delta;
+		InitOutline(size, thick, circle.m_fuzz, innerWidth, innerDelta, delta);
 		for (int i = size; i > first; i--, offset++, width++, delta++) {
 			row += *offset;
 			if (i <= last) {
@@ -686,7 +699,7 @@ bool XDrawPort::XDrawClipCircle(const CircleRenderBlock &circle)
 				}
 				if (left > 0) {
 					if (i > thick && i <= size - thick) {
-						int from = Clamp(*innerDelta - *delta + thick, 1, count - *innerWidth);
+						int from = LeftOutlineWidth(count, *innerWidth, thick, *innerDelta, *delta);
 						int to = count - *innerWidth - from;
 						unsigned char *p = row + start;
 						int part = from - start;
