@@ -104,9 +104,9 @@ Closed in part 2e, with tests:
 An object from `build/` is only used if source, headers, flags, compiler and the object itself are unchanged.
 
 ## The full check
-`python tools/run_tests.py` is all of it: every test, the tables of `make_map.py`, `make_calls.py` and `make_classes.py` made again and compared, `progress.py --fresh`, whose numbers it prints, `jumps.py --check` (see above), and a trial link of all sources (`docs/linking.md`). Running those by themselves as well adds nothing. `--list` names every test.
+`python tools/run_tests.py` is all of it: every test, the tables of `make_map.py`, `make_calls.py` and `make_classes.py` made again and compared, `progress.py --fresh`, whose numbers it prints, `jumps.py --check` (see above) in three parts, and a trial link of all sources (`docs/linking.md`). Running those by themselves as well adds nothing. `--list` names every test.
 
-How many parts run at once is measured before each start (`tools/room.py`, `Room` in `run_tests.py`): 2 processors and 3 GB of memory stay free, at most 12 processes, at least 4 however busy the computer is, 1 if memory is short. So several checks at once share the computer by themselves, and `-j` is not needed. The trial link and `jumps.py --check` wait for `progress.py --fresh` and take the objects made there in the same run. With others at work the processors are the limit, not the order: then little is gained.
+How many parts run at once is measured before each start (`tools/room.py`, `Room` in `run_tests.py`): 2 processors and 3 GB of memory stay free, at most 12 processes, at least 4 however busy the computer is, 1 if memory is short. So several checks at once share the computer by themselves, and `-j` is not needed. The trial link and the three parts of `jumps.py --check` wait for `progress.py --fresh` and take the objects made there in the same run. With others at work the processors are the limit, not the order: then little is gained.
 
 - A new test class in `tools/test_*.py` is found by itself. The number of tests that ran must be the number in the source, and a skipped test counts as failed.
 - Three things are kept between runs. One is `build/original.pickle`, whose key covers the exe, the tools that make it, Python and capstone; `make_map.py` and `test_map.py` do not use it.

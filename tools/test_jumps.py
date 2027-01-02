@@ -1,5 +1,10 @@
 """Tests of tools/jumps.py: a question is the same only if it asks the same of the same things and the same follows."""
+import contextlib
+import io
+import re
+import sys
 import unittest
+from unittest import mock
 
 import funcdiff
 import jumps
@@ -8,6 +13,7 @@ from compare import Comparison
 from compile import build
 from original import original
 from pecoff import ROOT
+import run_tests
 
 
 def listing(*texts):
@@ -78,6 +84,30 @@ class Jumps(unittest.TestCase):
         self.assertIn('changed', jumps.wrong_rows(row('works', jumps.mark(notes[:1])), found)[0])
         self.assertEqual(len(jumps.wrong_rows(row('works', ''), {})), 1)
         self.assertEqual(jumps.wrong_rows(row('works', ''), {('a.cpp', 'f'): ('same', [], 2, 2, '')}), [])
+
+    def test_the_parts_are_the_whole(self):
+        """Each row that the full check has to compare stands in exactly one of its parts, and each part compares what it has."""
+        rows = [r for r in jumps.table() if r['state'] == 'works']
+        for of in (1, 2, 3, 7):
+            parts = [jumps.share(rows, i + 1, of) for i in range(of)]
+            self.assertCountEqual([(r['file'], r['function']) for p in parts for r in p], [(r['file'], r['function']) for r in rows])
+            self.assertEqual(sum(map(len, parts)), len(rows))
+            self.assertTrue(all(parts))
+        asked = [re.fullmatch(r'jumps --check (\d)/(\d) --jobs 2', c) for c in run_tests.JUMPS]
+        self.assertEqual([(int(m[1]), int(m[2])) for m in asked], [(i + 1, len(asked)) for i in range(len(asked))])
+        self.assertEqual([c for c in run_tests.CHECKS if c.startswith('jumps')], list(run_tests.JUMPS))
+        seen = []
+        for c in run_tests.JUMPS:  # as the full check starts them
+            with mock.patch.object(sys, 'argv', c.split()), contextlib.redirect_stdout(io.StringIO()), \
+                    mock.patch.object(jumps, 'all_parked', lambda states, jobs, rows: seen.extend(rows) or {}):
+                self.assertEqual(jumps.main(), 1)  # a row without a result is wrong, in every part
+        self.assertCountEqual([(r['file'], r['function']) for r in seen], [(r['file'], r['function']) for r in rows])
+
+    def test_parts_that_do_not_exist(self):
+        for text in ('0/3', '4/3', '1', '1/0', '1/3/3', 'x'):
+            with self.assertRaises(jumps.argparse.ArgumentTypeError):
+                jumps.part_of(text)
+        self.assertEqual(jumps.part_of('3/3'), (3, 3))
 
     def test_another_catch_is_wrong_even_if_read(self):
         notes = jumps.catches.notes([['...']], [['?AW4ErrorType@@']])

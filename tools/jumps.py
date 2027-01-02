@@ -1194,10 +1194,32 @@ def table():
         return list(csv.DictReader(h))
 
 
-def all_parked(states, jobs=None):
+def share(rows, part, of):
+    """The rows of one part of several that together are all of them, each row in exactly one. A file stays whole, and the
+    time is spread: it grows with the length of the functions, somewhat faster. Only the time hangs on that guess."""
+    named, of_file = original().named, collections.defaultdict(list)
+    for r in rows:
+        of_file[r['file']].append(r['function'])
+    costs = {p: sum(max((f.record.aux.length for f in named.get(n, ()) if f.record), default=0) ** 1.5 for n in names)
+             for p, names in of_file.items()}
+    loads, place = [0] * of, {}
+    for p in sorted(costs, key=lambda p: (-costs[p], p)):
+        place[p] = min(range(of), key=lambda i: (loads[i], i))
+        loads[place[p]] += costs[p]
+    return [r for r in rows if place[r['file']] == part - 1]
+
+
+def part_of(text):
+    m = re.fullmatch(r'([1-9]\d*)/([1-9]\d*)', text)
+    if not m or int(m[1]) > int(m[2]):
+        raise argparse.ArgumentTypeError('1/3 is the first of three parts')
+    return int(m[1]), int(m[2])
+
+
+def all_parked(states, jobs=None, rows=None):
     """{(file, name): result or None}, side by side"""
     of_file = collections.defaultdict(list)
-    for r in table():
+    for r in table() if rows is None else rows:
         if r['state'] in states:
             of_file['src/' + r['file']].append(r['function'])
     # a file with many functions in several parts, so that no process waits for one
@@ -1261,12 +1283,13 @@ def main():
     ap.add_argument('--parked', nargs='?', const='works', choices=('works', 'open'))
     ap.add_argument('--full', action='store_true')
     ap.add_argument('--read', action='store_true', help='mark the row in config/parked.csv: each finding is explained, in both listings where the output does not say enough')
-    ap.add_argument('--check', action='store_true', help='fail if a `works` row is not `same` and its findings are not marked as read')
+    ap.add_argument('--check', nargs='?', const=(1, 1), type=part_of, metavar='1/3', help='fail if a `works` row is not `same` and its findings are not marked as read; with 1/3 only the first of three parts')
     ap.add_argument('--jobs', type=int, help='side by side; else what is free now, 8 at most')
     a = ap.parse_args()
     if a.check:
-        results = all_parked(('works',), a.jobs or 4)
-        wrong = wrong_rows(table(), results)
+        rows = share([r for r in table() if r['state'] == 'works'], *a.check)
+        results = all_parked(('works',), a.jobs or 4, rows)
+        wrong = wrong_rows(rows, results)
         print('\n'.join(wrong + [f'{len(results)} rows `works`, {sum(r is not None and r[0] == "same" for r in results.values())} the same, {len(wrong)} wrong']))
         if wrong:
             print('Look: python tools/jumps.py FILE NAME, and read both listings; then the same with --read, or make the row `open`.')

@@ -112,7 +112,7 @@ Object 60 (`XSkeleton.cpp`, all 36 functions match) is the second with this gap,
 - None of the three has a static member, so the 33 stay.
 - In all: 3 functions and 2 compiler-made ones won, none lost, and all four functions of `config/names.csv` that hang on names match as it stands. Each of those does so for about half of all numbers, so they are weak evidence.
 
-`ScriptSprite.h` is **not** in: with it 56 would have all its constants in place, but the whole loses `~XBallzDataBase` or three of the four functions that hang on names. Open. `XStage.h` is not in: with it `GoalRunAwayFromSprite::Filter`, `StateUserTugToyTugging::Execute` and `LooksChromosome()` are lost.
+`ScriptSprite.h` is in since 2027-01-02 [likely]. 56 is its home and cannot do without it, yet with it in the source part 56 is about 70 places off; in the common header all its constants but one are in place and 107 functions stand in order for 99, 60 has 28 for 27 and 68 35 for 33. Against it: 1, which has 133 for 141. But it now lacks units like the others, and with 40 of them all its eight constants are in place, which no number did before. What it cost before (`~XBallzDataBase`, or functions that hang on names) it no longer costs: nothing is lost. `XStage.h` is not in: in front of it or behind it no order changes; and when it was tried first `GoalRunAwayFromSprite::Filter`, `StateUserTugToyTugging::Execute` and `LooksChromosome()` were lost.
 
 **What is still missing**, in units in front of the first function (steps of 10, measured with `ScriptSprite.h` in):
 
@@ -120,9 +120,16 @@ Object 60 (`XSkeleton.cpp`, all 36 functions match) is the second with this gap,
 |---|---|---|
 | 2 `DxSound.cpp` | 70 | as before |
 | 44 `Xflmstrp.cpp` | 20 | |
-| 1 `Clothing.cpp` | 30 to 60 | |
-| 46, 49, 51, 59 | 80 to 90, 70, 110, 110 to 120 | all four include `XFurInfo.h`, no other measured object does; so look for what that header lacks. `XLinez.h` itself weighs about 65 |
+| 1 `Clothing.cpp` | 40 | measured again on 2027-01-02: all eight constants in place |
+| 46, 49, 51, 59 | 80 to 90, 70, 110, 110 to 120 | all four need `XFurInfo.h`, no other measured object does; see below |
 | 36, 43, 56 | 0 | |
+
+**What 46, 49, 51 and 59 lack: where it stands is narrowed down, what it is is open** (2027-01-02, 20 minutes).
+- It is not `XLinez.h` in the wrong place, though it looks so: with that header in the source part the four are nearly right (off by 1, 1, 8 and 8 places for 2, 90, 19 and 28). But 1, 36 and 56 are then far too heavy (30, 71 and 75 places), and all three need the class `Linez` (without the header they do not compile). So `XLinez.h` stands in the common header [likely, by three objects].
+- So the missing 70 to 120 units go with `XFurInfo.h`, which the four need and the others do not: inline functions in it, or in a header that it includes. Possible too: part of what we have in `XLinez.h` and `TextureInfo.h` stood there. Nothing shows which.
+- Functions with a record in the exe and no caller (`AverageFatList` was one): every one of them in these four and in 1, 2, 36 and 44 is an ordinary function in our sources already. None is left.
+- Functions of the exe that our object does not have, because they are put in place everywhere, in these four: `pfvector<MarkingGroup>::Allocate` (46) and `pfarray<int, 15>::Set` (59). Both are called in the exe, so it is the budget, not the header.
+- Every header of `include/` was tried behind the last `#include` of the four. None serves all. `Match.h` puts all constants of 46 in place, `Host.h` those of 59, and both bring the others nearer; but nothing in these four uses them, and it is the amount alone. Left out.
 
 **Functions behind the constants come from unused inline functions** [P: trial]. In 55, 60, 62 and 68 only template functions stand wrong, at the end. If a header has an inline function that nobody uses but that itself uses a class template (`pfvector<...>`: its constructor, `SetN`, `operator=`), the template is instantiated all the same, and that counts at the end of the source part. Members of a template type alone do nothing. With 6 such functions in the common header 62 is wholly in order, 55 to 24 of 25; 18, 36 and 2 do not change. So 62, 55, 60 and 68 lack such inline functions in a header. Every header of `include/` was tried for it at the end of the common one: the effect is greatest with `XFurInfo.h` and `LinezCache.h` together (62 whole, 55 24 of 25, 60 27 of 29), but this was without the flag and is no proof; with it `XFurInfo.h` makes 46 and 59 worse. Those with static members are ruled out by the 33.
 

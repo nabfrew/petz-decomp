@@ -31,18 +31,19 @@ from pecoff import ROOT
 from room import Processors, free_memory
 
 HERE = ROOT / 'tools'
-CHECKS = {'jumps': '--check', 'link_exe': '--links', 'make_calls': '--check', 'make_classes': '--check', 'make_map': '--check', 'progress': '--fresh'}
+JUMPS = tuple(f'jumps --check {i}/3 --jobs 2' for i in (1, 2, 3))  # each parked row in exactly one of them
+CHECKS = (*JUMPS, 'link_exe --links', 'make_calls --check', 'make_classes --check', 'make_map --check', 'progress --fresh')
 TOGETHER = [('make_classes --check', 'test_classes.WrongFacts')]
 # The longest first, so that none is left over at the end. Only the time depends on this list.
-FIRST = ('progress --fresh', 'make_classes --check', 'make_calls --check', 'test_names.Mistake', 'test_names.Caught', 'test_link.Whole',
+FIRST = ('progress --fresh', *JUMPS, 'make_classes --check', 'make_calls --check', 'test_names.Mistake', 'test_names.Caught', 'test_link.Whole',
          'test_link.Parts', 'link_exe --links', 'test_names.Excused', 'test_check.CacheAndProgress', 'test_check.WrongSource',
          'test_parallel.SideBySide', 'make_map --check', 'test_header_measure.HeaderMeasure', 'test_link.Compare',
          'test_make_header.Generated')
 PROGRESS = 'progress --fresh'
-AFTER = {'link_exe --links': PROGRESS, 'jumps --check': PROGRESS}  # they take the objects just compiled anew instead of compiling the same again beside it
+AFTER = {'link_exe --links': PROGRESS, **dict.fromkeys(JUMPS, PROGRESS)}  # they take the objects just compiled anew instead of compiling the same again beside it
 SHOWN = (PROGRESS, 'link_exe --links')  # what they say is shown even when all is well
 COMPILERS = (2, 8)  # at a time in that part, by the room there is; it counts as so many
-WEIGHT = {'test_names.Mistake': 2, 'test_names.Caught': 2, 'test_names.Excused': 2, 'test_names.InlineFunctions': 2, 'test_parallel.SideBySide': 3, 'test_thunk_order.ThunkOrder': 2}  # processes at work in a part, where not 1
+WEIGHT = {**dict.fromkeys(JUMPS, 2), 'test_names.Mistake': 2, 'test_names.Caught': 2, 'test_names.Excused': 2, 'test_names.InlineFunctions': 2, 'test_parallel.SideBySide': 3, 'test_thunk_order.ThunkOrder': 2}  # processes at work in a part, where not 1
 MOST = 12  # processes at work in all
 MARK = '\0result '
 
@@ -61,7 +62,7 @@ def tests():
 
 def parts(classes):
     """[(name, ...)]: what runs in each process."""
-    names = [f'{n} {how}' for n, how in CHECKS.items()] + list(classes)
+    names = [*CHECKS, *classes]
     joined = [t for t in TOGETHER if set(t) <= set(names)]
     out = joined + [(n,) for n in names if not any(n in t for t in joined)]
     return sorted(out, key=lambda t: FIRST.index(t[0]) if t[0] in FIRST else len(FIRST))
@@ -70,11 +71,11 @@ def parts(classes):
 # -- in the process of a part
 
 def check(name):
-    module, how = name.split()
+    module, *how = name.split()
     m = importlib.import_module(module)
     if module == 'progress':
         m.WORKERS = int(os.environ.get('CHECK_COMPILERS', COMPILERS[0]))
-    sys.argv = [module, how]
+    sys.argv = [module, *how]
     try:
         code = m.main()
     except SystemExit as e:
@@ -182,7 +183,7 @@ def main():
         return child(sys.argv[sys.argv.index('--part') + 1:])
     classes = tests()
     if '--list' in sys.argv:
-        print('\n'.join([f'{n} {how}' for n, how in CHECKS.items()] + [f'{c}.{n}' for c, ns in classes.items() for n in ns]))
+        print('\n'.join([*CHECKS] + [f'{c}.{n}' for c, ns in classes.items() for n in ns]))
         return 0
     t, count = time.time(), collections.Counter()
     most = int(sys.argv[sys.argv.index('-j') + 1]) if '-j' in sys.argv else MOST
@@ -202,7 +203,7 @@ def main():
         print(f'FAILED: {count["parts"]} parts were run, there are {len(CHECKS) + len(classes)}')
     store.clean()
     verdict = f'{count["bad"]} FAILED' if count['bad'] else 'ALL PASSED'
-    print(f'{verdict}: {len(CHECKS)} checks of tables and sources, {count["tests"]} tests, {time.time() - t:.0f} s')
+    print(f'{verdict}: {len({c.split()[0] for c in CHECKS})} checks of tables and sources, {count["tests"]} tests, {time.time() - t:.0f} s')
     return int(bool(count['bad']))
 
 

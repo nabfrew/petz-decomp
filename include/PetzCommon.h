@@ -119,9 +119,11 @@ public:
 #include "XSkeleton.h"
 #include "XBallz.h"
 // Likely: the inline functions of XSprite, XRegion and StateMachine stand at the very end of objects 62, 55 and 65,
-// as only those of this header do. XLinez.h is supported by the order of 36 and 1.
+// as only those of this header do. XLinez.h is supported by the order of 36, 1 and 56, which all need Linez, and
+// ScriptSprite.h by that of 56, 60 and 68.
 #include "XSprite.h"
 #include "XStateMachine.h"
 #include "XLinez.h"
+#include "ScriptSprite.h"
 
 #endif
