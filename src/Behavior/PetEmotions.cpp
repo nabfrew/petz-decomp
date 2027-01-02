@@ -23,7 +23,7 @@ int PetSprite::GetMaxPetEmotionName() const
 
 const char *PetSprite::GetEmotionStringName(int emotion) const
 {
-	static char buf[100];
+	static char buf[32];
 	sprintf(buf, "%d", emotion);
 	return buf;
 }

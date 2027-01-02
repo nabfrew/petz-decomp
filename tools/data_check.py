@@ -7,7 +7,8 @@ A function can match, and count as working, over a table that holds other number
 
 What is looked at, beside what tools/compare.py does with the data that has a name:
   - size: behind the end of ours the original has something before its next name ("too short"; also for data that is
-    zero at the start, where a gap of more than 8 bytes is meant)
+    zero at the start, where a gap of more than 8 bytes is meant), or ours extends beyond the next name by more
+    than the possible alignment padding ("too long")
   - what a function that differs refers to: each constant, text and nameless table of ours has to be among those that
     the original's function, or one that it calls, refers to. Those of a matched function are compared with the function.
 A number in a name that the compiler counted ($T12, $SG12) can be the original's by chance; such a piece is judged
@@ -26,15 +27,15 @@ from compare import ABSENT, CONTENT, DIFFERS, EXTRA, PLACE, UNDECIDED, Compariso
 from original import COUNTED
 from pecoff import ROOT
 
-SIZE, USED = 'too short', 'used by a function that differs'
-WRONG = (CONTENT, SIZE, USED)  # what has to be right or have a row
+SIZE, LONG, USED = 'too short', 'too long', 'used by a function that differs'
+WRONG = (CONTENT, SIZE, LONG, USED)  # what has to be right or have a row
 TABLE = ROOT / 'config' / 'data_wrong.csv'
 
 Finding = collections.namedtuple('Finding', 'obj kind name text')
 
 
 def sizes(o, c):
-    """Data of ours that ends before the original's does."""
+    """Named data that ends too early or runs into the next symbol."""
     starts = o.data_starts = getattr(o, 'data_starts', None) or sorted({a for v in o.data_named.values() for a in v})
     for s, y, rva in c.placed:
         if COUNTED.match(y.name):
@@ -47,6 +48,10 @@ def sizes(o, c):
             last = struct.unpack('<I', o.image.read(after - 4, 4))[0] - o.image.base
             if any(n.startswith('??_R4') for n in o.symbol_names(last)):
                 after -= 4  # it stands before the name of each virtual table
+        # Both spans include alignment padding. Allow up to 15 bytes as in link_split.
+        # A longer zero-filled variable can pass the content check even across several neighbours.
+        if end - after > 15:
+            yield Finding(c.obj, LONG, y.name, f'{end - rva} bytes including padding, only {after - rva} up to the next name')
         if after <= end:
             continue
         rest = b'' if end - sec.rva >= sec.rawsize else o.image.read(end, min(after, sec.rva + sec.rawsize) - end)
