@@ -1,12 +1,12 @@
 // States of a pet in a basket or bed, and what they need. The name of the file is guessed.
 #include "PetzCommon.h"
 #include <stdlib.h>
-#include "XStruct.h"
+#include "States.h"
 #include "Sprites.h"
 #include "Affinity.h"
 #include "ShlGlobals.h"
 #include "GoalManager.h"
-#include "States.h"
+#include "XStruct.h"
 #include "ScriptVerbs.h"
 #include "Area.h"
 #include "Oberon.h"
