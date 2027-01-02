@@ -39,9 +39,13 @@ void Sprite_Crab::InitToyResources()
 }
 
 // guessed: the angle of the way from one point to another
-inline double AngleTo(const XTPoint<int> &from, const XTPoint<int> &to)
+inline float AngleTo(const XTPoint<int> &from, const XTPoint<int> &to)
 {
-	return to.y - from.y == 0 && to.x - from.x == 0 ? 0 : atan2f(to.y - from.y, to.x - from.x);
+	if (to.y - from.y == 0 && to.x - from.x == 0)
+		return 0;
+	float y = to.y - from.y;
+	float x = to.x - from.x;
+	return atan2f(y, x);
 }
 
 // guessed: an angle is brought back between -pi and pi
@@ -89,8 +93,10 @@ void Sprite_Crab::RunUpdate()
 					if (percentChance(2))
 						m_isSlowing = true;
 				}
-				if (!GetDrawRect().DoesIsect(g_ShlGlobals->m_screen))
-					m_walkAngle = AngleTo(GetDrawPoint(), g_ShlGlobals->m_screen.GetCenter());
+				if (!GetDrawRect().DoesIsect(g_ShlGlobals->m_screen)) {
+					XTPoint<int> center = g_ShlGlobals->m_screen.GetCenter();
+					m_walkAngle = AngleTo(GetDrawPoint(), center);
+				}
 				FixAngle(m_walkAngle);
 				SmoothPolarOffset(m_walkSpeed, m_walkAngle);
 				int depth = g_Oberon.m_0004->GetHorizonAt(GetDrawRect().GetCenter()) - GetDrawRect().top;
